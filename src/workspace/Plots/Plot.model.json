@@ -1,0 +1,18 @@
+{
+  "className": "Model",
+  "attributes": { "OwnerUserId": 0 },
+  "children": [
+    { "name": "Ground", "className": "Part",
+      "properties": {"Anchored": true, "Size": [136, 1, 40], "Position": [0, 0.5, 40], "Material": "Grass", "Color": [0.43, 0.63, 0.35], "TopSurface": "Smooth", "BottomSurface": "Smooth"} },
+    { "name": "Lots", "className": "Folder", "children": [
+        { "name": "Lot1", "className": "Part", "attributes": { "Tier": 0 },
+          "properties": {"Anchored": true, "Size": [24, 0.2, 24], "Position": [-48, 1.1, 40], "Material": "Concrete", "Color": [0.59, 0.55, 0.47], "TopSurface": "Smooth", "BottomSurface": "Smooth"} },
+        { "name": "Lot2", "className": "Part", "attributes": { "Tier": 0 },
+          "properties": {"Anchored": true, "Size": [24, 0.2, 24], "Position": [-16, 1.1, 40], "Material": "Concrete", "Color": [0.59, 0.55, 0.47], "TopSurface": "Smooth", "BottomSurface": "Smooth"} },
+        { "name": "Lot3", "className": "Part", "attributes": { "Tier": 0 },
+          "properties": {"Anchored": true, "Size": [24, 0.2, 24], "Position": [16, 1.1, 40], "Material": "Concrete", "Color": [0.59, 0.55, 0.47], "TopSurface": "Smooth", "BottomSurface": "Smooth"} },
+        { "name": "Lot4", "className": "Part", "attributes": { "Tier": 0 },
+          "properties": {"Anchored": true, "Size": [24, 0.2, 24], "Position": [48, 1.1, 40], "Material": "Concrete", "Color": [0.59, 0.55, 0.47], "TopSurface": "Smooth", "BottomSurface": "Smooth"} }
+    ] }
+  ]
+}

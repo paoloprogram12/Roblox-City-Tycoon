@@ -24,6 +24,9 @@
     },
 
     "Workspace": {
+      "Plots": {
+        "$path": "src/workspace/Plots"
+      },
       "$properties": {
         "FilteringEnabled": true
       },
