@@ -23,6 +23,12 @@
       }
     },
 
+    "ServerStorage": {
+      "Buildings": {
+        "$path": "src/buildings"
+      }
+    },
+
     "Workspace": {
       "Plots": {
         "$path": "src/workspace/Plots"
