@@ -7,11 +7,12 @@ local TweenService = game:GetService("TweenService")
 local UIStyle = require(ReplicatedStorage.Shared.UIStyle)
 local ToolCatalog = require(ReplicatedStorage.Shared.ToolCatalog)
 local ToolInventory = require(script.Parent.ToolInventory)
+local Art = require(script.Parent.Artwork)
 local Colors = UIStyle.Colors
 local create = UIStyle.create
 
 local POUCH_COUNT = 5
-local POUCH_SIZE = 72
+local POUCH_SIZE = 82
 local LIFT = 12 -- how far the selected pouch pops up, in pixels
 
 local POUCH_COLOR = Color3.fromHex("7A4A24")
@@ -24,8 +25,8 @@ local ToolBelt = {}
 
 type Pouch = {
 	face: TextButton,
-	icon: TextLabel,
-	lock: TextLabel,
+	icon: Frame,
+	lock: Frame,
 	price: Frame,
 	priceLabel: TextLabel,
 	dashes: Frame,
@@ -48,7 +49,11 @@ local function setPouch(pouch: Pouch, state: string, tool: Tool?, entry: any, se
 	pouch.lock.Visible = state == "locked"
 	pouch.price.Visible = state == "locked"
 	if state == "owned" then
-		pouch.icon.Text = if entry then entry.icon else "🧰"
+		local id = if entry then entry.id else "HammerAndNails"
+		if not pouch.icon:FindFirstChild(id) then
+			pouch.icon:ClearAllChildren()
+			Art.icon(pouch.icon, id, UDim2.fromScale(0.5, 0.5), 66)
+		end
 	elseif state == "locked" then
 		pouch.priceLabel.Text = UIStyle.formatMoney(entry.price)
 	end
@@ -117,15 +122,21 @@ local function makePouch(index: number, parent: Instance): Pouch
 		Parent = face,
 	}, { UIStyle.corner(10) })
 
+	Art.fill(face, "A95B28")
+	Art.fill(face.Inside, "5B3220")
+	create("Frame", {
+		Name = "Lip", Position = UDim2.fromOffset(3,60), Size = UDim2.fromOffset(76,20), Parent = face,
+	}, { UIStyle.corner(9) })
+	Art.fill(face.Lip, "B3602D")
 	local pouch: Pouch = {
 		face = face,
-		dashes = UIStyle.dashedBox(face, POUCH_SIZE - 26, STITCH_COLOR),
-		icon = UIStyle.text({ Name = "Icon", Text = "", TextSize = 40, Stroke = 0, Position = UDim2.fromOffset(0, -3), Size = UDim2.fromScale(1, 1), Parent = face }),
-		lock = UIStyle.text({ Name = "Lock", Text = "🔒", TextSize = 24, Stroke = 0, Position = UDim2.fromOffset(0, 3), Size = UDim2.new(1, 0, 0, 28), Parent = face }),
+		dashes = UIStyle.dashedBox(face, POUCH_SIZE - 32, STITCH_COLOR),
+		icon = create("Frame", { Name = "Icon", BackgroundTransparency = 1, Position = UDim2.fromOffset(0, -12), Size = UDim2.fromScale(1, 1), Parent = face }),
+		lock = Art.icon(face, "Lock", UDim2.fromOffset(41, 12), 42),
 		price = create("Frame", {
 			Name = "Price",
 			AnchorPoint = Vector2.new(0.5, 0.5),
-			Position = UDim2.new(0.5, 0, 0.5, 11),
+			Position = UDim2.new(0.5, 0, 0.5, 4),
 			Size = UDim2.fromOffset(62, 24),
 			BackgroundColor3 = Colors.Green,
 			Parent = face,
@@ -136,7 +147,9 @@ local function makePouch(index: number, parent: Instance): Pouch
 		lockedEntry = nil,
 		selected = false,
 	}
-	pouch.priceLabel = UIStyle.text({ Text = "", TextSize = 17, Stroke = 1.5, Size = UDim2.fromScale(1, 1), Parent = pouch.price })
+	pouch.dashes.Position = UDim2.fromOffset(41,34)
+	Art.fill(pouch.price, "97DE29")
+	pouch.priceLabel = UIStyle.text({ Text = "", TextSize = 19, TextColor3 = Colors.Outline, Stroke = 0, Size = UDim2.fromScale(1, 1), Parent = pouch.price })
 	pouch.sparkles.Visible = false
 	pouch.sparkles.Parent = face
 
@@ -144,12 +157,13 @@ local function makePouch(index: number, parent: Instance): Pouch
 	local tag = create("Frame", {
 		Name = "Number",
 		AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.new(0.5, 0, 1, -1),
-		Size = UDim2.fromOffset(28, 22),
+		Position = UDim2.new(0.5, 0, 1, -11),
+		Size = UDim2.fromOffset(36, 22),
 		BackgroundColor3 = Colors.Orange,
 		Parent = face,
 	}, { UIStyle.corner(6), UIStyle.outline(2) })
-	UIStyle.text({ Text = tostring(index), TextSize = 17, Stroke = 1.5, Size = UDim2.fromScale(1, 1), Parent = tag })
+	Art.fill(tag, "FAC170")
+	UIStyle.text({ Text = tostring(index), TextSize = 19, TextColor3 = Colors.Outline, Stroke = 0, Size = UDim2.fromScale(1, 1), Parent = tag })
 
 	face.Activated:Connect(function()
 		if pouch.tool then
@@ -166,7 +180,7 @@ local function makeBuckle(parent: Instance)
 		Name = "Buckle",
 		LayoutOrder = 1,
 		BackgroundTransparency = 1,
-		Size = UDim2.fromOffset(66, 66),
+		Size = UDim2.fromOffset(66, 62),
 		Parent = parent,
 	})
 	-- Prong sticking out to the left (created first so it sits behind the buckle)
@@ -190,10 +204,12 @@ local function makeBuckle(parent: Instance)
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.5, 0.5),
 		Size = UDim2.new(1, -16, 1, -16),
-		BackgroundColor3 = Color3.fromHex("FFE07A"),
+		BackgroundColor3 = Color3.fromHex("512C1D"),
 		Parent = face,
 	}, { UIStyle.corner(9), UIStyle.outline(2.5, Color3.fromHex("C98A12")) })
-	UIStyle.text({ Text = "B", TextSize = 34, TextColor3 = Colors.Dark, Stroke = 0, Size = UDim2.fromScale(1, 1), Parent = face })
+	Art.fill(face, "FDCA42")
+	Art.fill(create("Frame", {Position = UDim2.fromOffset(-2,26), Size = UDim2.fromOffset(22,10), Parent = face}, {UIStyle.corner(4), UIStyle.outline(2)}), "F7C63F")
+	UIStyle.text({ Text = "B", TextSize = 30, Stroke = 2, Size = UDim2.fromScale(1, 1), Parent = face })
 
 	face.Activated:Connect(function()
 		if callbacks.onBuckle then
@@ -207,12 +223,13 @@ local function makeStrap(holder: GuiObject)
 		Name = "Strap",
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.5, 0.5),
-		Size = UDim2.new(1, 0, 0, 36),
+		Size = UDim2.new(1, 0, 0, 56),
 		BackgroundColor3 = Colors.Wood,
 		Parent = holder,
 	}, { UIStyle.corner(10), UIStyle.outline(3) })
+	Art.fill(strap, "8B4723")
 	-- Dashed stitching along the top and bottom of the strap
-	for _, y in { 5, 28 } do
+	for _, y in { 6, 47 } do
 		local stitches = create("Frame", {
 			BackgroundTransparency = 1,
 			ClipsDescendants = true,
@@ -284,7 +301,7 @@ function ToolBelt.start(options: { onBuckle: (() -> ())?, onLockedPouch: ((any) 
 		BackgroundTransparency = 1,
 		AnchorPoint = Vector2.new(0.5, 1),
 		Position = UDim2.new(0.5, 0, 1, -16),
-		Size = UDim2.fromOffset(540, 96),
+		Size = UDim2.fromOffset(610, 96),
 		Parent = screen,
 	})
 	UIStyle.autoScale(holder)
@@ -300,7 +317,7 @@ function ToolBelt.start(options: { onBuckle: (() -> ())?, onLockedPouch: ((any) 
 			FillDirection = Enum.FillDirection.Horizontal,
 			HorizontalAlignment = Enum.HorizontalAlignment.Center,
 			VerticalAlignment = Enum.VerticalAlignment.Center,
-			Padding = UDim.new(0, 12),
+			Padding = UDim.new(0, 10),
 			SortOrder = Enum.SortOrder.LayoutOrder,
 		}),
 	})

@@ -4,6 +4,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 
 local UIStyle = require(ReplicatedStorage.Shared.UIStyle)
+local Art = require(script.Parent.Artwork)
 local Colors = UIStyle.Colors
 local create = UIStyle.create
 
@@ -59,17 +60,18 @@ local function buildCashPill(parent: GuiObject)
 		Name = "CashPill",
 		AnchorPoint = Vector2.new(0.5, 0),
 		Position = UDim2.fromScale(0.5, 0),
-		Size = UDim2.fromOffset(230, 72),
+		Size = UDim2.fromOffset(246, 62),
 		BackgroundColor3 = Colors.Panel,
 		Parent = parent,
 	}, { UIStyle.corner(18), UIStyle.outline(4), create("UIScale", { Name = "PopScale" }) })
 
+	Art.fill(pill, "533729")
 	-- Gold coin hanging off the left edge
 	local coin = create("Frame", {
 		Name = "Coin",
 		AnchorPoint = Vector2.new(0, 0.5),
-		Position = UDim2.new(0, -16, 0.5, 0),
-		Size = UDim2.fromOffset(62, 62),
+		Position = UDim2.new(0, 14, 0.5, 0),
+		Size = UDim2.fromOffset(54, 54),
 		BackgroundColor3 = Colors.Gold,
 		Parent = pill,
 	}, { UIStyle.corner(31), UIStyle.outline(3) })
@@ -80,28 +82,34 @@ local function buildCashPill(parent: GuiObject)
 		BackgroundColor3 = Color3.fromHex("FFD95A"),
 		Parent = coin,
 	}, { UIStyle.corner(22), UIStyle.outline(2.5, Color3.fromHex("C98A12")) })
-	UIStyle.text({ Text = "$", TextSize = 32, TextColor3 = Color3.fromHex("C98A12"), Stroke = 0, Size = UDim2.fromScale(1, 1), Parent = coin })
+	Art.fill(coin, "F7C531")
+	UIStyle.text({ Text = "$", TextSize = 34, TextColor3 = Color3.fromHex("FFF489"), Stroke = 1.5, Size = UDim2.fromScale(1, 1), Parent = coin })
 
 	local amount = UIStyle.text({
 		Name = "Amount",
 		Text = "$0",
-		TextSize = 38,
+		TextScaled = true,
 		Stroke = 3,
-		Position = UDim2.fromOffset(52, 2),
-		Size = UDim2.new(1, -60, 0, 44),
+		Position = UDim2.fromOffset(74, 3),
+		Size = UDim2.new(1, -84, 0, 52),
 		Parent = pill,
 	})
+	create("UITextSizeConstraint", { MaxTextSize = 44, Parent = amount })
 	local incomeLabel = UIStyle.text({
 		Name = "Income",
 		Text = "+$0/s",
 		TextSize = 20,
 		TextColor3 = Colors.Green,
 		Stroke = 2,
-		Position = UDim2.fromOffset(52, 44),
-		Size = UDim2.new(1, -60, 0, 22),
+		Position = UDim2.fromOffset(68, 49),
+		Size = UDim2.new(1, -136, 0, 30),
 		Parent = pill,
 	})
 
+	incomeLabel.BackgroundTransparency = 0
+	incomeLabel.BackgroundColor3 = Color3.fromHex("321E16")
+	UIStyle.corner(14).Parent = incomeLabel
+	incomeLabel.TextColor3 = Color3.fromHex("B1F52E")
 	local leaderstats = player:WaitForChild("leaderstats")
 	local cash = leaderstats:WaitForChild("Cash") :: IntValue
 	local income = leaderstats:WaitForChild("Income") :: IntValue
@@ -141,7 +149,7 @@ local function buildToast(parent: GuiObject)
 		Name = "Toast",
 		Visible = false,
 		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.new(0.5, 0, 0, 86),
+		Position = UDim2.new(0.5, 0, 0, 96),
 		Size = UDim2.fromOffset(0, 46),
 		AutomaticSize = Enum.AutomaticSize.X,
 		BackgroundColor3 = Colors.Panel,
@@ -152,6 +160,7 @@ local function buildToast(parent: GuiObject)
 		create("UIPadding", { PaddingLeft = UDim.new(0, 22), PaddingRight = UDim.new(0, 22) }),
 		create("UIScale", { Name = "PopScale" }),
 	})
+	Art.fill(frame, "884D26")
 	toastLabel = UIStyle.text({
 		Text = "",
 		TextSize = 28,
@@ -194,8 +203,9 @@ local function buildBuildButton(screen: ScreenGui)
 	}, { UIStyle.corner(26), UIStyle.outline(4) })
 	UIStyle.pressable(face)
 
-	UIStyle.text({ Text = "🔨", TextSize = 52, Stroke = 0, Position = UDim2.fromOffset(0, 6), Size = UDim2.new(1, 0, 0, 62), Parent = face })
-	UIStyle.text({ Text = "BUILD", TextSize = 28, Stroke = 3, Position = UDim2.new(0, 0, 1, -40), Size = UDim2.new(1, 0, 0, 30), Parent = face })
+	Art.fill(face, "F27730")
+	Art.icon(face, "HammerAndNails", UDim2.fromOffset(56, 28), 88)
+	UIStyle.text({ Text = "BUILD", TextSize = 31, Stroke = 3, Position = UDim2.new(0, 0, 1, -40), Size = UDim2.new(1, 0, 0, 30), Parent = face })
 
 	face.Activated:Connect(function()
 		HUD.toast("Build menu coming soon!")

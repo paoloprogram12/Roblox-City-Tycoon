@@ -8,13 +8,14 @@ local UIStyle = require(ReplicatedStorage.Shared.UIStyle)
 local ToolCatalog = require(ReplicatedStorage.Shared.ToolCatalog)
 local ToolInventory = require(script.Parent.ToolInventory)
 local HUD = require(script.Parent.HUD)
+local Art = require(script.Parent.Artwork)
 local Colors = UIStyle.Colors
 local create = UIStyle.create
 
 local player = Players.LocalPlayer
 
-local CARD_SIZE = 80
-local CARD_COLOR = Color3.fromHex("9A6634")
+local CARD_SIZE = 86
+local CARD_COLOR = Color3.fromHex("533227")
 local DRAWER_COLOR = Color3.fromHex("C4321F")
 local LABEL_TEXT = Color3.fromHex("4A2A12")
 
@@ -46,6 +47,7 @@ local function tray(parent: GuiObject, title: string, position: UDim2, size: UDi
 		BackgroundColor3 = Colors.Dark,
 		Parent = parent,
 	}, { UIStyle.corner(14), UIStyle.outline(3) })
+	Art.fill(frame, "3B2C26")
 	headerPill(frame, title, 150)
 	return create("ScrollingFrame", {
 		BackgroundTransparency = 1,
@@ -75,9 +77,10 @@ local function toolCard(entry: any, tool: Tool?, equipped: boolean): TextButton
 		AutoButtonColor = false,
 		Size = UDim2.fromOffset(CARD_SIZE, CARD_SIZE),
 		BackgroundColor3 = CARD_COLOR,
-	}, { UIStyle.corner(12), UIStyle.outline(if equipped then 5 else 3, if equipped then Colors.Orange else Colors.Outline) })
+	}, { UIStyle.corner(12), UIStyle.outline(if equipped then 5 else 3, if equipped then Colors.Orange else Color3.fromHex("C99F85")) })
 	UIStyle.pressable(card)
-	UIStyle.text({ Text = if entry then entry.icon else "🧰", TextSize = 38, Stroke = 0, Size = UDim2.new(1, 0, 1, -14), Parent = card })
+	Art.fill(card, "523227")
+	Art.icon(card, if entry then entry.id else "HammerAndNails", UDim2.fromOffset(43,32), 53)
 
 	if tool then
 		UIStyle.text({
@@ -97,7 +100,7 @@ local function toolCard(entry: any, tool: Tool?, equipped: boolean): TextButton
 			Size = UDim2.fromScale(1, 1),
 			Parent = card,
 		}, { UIStyle.corner(12) })
-		UIStyle.text({ Text = "🔒", TextSize = 18, Stroke = 0, Position = UDim2.new(0, 3, 1, -25), Size = UDim2.fromOffset(22, 22), Parent = card })
+		Art.icon(card, "Lock", UDim2.fromOffset(14,70), 23)
 		local tag = create("Frame", {
 			AnchorPoint = Vector2.new(1, 1),
 			Position = UDim2.new(1, -4, 1, -5),
@@ -147,14 +150,15 @@ local function refresh()
 	end
 end
 
-local function materialCard(parent: GuiObject, name: string, icon: string, order: number)
+local function materialCard(parent: GuiObject, name: string, order: number)
 	local card = create("Frame", {
 		LayoutOrder = order,
 		Size = UDim2.fromOffset(172, 76),
 		BackgroundColor3 = CARD_COLOR,
 		Parent = parent,
-	}, { UIStyle.corner(12), UIStyle.outline(3) })
-	UIStyle.text({ Text = icon, TextSize = 40, Stroke = 0, Position = UDim2.fromOffset(4, 0), Size = UDim2.new(0, 60, 1, 0), Parent = card })
+	}, { UIStyle.corner(12), UIStyle.outline(2, Color3.fromHex("DEB095")) })
+	Art.fill(card, "522F22")
+	Art.icon(card, name, UDim2.fromOffset(34,38), 58)
 	UIStyle.text({ Text = name, TextSize = 20, Stroke = 2, TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.fromOffset(66, 8), Size = UDim2.new(1, -70, 0, 24), Parent = card })
 	local count = UIStyle.text({ Text = "x0", TextSize = 28, Stroke = 2.5, TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.fromOffset(66, 34), Size = UDim2.new(1, -70, 0, 32), Parent = card })
 
@@ -185,7 +189,7 @@ local function build(screen: ScreenGui)
 		BackgroundTransparency = 1,
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.new(0.5, 0, 0.5, 10),
-		Size = UDim2.fromOffset(640, 440),
+		Size = UDim2.fromOffset(640, 396),
 		Parent = screen,
 	})
 	UIStyle.autoScale(outer)
@@ -221,12 +225,12 @@ local function build(screen: ScreenGui)
 	}, { UIStyle.corner(20), UIStyle.outline(4) })
 	create("Frame", {
 		Name = "Lid",
-		Size = UDim2.new(1, 0, 0, 92),
+		Size = UDim2.new(1, 0, 0, 76),
 		BackgroundColor3 = Colors.RedDark,
 		Parent = body,
 	}, { UIStyle.corner(20) })
 	create("Frame", {
-		Position = UDim2.fromOffset(0, 72),
+		Position = UDim2.fromOffset(0, 56),
 		Size = UDim2.new(1, 0, 0, 20),
 		BackgroundColor3 = Colors.RedDark,
 		BorderSizePixel = 0,
@@ -241,17 +245,21 @@ local function build(screen: ScreenGui)
 		bolt(body, position)
 	end
 
+	Art.fill(handle, "B7B5BF")
+	Art.fill(body, "D93B2B")
+	Art.fill(body.Lid, "A82518")
 	-- Title plate
 	local plate = create("Frame", {
 		AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.new(0.5, 0, 0, 46),
+		Position = UDim2.new(0.5, 0, 0, 36),
 		Size = UDim2.fromOffset(300, 56),
 		BackgroundColor3 = Color3.fromHex("8E1F14"),
 		Parent = body,
 	}, { UIStyle.corner(16), UIStyle.outline(3) })
-	UIStyle.text({ Text = "🔧", TextSize = 28, Stroke = 0, Position = UDim2.fromOffset(14, 0), Size = UDim2.new(0, 36, 1, 0), Parent = plate })
+	Art.fill(plate, "BB2E1E")
+	Art.icon(plate, "Wrench", UDim2.fromOffset(32,28), 36).Rotation = -45
 	UIStyle.text({ Text = "TOOLBOX", TextSize = 36, Stroke = 3, Size = UDim2.fromScale(1, 1), Parent = plate })
-	UIStyle.text({ Text = "🔧", TextSize = 28, Stroke = 0, Position = UDim2.new(1, -50, 0, 0), Size = UDim2.new(0, 36, 1, 0), Parent = plate })
+	Art.icon(plate, "Wrench", UDim2.fromOffset(268,28), 36).Rotation = 45
 
 	-- Close button in the top-right corner
 	local close = create("TextButton", {
@@ -264,7 +272,8 @@ local function build(screen: ScreenGui)
 		BackgroundColor3 = Colors.Red,
 		ZIndex = 3,
 		Parent = body,
-	}, { UIStyle.corner(14), UIStyle.outline(4, Colors.White) })
+	}, { UIStyle.corner(14), UIStyle.outline(4, Colors.Outline) })
+	Art.fill(close, "E63F2B")
 	UIStyle.pressable(close)
 	UIStyle.text({ Text = "X", TextSize = 34, Stroke = 3, Size = UDim2.fromScale(1, 1), ZIndex = 3, Parent = close })
 	close.Activated:Connect(function()
@@ -272,17 +281,18 @@ local function build(screen: ScreenGui)
 	end)
 
 	-- Top trays
-	ownedList = tray(body, "Owned Tools", UDim2.fromOffset(24, 116), UDim2.new(0.6, -36, 0, 140))
-	lockedList = tray(body, "Locked", UDim2.new(0.6, 0, 0, 116), UDim2.new(0.4, -24, 0, 140))
+	ownedList = tray(body, "Owned Tools", UDim2.fromOffset(24, 96), UDim2.new(0.6, -36, 0, 132))
+	lockedList = tray(body, "Locked", UDim2.new(0.6, 0, 0, 96), UDim2.new(0.4, -24, 0, 132))
 
 	-- Bottom drawer with materials
 	local drawer = create("Frame", {
 		Name = "Drawer",
-		Position = UDim2.fromOffset(24, 280),
-		Size = UDim2.new(1, -48, 0, 132),
+		Position = UDim2.fromOffset(24, 252),
+		Size = UDim2.new(1, -48, 0, 118),
 		BackgroundColor3 = DRAWER_COLOR,
 		Parent = body,
 	}, { UIStyle.corner(14), UIStyle.outline(3) })
+	Art.fill(drawer, "CB3220")
 	headerPill(drawer, "Materials", 130)
 	local drawerHandle = create("Frame", {
 		AnchorPoint = Vector2.new(0.5, 0.5),
@@ -292,7 +302,15 @@ local function build(screen: ScreenGui)
 		ZIndex = 2,
 		Parent = drawer,
 	}, { UIStyle.corner(6), UIStyle.outline(2.5) })
+	Art.fill(drawerHandle, "B9B5C0")
 	drawerHandle.Name = "Handle"
+	for _, x in {0, 1} do
+		Art.fill(create("Frame", {
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.new(x, if x == 0 then 7 else -7, 0, 0),
+			Size = UDim2.fromOffset(15, 23), Parent = drawerHandle,
+		}, { UIStyle.corner(4), UIStyle.outline(2) }), "B0ACBA")
+	end
 	local cards = create("Frame", {
 		BackgroundTransparency = 1,
 		Position = UDim2.fromOffset(0, 22),
@@ -307,9 +325,9 @@ local function build(screen: ScreenGui)
 			SortOrder = Enum.SortOrder.LayoutOrder,
 		}),
 	})
-	materialCard(cards, "Wood", "🪵", 1)
-	materialCard(cards, "Brick", "🧱", 2)
-	materialCard(cards, "Steel", "🔩", 3)
+	materialCard(cards, "Wood", 1)
+	materialCard(cards, "Brick", 2)
+	materialCard(cards, "Steel", 3)
 
 	holder = outer
 	box = inner

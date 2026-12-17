@@ -1,0 +1,114 @@
+-- Native UI illustrations, drawn on a 64-unit canvas. No uploaded assets required.
+local Style = require(game.ReplicatedStorage.Shared.UIStyle)
+local Art = {}
+
+-- Keep the palette at the midpoint, with a soft falloff and no glossy band.
+local SHADE = 0.05
+function Art.fill(object, color)
+	local base = Color3.fromHex(color)
+	object.BackgroundColor3 = Color3.new(1, 1, 1)
+	Style.create("UIGradient", {
+		Rotation = 90,
+		Color = ColorSequence.new(base:Lerp(Color3.new(1, 1, 1), SHADE), base:Lerp(Color3.new(), SHADE)),
+		Parent = object,
+	})
+	return object
+end
+
+local function piece(parent, x, y, w, h, radius, color, stroke, angle)
+	local part = Style.create("Frame", {
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromOffset(x, y),
+		Size = UDim2.fromOffset(w, h),
+		Rotation = angle or 0,
+		BorderSizePixel = 0,
+		Parent = parent,
+	}, {Style.corner(radius)})
+	if stroke then Style.outline(stroke).Parent = part end
+	-- Keep small icon facets crisp.
+	part.BackgroundColor3 = Color3.fromHex(color)
+	return part
+end
+
+function Art.icon(parent, id, position, size)
+	local root = Style.create("Frame", {
+		Name = id, BackgroundTransparency = 1, Position = position,
+		AnchorPoint = Vector2.new(0.5,0.5), Size = UDim2.fromOffset(64,64), Parent = parent,
+	}, {Style.create("UIScale", {Scale = size / 64})})
+	local function draw(...)
+		return piece(root, ...)
+	end
+	local silver = "ACA9BA"
+	local honey = "D7842B"
+	if id == "Lock" then
+		draw(32,24,34,40,17,silver,3)
+		draw(32,25,18,26,9, "41241B",2)
+		draw(32,43,50,33,7, "FAC833",3)
+		draw(32,41,12,12,6, "281511")
+		draw(32,48,6,10,2, "281511")
+	elseif id == "Wood" then
+		root.Rotation = -22
+		draw(32,32,55,29,3,honey,2)
+		draw(11,32,14,29,3, "CA7326",1)
+		draw(39,26,38,2,1, "C06316")
+		draw(35,36,23,2,1, "A44C10")
+		draw(11,32,8,15,4, "D67820",1)
+	elseif id == "Brick" then
+		for _, pos in {{18,42},{46,42},{32,23}} do
+			draw(pos[1],pos[2],27,19,2, "DF6533",1.5)
+			draw(pos[1],pos[2]-5,23,4,1, "FB9751")
+		end
+	elseif id == "Steel" then
+		root.Rotation = -18
+		draw(32,32,52,32,4,silver,2)
+		draw(32,22,48,10,2, "DEDDE5")
+		draw(15,37,17,22,3, "7F7C8B",1)
+	elseif id == "PowerDrill" or id == "NailGun" then
+		draw(40,43,13,31,4, "564D5A",2,12)
+		draw(14,23,22,7,2,silver,2)
+		draw(22,23,11,16,3, "544A58",2)
+		draw(41,23,32,24,5, "F59027",2)
+		if id == "NailGun" then
+			draw(24,40,10,32,2,silver,2,-27)
+		else
+			draw(38,55,27,10,3, "F59027",2)
+		end
+	elseif id == "WreckingBall" then
+		draw(32,13,9,24,4,silver,2)
+		draw(32,38,44,44,22, "686377",3)
+		draw(23,29,11,6,3,silver,nil,-36)
+	elseif id == "Wrench" then
+		draw(32,37,10,43,5, "F8C4A3")
+		draw(32,16,25,25,13, "F8C4A3")
+		draw(32,8,12,18,4, "A52B1A")
+		draw(32,52,5,5,3, "AD3020")
+	elseif id == "Sledgehammer" then
+		root.Rotation = 32
+		draw(32,39,12,48,4,"98491E",3)
+		draw(32,17,52,22,3,"676170",3)
+		draw(32,17,13,22,2,"E44B1C")
+	else
+		-- One forged head with a broad crown and a recessed neck.
+		root.Rotation = 33
+		draw(32,40,16,46,4,"924815",3)
+		draw(30,42,11,37,3,"D57B27")
+		draw(28,41,4,32,2,"EE9A3A")
+		draw(32,26,16,8,2,"6D3415")
+
+		-- Overlap the two cheeks with the crown for a continuous silhouette.
+		draw(32,14,49,18,6,"554F61",3)
+		draw(14,18,14,20,4,"554F61",3)
+		draw(50,18,14,20,4,"554F61",3)
+		draw(32,13,48,16,5,"A69EAE")
+		draw(14,17,13,20,3,"858093")
+		draw(50,17,13,20,3,"858093")
+		draw(32,10,41,12,4,"C4BDCC")
+		draw(32,7,36,4,2,"E5DFEA")
+		draw(11,16,5,17,2,"D8D2DE")
+		draw(53,18,6,17,2,"655F72")
+		draw(32,19,26,5,2,"777185")
+	end
+	return root
+end
+
+return Art

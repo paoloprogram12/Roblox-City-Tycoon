@@ -102,7 +102,12 @@ function UIStyle.autoScale(gui: GuiObject): UIScale
 	local uiScale = create("UIScale", { Name = "AutoScale", Parent = gui })
 	local camera = workspace.CurrentCamera
 	local function update()
-		uiScale.Scale = math.clamp(camera.ViewportSize.Y / 900, 0.65, 1.15)
+		local viewport = camera.ViewportSize
+		local scale = math.clamp(viewport.Y / 800, 0.65, 1.25)
+		if gui.Name == "Toolbox" then
+			scale = math.min(scale, (viewport.Y - 72) / 500)
+		end
+		uiScale.Scale = math.max(0.1, math.min(scale, (viewport.X - 32) / gui.Size.X.Offset))
 	end
 	camera:GetPropertyChangedSignal("ViewportSize"):Connect(update)
 	update()
