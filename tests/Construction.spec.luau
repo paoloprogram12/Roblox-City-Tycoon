@@ -37,9 +37,14 @@ local function test(level, container)
 	local counts = {}
 	for _,prop in kit:GetChildren() do
 		counts[prop.Name] = (counts[prop.Name] or 0) + 1
-		assert(not prop.CanCollide and prop.CanQuery == (prop == crate))
+		if prop.Name:match("Collider$") then
+			assert(prop.CanCollide and prop.CollisionGroup == "SiteBlockers" and prop.Transparency == 1)
+		else
+			assert(not prop.CanCollide and prop.CanQuery == (prop == crate))
+		end
 	end
 	assert(counts.Tape == 4 and counts.Post == 4 and counts.Crate == 1)
+	assert(counts.PostCollider == 4 and counts.WorktableCollider == 1 and counts.CrateCollider == 1)
 	assert(counts.Worktable == 1 and counts.HardHat == 1)
 	local hatBase = kit.HardHat.Position.Y - kit.HardHat.Size.Y/2
 	assert(math.abs(hatBase - (plot.Ground.Position.Y + plot.Ground.Size.Y/2 + 2.61)) < .001)

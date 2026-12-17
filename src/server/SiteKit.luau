@@ -2,7 +2,32 @@
 local storage = game:GetService("ReplicatedStorage")
 local kit = storage.Buildings.SiteKit
 local Grid = require(storage.Shared.PlotGrid)
+local CollisionGroups = require(script.Parent.CollisionGroups)
 local SiteKit = {}
+
+-- Props players shouldn't walk through. Each gets an invisible box collider, so
+-- collision doesn't depend on mesh collision data (which live sync can drop).
+-- The colliders are in the "SiteBlockers" group: they stop characters but are skipped
+-- by mouse clicks and placement checks (see CollisionGroups.luau).
+-- The number is the collider's minimum height: the posts are short enough that
+-- characters would just step over them, so their colliders reach higher than the mesh.
+local SOLID = {Post = 6, Worktable = 0, Crate = 0}
+
+local function collider(folder, part)
+	local box = Instance.new("Part")
+	box.Name = part.Name .. "Collider"
+	box.Anchored = true
+	box.Transparency = 1
+	box.CanCollide = true
+	box.CollisionGroup = CollisionGroups.SITE_BLOCKERS
+	box.CanTouch = false
+	box.CastShadow = false
+	local height = math.max(part.Size.Y, SOLID[part.Name])
+	box.Size = Vector3.new(part.Size.X, height, part.Size.Z)
+	-- Keep the bottom on the ground and grow upward.
+	box.CFrame = part.CFrame * CFrame.new(0, (height - part.Size.Y)/2, 0)
+	box.Parent = folder
+end
 
 local function prop(folder, name, cf)
 	local part = kit[name]:Clone()
@@ -12,6 +37,7 @@ local function prop(folder, name, cf)
 	part.CanTouch = false
 	part.CFrame = cf * CFrame.new(0, part.Size.Y/2, 0)
 	part.Parent = folder
+	if SOLID[name] then collider(folder, part) end
 	return part
 end
 
