@@ -2,7 +2,7 @@
 -- on the top-right tray, materials in the bottom drawer. Opens from the belt buckle or B.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local TweenService = game:GetService("TweenService")
+local Panel = require(script.Parent.Panel)
 
 local UIStyle = require(ReplicatedStorage.Shared.UIStyle)
 local ToolCatalog = require(ReplicatedStorage.Shared.ToolCatalog)
@@ -172,113 +172,8 @@ local function materialCard(parent: GuiObject, name: string, order: number)
 	end)
 end
 
-local function bolt(parent: GuiObject, position: UDim2)
-	create("Frame", {
-		AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = position,
-		Size = UDim2.fromOffset(14, 14),
-		BackgroundColor3 = Colors.Tin,
-		Parent = parent,
-	}, { UIStyle.corner(7), UIStyle.outline(2) })
-end
-
-local function build(screen: ScreenGui)
-	local outer = create("Frame", {
-		Name = "Toolbox",
-		Visible = false,
-		BackgroundTransparency = 1,
-		AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.new(0.5, 0, 0.5, 10),
-		Size = UDim2.fromOffset(640, 396),
-		Parent = screen,
-	})
-	UIStyle.autoScale(outer)
-	local inner = create("Frame", {
-		Name = "Box",
-		BackgroundTransparency = 1,
-		Size = UDim2.fromScale(1, 1),
-		Parent = outer,
-	}, { create("UIScale", { Name = "PopScale" }) })
-
-	-- Metal carry handle (behind the body)
-	local handle = create("Frame", {
-		AnchorPoint = Vector2.new(0.5, 1),
-		Position = UDim2.new(0.5, 0, 0, 10),
-		Size = UDim2.fromOffset(150, 34),
-		BackgroundColor3 = Colors.Tin,
-		Parent = inner,
-	}, { UIStyle.corner(10), UIStyle.outline(3) })
-	create("Frame", {
-		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.new(0.5, 0, 0, 8),
-		Size = UDim2.fromOffset(110, 10),
-		BackgroundColor3 = Colors.Dark,
-		Parent = handle,
-	}, { UIStyle.corner(5) })
-
-	-- Red body, with the darker open lid across the top
-	local body = create("Frame", {
-		Name = "Body",
-		Size = UDim2.fromScale(1, 1),
-		BackgroundColor3 = Colors.Red,
-		Parent = inner,
-	}, { UIStyle.corner(20), UIStyle.outline(4) })
-	create("Frame", {
-		Name = "Lid",
-		Size = UDim2.new(1, 0, 0, 76),
-		BackgroundColor3 = Colors.RedDark,
-		Parent = body,
-	}, { UIStyle.corner(20) })
-	create("Frame", {
-		Position = UDim2.fromOffset(0, 56),
-		Size = UDim2.new(1, 0, 0, 20),
-		BackgroundColor3 = Colors.RedDark,
-		BorderSizePixel = 0,
-		Parent = body,
-	})
-	for _, position in {
-		UDim2.fromOffset(18, 18),
-		UDim2.new(1, -18, 0, 18),
-		UDim2.new(0, 18, 1, -18),
-		UDim2.new(1, -18, 1, -18),
-	} do
-		bolt(body, position)
-	end
-
-	Art.fill(handle, "B7B5BF")
-	Art.fill(body, "D93B2B")
-	Art.fill(body.Lid, "A82518")
-	-- Title plate
-	local plate = create("Frame", {
-		AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.new(0.5, 0, 0, 36),
-		Size = UDim2.fromOffset(300, 56),
-		BackgroundColor3 = Color3.fromHex("8E1F14"),
-		Parent = body,
-	}, { UIStyle.corner(16), UIStyle.outline(3) })
-	Art.fill(plate, "BB2E1E")
-	Art.icon(plate, "Wrench", UDim2.fromOffset(32,28), 36).Rotation = -45
-	UIStyle.text({ Text = "TOOLBOX", TextSize = 36, Stroke = 3, Size = UDim2.fromScale(1, 1), Parent = plate })
-	Art.icon(plate, "Wrench", UDim2.fromOffset(268,28), 36).Rotation = 45
-
-	-- Close button in the top-right corner
-	local close = create("TextButton", {
-		Name = "Close",
-		Text = "",
-		AutoButtonColor = false,
-		AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.new(1, -18, 0, 18),
-		Size = UDim2.fromOffset(54, 54),
-		BackgroundColor3 = Colors.Red,
-		ZIndex = 3,
-		Parent = body,
-	}, { UIStyle.corner(14), UIStyle.outline(4, Colors.Outline) })
-	Art.fill(close, "E63F2B")
-	UIStyle.pressable(close)
-	UIStyle.text({ Text = "X", TextSize = 34, Stroke = 3, Size = UDim2.fromScale(1, 1), ZIndex = 3, Parent = close })
-	close.Activated:Connect(function()
-		Toolbox.close()
-	end)
+local function build()
+	local outer, inner, body = Panel.create("Toolbox", "TOOLBOX", Toolbox.close)
 
 	-- Top trays
 	ownedList = tray(body, "Owned Tools", UDim2.fromOffset(24, 96), UDim2.new(0.6, -36, 0, 132))
@@ -339,10 +234,7 @@ function Toolbox.open()
 	end
 	isOpen = true
 	refresh()
-	holder.Visible = true
-	local pop = box:FindFirstChild("PopScale") :: UIScale
-	pop.Scale = 0.9
-	TweenService:Create(pop, TweenInfo.new(0.15, Enum.EasingStyle.Back), { Scale = 1 }):Play()
+	Panel.show(holder, box)
 end
 
 function Toolbox.close()
@@ -361,7 +253,7 @@ function Toolbox.toggle()
 end
 
 function Toolbox.start()
-	build(UIStyle.screen("Toolbox", 10))
+	build()
 	ToolInventory.Changed:Connect(function()
 		if isOpen then
 			refresh()

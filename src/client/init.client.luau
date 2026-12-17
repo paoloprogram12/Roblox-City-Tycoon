@@ -16,11 +16,21 @@ local HUD = require(script.HUD)
 local Toolbox = require(script.Toolbox)
 local ToolBelt = require(script.ToolBelt)
 
-HUD.start()
+local BuildMenu = require(script.BuildMenu)
+
 Toolbox.start()
+BuildMenu.start()
+HUD.start(function()
+	Toolbox.close()
+	BuildMenu.toggle()
+end)
 ToolBelt.start({
-	onBuckle = Toolbox.toggle,
+	onBuckle = function()
+		BuildMenu.close()
+		Toolbox.toggle()
+	end,
 	onLockedPouch = function()
+		BuildMenu.close()
 		Toolbox.open()
 	end,
 })

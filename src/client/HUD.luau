@@ -174,7 +174,7 @@ local function buildToast(parent: GuiObject)
 	toastFrame = frame
 end
 
-local function buildBuildButton(screen: ScreenGui)
+local function buildBuildButton(screen: ScreenGui, onBuild: () -> ())
 	local holder = create("Frame", {
 		Name = "BuildButton",
 		BackgroundTransparency = 1,
@@ -207,12 +207,10 @@ local function buildBuildButton(screen: ScreenGui)
 	Art.icon(face, "HammerAndNails", UDim2.fromOffset(56, 28), 88)
 	UIStyle.text({ Text = "BUILD", TextSize = 31, Stroke = 3, Position = UDim2.new(0, 0, 1, -40), Size = UDim2.new(1, 0, 0, 30), Parent = face })
 
-	face.Activated:Connect(function()
-		HUD.toast("Build menu coming soon!")
-	end)
+	face.Activated:Connect(onBuild)
 end
 
-function HUD.start()
+function HUD.start(onBuild: () -> ())
 	local screen = UIStyle.screen("HUD", 1)
 
 	-- Cash and messages share one column at the top center.
@@ -226,7 +224,7 @@ function HUD.start()
 	})
 	UIStyle.autoScale(top)
 	buildToast(top)
-	buildBuildButton(screen)
+	buildBuildButton(screen, onBuild)
 	task.spawn(buildCashPill, top) -- waits for leaderstats, so run it on its own
 end
 
