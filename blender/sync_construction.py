@@ -20,9 +20,14 @@ for level in range(4):
         color = [round(int(item["color"][j:j+2],16)/255,5) for j in (0,2,4)] if timber else [1,1,1]
         parts.append(dict(name=item['name'] if level else section,className='MeshPart',
             attributes=dict(Resource=item["material"],Kind=item["kind"]),properties=dict(
-                MeshId=library['meshes'][item['source']],TextureID=library.get('texture',''),
+                MeshId=library['meshes'][item['source']],TextureID='' if timber else library.get('texture',''),
                 InitialSize=item['size'],Size=item['size'],DoubleSided=True,Anchored=True,
                 Color=color,CFrame=frame([-x,y,-z]))))
+        if timber:
+            # TextureID alone ignores the wood stain. SurfaceAppearance multiplies
+            # the shared grayscale grain by the individual plank's color.
+            parts[-1]['children']=[dict(name='Timber',className='SurfaceAppearance',
+                properties=dict(ColorMap=library['texture'],Color=color))]
     if level:
         groups=[]
         for section,children in sections.items():

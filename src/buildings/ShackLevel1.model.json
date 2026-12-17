@@ -49,7 +49,7 @@
                 "Kind": "Plank"
               },
               "properties": {
-                "MeshId": "rbxassetid://124516367353878",
+                "MeshId": "rbxassetid://131375159736089",
                 "TextureID": "",
                 "InitialSize": [
                   1.82533,
@@ -64,9 +64,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.58039,
-                  0.32157,
-                  0.18039
+                  0.68235,
+                  0.38431,
+                  0.22353
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -94,7 +94,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.68235,
+                      0.38431,
+                      0.22353
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_Floor_02_Plank",
@@ -104,7 +118,7 @@
                 "Kind": "Plank"
               },
               "properties": {
-                "MeshId": "rbxassetid://124516367353878",
+                "MeshId": "rbxassetid://131375159736089",
                 "TextureID": "",
                 "InitialSize": [
                   1.82533,
@@ -119,9 +133,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.67843,
-                  0.39608,
-                  0.21569
+                  0.8,
+                  0.47451,
+                  0.26275
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -149,7 +163,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.8,
+                      0.47451,
+                      0.26275
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_Floor_03_Plank",
@@ -159,7 +187,7 @@
                 "Kind": "Plank"
               },
               "properties": {
-                "MeshId": "rbxassetid://124516367353878",
+                "MeshId": "rbxassetid://131375159736089",
                 "TextureID": "",
                 "InitialSize": [
                   1.82533,
@@ -174,9 +202,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.56471,
-                  0.31373,
-                  0.17647
+                  0.6,
+                  0.31765,
+                  0.18824
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -204,7 +232,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.6,
+                      0.31765,
+                      0.18824
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_Floor_04_Plank",
@@ -214,7 +256,7 @@
                 "Kind": "Plank"
               },
               "properties": {
-                "MeshId": "rbxassetid://124516367353878",
+                "MeshId": "rbxassetid://131375159736089",
                 "TextureID": "",
                 "InitialSize": [
                   1.82533,
@@ -229,9 +271,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.70588,
-                  0.41961,
-                  0.22353
+                  0.85882,
+                  0.52941,
+                  0.29804
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -259,7 +301,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.85882,
+                      0.52941,
+                      0.29804
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_Floor_05_Plank",
@@ -269,7 +325,7 @@
                 "Kind": "Plank"
               },
               "properties": {
-                "MeshId": "rbxassetid://124516367353878",
+                "MeshId": "rbxassetid://131375159736089",
                 "TextureID": "",
                 "InitialSize": [
                   1.82533,
@@ -284,9 +340,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.5098,
-                  0.26275,
-                  0.16471
+                  0.54118,
+                  0.28627,
+                  0.17647
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -314,7 +370,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.54118,
+                      0.28627,
+                      0.17647
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_Floor_06_Plank",
@@ -324,7 +394,7 @@
                 "Kind": "Plank"
               },
               "properties": {
-                "MeshId": "rbxassetid://124516367353878",
+                "MeshId": "rbxassetid://131375159736089",
                 "TextureID": "",
                 "InitialSize": [
                   1.82533,
@@ -339,9 +409,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.65098,
-                  0.37647,
-                  0.19608
+                  0.74118,
+                  0.41176,
+                  0.21961
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -369,7 +439,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.74118,
+                      0.41176,
+                      0.21961
+                    ]
+                  }
+                }
+              ]
             }
           ]
         },
@@ -389,7 +473,7 @@
                 "Kind": "Board"
               },
               "properties": {
-                "MeshId": "rbxassetid://78915132313831",
+                "MeshId": "rbxassetid://116541177023140",
                 "TextureID": "",
                 "InitialSize": [
                   1.492,
@@ -404,9 +488,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.65098,
-                  0.37647,
-                  0.19608
+                  0.74118,
+                  0.41176,
+                  0.21961
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -434,7 +518,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.74118,
+                      0.41176,
+                      0.21961
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_CornerA_02_Board",
@@ -444,7 +542,7 @@
                 "Kind": "Board"
               },
               "properties": {
-                "MeshId": "rbxassetid://105338494901549",
+                "MeshId": "rbxassetid://87216159501430",
                 "TextureID": "",
                 "InitialSize": [
                   2.492,
@@ -459,9 +557,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.67843,
-                  0.39608,
-                  0.21569
+                  0.8,
+                  0.47451,
+                  0.26275
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -489,7 +587,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.8,
+                      0.47451,
+                      0.26275
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_CornerA_03_Board",
@@ -499,7 +611,7 @@
                 "Kind": "Board"
               },
               "properties": {
-                "MeshId": "rbxassetid://124495830349525",
+                "MeshId": "rbxassetid://132503926046925",
                 "TextureID": "",
                 "InitialSize": [
                   2.492,
@@ -514,9 +626,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.67843,
-                  0.39608,
-                  0.21569
+                  0.8,
+                  0.47451,
+                  0.26275
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -544,7 +656,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.8,
+                      0.47451,
+                      0.26275
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_CornerA_04_Board",
@@ -554,7 +680,7 @@
                 "Kind": "Board"
               },
               "properties": {
-                "MeshId": "rbxassetid://101119660784518",
+                "MeshId": "rbxassetid://116148605946044",
                 "TextureID": "",
                 "InitialSize": [
                   2.187,
@@ -569,9 +695,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.70588,
-                  0.41961,
-                  0.22353
+                  0.85882,
+                  0.52941,
+                  0.29804
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -599,7 +725,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.85882,
+                      0.52941,
+                      0.29804
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_CornerA_05_Board",
@@ -609,7 +749,7 @@
                 "Kind": "Board"
               },
               "properties": {
-                "MeshId": "rbxassetid://135717472643157",
+                "MeshId": "rbxassetid://72765869745158",
                 "TextureID": "",
                 "InitialSize": [
                   1.992,
@@ -624,9 +764,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.65098,
-                  0.37647,
-                  0.19608
+                  0.74118,
+                  0.41176,
+                  0.21961
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -654,7 +794,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.74118,
+                      0.41176,
+                      0.21961
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_CornerA_06_Board",
@@ -664,7 +818,7 @@
                 "Kind": "Board"
               },
               "properties": {
-                "MeshId": "rbxassetid://135717472643157",
+                "MeshId": "rbxassetid://72765869745158",
                 "TextureID": "",
                 "InitialSize": [
                   1.992,
@@ -679,9 +833,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.58039,
-                  0.32157,
-                  0.18039
+                  0.68235,
+                  0.38431,
+                  0.22353
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -709,7 +863,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.68235,
+                      0.38431,
+                      0.22353
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_CornerA_07_Board",
@@ -719,7 +887,7 @@
                 "Kind": "Board"
               },
               "properties": {
-                "MeshId": "rbxassetid://88581143032506",
+                "MeshId": "rbxassetid://72027429291990",
                 "TextureID": "",
                 "InitialSize": [
                   0.797,
@@ -734,9 +902,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.67843,
-                  0.39608,
-                  0.21569
+                  0.8,
+                  0.47451,
+                  0.26275
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -764,7 +932,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.8,
+                      0.47451,
+                      0.26275
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_CornerA_08_Siding",
@@ -774,7 +956,7 @@
                 "Kind": "Siding"
               },
               "properties": {
-                "MeshId": "rbxassetid://89832392660331",
+                "MeshId": "rbxassetid://91242116162563",
                 "TextureID": "",
                 "InitialSize": [
                   0.4,
@@ -789,9 +971,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.65098,
-                  0.37647,
-                  0.19608
+                  0.74118,
+                  0.41176,
+                  0.21961
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -819,7 +1001,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.74118,
+                      0.41176,
+                      0.21961
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_CornerA_09_Siding",
@@ -829,7 +1025,7 @@
                 "Kind": "Siding"
               },
               "properties": {
-                "MeshId": "rbxassetid://76101546668101",
+                "MeshId": "rbxassetid://140507833038568",
                 "TextureID": "",
                 "InitialSize": [
                   0.4,
@@ -844,9 +1040,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.58039,
-                  0.32157,
-                  0.18039
+                  0.68235,
+                  0.38431,
+                  0.22353
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -874,7 +1070,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.68235,
+                      0.38431,
+                      0.22353
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_CornerA_10_Siding",
@@ -884,7 +1094,7 @@
                 "Kind": "Siding"
               },
               "properties": {
-                "MeshId": "rbxassetid://105658818711451",
+                "MeshId": "rbxassetid://77882980523521",
                 "TextureID": "",
                 "InitialSize": [
                   0.4,
@@ -899,9 +1109,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.67843,
-                  0.39608,
-                  0.21569
+                  0.8,
+                  0.47451,
+                  0.26275
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -929,7 +1139,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.8,
+                      0.47451,
+                      0.26275
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_CornerA_11_Siding",
@@ -939,7 +1163,7 @@
                 "Kind": "Siding"
               },
               "properties": {
-                "MeshId": "rbxassetid://139793860925805",
+                "MeshId": "rbxassetid://114923952899158",
                 "TextureID": "",
                 "InitialSize": [
                   0.4,
@@ -954,9 +1178,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.56471,
-                  0.31373,
-                  0.17647
+                  0.6,
+                  0.31765,
+                  0.18824
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -984,7 +1208,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.6,
+                      0.31765,
+                      0.18824
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_CornerA_12_Siding",
@@ -994,7 +1232,7 @@
                 "Kind": "Siding"
               },
               "properties": {
-                "MeshId": "rbxassetid://106560218964448",
+                "MeshId": "rbxassetid://117272733655010",
                 "TextureID": "",
                 "InitialSize": [
                   0.4,
@@ -1009,9 +1247,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.70588,
-                  0.41961,
-                  0.22353
+                  0.85882,
+                  0.52941,
+                  0.29804
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -1039,7 +1277,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.85882,
+                      0.52941,
+                      0.29804
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_CornerA_13_Siding",
@@ -1049,7 +1301,7 @@
                 "Kind": "Siding"
               },
               "properties": {
-                "MeshId": "rbxassetid://126021626536930",
+                "MeshId": "rbxassetid://114437581478620",
                 "TextureID": "",
                 "InitialSize": [
                   0.4,
@@ -1064,9 +1316,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.5098,
-                  0.26275,
-                  0.16471
+                  0.54118,
+                  0.28627,
+                  0.17647
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -1094,7 +1346,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.54118,
+                      0.28627,
+                      0.17647
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_CornerA_14_Brace",
@@ -1104,7 +1370,7 @@
                 "Kind": "Brace"
               },
               "properties": {
-                "MeshId": "rbxassetid://114728713226802",
+                "MeshId": "rbxassetid://83674106408287",
                 "TextureID": "",
                 "InitialSize": [
                   0.32,
@@ -1119,9 +1385,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.76471,
-                  0.48627,
-                  0.25882
+                  0.92157,
+                  0.61569,
+                  0.3451
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -1149,7 +1415,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.92157,
+                      0.61569,
+                      0.3451
+                    ]
+                  }
+                }
+              ]
             }
           ]
         },
@@ -1169,7 +1449,7 @@
                 "Kind": "Board"
               },
               "properties": {
-                "MeshId": "rbxassetid://116517725504447",
+                "MeshId": "rbxassetid://109373458516955",
                 "TextureID": "",
                 "InitialSize": [
                   1.82533,
@@ -1184,9 +1464,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.67843,
-                  0.39608,
-                  0.21569
+                  0.8,
+                  0.47451,
+                  0.26275
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -1214,7 +1494,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.8,
+                      0.47451,
+                      0.26275
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_CornerB_02_Board",
@@ -1224,7 +1518,7 @@
                 "Kind": "Board"
               },
               "properties": {
-                "MeshId": "rbxassetid://116517725504447",
+                "MeshId": "rbxassetid://109373458516955",
                 "TextureID": "",
                 "InitialSize": [
                   1.82533,
@@ -1239,9 +1533,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.56471,
-                  0.31373,
-                  0.17647
+                  0.6,
+                  0.31765,
+                  0.18824
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -1269,7 +1563,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.6,
+                      0.31765,
+                      0.18824
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_CornerB_03_Board",
@@ -1279,7 +1587,7 @@
                 "Kind": "Board"
               },
               "properties": {
-                "MeshId": "rbxassetid://116517725504447",
+                "MeshId": "rbxassetid://109373458516955",
                 "TextureID": "",
                 "InitialSize": [
                   1.82533,
@@ -1294,9 +1602,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.70588,
-                  0.41961,
-                  0.22353
+                  0.85882,
+                  0.52941,
+                  0.29804
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -1324,7 +1632,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.85882,
+                      0.52941,
+                      0.29804
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_CornerB_04_Board",
@@ -1334,7 +1656,7 @@
                 "Kind": "Board"
               },
               "properties": {
-                "MeshId": "rbxassetid://116517725504447",
+                "MeshId": "rbxassetid://109373458516955",
                 "TextureID": "",
                 "InitialSize": [
                   1.82533,
@@ -1349,9 +1671,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.5098,
-                  0.26275,
-                  0.16471
+                  0.54118,
+                  0.28627,
+                  0.17647
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -1379,7 +1701,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.54118,
+                      0.28627,
+                      0.17647
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_CornerB_05_Board",
@@ -1389,7 +1725,7 @@
                 "Kind": "Board"
               },
               "properties": {
-                "MeshId": "rbxassetid://116517725504447",
+                "MeshId": "rbxassetid://109373458516955",
                 "TextureID": "",
                 "InitialSize": [
                   1.82533,
@@ -1404,9 +1740,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.65098,
-                  0.37647,
-                  0.19608
+                  0.74118,
+                  0.41176,
+                  0.21961
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -1434,7 +1770,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.74118,
+                      0.41176,
+                      0.21961
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_CornerB_06_Board",
@@ -1444,7 +1794,7 @@
                 "Kind": "Board"
               },
               "properties": {
-                "MeshId": "rbxassetid://116517725504447",
+                "MeshId": "rbxassetid://109373458516955",
                 "TextureID": "",
                 "InitialSize": [
                   1.82533,
@@ -1459,9 +1809,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.58039,
-                  0.32157,
-                  0.18039
+                  0.68235,
+                  0.38431,
+                  0.22353
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -1489,7 +1839,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.68235,
+                      0.38431,
+                      0.22353
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_CornerB_07_Siding",
@@ -1499,7 +1863,7 @@
                 "Kind": "Siding"
               },
               "properties": {
-                "MeshId": "rbxassetid://89832392660331",
+                "MeshId": "rbxassetid://91242116162563",
                 "TextureID": "",
                 "InitialSize": [
                   0.4,
@@ -1514,9 +1878,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.67843,
-                  0.39608,
-                  0.21569
+                  0.8,
+                  0.47451,
+                  0.26275
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -1544,7 +1908,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.8,
+                      0.47451,
+                      0.26275
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_CornerB_08_Siding",
@@ -1554,7 +1932,7 @@
                 "Kind": "Siding"
               },
               "properties": {
-                "MeshId": "rbxassetid://76101546668101",
+                "MeshId": "rbxassetid://140507833038568",
                 "TextureID": "",
                 "InitialSize": [
                   0.4,
@@ -1569,9 +1947,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.56471,
-                  0.31373,
-                  0.17647
+                  0.6,
+                  0.31765,
+                  0.18824
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -1599,7 +1977,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.6,
+                      0.31765,
+                      0.18824
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_CornerB_09_Siding",
@@ -1609,7 +2001,7 @@
                 "Kind": "Siding"
               },
               "properties": {
-                "MeshId": "rbxassetid://105658818711451",
+                "MeshId": "rbxassetid://77882980523521",
                 "TextureID": "",
                 "InitialSize": [
                   0.4,
@@ -1624,9 +2016,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.70588,
-                  0.41961,
-                  0.22353
+                  0.85882,
+                  0.52941,
+                  0.29804
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -1654,7 +2046,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.85882,
+                      0.52941,
+                      0.29804
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_CornerB_10_Siding",
@@ -1664,7 +2070,7 @@
                 "Kind": "Siding"
               },
               "properties": {
-                "MeshId": "rbxassetid://139793860925805",
+                "MeshId": "rbxassetid://114923952899158",
                 "TextureID": "",
                 "InitialSize": [
                   0.4,
@@ -1679,9 +2085,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.5098,
-                  0.26275,
-                  0.16471
+                  0.54118,
+                  0.28627,
+                  0.17647
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -1709,7 +2115,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.54118,
+                      0.28627,
+                      0.17647
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_CornerB_11_Siding",
@@ -1719,7 +2139,7 @@
                 "Kind": "Siding"
               },
               "properties": {
-                "MeshId": "rbxassetid://106560218964448",
+                "MeshId": "rbxassetid://117272733655010",
                 "TextureID": "",
                 "InitialSize": [
                   0.4,
@@ -1734,9 +2154,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.65098,
-                  0.37647,
-                  0.19608
+                  0.74118,
+                  0.41176,
+                  0.21961
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -1764,7 +2184,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.74118,
+                      0.41176,
+                      0.21961
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_CornerB_12_Siding",
@@ -1774,7 +2208,7 @@
                 "Kind": "Siding"
               },
               "properties": {
-                "MeshId": "rbxassetid://126021626536930",
+                "MeshId": "rbxassetid://114437581478620",
                 "TextureID": "",
                 "InitialSize": [
                   0.4,
@@ -1789,9 +2223,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.58039,
-                  0.32157,
-                  0.18039
+                  0.68235,
+                  0.38431,
+                  0.22353
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -1819,7 +2253,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.68235,
+                      0.38431,
+                      0.22353
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_CornerB_13_Brace",
@@ -1829,7 +2277,7 @@
                 "Kind": "Brace"
               },
               "properties": {
-                "MeshId": "rbxassetid://114728713226802",
+                "MeshId": "rbxassetid://83674106408287",
                 "TextureID": "",
                 "InitialSize": [
                   0.32,
@@ -1844,9 +2292,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.76471,
-                  0.48627,
-                  0.25882
+                  0.92157,
+                  0.61569,
+                  0.3451
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -1874,7 +2322,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.92157,
+                      0.61569,
+                      0.3451
+                    ]
+                  }
+                }
+              ]
             }
           ]
         },
@@ -1894,7 +2356,7 @@
                 "Kind": "RoofBoard"
               },
               "properties": {
-                "MeshId": "rbxassetid://138182169191084",
+                "MeshId": "rbxassetid://131225309671099",
                 "TextureID": "",
                 "InitialSize": [
                   1.53,
@@ -1909,9 +2371,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.56471,
-                  0.31373,
-                  0.17647
+                  0.6,
+                  0.31765,
+                  0.18824
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -1939,7 +2401,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.6,
+                      0.31765,
+                      0.18824
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_Roof_02_RoofBoard",
@@ -1949,7 +2425,7 @@
                 "Kind": "RoofBoard"
               },
               "properties": {
-                "MeshId": "rbxassetid://109818151639923",
+                "MeshId": "rbxassetid://124046573891162",
                 "TextureID": "",
                 "InitialSize": [
                   1.53,
@@ -1964,9 +2440,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.70588,
-                  0.41961,
-                  0.22353
+                  0.85882,
+                  0.52941,
+                  0.29804
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -1994,7 +2470,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.85882,
+                      0.52941,
+                      0.29804
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_Roof_03_RoofBoard",
@@ -2004,7 +2494,7 @@
                 "Kind": "RoofBoard"
               },
               "properties": {
-                "MeshId": "rbxassetid://138182169191084",
+                "MeshId": "rbxassetid://131225309671099",
                 "TextureID": "",
                 "InitialSize": [
                   1.53,
@@ -2019,9 +2509,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.5098,
-                  0.26275,
-                  0.16471
+                  0.54118,
+                  0.28627,
+                  0.17647
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -2049,7 +2539,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.54118,
+                      0.28627,
+                      0.17647
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_Roof_04_RoofBoard",
@@ -2059,7 +2563,7 @@
                 "Kind": "RoofBoard"
               },
               "properties": {
-                "MeshId": "rbxassetid://109818151639923",
+                "MeshId": "rbxassetid://124046573891162",
                 "TextureID": "",
                 "InitialSize": [
                   1.53,
@@ -2074,9 +2578,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.65098,
-                  0.37647,
-                  0.19608
+                  0.74118,
+                  0.41176,
+                  0.21961
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -2104,7 +2608,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.74118,
+                      0.41176,
+                      0.21961
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_Roof_05_RoofBoard",
@@ -2114,7 +2632,7 @@
                 "Kind": "RoofBoard"
               },
               "properties": {
-                "MeshId": "rbxassetid://138182169191084",
+                "MeshId": "rbxassetid://131225309671099",
                 "TextureID": "",
                 "InitialSize": [
                   1.53,
@@ -2129,9 +2647,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.58039,
-                  0.32157,
-                  0.18039
+                  0.68235,
+                  0.38431,
+                  0.22353
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -2159,7 +2677,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.68235,
+                      0.38431,
+                      0.22353
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_Roof_06_RoofBoard",
@@ -2169,7 +2701,7 @@
                 "Kind": "RoofBoard"
               },
               "properties": {
-                "MeshId": "rbxassetid://109818151639923",
+                "MeshId": "rbxassetid://124046573891162",
                 "TextureID": "",
                 "InitialSize": [
                   1.53,
@@ -2184,9 +2716,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.67843,
-                  0.39608,
-                  0.21569
+                  0.8,
+                  0.47451,
+                  0.26275
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -2214,7 +2746,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.8,
+                      0.47451,
+                      0.26275
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_Roof_07_RoofBoard",
@@ -2224,7 +2770,7 @@
                 "Kind": "RoofBoard"
               },
               "properties": {
-                "MeshId": "rbxassetid://138182169191084",
+                "MeshId": "rbxassetid://131225309671099",
                 "TextureID": "",
                 "InitialSize": [
                   1.53,
@@ -2239,9 +2785,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.56471,
-                  0.31373,
-                  0.17647
+                  0.6,
+                  0.31765,
+                  0.18824
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -2269,7 +2815,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.6,
+                      0.31765,
+                      0.18824
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_Roof_08_RoofBoard",
@@ -2279,7 +2839,7 @@
                 "Kind": "RoofBoard"
               },
               "properties": {
-                "MeshId": "rbxassetid://109818151639923",
+                "MeshId": "rbxassetid://124046573891162",
                 "TextureID": "",
                 "InitialSize": [
                   1.53,
@@ -2294,9 +2854,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.70588,
-                  0.41961,
-                  0.22353
+                  0.85882,
+                  0.52941,
+                  0.29804
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -2324,7 +2884,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.85882,
+                      0.52941,
+                      0.29804
+                    ]
+                  }
+                }
+              ]
             },
             {
               "name": "L1_Roof_09_Batten",
@@ -2334,7 +2908,7 @@
                 "Kind": "Batten"
               },
               "properties": {
-                "MeshId": "rbxassetid://111156091878765",
+                "MeshId": "rbxassetid://94675552293230",
                 "TextureID": "",
                 "InitialSize": [
                   11.7,
@@ -2349,9 +2923,9 @@
                 "DoubleSided": true,
                 "Anchored": true,
                 "Color": [
-                  0.76471,
-                  0.48627,
-                  0.25882
+                  0.92157,
+                  0.61569,
+                  0.3451
                 ],
                 "CFrame": {
                   "CFrame": {
@@ -2379,7 +2953,21 @@
                     ]
                   }
                 }
-              }
+              },
+              "children": [
+                {
+                  "name": "Timber",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://84845792678890",
+                    "Color": [
+                      0.92157,
+                      0.61569,
+                      0.3451
+                    ]
+                  }
+                }
+              ]
             }
           ]
         }

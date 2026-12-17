@@ -6,8 +6,12 @@ from mathutils import Matrix, Vector
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-WOOD = ['94522E','AD6537','90502D','B46B39','82432A','A66032']
-TRIM, DARK = 'C37C42','663921'
+import sys, struct
+sys.dont_write_bytecode=True
+sys.path.insert(0,str(ROOT))
+import timber
+WOOD = ['AE6239','CC7943','995130','DB874C','8A492D','BD6938']
+TRIM, DARK = 'EB9D58','824529'
 STEEL, RUST = '93909F','BD4929'
 AXES = Matrix(((1,0,0),(0,0,1),(0,-1,0)))
 
@@ -74,7 +78,7 @@ def design(level):
                     for t in (-1,1):
                         block('Peg',(c+t*((r-l)/2+.1),y-.66,z),(.19,.1,.19),'64554F',detail=True)
                 for t in (-1,1):
-                    block('Jamb',(c+t*((r-l)/2+.18),y-.4,(lo+hi)/2),(.36,.4,hi-lo),'AC612E')
+                    block('Jamb',(c+t*((r-l)/2+.18),y-.4,(lo+hi)/2),(.36,.4,hi-lo),'D67C40')
                 if c==windows[0]:
                     block('Brace',(c,y-.3,5.7),(.43,.22,math.hypot(r-l,3.4 if level==3 else 1.1)),TRIM,-.84 if level==3 else -1.23,'Y')
                 if lo==1:
@@ -230,6 +234,7 @@ def group(parent,name):
     parent.children.link(col)
     return col
 
+timber_objects={}
 items=[]
 unique={}
 for level in [1,2,3,0]:
@@ -263,6 +268,10 @@ for level in [1,2,3,0]:
         elif level==0: source=key
         else:
             source=unique.setdefault(signature,key)
+            for face in ob.data.polygons:
+                face.material_index=int(face.material_index==palette.get('64554F'))
+            timber.unwrap(ob,blocks[0],center,source)
+            timber_objects[key]=blocks[0][3]
         items.append(dict(name=key,source=source,level=level,section=section,stage=stage,
                           material=material,kind=kind,color=blocks[0][3],center=triplet(AXES@center),size=triplet([abs(n) for n in AXES@size])))
         print(key,len(ob.data.loop_triangles))
@@ -277,8 +286,26 @@ nodes=mat.node_tree.nodes
 tex=nodes.new('ShaderNodeTexImage')
 tex.image=img
 mat.node_tree.links.new(tex.outputs['Color'],nodes.get('Principled BSDF').inputs['Base Color'])
+grain=timber.timber_material()
+stains={}
 for obj in scene.objects:
     data=obj.data
+    obj.select_set(obj.name in unique.values())
+    if obj.name in timber_objects:
+        code=timber_objects[obj.name]
+        if code not in stains:
+            stain=grain.copy()
+            stain.name='Timber '+code
+            tree=stain.node_tree
+            mix=tree.nodes.new('ShaderNodeMixRGB')
+            mix.blend_type='MULTIPLY'
+            mix.inputs[0].default_value=1
+            mix.inputs[2].default_value=lin(code)
+            tree.links.new(tree.nodes.get('Image Texture').outputs['Color'],mix.inputs[1])
+            tree.links.new(mix.outputs[0],tree.nodes.get('Principled BSDF').inputs['Base Color'])
+            stains[code]=stain
+        data.materials.append(stains[code])
+        continue
     uv=data.uv_layers.new()
     for poly in data.polygons:
         idx=poly.material_index
@@ -286,7 +313,6 @@ for obj in scene.objects:
             uv.data[i].uv=((idx%8+.5)/8,(idx//8+.5)/8)
         poly.material_index=0
     data.materials.append(mat)
-    obj.select_set(obj.name in unique.values())
 for screen in bpy.data.screens:
     for area in screen.areas:
         if area.type=='VIEW_3D':
@@ -300,7 +326,23 @@ for screen in bpy.data.screens:
 out=ROOT/'export'
 out.mkdir(exist_ok=True)
 bpy.ops.export_scene.gltf(filepath=str(out/'ConstructionKit.glb'),export_format='GLB')
-bpy.ops.export_scene.gltf(filepath=str(out/'Planks.glb'),export_format='GLB',use_selection=True,export_materials='NONE')
+# Blender exports the MixRGB texture but drops its constant multiplier.
+# Store that stain in the standard glTF baseColorFactor as well.
+path=out/'ConstructionKit.glb'
+raw=path.read_bytes()
+end=20+struct.unpack_from('<I',raw,12)[0]
+doc=json.loads(raw[20:end])
+for material in doc['materials']:
+    if material['name'].startswith('Timber '):
+        material['pbrMetallicRoughness']['baseColorFactor']=lin(material['name'].split()[1])
+chunk=json.dumps(doc,separators=(',',':')).encode()
+chunk+=b' '*(-len(chunk)%4)
+path.write_bytes(raw[:8]+struct.pack('<II',20+len(chunk)+len(raw)-end,len(chunk))+b'JSON'+chunk+raw[end:])
+for obj in bpy.context.selected_objects:
+    obj.data.materials[0]=grain
+bpy.ops.export_scene.gltf(filepath=str(out/'Planks.glb'),export_format='GLB',use_selection=True)
+for obj in bpy.context.selected_objects:
+    obj.data.materials[0]=stains[timber_objects[obj.name]]
 (out/'ConstructionKit.json').write_text(json.dumps(items,indent=2))
 bpy.ops.object.select_all(action='DESELECT')
 bpy.context.preferences.filepaths.save_version=0

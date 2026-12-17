@@ -153,6 +153,7 @@ function Construction.interact(player,site,target)
 	returnPiece(player)
 	target:SetAttribute("Set",true)
 	target.TextureID = item.texture
+	if item.finish then item.finish.Parent = target end
 	target.Color, target.Material, target.Transparency = item.color,item.material,0
 	target.CastShadow = true
 	target.CFrame = item.loose
@@ -176,7 +177,10 @@ function Construction.start(player,plot,model,building,x,z,w,d)
 		table.sort(section.parts,function(a,b) return a.Name < b.Name end)
 		table.insert(data.sections,section)
 		for _,part in section.parts do
-			data.parts[part] = {section=section,target=part.CFrame,texture=part.TextureID,
+			-- Keep the blueprint neon until this specific board is delivered.
+			local finish = part:FindFirstChildOfClass("SurfaceAppearance")
+			if finish then finish.Parent = nil end
+			data.parts[part] = {section=section,target=part.CFrame,texture=part.TextureID,finish=finish,
 				color=part.Color,material=part.Material,
 				loose=part.CFrame + Vector3.new(0,.08,0)}
 		end
