@@ -72,12 +72,21 @@ function SiteKit.create(site, plot, x, z, w, d)
 end
 
 function SiteKit.carry(root, material)
-	local part = kit[material]:Clone()
+	local part
+	if material == "Wood" then
+		-- Carry the same textured lumber as the floor, scaled to the hand prop.
+		part = storage.Buildings.ShackLevel1.Pieces.Floor.L1_Floor_01_Plank:Clone()
+		local size = kit.Wood.Size
+		part.Size = Vector3.new(size.Z,size.Y,size.X)
+	else
+		part = kit[material]:Clone()
+	end
 	part.Name = "CarriedPiece"
 	part.CanCollide,part.CanTouch,part.CanQuery = false,false,false
 	part.Massless = true
 	part.Anchored = false
 	part.CFrame = root.CFrame*CFrame.new(0,.25,-2.1)
+	if material == "Wood" then part.CFrame *= CFrame.Angles(0,math.pi/2,0) end
 	local weld = Instance.new("WeldConstraint")
 	weld.Part0,weld.Part1 = root,part
 	weld.Parent = part

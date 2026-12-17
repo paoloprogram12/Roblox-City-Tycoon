@@ -14,6 +14,7 @@ class ShackLayout(unittest.TestCase):
         gltf = json.loads(raw[20:20 + struct.unpack_from("<I", raw, 12)[0]])
         nodes = {n["name"]: n for n in gltf["nodes"] if "mesh" in n}
         expected = {n for n in nodes if n.startswith(("L1_", "L2_", "L3_"))}
+        library = json.loads((EXPORT / "PlankAssets.json").read_text())
         seen = set()
         for level in (1, 2, 3):
             path = ROOT / f"src/buildings/ShackLevel{level}.model.json"
@@ -35,6 +36,13 @@ class ShackLayout(unittest.TestCase):
                     frame = props["CFrame"]["CFrame"]
                     self.assertEqual(frame["orientation"], [[1,0,0],[0,1,0],[0,0,1]])
                     self.assertEqual(props["InitialSize"], props["Size"])
+                    if part["attributes"]["Resource"] == "Wood":
+                        self.assertIn(props["MeshId"], library["meshes"].values())
+                        self.assertEqual(props["TextureID"], "")
+                        finish, = part["children"]
+                        self.assertEqual(finish["className"], "SurfaceAppearance")
+                        self.assertEqual(finish["properties"]["ColorMap"], library["texture"])
+                        self.assertEqual(finish["properties"]["Color"], props["Color"])
                     primitives = gltf["meshes"][node["mesh"]]["primitives"]
                     bounds = [gltf["accessors"][p["attributes"]["POSITION"]] for p in primitives]
                     for axis in range(3):
