@@ -70,6 +70,14 @@ end
 
 -- True if another building already uses any of these cells.
 function PlotGrid.blocked(plot: Model, cellX: number, cellZ: number, width: number, depth: number): boolean
+	-- Reserve the full rectangle even when the blueprint is still empty.
+	for _, model in plot.Buildings:GetChildren() do
+		local x, z = model:GetAttribute("CellX"), model:GetAttribute("CellZ")
+		local w, d = model:GetAttribute("CellsWide"), model:GetAttribute("CellsDeep")
+		if x and z and w and d and cellX < x+w and x < cellX+width and cellZ < z+d and z < cellZ+depth then
+			return true
+		end
+	end
 	local ground = plot:FindFirstChild("Ground") :: BasePart
 	local params = OverlapParams.new()
 	params.FilterType = Enum.RaycastFilterType.Include
@@ -77,7 +85,11 @@ function PlotGrid.blocked(plot: Model, cellX: number, cellZ: number, width: numb
 	local boxCFrame = PlotGrid.center(ground, cellX, cellZ, width, depth) * CFrame.new(0, 10, 0)
 	-- Slightly smaller than the footprint so buildings can sit right next to each other.
 	local boxSize = Vector3.new(width * PlotGrid.CELL - 0.5, 19, depth * PlotGrid.CELL - 0.5)
-	return #workspace:GetPartBoundsInBox(boxCFrame, boxSize, params) > 0
+	for _, hit in workspace:GetPartBoundsInBox(boxCFrame, boxSize, params) do
+		local model = hit:FindFirstAncestorOfClass("Model")
+		if not model or not model:GetAttribute("CellsWide") then return true end
+	end
+	return false
 end
 
 return PlotGrid

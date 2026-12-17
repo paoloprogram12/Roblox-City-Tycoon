@@ -8,19 +8,32 @@ local PlotGrid = require(ReplicatedStorage.Shared.PlotGrid)
 
 local AssetService = game:GetService("AssetService")
 
+local Construction = require(script.Parent.Construction)
 local templates = ReplicatedStorage:WaitForChild("Buildings")
 local plotsFolder = workspace:WaitForChild("Plots")
 
 -- Rojo can't fully copy MeshParts from .model.json files: their mesh size comes through
 -- as 0,0,0 and the mesh renders hugely oversized. Reload each mesh from Roblox once at startup.
 local function repairMeshes()
+	local sources = {}
+	for _, name in {"ConstructionKitImport", "PlankLibrary"} do
+		local library = game.ServerStorage:FindFirstChild(name)
+		if library then
+			for _, source in library:GetDescendants() do
+				if source:IsA("MeshPart") then sources[source.MeshId] = source end
+			end
+		end
+	end
 	for _, meshPart in templates:GetDescendants() do
 		if meshPart:IsA("MeshPart") and meshPart.MeshSize == Vector3.zero and meshPart.MeshId ~= "" then
 			local size, texture = meshPart.Size, meshPart.TextureID
 			local ok, err = pcall(function()
-				local fresh = AssetService:CreateMeshPartAsync(Content.fromUri(meshPart.MeshId))
+				local fresh = sources[meshPart.MeshId]
+				if not fresh then
+					fresh = AssetService:CreateMeshPartAsync(Content.fromUri(meshPart.MeshId))
+					sources[meshPart.MeshId] = fresh
+				end
 				meshPart:ApplyMesh(fresh)
-				fresh:Destroy()
 			end)
 			if ok then
 				meshPart.Size = size
@@ -40,6 +53,15 @@ remotes.Parent = ReplicatedStorage
 local placeBuilding = Instance.new("RemoteFunction")
 placeBuilding.Name = "PlaceBuilding"
 placeBuilding.Parent = remotes
+
+local interact = Instance.new("RemoteEvent")
+interact.Name = "BuildPiece"
+interact.Parent = remotes
+interact.OnServerEvent:Connect(function(player, site, target)
+	if typeof(site) ~= "Instance" or typeof(target) ~= "Instance" then return end
+	local message = Construction.interact(player,site,target)
+	if message then interact:FireClient(player,message) end
+end)
 
 local lastPlaceTime: { [Player]: number } = {}
 
@@ -100,7 +122,6 @@ placeBuilding.OnServerInvoke = function(player: Player, buildingId: any, cellX: 
 		return false, "Something is in the way"
 	end
 
-	cash.Value -= building.cost
 
 	local model = template:Clone()
 	model:PivotTo(PlotGrid.pivotFor(ground, template, cellX, cellZ, rotation))
@@ -109,9 +130,18 @@ placeBuilding.OnServerInvoke = function(player: Player, buildingId: any, cellX: 
 	model:SetAttribute("CellX", cellX)
 	model:SetAttribute("CellZ", cellZ)
 	model:SetAttribute("Rotation", rotation)
+	model:SetAttribute("CellsWide",width)
+	model:SetAttribute("CellsDeep",depth)
 	model.Parent = plot.Buildings
+	local ok, message = pcall(Construction.start,player,plot,model,building,cellX,cellZ,width,depth)
+	if not ok then
+		model:Destroy()
+		warn(message)
+		return false, "Site could not be created"
+	end
+	cash.Value -= building.cost
 
-	return true, building.name .. " placed!"
+	return true, "Site ready! Pick up wood at the crate"
 end
 
 Players.PlayerRemoving:Connect(function(player)

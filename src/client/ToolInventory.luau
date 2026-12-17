@@ -63,6 +63,7 @@ end
 
 -- Puts the tool in the player's hand, or puts it away if it's already there.
 function ToolInventory.toggle(tool: Tool)
+	if player:GetAttribute("Carrying") then return end
 	local character = player.Character
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	if not humanoid then

@@ -41,3 +41,5 @@ ToolBelt.start({
 		Toolbox.open()
 	end,
 })
+
+task.spawn(require(script.ConstructionUI).start)

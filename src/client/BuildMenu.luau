@@ -40,22 +40,37 @@ local function preview(card, name)
 	})
 	view.CurrentCamera = camera
 	if name == "Shack" then
-		task.spawn(function()
-			local source = ReplicatedStorage:WaitForChild("ShackPreview")
-			local part = create("Part", {
-				Anchored = true,
-				CFrame = CFrame.Angles(0, math.pi, 0),
-				Size = source.Size,
-				Color = colors.White,
-				Parent = view,
-			})
-			create("SpecialMesh", {
-				MeshType = Enum.MeshType.FileMesh,
-				MeshId = source.MeshId,
-				TextureId = source.TextureID,
-				Parent = part,
-			})
-		end)
+		local function showLevel(index)
+			local entry = Catalog.shacks[index]
+			local previous = view:FindFirstChildOfClass("Model")
+			if previous then previous:Destroy() end
+			local model = ReplicatedStorage.Buildings[entry.model]:Clone()
+			model.Parent = view
+			local cf, size = model:GetBoundingBox()
+			local eye = Vector3.new(-.48,.33,-.93).Unit * math.max(size.X*2.14, size.Y*2.75)
+			camera.CFrame = CFrame.lookAt(cf.Position+eye,cf.Position)
+			card:SetAttribute("BuildingId",entry.id)
+		end
+		view.Position = UDim2.fromOffset(0, 34)
+		view.Size = UDim2.fromOffset(178, 96)
+		camera.FieldOfView = 38
+		local tabs = {}
+		local function selectLevel(index)
+			showLevel(index)
+			for i, tab in tabs do
+				tab.BackgroundColor3 = if i == index then colors.Orange else colors.Outline
+			end
+		end
+		for i in Catalog.shacks do
+			local tab = create("TextButton", {
+				Name = "Level" .. i, Text = "Lv " .. i, Font = Style.Font, TextSize = 17,
+				TextColor3 = colors.White, Size = UDim2.fromOffset(48, 28),
+				Position = UDim2.fromOffset(11 + (i-1)*54,131), ZIndex = 3, Parent = card,
+			}, {Style.corner(7), Style.outline(2)})
+			tabs[i] = tab
+			tab.Activated:Connect(function() selectLevel(i) end)
+		end
+		selectLevel(1)
 		return
 	end
 
@@ -153,7 +168,7 @@ local function card(parent, building)
 		end)
 		pick.Activated:Connect(function()
 			if onPick then
-				onPick(building.id)
+				onPick(frame:GetAttribute("BuildingId") or building.id)
 			end
 		end)
 	end

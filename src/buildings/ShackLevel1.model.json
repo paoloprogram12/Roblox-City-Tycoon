@@ -1,0 +1,2389 @@
+{
+  "className": "Model",
+  "properties": {
+    "WorldPivot": {
+      "CFrame": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "orientation": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "children": [
+    {
+      "name": "Pieces",
+      "className": "Folder",
+      "children": [
+        {
+          "name": "Floor",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 1,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "L1_Floor_01_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Plank"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://124516367353878",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  1.0,
+                  11.0
+                ],
+                "Size": [
+                  1.82533,
+                  1.0,
+                  11.0
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.58039,
+                  0.32157,
+                  0.18039
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      4.58333,
+                      0.5,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_Floor_02_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Plank"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://124516367353878",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  1.0,
+                  11.0
+                ],
+                "Size": [
+                  1.82533,
+                  1.0,
+                  11.0
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.67843,
+                  0.39608,
+                  0.21569
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      2.75,
+                      0.5,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_Floor_03_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Plank"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://124516367353878",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  1.0,
+                  11.0
+                ],
+                "Size": [
+                  1.82533,
+                  1.0,
+                  11.0
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.56471,
+                  0.31373,
+                  0.17647
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      0.91667,
+                      0.5,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_Floor_04_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Plank"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://124516367353878",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  1.0,
+                  11.0
+                ],
+                "Size": [
+                  1.82533,
+                  1.0,
+                  11.0
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.70588,
+                  0.41961,
+                  0.22353
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -0.91667,
+                      0.5,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_Floor_05_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Plank"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://124516367353878",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  1.0,
+                  11.0
+                ],
+                "Size": [
+                  1.82533,
+                  1.0,
+                  11.0
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.5098,
+                  0.26275,
+                  0.16471
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -2.75,
+                      0.5,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_Floor_06_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Plank"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://124516367353878",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  1.0,
+                  11.0
+                ],
+                "Size": [
+                  1.82533,
+                  1.0,
+                  11.0
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.65098,
+                  0.37647,
+                  0.19608
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -4.58333,
+                      0.5,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "CornerA",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 2,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "L1_CornerA_01_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://78915132313831",
+                "TextureID": "",
+                "MeshSize": [
+                  1.492,
+                  8.99,
+                  0.4
+                ],
+                "Size": [
+                  1.492,
+                  8.99,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.65098,
+                  0.37647,
+                  0.19608
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      4.75,
+                      5.495,
+                      -5.3
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_CornerA_02_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://105338494901549",
+                "TextureID": "",
+                "MeshSize": [
+                  2.492,
+                  2.59,
+                  0.4
+                ],
+                "Size": [
+                  2.492,
+                  2.59,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.67843,
+                  0.39608,
+                  0.21569
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      2.75,
+                      8.695,
+                      -5.3
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_CornerA_03_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://124495830349525",
+                "TextureID": "",
+                "MeshSize": [
+                  2.492,
+                  3.0,
+                  0.4
+                ],
+                "Size": [
+                  2.492,
+                  3.0,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.67843,
+                  0.39608,
+                  0.21569
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      2.75,
+                      2.5,
+                      -5.3
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_CornerA_04_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://101119660784518",
+                "TextureID": "",
+                "MeshSize": [
+                  2.187,
+                  8.99,
+                  0.4
+                ],
+                "Size": [
+                  2.187,
+                  8.99,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.70588,
+                  0.41961,
+                  0.22353
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      0.4025,
+                      5.495,
+                      -5.3
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_CornerA_05_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://135717472643157",
+                "TextureID": "",
+                "MeshSize": [
+                  1.992,
+                  1.79,
+                  0.4
+                ],
+                "Size": [
+                  1.992,
+                  1.79,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.65098,
+                  0.37647,
+                  0.19608
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -1.695,
+                      9.095,
+                      -5.3
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_CornerA_06_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://135717472643157",
+                "TextureID": "",
+                "MeshSize": [
+                  1.992,
+                  1.79,
+                  0.4
+                ],
+                "Size": [
+                  1.992,
+                  1.79,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.58039,
+                  0.32157,
+                  0.18039
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -3.695,
+                      9.095,
+                      -5.3
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_CornerA_07_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://88581143032506",
+                "TextureID": "",
+                "MeshSize": [
+                  0.797,
+                  8.99,
+                  0.4
+                ],
+                "Size": [
+                  0.797,
+                  8.99,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.67843,
+                  0.39608,
+                  0.21569
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -5.0975,
+                      5.495,
+                      -5.3
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_CornerA_08_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://89832392660331",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  8.91055,
+                  1.692
+                ],
+                "Size": [
+                  0.4,
+                  8.91055,
+                  1.692
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.65098,
+                  0.37647,
+                  0.19608
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      5.3,
+                      5.45527,
+                      -4.25
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_CornerA_09_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://76101546668101",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  8.60455,
+                  1.692
+                ],
+                "Size": [
+                  0.4,
+                  8.60455,
+                  1.692
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.58039,
+                  0.32157,
+                  0.18039
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      5.3,
+                      5.30227,
+                      -2.55
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_CornerA_10_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://105658818711451",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  8.29855,
+                  1.692
+                ],
+                "Size": [
+                  0.4,
+                  8.29855,
+                  1.692
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.67843,
+                  0.39608,
+                  0.21569
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      5.3,
+                      5.14927,
+                      -0.85
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_CornerA_11_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://139793860925805",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  7.99255,
+                  1.692
+                ],
+                "Size": [
+                  0.4,
+                  7.99255,
+                  1.692
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.56471,
+                  0.31373,
+                  0.17647
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      5.3,
+                      4.99627,
+                      0.85
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_CornerA_12_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://106560218964448",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  7.68655,
+                  1.692
+                ],
+                "Size": [
+                  0.4,
+                  7.68655,
+                  1.692
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.70588,
+                  0.41961,
+                  0.22353
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      5.3,
+                      4.84327,
+                      2.55
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_CornerA_13_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://126021626536930",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  7.38055,
+                  1.692
+                ],
+                "Size": [
+                  0.4,
+                  7.38055,
+                  1.692
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.5098,
+                  0.26275,
+                  0.16471
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      5.3,
+                      4.69027,
+                      4.25
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_CornerA_14_Brace",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Brace"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://114728713226802",
+                "TextureID": "",
+                "MeshSize": [
+                  0.32,
+                  5.98066,
+                  9.32851
+                ],
+                "Size": [
+                  0.32,
+                  5.98066,
+                  9.32851
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.76471,
+                  0.48627,
+                  0.25882
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      5.66,
+                      5.0,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "CornerB",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 2,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "L1_CornerB_01_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://116517725504447",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  7.01,
+                  0.4
+                ],
+                "Size": [
+                  1.82533,
+                  7.01,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.67843,
+                  0.39608,
+                  0.21569
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      4.58333,
+                      4.505,
+                      5.3
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_CornerB_02_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://116517725504447",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  7.01,
+                  0.4
+                ],
+                "Size": [
+                  1.82533,
+                  7.01,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.56471,
+                  0.31373,
+                  0.17647
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      2.75,
+                      4.505,
+                      5.3
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_CornerB_03_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://116517725504447",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  7.01,
+                  0.4
+                ],
+                "Size": [
+                  1.82533,
+                  7.01,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.70588,
+                  0.41961,
+                  0.22353
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      0.91667,
+                      4.505,
+                      5.3
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_CornerB_04_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://116517725504447",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  7.01,
+                  0.4
+                ],
+                "Size": [
+                  1.82533,
+                  7.01,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.5098,
+                  0.26275,
+                  0.16471
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -0.91667,
+                      4.505,
+                      5.3
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_CornerB_05_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://116517725504447",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  7.01,
+                  0.4
+                ],
+                "Size": [
+                  1.82533,
+                  7.01,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.65098,
+                  0.37647,
+                  0.19608
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -2.75,
+                      4.505,
+                      5.3
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_CornerB_06_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://116517725504447",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  7.01,
+                  0.4
+                ],
+                "Size": [
+                  1.82533,
+                  7.01,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.58039,
+                  0.32157,
+                  0.18039
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -4.58333,
+                      4.505,
+                      5.3
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_CornerB_07_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://89832392660331",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  8.91055,
+                  1.692
+                ],
+                "Size": [
+                  0.4,
+                  8.91055,
+                  1.692
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.67843,
+                  0.39608,
+                  0.21569
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -5.3,
+                      5.45527,
+                      -4.25
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_CornerB_08_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://76101546668101",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  8.60455,
+                  1.692
+                ],
+                "Size": [
+                  0.4,
+                  8.60455,
+                  1.692
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.56471,
+                  0.31373,
+                  0.17647
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -5.3,
+                      5.30227,
+                      -2.55
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_CornerB_09_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://105658818711451",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  8.29855,
+                  1.692
+                ],
+                "Size": [
+                  0.4,
+                  8.29855,
+                  1.692
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.70588,
+                  0.41961,
+                  0.22353
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -5.3,
+                      5.14927,
+                      -0.85
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_CornerB_10_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://139793860925805",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  7.99255,
+                  1.692
+                ],
+                "Size": [
+                  0.4,
+                  7.99255,
+                  1.692
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.5098,
+                  0.26275,
+                  0.16471
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -5.3,
+                      4.99627,
+                      0.85
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_CornerB_11_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://106560218964448",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  7.68655,
+                  1.692
+                ],
+                "Size": [
+                  0.4,
+                  7.68655,
+                  1.692
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.65098,
+                  0.37647,
+                  0.19608
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -5.3,
+                      4.84327,
+                      2.55
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_CornerB_12_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://126021626536930",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  7.38055,
+                  1.692
+                ],
+                "Size": [
+                  0.4,
+                  7.38055,
+                  1.692
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.58039,
+                  0.32157,
+                  0.18039
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -5.3,
+                      4.69027,
+                      4.25
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_CornerB_13_Brace",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Brace"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://114728713226802",
+                "TextureID": "",
+                "MeshSize": [
+                  0.32,
+                  5.98066,
+                  9.32851
+                ],
+                "Size": [
+                  0.32,
+                  5.98066,
+                  9.32851
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.76471,
+                  0.48627,
+                  0.25882
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -5.66,
+                      5.0,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Roof",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 3,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "L1_Roof_01_RoofBoard",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "RoofBoard"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://138182169191084",
+                "TextureID": "",
+                "MeshSize": [
+                  1.53,
+                  2.57958,
+                  12.06448
+                ],
+                "Size": [
+                  1.53,
+                  2.57958,
+                  12.06448
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.56471,
+                  0.31373,
+                  0.17647
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      5.39,
+                      9.224,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_Roof_02_RoofBoard",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "RoofBoard"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://109818151639923",
+                "TextureID": "",
+                "MeshSize": [
+                  1.53,
+                  2.60792,
+                  12.22195
+                ],
+                "Size": [
+                  1.53,
+                  2.60792,
+                  12.22195
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.70588,
+                  0.41961,
+                  0.22353
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      3.85,
+                      9.224,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_Roof_03_RoofBoard",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "RoofBoard"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://138182169191084",
+                "TextureID": "",
+                "MeshSize": [
+                  1.53,
+                  2.57958,
+                  12.06448
+                ],
+                "Size": [
+                  1.53,
+                  2.57958,
+                  12.06448
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.5098,
+                  0.26275,
+                  0.16471
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      2.31,
+                      9.224,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_Roof_04_RoofBoard",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "RoofBoard"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://109818151639923",
+                "TextureID": "",
+                "MeshSize": [
+                  1.53,
+                  2.60792,
+                  12.22195
+                ],
+                "Size": [
+                  1.53,
+                  2.60792,
+                  12.22195
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.65098,
+                  0.37647,
+                  0.19608
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      0.77,
+                      9.224,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_Roof_05_RoofBoard",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "RoofBoard"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://138182169191084",
+                "TextureID": "",
+                "MeshSize": [
+                  1.53,
+                  2.57958,
+                  12.06448
+                ],
+                "Size": [
+                  1.53,
+                  2.57958,
+                  12.06448
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.58039,
+                  0.32157,
+                  0.18039
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -0.77,
+                      9.224,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_Roof_06_RoofBoard",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "RoofBoard"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://109818151639923",
+                "TextureID": "",
+                "MeshSize": [
+                  1.53,
+                  2.60792,
+                  12.22195
+                ],
+                "Size": [
+                  1.53,
+                  2.60792,
+                  12.22195
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.67843,
+                  0.39608,
+                  0.21569
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -2.31,
+                      9.224,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_Roof_07_RoofBoard",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "RoofBoard"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://138182169191084",
+                "TextureID": "",
+                "MeshSize": [
+                  1.53,
+                  2.57958,
+                  12.06448
+                ],
+                "Size": [
+                  1.53,
+                  2.57958,
+                  12.06448
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.56471,
+                  0.31373,
+                  0.17647
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -3.85,
+                      9.224,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_Roof_08_RoofBoard",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "RoofBoard"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://109818151639923",
+                "TextureID": "",
+                "MeshSize": [
+                  1.53,
+                  2.60792,
+                  12.22195
+                ],
+                "Size": [
+                  1.53,
+                  2.60792,
+                  12.22195
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.70588,
+                  0.41961,
+                  0.22353
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -5.39,
+                      9.224,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L1_Roof_09_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Batten"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://111156091878765",
+                "TextureID": "",
+                "MeshSize": [
+                  11.7,
+                  0.4241,
+                  0.51288
+                ],
+                "Size": [
+                  11.7,
+                  0.4241,
+                  0.51288
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.76471,
+                  0.48627,
+                  0.25882
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -0.0,
+                      10.17,
+                      -3.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

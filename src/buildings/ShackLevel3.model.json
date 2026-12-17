@@ -1,0 +1,6924 @@
+{
+  "className": "Model",
+  "properties": {
+    "WorldPivot": {
+      "CFrame": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "orientation": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "children": [
+    {
+      "name": "Pieces",
+      "className": "Folder",
+      "children": [
+        {
+          "name": "FloorLeft",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 1,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "L3_FloorLeft_01_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Plank"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://103975505656270",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  1.0,
+                  14.0
+                ],
+                "Size": [
+                  1.82533,
+                  1.0,
+                  14.0
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.58039,
+                  0.32157,
+                  0.18039
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      10.08333,
+                      0.5,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FloorLeft_02_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Plank"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://103975505656270",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  1.0,
+                  14.0
+                ],
+                "Size": [
+                  1.82533,
+                  1.0,
+                  14.0
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.67843,
+                  0.39608,
+                  0.21569
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      8.25,
+                      0.5,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FloorLeft_03_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Plank"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://103975505656270",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  1.0,
+                  14.0
+                ],
+                "Size": [
+                  1.82533,
+                  1.0,
+                  14.0
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.56471,
+                  0.31373,
+                  0.17647
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      6.41667,
+                      0.5,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FloorLeft_04_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Plank"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://103975505656270",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  1.0,
+                  14.0
+                ],
+                "Size": [
+                  1.82533,
+                  1.0,
+                  14.0
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.70588,
+                  0.41961,
+                  0.22353
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      4.58333,
+                      0.5,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FloorLeft_05_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Plank"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://103975505656270",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  1.0,
+                  14.0
+                ],
+                "Size": [
+                  1.82533,
+                  1.0,
+                  14.0
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.5098,
+                  0.26275,
+                  0.16471
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      2.75,
+                      0.5,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FloorLeft_06_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Plank"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://103975505656270",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  1.0,
+                  14.0
+                ],
+                "Size": [
+                  1.82533,
+                  1.0,
+                  14.0
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.65098,
+                  0.37647,
+                  0.19608
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      0.91667,
+                      0.5,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "FloorRight",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 1,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "L3_FloorRight_01_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Plank"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://103975505656270",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  1.0,
+                  14.0
+                ],
+                "Size": [
+                  1.82533,
+                  1.0,
+                  14.0
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.58039,
+                  0.32157,
+                  0.18039
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -0.91667,
+                      0.5,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FloorRight_02_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Plank"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://103975505656270",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  1.0,
+                  14.0
+                ],
+                "Size": [
+                  1.82533,
+                  1.0,
+                  14.0
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.67843,
+                  0.39608,
+                  0.21569
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -2.75,
+                      0.5,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FloorRight_03_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Plank"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://103975505656270",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  1.0,
+                  14.0
+                ],
+                "Size": [
+                  1.82533,
+                  1.0,
+                  14.0
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.56471,
+                  0.31373,
+                  0.17647
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -4.58333,
+                      0.5,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FloorRight_04_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Plank"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://103975505656270",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  1.0,
+                  14.0
+                ],
+                "Size": [
+                  1.82533,
+                  1.0,
+                  14.0
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.70588,
+                  0.41961,
+                  0.22353
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -6.41667,
+                      0.5,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FloorRight_05_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Plank"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://103975505656270",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  1.0,
+                  14.0
+                ],
+                "Size": [
+                  1.82533,
+                  1.0,
+                  14.0
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.5098,
+                  0.26275,
+                  0.16471
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -8.25,
+                      0.5,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FloorRight_06_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Plank"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://103975505656270",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  1.0,
+                  14.0
+                ],
+                "Size": [
+                  1.82533,
+                  1.0,
+                  14.0
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.65098,
+                  0.37647,
+                  0.19608
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -10.08333,
+                      0.5,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "FrontLeft",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 2,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "L3_FrontLeft_01_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://71096080283883",
+                "TextureID": "",
+                "MeshSize": [
+                  2.258,
+                  9.3,
+                  0.4
+                ],
+                "Size": [
+                  2.258,
+                  9.3,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.65098,
+                  0.37647,
+                  0.19608
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      9.867,
+                      5.65,
+                      -6.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FrontLeft_02_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://119076810668985",
+                "TextureID": "",
+                "MeshSize": [
+                  1.906,
+                  2.9,
+                  0.4
+                ],
+                "Size": [
+                  1.906,
+                  2.9,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.67843,
+                  0.39608,
+                  0.21569
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      7.777,
+                      8.85,
+                      -6.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FrontLeft_03_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://95127598918636",
+                "TextureID": "",
+                "MeshSize": [
+                  1.906,
+                  3.0,
+                  0.4
+                ],
+                "Size": [
+                  1.906,
+                  3.0,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.67843,
+                  0.39608,
+                  0.21569
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      7.777,
+                      2.5,
+                      -6.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FrontLeft_04_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://119076810668985",
+                "TextureID": "",
+                "MeshSize": [
+                  1.906,
+                  2.9,
+                  0.4
+                ],
+                "Size": [
+                  1.906,
+                  2.9,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.56471,
+                  0.31373,
+                  0.17647
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      5.863,
+                      8.85,
+                      -6.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FrontLeft_05_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://95127598918636",
+                "TextureID": "",
+                "MeshSize": [
+                  1.906,
+                  3.0,
+                  0.4
+                ],
+                "Size": [
+                  1.906,
+                  3.0,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.56471,
+                  0.31373,
+                  0.17647
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      5.863,
+                      2.5,
+                      -6.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FrontLeft_06_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://112904463544285",
+                "TextureID": "",
+                "MeshSize": [
+                  1.972,
+                  9.3,
+                  0.4
+                ],
+                "Size": [
+                  1.972,
+                  9.3,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.70588,
+                  0.41961,
+                  0.22353
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      3.916,
+                      5.65,
+                      -6.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FrontLeft_07_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://119076810668985",
+                "TextureID": "",
+                "MeshSize": [
+                  1.906,
+                  2.9,
+                  0.4
+                ],
+                "Size": [
+                  1.906,
+                  2.9,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.65098,
+                  0.37647,
+                  0.19608
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      1.969,
+                      8.85,
+                      -6.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FrontLeft_08_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://95127598918636",
+                "TextureID": "",
+                "MeshSize": [
+                  1.906,
+                  3.0,
+                  0.4
+                ],
+                "Size": [
+                  1.906,
+                  3.0,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.65098,
+                  0.37647,
+                  0.19608
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      1.969,
+                      2.5,
+                      -6.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FrontLeft_09_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://119076810668985",
+                "TextureID": "",
+                "MeshSize": [
+                  1.906,
+                  2.9,
+                  0.4
+                ],
+                "Size": [
+                  1.906,
+                  2.9,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.58039,
+                  0.32157,
+                  0.18039
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      0.055,
+                      8.85,
+                      -6.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FrontLeft_10_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://95127598918636",
+                "TextureID": "",
+                "MeshSize": [
+                  1.906,
+                  3.0,
+                  0.4
+                ],
+                "Size": [
+                  1.906,
+                  3.0,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.58039,
+                  0.32157,
+                  0.18039
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      0.055,
+                      2.5,
+                      -6.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FrontLeft_11_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://124964742087972",
+                "TextureID": "",
+                "MeshSize": [
+                  0.89,
+                  9.3,
+                  0.4
+                ],
+                "Size": [
+                  0.89,
+                  9.3,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.67843,
+                  0.39608,
+                  0.21569
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -1.351,
+                      5.65,
+                      -6.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FrontLeft_12_Header",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Header"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://110069165471457",
+                "TextureID": "",
+                "MeshSize": [
+                  12.8,
+                  0.44,
+                  0.26
+                ],
+                "Size": [
+                  12.8,
+                  0.44,
+                  0.26
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.4,
+                  0.22353,
+                  0.12941
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      4.6,
+                      10.08,
+                      -7.13
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FrontLeft_13_Trim",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Trim"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://99737757752565",
+                "TextureID": "",
+                "MeshSize": [
+                  4.628,
+                  0.44,
+                  0.51
+                ],
+                "Size": [
+                  4.628,
+                  0.44,
+                  0.51
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.76471,
+                  0.48627,
+                  0.25882
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      6.82,
+                      7.62,
+                      -7.255
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FrontLeft_14_Trim",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Trim"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://99737757752565",
+                "TextureID": "",
+                "MeshSize": [
+                  4.628,
+                  0.44,
+                  0.51
+                ],
+                "Size": [
+                  4.628,
+                  0.44,
+                  0.51
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.76471,
+                  0.48627,
+                  0.25882
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      6.82,
+                      3.78,
+                      -7.255
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FrontLeft_15_Jamb",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Jamb"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://97838589387173",
+                "TextureID": "",
+                "MeshSize": [
+                  0.36,
+                  3.4,
+                  0.4
+                ],
+                "Size": [
+                  0.36,
+                  3.4,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.67451,
+                  0.38039,
+                  0.18039
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      8.914,
+                      5.7,
+                      -7.2
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FrontLeft_16_Jamb",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Jamb"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://97838589387173",
+                "TextureID": "",
+                "MeshSize": [
+                  0.36,
+                  3.4,
+                  0.4
+                ],
+                "Size": [
+                  0.36,
+                  3.4,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.67451,
+                  0.38039,
+                  0.18039
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      4.726,
+                      5.7,
+                      -7.2
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FrontLeft_17_Brace",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Brace"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://124690825194319",
+                "TextureID": "",
+                "MeshSize": [
+                  4.0488,
+                  3.68683,
+                  0.22
+                ],
+                "Size": [
+                  4.0488,
+                  3.68683,
+                  0.22
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.76471,
+                  0.48627,
+                  0.25882
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      6.82,
+                      5.7,
+                      -7.1
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FrontLeft_18_Trim",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Trim"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://99737757752565",
+                "TextureID": "",
+                "MeshSize": [
+                  4.628,
+                  0.44,
+                  0.51
+                ],
+                "Size": [
+                  4.628,
+                  0.44,
+                  0.51
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.76471,
+                  0.48627,
+                  0.25882
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      1.012,
+                      7.62,
+                      -7.255
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FrontLeft_19_Trim",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Trim"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://99737757752565",
+                "TextureID": "",
+                "MeshSize": [
+                  4.628,
+                  0.44,
+                  0.51
+                ],
+                "Size": [
+                  4.628,
+                  0.44,
+                  0.51
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.76471,
+                  0.48627,
+                  0.25882
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      1.012,
+                      3.78,
+                      -7.255
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FrontLeft_20_Jamb",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Jamb"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://97838589387173",
+                "TextureID": "",
+                "MeshSize": [
+                  0.36,
+                  3.4,
+                  0.4
+                ],
+                "Size": [
+                  0.36,
+                  3.4,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.67451,
+                  0.38039,
+                  0.18039
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      3.106,
+                      5.7,
+                      -7.2
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FrontLeft_21_Jamb",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Jamb"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://97838589387173",
+                "TextureID": "",
+                "MeshSize": [
+                  0.36,
+                  3.4,
+                  0.4
+                ],
+                "Size": [
+                  0.36,
+                  3.4,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.67451,
+                  0.38039,
+                  0.18039
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -1.082,
+                      5.7,
+                      -7.2
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "FrontRight",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 2,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "L3_FrontRight_01_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://114342180149847",
+                "TextureID": "",
+                "MeshSize": [
+                  1.582,
+                  9.3,
+                  0.4
+                ],
+                "Size": [
+                  1.582,
+                  9.3,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.65098,
+                  0.37647,
+                  0.19608
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -2.595,
+                      5.65,
+                      -6.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FrontRight_02_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://128009561417092",
+                "TextureID": "",
+                "MeshSize": [
+                  1.992,
+                  2.1,
+                  0.4
+                ],
+                "Size": [
+                  1.992,
+                  2.1,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.67843,
+                  0.39608,
+                  0.21569
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -4.39,
+                      9.25,
+                      -6.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FrontRight_03_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://128009561417092",
+                "TextureID": "",
+                "MeshSize": [
+                  1.992,
+                  2.1,
+                  0.4
+                ],
+                "Size": [
+                  1.992,
+                  2.1,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.56471,
+                  0.31373,
+                  0.17647
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -6.39,
+                      9.25,
+                      -6.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FrontRight_04_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://75710784123275",
+                "TextureID": "",
+                "MeshSize": [
+                  1.797,
+                  9.3,
+                  0.4
+                ],
+                "Size": [
+                  1.797,
+                  9.3,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.70588,
+                  0.41961,
+                  0.22353
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -8.2925,
+                      5.65,
+                      -6.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FrontRight_05_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://75710784123275",
+                "TextureID": "",
+                "MeshSize": [
+                  1.797,
+                  9.3,
+                  0.4
+                ],
+                "Size": [
+                  1.797,
+                  9.3,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.5098,
+                  0.26275,
+                  0.16471
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -10.0975,
+                      5.65,
+                      -6.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FrontRight_06_Header",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Header"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://118467093105281",
+                "TextureID": "",
+                "MeshSize": [
+                  9.2,
+                  0.44,
+                  0.26
+                ],
+                "Size": [
+                  9.2,
+                  0.44,
+                  0.26
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.4,
+                  0.22353,
+                  0.12941
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -6.4,
+                      10.08,
+                      -7.13
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FrontRight_07_Trim",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Trim"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://122509678349097",
+                "TextureID": "",
+                "MeshSize": [
+                  4.8,
+                  0.44,
+                  0.51
+                ],
+                "Size": [
+                  4.8,
+                  0.44,
+                  0.51
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.76471,
+                  0.48627,
+                  0.25882
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -5.39,
+                      8.42,
+                      -7.255
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FrontRight_08_Jamb",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Jamb"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://88597496193022",
+                "TextureID": "",
+                "MeshSize": [
+                  0.36,
+                  7.2,
+                  0.4
+                ],
+                "Size": [
+                  0.36,
+                  7.2,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.67451,
+                  0.38039,
+                  0.18039
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -3.21,
+                      4.6,
+                      -7.2
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FrontRight_09_Jamb",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Jamb"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://88597496193022",
+                "TextureID": "",
+                "MeshSize": [
+                  0.36,
+                  7.2,
+                  0.4
+                ],
+                "Size": [
+                  0.36,
+                  7.2,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.67451,
+                  0.38039,
+                  0.18039
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -7.57,
+                      4.6,
+                      -7.2
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FrontRight_10_Step",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Step"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://120020839415257",
+                "TextureID": "",
+                "MeshSize": [
+                  4.55,
+                  0.45,
+                  1.18
+                ],
+                "Size": [
+                  4.55,
+                  0.45,
+                  1.18
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.76471,
+                  0.48627,
+                  0.25882
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -5.39,
+                      0.68,
+                      -7.59
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_FrontRight_11_Step",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Step"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://120020839415257",
+                "TextureID": "",
+                "MeshSize": [
+                  4.55,
+                  0.45,
+                  1.18
+                ],
+                "Size": [
+                  4.55,
+                  0.45,
+                  1.18
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.76471,
+                  0.48627,
+                  0.25882
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -5.39,
+                      0.26,
+                      -8.77
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "BackLeft",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 2,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "L3_BackLeft_01_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://98478539471839",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  9.3,
+                  0.4
+                ],
+                "Size": [
+                  1.82533,
+                  9.3,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.67843,
+                  0.39608,
+                  0.21569
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      10.08333,
+                      5.65,
+                      6.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_BackLeft_02_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://98478539471839",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  9.3,
+                  0.4
+                ],
+                "Size": [
+                  1.82533,
+                  9.3,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.56471,
+                  0.31373,
+                  0.17647
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      8.25,
+                      5.65,
+                      6.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_BackLeft_03_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://98478539471839",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  9.3,
+                  0.4
+                ],
+                "Size": [
+                  1.82533,
+                  9.3,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.70588,
+                  0.41961,
+                  0.22353
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      6.41667,
+                      5.65,
+                      6.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_BackLeft_04_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://98478539471839",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  9.3,
+                  0.4
+                ],
+                "Size": [
+                  1.82533,
+                  9.3,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.5098,
+                  0.26275,
+                  0.16471
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      4.58333,
+                      5.65,
+                      6.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_BackLeft_05_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://98478539471839",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  9.3,
+                  0.4
+                ],
+                "Size": [
+                  1.82533,
+                  9.3,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.65098,
+                  0.37647,
+                  0.19608
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      2.75,
+                      5.65,
+                      6.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_BackLeft_06_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://98478539471839",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  9.3,
+                  0.4
+                ],
+                "Size": [
+                  1.82533,
+                  9.3,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.58039,
+                  0.32157,
+                  0.18039
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      0.91667,
+                      5.65,
+                      6.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_BackLeft_07_Header",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Header"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://88268393382115",
+                "TextureID": "",
+                "MeshSize": [
+                  11.0,
+                  0.44,
+                  0.26
+                ],
+                "Size": [
+                  11.0,
+                  0.44,
+                  0.26
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.4,
+                  0.22353,
+                  0.12941
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      5.5,
+                      10.08,
+                      7.13
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "BackRight",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 2,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "L3_BackRight_01_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://98478539471839",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  9.3,
+                  0.4
+                ],
+                "Size": [
+                  1.82533,
+                  9.3,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.67843,
+                  0.39608,
+                  0.21569
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -0.91667,
+                      5.65,
+                      6.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_BackRight_02_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://98478539471839",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  9.3,
+                  0.4
+                ],
+                "Size": [
+                  1.82533,
+                  9.3,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.56471,
+                  0.31373,
+                  0.17647
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -2.75,
+                      5.65,
+                      6.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_BackRight_03_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://98478539471839",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  9.3,
+                  0.4
+                ],
+                "Size": [
+                  1.82533,
+                  9.3,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.70588,
+                  0.41961,
+                  0.22353
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -4.58333,
+                      5.65,
+                      6.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_BackRight_04_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://98478539471839",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  9.3,
+                  0.4
+                ],
+                "Size": [
+                  1.82533,
+                  9.3,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.5098,
+                  0.26275,
+                  0.16471
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -6.41667,
+                      5.65,
+                      6.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_BackRight_05_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://98478539471839",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  9.3,
+                  0.4
+                ],
+                "Size": [
+                  1.82533,
+                  9.3,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.65098,
+                  0.37647,
+                  0.19608
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -8.25,
+                      5.65,
+                      6.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_BackRight_06_Board",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Board"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://98478539471839",
+                "TextureID": "",
+                "MeshSize": [
+                  1.82533,
+                  9.3,
+                  0.4
+                ],
+                "Size": [
+                  1.82533,
+                  9.3,
+                  0.4
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.58039,
+                  0.32157,
+                  0.18039
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -10.08333,
+                      5.65,
+                      6.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_BackRight_07_Header",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Header"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://88268393382115",
+                "TextureID": "",
+                "MeshSize": [
+                  11.0,
+                  0.44,
+                  0.26
+                ],
+                "Size": [
+                  11.0,
+                  0.44,
+                  0.26
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.4,
+                  0.22353,
+                  0.12941
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -5.5,
+                      10.08,
+                      7.13
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Left",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 2,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "L3_Left_01_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://108481561815049",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  10.6467,
+                  1.422
+                ],
+                "Size": [
+                  0.4,
+                  10.6467,
+                  1.422
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.65098,
+                  0.37647,
+                  0.19608
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      10.8,
+                      6.32335,
+                      -5.885
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_Left_02_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://78157077999211",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  11.7192,
+                  1.422
+                ],
+                "Size": [
+                  0.4,
+                  11.7192,
+                  1.422
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.58039,
+                  0.32157,
+                  0.18039
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      10.8,
+                      6.8596,
+                      -4.455
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_Left_03_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://121219725605029",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  12.7917,
+                  1.422
+                ],
+                "Size": [
+                  0.4,
+                  12.7917,
+                  1.422
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.67843,
+                  0.39608,
+                  0.21569
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      10.8,
+                      7.39585,
+                      -3.025
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_Left_04_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://110869313277190",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  13.8642,
+                  1.422
+                ],
+                "Size": [
+                  0.4,
+                  13.8642,
+                  1.422
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.56471,
+                  0.31373,
+                  0.17647
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      10.8,
+                      7.9321,
+                      -1.595
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_Left_05_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://101465804653857",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  10.15,
+                  0.872
+                ],
+                "Size": [
+                  0.4,
+                  10.15,
+                  0.872
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.70588,
+                  0.41961,
+                  0.22353
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      10.8,
+                      6.075,
+                      -0.44
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_Left_06_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://84091779218058",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  2.6742,
+                  0.872
+                ],
+                "Size": [
+                  0.4,
+                  2.6742,
+                  0.872
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.70588,
+                  0.41961,
+                  0.22353
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      10.8,
+                      14.1871,
+                      -0.44
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_Left_07_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://101465804653857",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  10.15,
+                  0.872
+                ],
+                "Size": [
+                  0.4,
+                  10.15,
+                  0.872
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.5098,
+                  0.26275,
+                  0.16471
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      10.8,
+                      6.075,
+                      0.44
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_Left_08_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://78657797312891",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  2.6742,
+                  0.872
+                ],
+                "Size": [
+                  0.4,
+                  2.6742,
+                  0.872
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.5098,
+                  0.26275,
+                  0.16471
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      10.8,
+                      14.1871,
+                      0.44
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_Left_09_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://113424656358973",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  13.8642,
+                  1.422
+                ],
+                "Size": [
+                  0.4,
+                  13.8642,
+                  1.422
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.65098,
+                  0.37647,
+                  0.19608
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      10.8,
+                      7.9321,
+                      1.595
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_Left_10_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://118937918188281",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  12.7917,
+                  1.422
+                ],
+                "Size": [
+                  0.4,
+                  12.7917,
+                  1.422
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.58039,
+                  0.32157,
+                  0.18039
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      10.8,
+                      7.39585,
+                      3.025
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_Left_11_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://92603959019638",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  11.7192,
+                  1.422
+                ],
+                "Size": [
+                  0.4,
+                  11.7192,
+                  1.422
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.67843,
+                  0.39608,
+                  0.21569
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      10.8,
+                      6.8596,
+                      4.455
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_Left_12_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://94705193424782",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  10.6467,
+                  1.422
+                ],
+                "Size": [
+                  0.4,
+                  10.6467,
+                  1.422
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.56471,
+                  0.31373,
+                  0.17647
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      10.8,
+                      6.32335,
+                      5.885
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_Left_13_Beam",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Beam"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://90256626304501",
+                "TextureID": "",
+                "MeshSize": [
+                  0.3,
+                  0.54,
+                  14.0
+                ],
+                "Size": [
+                  0.3,
+                  0.54,
+                  14.0
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.76471,
+                  0.48627,
+                  0.25882
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      11.15,
+                      10.3,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_Left_14_Trim",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Trim"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://104097577127874",
+                "TextureID": "",
+                "MeshSize": [
+                  0.3,
+                  0.32,
+                  2.25
+                ],
+                "Size": [
+                  0.3,
+                  0.32,
+                  2.25
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.76471,
+                  0.48627,
+                  0.25882
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      11.15,
+                      10.99,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_Left_15_Trim",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Trim"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://104097577127874",
+                "TextureID": "",
+                "MeshSize": [
+                  0.3,
+                  0.32,
+                  2.25
+                ],
+                "Size": [
+                  0.3,
+                  0.32,
+                  2.25
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.76471,
+                  0.48627,
+                  0.25882
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      11.15,
+                      13.01,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Right",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 2,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "L3_Right_01_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://108481561815049",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  10.6467,
+                  1.422
+                ],
+                "Size": [
+                  0.4,
+                  10.6467,
+                  1.422
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.67843,
+                  0.39608,
+                  0.21569
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -10.8,
+                      6.32335,
+                      -5.885
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_Right_02_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://78157077999211",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  11.7192,
+                  1.422
+                ],
+                "Size": [
+                  0.4,
+                  11.7192,
+                  1.422
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.56471,
+                  0.31373,
+                  0.17647
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -10.8,
+                      6.8596,
+                      -4.455
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_Right_03_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://121219725605029",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  12.7917,
+                  1.422
+                ],
+                "Size": [
+                  0.4,
+                  12.7917,
+                  1.422
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.70588,
+                  0.41961,
+                  0.22353
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -10.8,
+                      7.39585,
+                      -3.025
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_Right_04_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://110869313277190",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  13.8642,
+                  1.422
+                ],
+                "Size": [
+                  0.4,
+                  13.8642,
+                  1.422
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.5098,
+                  0.26275,
+                  0.16471
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -10.8,
+                      7.9321,
+                      -1.595
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_Right_05_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://101465804653857",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  10.15,
+                  0.872
+                ],
+                "Size": [
+                  0.4,
+                  10.15,
+                  0.872
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.65098,
+                  0.37647,
+                  0.19608
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -10.8,
+                      6.075,
+                      -0.44
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_Right_06_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://84091779218058",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  2.6742,
+                  0.872
+                ],
+                "Size": [
+                  0.4,
+                  2.6742,
+                  0.872
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.65098,
+                  0.37647,
+                  0.19608
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -10.8,
+                      14.1871,
+                      -0.44
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_Right_07_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://101465804653857",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  10.15,
+                  0.872
+                ],
+                "Size": [
+                  0.4,
+                  10.15,
+                  0.872
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.58039,
+                  0.32157,
+                  0.18039
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -10.8,
+                      6.075,
+                      0.44
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_Right_08_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://78657797312891",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  2.6742,
+                  0.872
+                ],
+                "Size": [
+                  0.4,
+                  2.6742,
+                  0.872
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.58039,
+                  0.32157,
+                  0.18039
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -10.8,
+                      14.1871,
+                      0.44
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_Right_09_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://113424656358973",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  13.8642,
+                  1.422
+                ],
+                "Size": [
+                  0.4,
+                  13.8642,
+                  1.422
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.67843,
+                  0.39608,
+                  0.21569
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -10.8,
+                      7.9321,
+                      1.595
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_Right_10_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://118937918188281",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  12.7917,
+                  1.422
+                ],
+                "Size": [
+                  0.4,
+                  12.7917,
+                  1.422
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.56471,
+                  0.31373,
+                  0.17647
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -10.8,
+                      7.39585,
+                      3.025
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_Right_11_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://92603959019638",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  11.7192,
+                  1.422
+                ],
+                "Size": [
+                  0.4,
+                  11.7192,
+                  1.422
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.70588,
+                  0.41961,
+                  0.22353
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -10.8,
+                      6.8596,
+                      4.455
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_Right_12_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Siding"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://94705193424782",
+                "TextureID": "",
+                "MeshSize": [
+                  0.4,
+                  10.6467,
+                  1.422
+                ],
+                "Size": [
+                  0.4,
+                  10.6467,
+                  1.422
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.5098,
+                  0.26275,
+                  0.16471
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -10.8,
+                      6.32335,
+                      5.885
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_Right_13_Beam",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Beam"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://90256626304501",
+                "TextureID": "",
+                "MeshSize": [
+                  0.3,
+                  0.54,
+                  14.0
+                ],
+                "Size": [
+                  0.3,
+                  0.54,
+                  14.0
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.76471,
+                  0.48627,
+                  0.25882
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -11.15,
+                      10.3,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_Right_14_Trim",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Trim"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://104097577127874",
+                "TextureID": "",
+                "MeshSize": [
+                  0.3,
+                  0.32,
+                  2.25
+                ],
+                "Size": [
+                  0.3,
+                  0.32,
+                  2.25
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.76471,
+                  0.48627,
+                  0.25882
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -11.15,
+                      10.99,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_Right_15_Trim",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Trim"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://104097577127874",
+                "TextureID": "",
+                "MeshSize": [
+                  0.3,
+                  0.32,
+                  2.25
+                ],
+                "Size": [
+                  0.3,
+                  0.32,
+                  2.25
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.76471,
+                  0.48627,
+                  0.25882
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -11.15,
+                      13.01,
+                      -0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "RoofFrontLeft",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 3,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "L3_RoofFrontLeft_01_Rafter",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Rafter"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://78067574695091",
+                "TextureID": "",
+                "MeshSize": [
+                  0.5,
+                  6.3254,
+                  8.2064
+                ],
+                "Size": [
+                  0.5,
+                  6.3254,
+                  8.2064
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.76471,
+                  0.48627,
+                  0.25882
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      11.53,
+                      12.6325,
+                      -3.97
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_RoofFrontLeft_02_Rafter",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Rafter"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://78067574695091",
+                "TextureID": "",
+                "MeshSize": [
+                  0.5,
+                  6.3254,
+                  8.2064
+                ],
+                "Size": [
+                  0.5,
+                  6.3254,
+                  8.2064
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.4,
+                  0.22353,
+                  0.12941
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      5.9,
+                      12.6325,
+                      -3.97
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_RoofFrontLeft_03_Rafter",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Rafter"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://78067574695091",
+                "TextureID": "",
+                "MeshSize": [
+                  0.5,
+                  6.3254,
+                  8.2064
+                ],
+                "Size": [
+                  0.5,
+                  6.3254,
+                  8.2064
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.76471,
+                  0.48627,
+                  0.25882
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      0.27,
+                      12.6325,
+                      -3.97
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_RoofFrontLeft_04_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Batten"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://102157017575634",
+                "TextureID": "",
+                "MeshSize": [
+                  11.8,
+                  0.4324,
+                  0.4424
+                ],
+                "Size": [
+                  11.8,
+                  0.4324,
+                  0.4424
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.4,
+                  0.22353,
+                  0.12941
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      5.9,
+                      15.7209,
+                      -0.1588
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_RoofFrontLeft_05_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Batten"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://102157017575634",
+                "TextureID": "",
+                "MeshSize": [
+                  11.8,
+                  0.4324,
+                  0.4424
+                ],
+                "Size": [
+                  11.8,
+                  0.4324,
+                  0.4424
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.4,
+                  0.22353,
+                  0.12941
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      5.9,
+                      14.0535,
+                      -2.382
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_RoofFrontLeft_06_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Batten"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://102157017575634",
+                "TextureID": "",
+                "MeshSize": [
+                  11.8,
+                  0.4324,
+                  0.4424
+                ],
+                "Size": [
+                  11.8,
+                  0.4324,
+                  0.4424
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.4,
+                  0.22353,
+                  0.12941
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      5.9,
+                      12.3861,
+                      -4.6052
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_RoofFrontLeft_07_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Batten"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://102157017575634",
+                "TextureID": "",
+                "MeshSize": [
+                  11.8,
+                  0.4324,
+                  0.4424
+                ],
+                "Size": [
+                  11.8,
+                  0.4324,
+                  0.4424
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.4,
+                  0.22353,
+                  0.12941
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      5.9,
+                      10.7187,
+                      -6.8284
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_RoofFrontLeft_08_Sheet",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Metal",
+                "Kind": "Sheet"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://97025827038259",
+                "TextureID": "rbxassetid://116184209357408",
+                "MeshSize": [
+                  5.886,
+                  6.1534,
+                  7.9964
+                ],
+                "Size": [
+                  5.886,
+                  6.1534,
+                  7.9964
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      8.85,
+                      13.3065,
+                      -3.97
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_RoofFrontLeft_09_Sheet",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Metal",
+                "Kind": "Sheet"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://131002336836102",
+                "TextureID": "rbxassetid://116184209357408",
+                "MeshSize": [
+                  5.886,
+                  6.1534,
+                  7.9964
+                ],
+                "Size": [
+                  5.886,
+                  6.1534,
+                  7.9964
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      2.95,
+                      13.3065,
+                      -3.97
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "RoofFrontRight",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 3,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "L3_RoofFrontRight_01_Rafter",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Rafter"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://78067574695091",
+                "TextureID": "",
+                "MeshSize": [
+                  0.5,
+                  6.3254,
+                  8.2064
+                ],
+                "Size": [
+                  0.5,
+                  6.3254,
+                  8.2064
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.76471,
+                  0.48627,
+                  0.25882
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -0.27,
+                      12.6325,
+                      -3.97
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_RoofFrontRight_02_Rafter",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Rafter"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://78067574695091",
+                "TextureID": "",
+                "MeshSize": [
+                  0.5,
+                  6.3254,
+                  8.2064
+                ],
+                "Size": [
+                  0.5,
+                  6.3254,
+                  8.2064
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.4,
+                  0.22353,
+                  0.12941
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -5.9,
+                      12.6325,
+                      -3.97
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_RoofFrontRight_03_Rafter",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Rafter"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://78067574695091",
+                "TextureID": "",
+                "MeshSize": [
+                  0.5,
+                  6.3254,
+                  8.2064
+                ],
+                "Size": [
+                  0.5,
+                  6.3254,
+                  8.2064
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.76471,
+                  0.48627,
+                  0.25882
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -11.53,
+                      12.6325,
+                      -3.97
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_RoofFrontRight_04_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Batten"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://102157017575634",
+                "TextureID": "",
+                "MeshSize": [
+                  11.8,
+                  0.4324,
+                  0.4424
+                ],
+                "Size": [
+                  11.8,
+                  0.4324,
+                  0.4424
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.4,
+                  0.22353,
+                  0.12941
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -5.9,
+                      15.7209,
+                      -0.1588
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_RoofFrontRight_05_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Batten"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://102157017575634",
+                "TextureID": "",
+                "MeshSize": [
+                  11.8,
+                  0.4324,
+                  0.4424
+                ],
+                "Size": [
+                  11.8,
+                  0.4324,
+                  0.4424
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.4,
+                  0.22353,
+                  0.12941
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -5.9,
+                      14.0535,
+                      -2.382
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_RoofFrontRight_06_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Batten"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://102157017575634",
+                "TextureID": "",
+                "MeshSize": [
+                  11.8,
+                  0.4324,
+                  0.4424
+                ],
+                "Size": [
+                  11.8,
+                  0.4324,
+                  0.4424
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.4,
+                  0.22353,
+                  0.12941
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -5.9,
+                      12.3861,
+                      -4.6052
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_RoofFrontRight_07_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Batten"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://102157017575634",
+                "TextureID": "",
+                "MeshSize": [
+                  11.8,
+                  0.4324,
+                  0.4424
+                ],
+                "Size": [
+                  11.8,
+                  0.4324,
+                  0.4424
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.4,
+                  0.22353,
+                  0.12941
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -5.9,
+                      10.7187,
+                      -6.8284
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_RoofFrontRight_08_Sheet",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Metal",
+                "Kind": "Sheet"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://97025827038259",
+                "TextureID": "rbxassetid://116184209357408",
+                "MeshSize": [
+                  5.886,
+                  6.1534,
+                  7.9964
+                ],
+                "Size": [
+                  5.886,
+                  6.1534,
+                  7.9964
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -8.85,
+                      13.3065,
+                      -3.97
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "RoofBackLeft",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 3,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "L3_RoofBackLeft_01_Rafter",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Rafter"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://76748376576820",
+                "TextureID": "",
+                "MeshSize": [
+                  0.5,
+                  6.3254,
+                  8.2064
+                ],
+                "Size": [
+                  0.5,
+                  6.3254,
+                  8.2064
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.76471,
+                  0.48627,
+                  0.25882
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      11.53,
+                      12.6325,
+                      3.97
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_RoofBackLeft_02_Rafter",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Rafter"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://76748376576820",
+                "TextureID": "",
+                "MeshSize": [
+                  0.5,
+                  6.3254,
+                  8.2064
+                ],
+                "Size": [
+                  0.5,
+                  6.3254,
+                  8.2064
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.4,
+                  0.22353,
+                  0.12941
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      5.9,
+                      12.6325,
+                      3.97
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_RoofBackLeft_03_Rafter",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Rafter"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://76748376576820",
+                "TextureID": "",
+                "MeshSize": [
+                  0.5,
+                  6.3254,
+                  8.2064
+                ],
+                "Size": [
+                  0.5,
+                  6.3254,
+                  8.2064
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.76471,
+                  0.48627,
+                  0.25882
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      0.27,
+                      12.6325,
+                      3.97
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_RoofBackLeft_04_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Batten"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://96351899018653",
+                "TextureID": "",
+                "MeshSize": [
+                  11.8,
+                  0.4324,
+                  0.4424
+                ],
+                "Size": [
+                  11.8,
+                  0.4324,
+                  0.4424
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.4,
+                  0.22353,
+                  0.12941
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      5.9,
+                      15.7209,
+                      0.1588
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_RoofBackLeft_05_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Batten"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://96351899018653",
+                "TextureID": "",
+                "MeshSize": [
+                  11.8,
+                  0.4324,
+                  0.4424
+                ],
+                "Size": [
+                  11.8,
+                  0.4324,
+                  0.4424
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.4,
+                  0.22353,
+                  0.12941
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      5.9,
+                      14.0535,
+                      2.382
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_RoofBackLeft_06_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Batten"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://96351899018653",
+                "TextureID": "",
+                "MeshSize": [
+                  11.8,
+                  0.4324,
+                  0.4424
+                ],
+                "Size": [
+                  11.8,
+                  0.4324,
+                  0.4424
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.4,
+                  0.22353,
+                  0.12941
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      5.9,
+                      12.3861,
+                      4.6052
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_RoofBackLeft_07_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Batten"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://96351899018653",
+                "TextureID": "",
+                "MeshSize": [
+                  11.8,
+                  0.4324,
+                  0.4424
+                ],
+                "Size": [
+                  11.8,
+                  0.4324,
+                  0.4424
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.4,
+                  0.22353,
+                  0.12941
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      5.9,
+                      10.7187,
+                      6.8284
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_RoofBackLeft_08_Sheet",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Metal",
+                "Kind": "Sheet"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://117633503381577",
+                "TextureID": "rbxassetid://116184209357408",
+                "MeshSize": [
+                  5.886,
+                  6.1534,
+                  7.9964
+                ],
+                "Size": [
+                  5.886,
+                  6.1534,
+                  7.9964
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      8.85,
+                      13.3065,
+                      3.97
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_RoofBackLeft_09_Sheet",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Metal",
+                "Kind": "Sheet"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://117633503381577",
+                "TextureID": "rbxassetid://116184209357408",
+                "MeshSize": [
+                  5.886,
+                  6.1534,
+                  7.9964
+                ],
+                "Size": [
+                  5.886,
+                  6.1534,
+                  7.9964
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      2.95,
+                      13.3065,
+                      3.97
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "RoofBackRight",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 3,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "L3_RoofBackRight_01_Rafter",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Rafter"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://76748376576820",
+                "TextureID": "",
+                "MeshSize": [
+                  0.5,
+                  6.3254,
+                  8.2064
+                ],
+                "Size": [
+                  0.5,
+                  6.3254,
+                  8.2064
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.76471,
+                  0.48627,
+                  0.25882
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -0.27,
+                      12.6325,
+                      3.97
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_RoofBackRight_02_Rafter",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Rafter"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://76748376576820",
+                "TextureID": "",
+                "MeshSize": [
+                  0.5,
+                  6.3254,
+                  8.2064
+                ],
+                "Size": [
+                  0.5,
+                  6.3254,
+                  8.2064
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.4,
+                  0.22353,
+                  0.12941
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -5.9,
+                      12.6325,
+                      3.97
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_RoofBackRight_03_Rafter",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Rafter"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://76748376576820",
+                "TextureID": "",
+                "MeshSize": [
+                  0.5,
+                  6.3254,
+                  8.2064
+                ],
+                "Size": [
+                  0.5,
+                  6.3254,
+                  8.2064
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.76471,
+                  0.48627,
+                  0.25882
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -11.53,
+                      12.6325,
+                      3.97
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_RoofBackRight_04_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Batten"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://96351899018653",
+                "TextureID": "",
+                "MeshSize": [
+                  11.8,
+                  0.4324,
+                  0.4424
+                ],
+                "Size": [
+                  11.8,
+                  0.4324,
+                  0.4424
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.4,
+                  0.22353,
+                  0.12941
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -5.9,
+                      15.7209,
+                      0.1588
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_RoofBackRight_05_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Batten"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://96351899018653",
+                "TextureID": "",
+                "MeshSize": [
+                  11.8,
+                  0.4324,
+                  0.4424
+                ],
+                "Size": [
+                  11.8,
+                  0.4324,
+                  0.4424
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.4,
+                  0.22353,
+                  0.12941
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -5.9,
+                      14.0535,
+                      2.382
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_RoofBackRight_06_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Batten"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://96351899018653",
+                "TextureID": "",
+                "MeshSize": [
+                  11.8,
+                  0.4324,
+                  0.4424
+                ],
+                "Size": [
+                  11.8,
+                  0.4324,
+                  0.4424
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.4,
+                  0.22353,
+                  0.12941
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -5.9,
+                      12.3861,
+                      4.6052
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_RoofBackRight_07_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Wood",
+                "Kind": "Batten"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://96351899018653",
+                "TextureID": "",
+                "MeshSize": [
+                  11.8,
+                  0.4324,
+                  0.4424
+                ],
+                "Size": [
+                  11.8,
+                  0.4324,
+                  0.4424
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  0.4,
+                  0.22353,
+                  0.12941
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -5.9,
+                      10.7187,
+                      6.8284
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_RoofBackRight_08_Sheet",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Metal",
+                "Kind": "Sheet"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://82886149342530",
+                "TextureID": "rbxassetid://116184209357408",
+                "MeshSize": [
+                  5.886,
+                  6.1534,
+                  7.9964
+                ],
+                "Size": [
+                  5.886,
+                  6.1534,
+                  7.9964
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -2.95,
+                      13.3065,
+                      3.97
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "L3_RoofBackRight_09_Sheet",
+              "className": "MeshPart",
+              "attributes": {
+                "Resource": "Metal",
+                "Kind": "Sheet"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://117633503381577",
+                "TextureID": "rbxassetid://116184209357408",
+                "MeshSize": [
+                  5.886,
+                  6.1534,
+                  7.9964
+                ],
+                "Size": [
+                  5.886,
+                  6.1534,
+                  7.9964
+                ],
+                "DoubleSided": true,
+                "Anchored": true,
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -8.85,
+                      13.3065,
+                      3.97
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

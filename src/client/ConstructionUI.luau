@@ -1,0 +1,142 @@
+-- Click a specific outline or use the nearest-action button when a target is
+-- hard to reach (upper walls, overlapping rafters, touch screens).
+local Players = game:GetService("Players")
+local Storage = game:GetService("ReplicatedStorage")
+local Input = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+local Style = require(Storage.Shared.UIStyle)
+local HUD = require(script.Parent.HUD)
+local BuildMode = require(script.Parent.BuildMode)
+local player = Players.LocalPlayer
+local stageNames = {"Floor","Walls","Roof"}
+local ConstructionUI = {}
+
+local function distance(root, part)
+	local pos = part.CFrame:PointToObjectSpace(root.Position)
+	local h = part.Size/2
+	return (pos-pos:Max(-h):Min(h)).Magnitude
+end
+
+function ConstructionUI.start()
+	local remote = Storage:WaitForChild("Remotes"):WaitForChild("BuildPiece")
+	remote.OnClientEvent:Connect(HUD.toast)
+	local gui = Style.screen("ConstructionUI",3)
+	local bar = Style.create("Frame",{
+		Name="Progress", BackgroundColor3=Style.Colors.Panel, Visible=false,
+		AnchorPoint=Vector2.new(.5,1), Position=UDim2.new(.5,0,1,-12),
+		Size=UDim2.fromOffset(500,58), Parent=gui,
+	},{Style.corner(16),Style.outline(3)})
+	local scale = Style.autoScale(bar)
+	local title = Style.text({
+		TextSize=19, TextColor3=Style.Colors.Cream,
+		Size=UDim2.fromOffset(224,30), Parent=bar,
+	})
+	local details = Style.text({
+		TextSize=16, Position=UDim2.fromOffset(0,27),
+		Size=UDim2.fromOffset(224,24), Parent=bar,
+	})
+	local action = Style.create("TextButton",{
+		Name="Action", Text="", BackgroundColor3=Style.Colors.Orange,
+		Position=UDim2.fromOffset(223,8), Size=UDim2.fromOffset(267,42),Parent=bar,
+	},{Style.corner(10),Style.outline(2)})
+	Style.pressable(action)
+	local caption = Style.text({TextSize=19,Size=UDim2.fromScale(1,1),Parent=action})
+	local focus = Instance.new("Highlight")
+	focus.Name = "ConstructionTarget"
+	focus.FillTransparency = .78
+	focus.OutlineColor = Color3.fromRGB(255,229,127)
+	focus.FillColor = Style.Colors.Gold
+	focus.Parent = workspace
+	local current, target
+	local function send()
+		if bar.Visible and target and not BuildMode.isActive() then remote:FireServer(current,target) end
+	end
+	action.Activated:Connect(send)
+	Input.InputBegan:Connect(function(input,processed)
+		if not processed and input.KeyCode == Enum.KeyCode.E then send() end
+	end)
+	local function click(pos)
+		if BuildMode.isActive() then return end
+		local camera = workspace.CurrentCamera
+		local ray = camera:ViewportPointToRay(pos.X,pos.Y)
+		local params = RaycastParams.new()
+		params.FilterDescendantsInstances = {player.Character}
+		local hit = workspace:Raycast(ray.Origin,ray.Direction*150,params)
+		if not hit then return end
+		local part = hit.Instance
+		local model = part:FindFirstAncestorOfClass("Model")
+		if model and model:GetAttribute("Stage") and model:GetAttribute("OwnerUserId")==player.UserId then
+			remote:FireServer(model,part)
+		end
+	end
+	Input.InputBegan:Connect(function(input,processed)
+		if not processed and input.UserInputType == Enum.UserInputType.MouseButton1 then click(input.Position) end
+	end)
+	Input.TouchTapInWorld:Connect(function(pos,processed)
+		if not processed then click(pos) end
+	end)
+	local function update()
+		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+		local carry = player:GetAttribute("Carrying")
+		local closest = 32
+		current,target = nil,nil
+		if root and not BuildMode.isActive() then
+			for _, plot in workspace.Plots:GetChildren() do
+				if plot:GetAttribute("OwnerUserId") ~= player.UserId then continue end
+				for _, site in plot.Buildings:GetChildren() do
+					if not site:GetAttribute("Stage") or not site:FindFirstChild("SiteKit") then continue end
+					if carry and not site:GetAttribute("Supplying") then continue end
+					local dist = (root.Position-site:GetPivot().Position).Magnitude
+					if dist < closest then closest,current = dist,site end
+				end
+			end
+		end
+		bar.Visible = current ~= nil
+		focus.Enabled = false
+		if not current then return end
+		local crate = current.SiteKit:FindFirstChild("Crate")
+		if not crate or not current:FindFirstChild("Pieces") then return end
+		local stage = current:GetAttribute("Stage")
+		local best = math.huge
+		local ready = false
+		local remaining
+		for _,section in current.Pieces:GetChildren() do
+			if section:GetAttribute("Stage") ~= stage then continue end
+			for _,part in section:GetChildren() do
+				if part:GetAttribute("Fastened") then continue end
+				if not part:GetAttribute("Set") then remaining = true end
+				local canSet = carry and not part:GetAttribute("Set") and part:GetAttribute("Resource")==carry
+				local canHit = not carry and section:GetAttribute("Ready")
+				if canSet or canHit then
+					local dist = distance(root,part)
+					if dist < best then best,target,ready = dist,part,canHit end
+				end
+			end
+		end
+		local verb
+		if not target or (ready and remaining and distance(root,crate)<best and not player.Character:FindFirstChildOfClass("Tool")) then
+			target = crate
+			verb = if carry then "Return piece" else "Take a piece"
+		elseif ready then
+			verb = "Hammer  " .. target.Parent:GetAttribute("Progress") .. " / " .. target.Parent:GetAttribute("Work")
+		else
+			verb = "Set " .. carry
+		end
+		local touch = Input.PreferredInput == Enum.PreferredInput.Touch
+		caption.Text = (if touch then "" else "[E]  ") .. verb
+		title.Text = stageNames[stage] .. "   •   " .. current:GetAttribute("FinishedSections") .. "/" .. current:GetAttribute("TotalSections") .. " sections"
+		details.Text = if target==crate then "Go to the supply box"
+			elseif ready then "Equip a build tool"
+			else string.format("%d / %d pieces set",target.Parent:GetAttribute("Placed"),#target.Parent:GetChildren())
+		focus.Adornee = target
+		focus.Enabled = true
+		bar.Position = UDim2.new(.5,0,1,-18-108*scale.Scale)
+	end
+	local elapsed = 0
+	RunService.Heartbeat:Connect(function(dt)
+		elapsed += dt
+		if elapsed >= .1 then elapsed=0 update() end
+	end)
+end
+
+return ConstructionUI
