@@ -2,6 +2,7 @@
 local Players = game:GetService("Players")
 local Storage = game:GetService("ReplicatedStorage")
 local Tools = require(Storage.Shared.ToolCatalog)
+local HammerReach = require(Storage.Shared.HammerReach)
 local Kit = require(script.Parent.SiteKit)
 local Construction = {}
 local sites, carrying, lastAction = {}, {}, {}
@@ -144,6 +145,9 @@ function Construction.interact(player,site,target)
 		local tool = character:FindFirstChildOfClass("Tool")
 		local entry = tool and Tools.byId[tool:GetAttribute("ToolId")]
 		if not entry or entry.side ~= "Build" then return "Equip your hammer" end
+		-- You have to be right next to the section and facing it to hammer it.
+		local ok, why = HammerReach.check(root, section.parts)
+		if not ok then return why end
 		lastAction[player] = now+.4
 		return fasten(data,section,entry.power)
 	end

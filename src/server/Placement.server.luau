@@ -63,6 +63,30 @@ interact.OnServerEvent:Connect(function(player, site, target)
 	if message then interact:FireClient(player,message) end
 end)
 
+-- Hammer swings: the swinging client already animated itself; tell everyone else.
+local toolSwing = Instance.new("RemoteEvent")
+toolSwing.Name = "ToolSwing"
+toolSwing.Parent = remotes
+local lastSwing: { [Player]: number } = {}
+toolSwing.OnServerEvent:Connect(function(player)
+	local now = os.clock()
+	if now - (lastSwing[player] or 0) < 0.35 then
+		return
+	end
+	lastSwing[player] = now
+	if not (player.Character and player.Character:FindFirstChildOfClass("Tool")) then
+		return
+	end
+	for _, other in Players:GetPlayers() do
+		if other ~= player then
+			toolSwing:FireClient(other, player)
+		end
+	end
+end)
+Players.PlayerRemoving:Connect(function(player)
+	lastSwing[player] = nil
+end)
+
 local lastPlaceTime: { [Player]: number } = {}
 
 local function findPlot(player: Player): Model?

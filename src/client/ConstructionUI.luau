@@ -5,11 +5,21 @@ local Storage = game:GetService("ReplicatedStorage")
 local Input = game:GetService("UserInputService")
 local RunService = game:GetService("RunService")
 local Style = require(Storage.Shared.UIStyle)
+local Tools = require(Storage.Shared.ToolCatalog)
+local HammerReach = require(Storage.Shared.HammerReach)
+local ToolSwing = require(script.Parent.ToolSwing)
 local HUD = require(script.Parent.HUD)
 local BuildMode = require(script.Parent.BuildMode)
 local player = Players.LocalPlayer
 local stageNames = {"Floor","Walls","Roof"}
 local ConstructionUI = {}
+
+-- The build tool (hammer, nail gun...) in the player's hand, if any.
+local function buildTool(): Tool?
+	local tool = player.Character and player.Character:FindFirstChildOfClass("Tool")
+	local entry = tool and Tools.byId[tool:GetAttribute("ToolId")]
+	return if entry and entry.side == "Build" then tool else nil
+end
 
 local function distance(root, part)
 	local pos = part.CFrame:PointToObjectSpace(root.Position)
@@ -48,8 +58,20 @@ function ConstructionUI.start()
 	focus.FillColor = Style.Colors.Gold
 	focus.Parent = workspace
 	local current, target
+	local targetReady = false -- is `target` a section waiting to be hammered?
+	-- Swing the hammer; the hit reaches the server when the hammer comes down.
+	-- Returns false when there's no build tool in hand.
+	local function hammer(site, part)
+		if not buildTool() then return false end
+		if ToolSwing.play() and site and part then
+			task.delay(ToolSwing.IMPACT, function() remote:FireServer(site,part) end)
+		end
+		return true
+	end
 	local function send()
-		if bar.Visible and target and not BuildMode.isActive() then remote:FireServer(current,target) end
+		if not bar.Visible or not target or BuildMode.isActive() then return end
+		if targetReady and hammer(current,target) then return end
+		remote:FireServer(current,target)
 	end
 	action.Activated:Connect(send)
 	Input.InputBegan:Connect(function(input,processed)
@@ -62,12 +84,22 @@ function ConstructionUI.start()
 		local params = RaycastParams.new()
 		params.FilterDescendantsInstances = {player.Character}
 		local hit = workspace:Raycast(ray.Origin,ray.Direction*150,params)
-		if not hit then return end
-		local part = hit.Instance
-		local model = part:FindFirstAncestorOfClass("Model")
-		if model and model:GetAttribute("Stage") and model:GetAttribute("OwnerUserId")==player.UserId then
-			remote:FireServer(model,part)
+		local part = hit and hit.Instance
+		local model = part and part:FindFirstAncestorOfClass("Model")
+		local onSite = model and model:GetAttribute("Stage") and model:GetAttribute("OwnerUserId")==player.UserId
+		-- With a hammer in hand every click is a swing. It hits the clicked section,
+		-- or the highlighted one if the click landed somewhere else.
+		if buildTool() then
+			if onSite and part.Parent:GetAttribute("Ready") then
+				hammer(model,part)
+			elseif targetReady then
+				hammer(current,target)
+			else
+				hammer()
+			end
+			return
 		end
+		if onSite then remote:FireServer(model,part) end
 	end
 	Input.InputBegan:Connect(function(input,processed)
 		if not processed and input.UserInputType == Enum.UserInputType.MouseButton1 then click(input.Position) end
@@ -79,7 +111,7 @@ function ConstructionUI.start()
 		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
 		local carry = player:GetAttribute("Carrying")
 		local closest = 32
-		current,target = nil,nil
+		current,target,targetReady = nil,nil,false
 		if root and not BuildMode.isActive() then
 			for _, plot in workspace.Plots:GetChildren() do
 				if plot:GetAttribute("OwnerUserId") ~= player.UserId then continue end
@@ -120,6 +152,7 @@ function ConstructionUI.start()
 			target = crate
 			verb = (if carry then "Return " else "Take ") .. supply
 		elseif ready then
+			targetReady = true
 			verb = "Hammer  " .. target.Parent:GetAttribute("Progress") .. " / " .. target.Parent:GetAttribute("Work")
 		else
 			verb = "Set " .. supply
@@ -128,7 +161,8 @@ function ConstructionUI.start()
 		caption.Text = (if touch then "" else "[E]  ") .. verb
 		title.Text = stageNames[stage] .. "   •   " .. current:GetAttribute("FinishedSections") .. "/" .. current:GetAttribute("TotalSections") .. " sections"
 		details.Text = if target==crate then "Go to the supply box"
-			elseif ready then "Equip a build tool"
+			elseif ready and not buildTool() then "Equip a build tool"
+			elseif ready then (select(2, HammerReach.check(root, target.Parent:GetChildren())) or "Click or press E to swing")
 			else string.format("%s  %d/%d",target.Parent.Name:gsub("(%l)(%u)", "%1 %2"),target.Parent:GetAttribute("Placed"),#target.Parent:GetChildren())
 		focus.Adornee = target
 		focus.Enabled = true
