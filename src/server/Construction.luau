@@ -36,17 +36,21 @@ local function ghost(part, active)
 	part.CanQuery = active
 	part.CanTouch = false
 	part.CastShadow = false
-	part.Transparency = if active then .86 else .983
+	part.Transparency = if active then .64 else .94
 	part.TextureID = ""
 	part.Material = Enum.Material.Neon
 	part.Color = if active then activeColor else nextColor
-	local outline = part:FindFirstChild("Outline") or Instance.new("SelectionBox")
-	outline.Name = "Outline"
-	outline.Adornee = part
-	outline.Color3 = part.Color
-	outline.LineThickness = if active then .037 else .011
-	outline.Transparency = if active then .14 else .8
-	outline.Parent = part
+end
+
+local function nextSupply(data)
+	for _, section in data.sections do
+		if section.stage == data.stage then
+			for _, part in section.parts do
+				if not part:GetAttribute("Set") then return part:GetAttribute("Resource") end
+			end
+		end
+	end
+	return nil
 end
 
 local function advance(data)
@@ -64,6 +68,7 @@ local function advance(data)
 	end
 	site:SetAttribute("Stage",stage)
 	data.stage = stage
+	site:SetAttribute("NextSupply",nextSupply(data))
 	for _, section in data.sections do
 		if not section.done and section.ghostStage ~= stage then
 			section.ghostStage = stage
@@ -73,16 +78,6 @@ local function advance(data)
 		end
 	end
 	return false
-end
-
-local function nextSupply(data)
-	for _, section in data.sections do
-		if section.stage == data.stage then
-			for _, part in section.parts do
-				if not part:GetAttribute("Set") then return part:GetAttribute("Resource") end
-			end
-		end
-	end
 end
 
 local function near(root,part,limit)
@@ -129,39 +124,39 @@ function Construction.interact(player,site,target)
 	if now < (lastAction[player] or 0) then return end
 	lastAction[player] = now+.16
 	local carry = carrying[player]
-	if carry and carry.site ~= site then return "Return your piece to its crate" end
+	if carry and carry.site ~= site then return "Return your supplies to the first crate" end
 	if target == data.crate then
 		if not near(root,target,9) then return "Move closer to the crate" end
 		if carry then
 			returnPiece(player)
-			return "Piece returned"
+			return "Returned to the crate"
 		end
-		local material = nextSupply(data)
+		local material = site:GetAttribute("NextSupply")
 		if not material then return "Equip your hammer to fasten" end
 		take(player,data,material,humanoid,root)
-		return "Carrying " .. material
+		return if material == "Metal" then "Carrying a metal sheet" else "Carrying a plank"
 	end
 	local section = item.section
 	if section.stage ~= data.stage or section.done then return end
 	if not near(root,target,if data.stage==3 then 17 else 11) then return "Move closer" end
 	if section.count == #section.parts then
-		if carry then return "Set your piece first" end
+		if carry then return "Place what you’re carrying first" end
 		local tool = character:FindFirstChildOfClass("Tool")
 		local entry = tool and Tools.byId[tool:GetAttribute("ToolId")]
 		if not entry or entry.side ~= "Build" then return "Equip your hammer" end
 		lastAction[player] = now+.4
 		return fasten(data,section,entry.power)
 	end
-	if target:GetAttribute("Set") then return "Fill the remaining outlines" end
-	if not carry then return "Take a piece from the crate" end
-	if target:GetAttribute("Resource") ~= carry.material then return "Choose a matching outline" end
+	if target:GetAttribute("Set") then return "Fill the remaining slots" end
+	if not carry then return "Pick up supplies at the crate" end
+	if target:GetAttribute("Resource") ~= carry.material then return "Choose a matching slot" end
 	returnPiece(player)
-	target.Outline:Destroy()
 	target:SetAttribute("Set",true)
 	target.TextureID = item.texture
 	target.Color, target.Material, target.Transparency = item.color,item.material,0
 	target.CastShadow = true
 	target.CFrame = item.loose
+	site:SetAttribute("NextSupply",nextSupply(data))
 	section.count += 1
 	section.folder:SetAttribute("Placed",section.count)
 	if section.count == #section.parts then
@@ -180,10 +175,10 @@ function Construction.start(player,plot,model,building,x,z,w,d)
 		folder:SetAttribute("Progress",0)
 		table.sort(section.parts,function(a,b) return a.Name < b.Name end)
 		table.insert(data.sections,section)
-		for i,part in section.parts do
+		for _,part in section.parts do
 			data.parts[part] = {section=section,target=part.CFrame,texture=part.TextureID,
 				color=part.Color,material=part.Material,
-				loose=part.CFrame*CFrame.new(0,.105,0)*CFrame.Angles(0,math.rad(.85*(-1)^i),.008)}
+				loose=part.CFrame + Vector3.new(0,.08,0)}
 		end
 	end
 	table.sort(data.sections,function(a,b) return a.folder.Name < b.folder.Name end)

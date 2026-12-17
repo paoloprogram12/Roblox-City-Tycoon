@@ -21,7 +21,7 @@ for level in range(4):
         parts.append(dict(name=item['name'] if level else section,className='MeshPart',
             attributes=dict(Resource=item["material"],Kind=item["kind"]),properties=dict(
                 MeshId=library['meshes'][item['source']],TextureID=library.get('texture',''),
-                MeshSize=item['size'],Size=item['size'],DoubleSided=True,Anchored=True,
+                InitialSize=item['size'],Size=item['size'],DoubleSided=True,Anchored=True,
                 Color=color,CFrame=frame([-x,y,-z]))))
     if level:
         groups=[]

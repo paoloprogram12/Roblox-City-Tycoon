@@ -113,21 +113,23 @@ function ConstructionUI.start()
 				end
 			end
 		end
+		local material = carry or current:GetAttribute("NextSupply")
+		local supply = if material == "Metal" then "metal sheet" else "plank"
 		local verb
 		if not target or (ready and remaining and distance(root,crate)<best and not player.Character:FindFirstChildOfClass("Tool")) then
 			target = crate
-			verb = if carry then "Return piece" else "Take a piece"
+			verb = (if carry then "Return " else "Take ") .. supply
 		elseif ready then
 			verb = "Hammer  " .. target.Parent:GetAttribute("Progress") .. " / " .. target.Parent:GetAttribute("Work")
 		else
-			verb = "Set " .. carry
+			verb = "Set " .. supply
 		end
 		local touch = Input.PreferredInput == Enum.PreferredInput.Touch
 		caption.Text = (if touch then "" else "[E]  ") .. verb
 		title.Text = stageNames[stage] .. "   •   " .. current:GetAttribute("FinishedSections") .. "/" .. current:GetAttribute("TotalSections") .. " sections"
 		details.Text = if target==crate then "Go to the supply box"
 			elseif ready then "Equip a build tool"
-			else string.format("%d / %d pieces set",target.Parent:GetAttribute("Placed"),#target.Parent:GetChildren())
+			else string.format("%s  %d/%d",target.Parent.Name:gsub("(%l)(%u)", "%1 %2"),target.Parent:GetAttribute("Placed"),#target.Parent:GetChildren())
 		focus.Adornee = target
 		focus.Enabled = true
 		bar.Position = UDim2.new(.5,0,1,-18-108*scale.Scale)

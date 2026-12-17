@@ -12,8 +12,7 @@ local Construction = require(script.Parent.Construction)
 local templates = ReplicatedStorage:WaitForChild("Buildings")
 local plotsFolder = workspace:WaitForChild("Plots")
 
--- Rojo can't fully copy MeshParts from .model.json files: their mesh size comes through
--- as 0,0,0 and the mesh renders hugely oversized. Reload each mesh from Roblox once at startup.
+-- Built places serialize InitialSize. Live sync can still skip this hidden property.
 local function repairMeshes()
 	local sources = {}
 	for _, name in {"ConstructionKitImport", "PlankLibrary"} do
@@ -25,6 +24,7 @@ local function repairMeshes()
 		end
 	end
 	for _, meshPart in templates:GetDescendants() do
+		if meshPart:FindFirstAncestor("StarterShack") then continue end
 		if meshPart:IsA("MeshPart") and meshPart.MeshSize == Vector3.zero and meshPart.MeshId ~= "" then
 			local size, texture = meshPart.Size, meshPart.TextureID
 			local ok, err = pcall(function()

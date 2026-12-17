@@ -51,7 +51,7 @@
               "properties": {
                 "MeshId": "rbxassetid://124516367353878",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   1.82533,
                   1.0,
                   11.0
@@ -106,7 +106,7 @@
               "properties": {
                 "MeshId": "rbxassetid://124516367353878",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   1.82533,
                   1.0,
                   11.0
@@ -161,7 +161,7 @@
               "properties": {
                 "MeshId": "rbxassetid://124516367353878",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   1.82533,
                   1.0,
                   11.0
@@ -216,7 +216,7 @@
               "properties": {
                 "MeshId": "rbxassetid://124516367353878",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   1.82533,
                   1.0,
                   11.0
@@ -271,7 +271,7 @@
               "properties": {
                 "MeshId": "rbxassetid://124516367353878",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   1.82533,
                   1.0,
                   11.0
@@ -326,7 +326,7 @@
               "properties": {
                 "MeshId": "rbxassetid://124516367353878",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   1.82533,
                   1.0,
                   11.0
@@ -391,7 +391,7 @@
               "properties": {
                 "MeshId": "rbxassetid://78915132313831",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   1.492,
                   8.99,
                   0.4
@@ -446,7 +446,7 @@
               "properties": {
                 "MeshId": "rbxassetid://105338494901549",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   2.492,
                   2.59,
                   0.4
@@ -501,7 +501,7 @@
               "properties": {
                 "MeshId": "rbxassetid://124495830349525",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   2.492,
                   3.0,
                   0.4
@@ -556,7 +556,7 @@
               "properties": {
                 "MeshId": "rbxassetid://101119660784518",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   2.187,
                   8.99,
                   0.4
@@ -611,7 +611,7 @@
               "properties": {
                 "MeshId": "rbxassetid://135717472643157",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   1.992,
                   1.79,
                   0.4
@@ -666,7 +666,7 @@
               "properties": {
                 "MeshId": "rbxassetid://135717472643157",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   1.992,
                   1.79,
                   0.4
@@ -721,7 +721,7 @@
               "properties": {
                 "MeshId": "rbxassetid://88581143032506",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   0.797,
                   8.99,
                   0.4
@@ -776,7 +776,7 @@
               "properties": {
                 "MeshId": "rbxassetid://89832392660331",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   0.4,
                   8.91055,
                   1.692
@@ -831,7 +831,7 @@
               "properties": {
                 "MeshId": "rbxassetid://76101546668101",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   0.4,
                   8.60455,
                   1.692
@@ -886,7 +886,7 @@
               "properties": {
                 "MeshId": "rbxassetid://105658818711451",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   0.4,
                   8.29855,
                   1.692
@@ -941,7 +941,7 @@
               "properties": {
                 "MeshId": "rbxassetid://139793860925805",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   0.4,
                   7.99255,
                   1.692
@@ -996,7 +996,7 @@
               "properties": {
                 "MeshId": "rbxassetid://106560218964448",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   0.4,
                   7.68655,
                   1.692
@@ -1051,7 +1051,7 @@
               "properties": {
                 "MeshId": "rbxassetid://126021626536930",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   0.4,
                   7.38055,
                   1.692
@@ -1106,7 +1106,7 @@
               "properties": {
                 "MeshId": "rbxassetid://114728713226802",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   0.32,
                   5.98066,
                   9.32851
@@ -1171,7 +1171,7 @@
               "properties": {
                 "MeshId": "rbxassetid://116517725504447",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   1.82533,
                   7.01,
                   0.4
@@ -1226,7 +1226,7 @@
               "properties": {
                 "MeshId": "rbxassetid://116517725504447",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   1.82533,
                   7.01,
                   0.4
@@ -1281,7 +1281,7 @@
               "properties": {
                 "MeshId": "rbxassetid://116517725504447",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   1.82533,
                   7.01,
                   0.4
@@ -1336,7 +1336,7 @@
               "properties": {
                 "MeshId": "rbxassetid://116517725504447",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   1.82533,
                   7.01,
                   0.4
@@ -1391,7 +1391,7 @@
               "properties": {
                 "MeshId": "rbxassetid://116517725504447",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   1.82533,
                   7.01,
                   0.4
@@ -1446,7 +1446,7 @@
               "properties": {
                 "MeshId": "rbxassetid://116517725504447",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   1.82533,
                   7.01,
                   0.4
@@ -1501,7 +1501,7 @@
               "properties": {
                 "MeshId": "rbxassetid://89832392660331",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   0.4,
                   8.91055,
                   1.692
@@ -1556,7 +1556,7 @@
               "properties": {
                 "MeshId": "rbxassetid://76101546668101",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   0.4,
                   8.60455,
                   1.692
@@ -1611,7 +1611,7 @@
               "properties": {
                 "MeshId": "rbxassetid://105658818711451",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   0.4,
                   8.29855,
                   1.692
@@ -1666,7 +1666,7 @@
               "properties": {
                 "MeshId": "rbxassetid://139793860925805",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   0.4,
                   7.99255,
                   1.692
@@ -1721,7 +1721,7 @@
               "properties": {
                 "MeshId": "rbxassetid://106560218964448",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   0.4,
                   7.68655,
                   1.692
@@ -1776,7 +1776,7 @@
               "properties": {
                 "MeshId": "rbxassetid://126021626536930",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   0.4,
                   7.38055,
                   1.692
@@ -1831,7 +1831,7 @@
               "properties": {
                 "MeshId": "rbxassetid://114728713226802",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   0.32,
                   5.98066,
                   9.32851
@@ -1896,7 +1896,7 @@
               "properties": {
                 "MeshId": "rbxassetid://138182169191084",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   1.53,
                   2.57958,
                   12.06448
@@ -1951,7 +1951,7 @@
               "properties": {
                 "MeshId": "rbxassetid://109818151639923",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   1.53,
                   2.60792,
                   12.22195
@@ -2006,7 +2006,7 @@
               "properties": {
                 "MeshId": "rbxassetid://138182169191084",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   1.53,
                   2.57958,
                   12.06448
@@ -2061,7 +2061,7 @@
               "properties": {
                 "MeshId": "rbxassetid://109818151639923",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   1.53,
                   2.60792,
                   12.22195
@@ -2116,7 +2116,7 @@
               "properties": {
                 "MeshId": "rbxassetid://138182169191084",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   1.53,
                   2.57958,
                   12.06448
@@ -2171,7 +2171,7 @@
               "properties": {
                 "MeshId": "rbxassetid://109818151639923",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   1.53,
                   2.60792,
                   12.22195
@@ -2226,7 +2226,7 @@
               "properties": {
                 "MeshId": "rbxassetid://138182169191084",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   1.53,
                   2.57958,
                   12.06448
@@ -2281,7 +2281,7 @@
               "properties": {
                 "MeshId": "rbxassetid://109818151639923",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   1.53,
                   2.60792,
                   12.22195
@@ -2336,7 +2336,7 @@
               "properties": {
                 "MeshId": "rbxassetid://111156091878765",
                 "TextureID": "",
-                "MeshSize": [
+                "InitialSize": [
                   11.7,
                   0.4241,
                   0.51288

@@ -1,0 +1,99 @@
+-- Run in the Studio server command bar during Play on a fresh Rojo build.
+local storage = game.ReplicatedStorage
+local construction = require(game.ServerScriptService.Server.Construction)
+local grid = require(storage.Shared.PlotGrid)
+local catalog = require(storage.Shared.BuildingCatalog)
+local plot = workspace.Plots.Plot1
+assert(workspace.Baseplate.Position.Y == -10 and plot.Ground.Position.Y == .5)
+
+local function test(level, container)
+	local template = storage.Buildings["ShackLevel"..level]
+	local site = template:Clone()
+	local rotation = level
+	local width, depth = grid.footprint(template, rotation)
+	site:PivotTo(grid.pivotFor(plot.Ground,template,5,5,rotation))
+	site.Parent = container
+	local targets = {}
+	local sections = site.Pieces:GetChildren()
+	assert(#sections == level*4)
+	for _,section in sections do
+		if section:GetAttribute("Stage") == 1 then assert(#section:GetChildren()==6) end
+		for _,part in section:GetChildren() do
+			assert(part.MeshSize == part.Size,part.Name)
+			targets[part] = part.CFrame
+		end
+	end
+	local character = Instance.new("Model",container)
+	local root = Instance.new("Part",character)
+	root.Name = "HumanoidRootPart"
+	root.Anchored = true
+	local humanoid = Instance.new("Humanoid")
+	humanoid.RequiresNeck = false
+	humanoid.Parent = character
+	local owner = {Character=character,SetAttribute=function(_,k,v) character:SetAttribute(k,v) end}
+	construction.start(owner,plot,site,catalog.shacks[level],5,5,width,depth)
+	local crate = site.SiteKit.Crate
+	local function act(target)
+		root.CFrame = target.CFrame
+		return construction.interact(owner,site,target)
+	end
+	root.CFrame = crate.CFrame
+	assert(not construction.interact({Character=character},site,crate))
+	assert(not character:GetAttribute("Carrying"))
+	act(crate)
+	assert(character:GetAttribute("Carrying")=="Wood")
+	task.wait(.18)
+	act(crate)
+	assert(not character:GetAttribute("Carrying"))
+	task.wait(.18)
+	table.sort(sections,function(a,b)
+		if a:GetAttribute("Stage")==b:GetAttribute("Stage") then return a.Name<b.Name end
+		return a:GetAttribute("Stage")<b:GetAttribute("Stage")
+	end)
+	local count = 0
+	for index,section in sections do
+		assert(site:GetAttribute("Stage")==section:GetAttribute("Stage"))
+		local parts = section:GetChildren()
+		table.sort(parts,function(a,b) return a.Name<b.Name end)
+		for i,part in parts do
+			act(crate)
+			assert(character:GetAttribute("Carrying")==part:GetAttribute("Resource"),part.Name)
+			assert(not act(part) and not part:GetAttribute("Set"))
+			task.wait(.18)
+			act(part)
+			assert(part:GetAttribute("Set") and not character:GetAttribute("Carrying"))
+			assert(section:GetAttribute("Placed")==i and not part.CanCollide)
+			assert((section:GetAttribute("Ready")==true)==(i==#parts))
+			assert((part.CFrame.Position-targets[part].Position-Vector3.new(0,.08,0)).Magnitude<.001)
+			count+=1
+			task.wait(.18)
+		end
+		local tool = Instance.new("Tool")
+		tool.RequiresHandle=false
+		tool:SetAttribute("ToolId","HammerAndNails")
+		tool.Parent=character
+		for hit=1,3 do
+			act(parts[1])
+			assert(section:GetAttribute("Progress")==hit)
+			task.wait(.43)
+		end
+		tool:Destroy()
+		assert(site:GetAttribute("FinishedSections")==index)
+		for _,part in parts do
+			assert(part:GetAttribute("Fastened") and part.CanCollide and part.CFrame:FuzzyEq(targets[part]),part.Name)
+		end
+	end
+	assert(site:GetAttribute("Finished") and not site:FindFirstChild("SiteKit"))
+	return count
+end
+
+for level=1,3 do
+	task.spawn(function()
+		local container=Instance.new("Folder",workspace)
+		container.Name="TestShack"..level
+		local ok,result=pcall(test,level,container)
+		container:Destroy()
+		print("Shack test",level,ok,result)
+		assert(ok,result)
+	end)
+end
