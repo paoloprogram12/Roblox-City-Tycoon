@@ -7,6 +7,7 @@ local colors = Style.Colors
 
 local BuildMenu = {}
 local holder, box
+local onPick -- called with the building's name when an unlocked card is clicked
 
 local function label(parent, text, y, size, color)
 	return Style.text({
@@ -112,6 +113,20 @@ local function card(parent, name, index, locked)
 		Art.fill(tag, "97DE29")
 		label(tag, Style.formatMoney(50), 1, 28)
 		label(frame, "+$1/s", 208, 22, Color3.fromHex("B1F52E"))
+
+		-- Invisible button over the whole card: clicking it enters build mode.
+		local pick = create("TextButton", {
+			Name = "Pick",
+			Text = "",
+			BackgroundTransparency = 1,
+			Size = UDim2.fromScale(1, 1),
+			Parent = frame,
+		})
+		pick.Activated:Connect(function()
+			if onPick then
+				onPick(name)
+			end
+		end)
 	end
 end
 
@@ -127,7 +142,8 @@ function BuildMenu.toggle()
 	end
 end
 
-function BuildMenu.start()
+function BuildMenu.start(pickCallback)
+	onPick = pickCallback
 	local body
 	holder, box, body = Panel.create("BuildMenu", "BUILD", BuildMenu.close)
 	local tray = create("Frame", {

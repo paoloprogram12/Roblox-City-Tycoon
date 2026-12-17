@@ -17,9 +17,16 @@ local Toolbox = require(script.Toolbox)
 local ToolBelt = require(script.ToolBelt)
 
 local BuildMenu = require(script.BuildMenu)
+local BuildMode = require(script.BuildMode)
 
 Toolbox.start()
-BuildMenu.start()
+BuildMode.init()
+BuildMenu.start(function(buildingId)
+	-- Picking a building in the menu switches to the overhead build camera.
+	BuildMenu.close()
+	Toolbox.close()
+	BuildMode.start(buildingId)
+end)
 HUD.start(function()
 	Toolbox.close()
 	BuildMenu.toggle()

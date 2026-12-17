@@ -5,6 +5,9 @@
     "ReplicatedStorage": {
       "Shared": {
         "$path": "src/shared"
+      },
+      "Buildings": {
+        "$path": "src/buildings"
       }
     },
     "ServerScriptService": {
@@ -21,11 +24,6 @@
     },
     "StarterPack": {
       "$path": "src/starterpack"
-    },
-    "ServerStorage": {
-      "Buildings": {
-        "$path": "src/buildings"
-      }
     },
     "Workspace": {
       "Plots": {
