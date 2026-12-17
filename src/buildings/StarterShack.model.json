@@ -1,0 +1,21 @@
+{
+  "className": "Model",
+  "properties": {
+    "WorldPivot": {"CFrame": {"position": [0, 0, 0], "orientation": [[1, 0, 0], [0, 1, 0], [0, 0, 1]]}}
+  },
+  "children": [
+    {
+      "name": "ShackMesh",
+      "className": "MeshPart",
+      "properties": {
+        "Anchored": true,
+        "DoubleSided": true,
+        "MeshId": "rbxassetid://111564373790787",
+        "TextureID": "rbxassetid://123567429998825",
+        "Size": [24.59, 16.64, 18.0676],
+        "MeshSize": [24.59, 16.64, 18.0676],
+        "CFrame": {"CFrame": {"position": [0, 8.32, 0.5612], "orientation": [[-1, 0, 0], [0, 1, 0], [0, 0, -1]]}}
+      }
+    }
+  ]
+}
