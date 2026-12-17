@@ -15,7 +15,7 @@ local plotsFolder = workspace:WaitForChild("Plots")
 -- Built places serialize InitialSize. Live sync can still skip this hidden property.
 local function repairMeshes()
 	local sources = {}
-	for _, name in {"ConstructionKitImport", "SawnTimberLibrary"} do
+	for _, name in {"ConstructionKitImport", "SawnTimberLibrary", "WorksiteKit"} do
 		local library = game.ServerStorage:FindFirstChild(name)
 		if library then
 			for _, source in library:GetDescendants() do

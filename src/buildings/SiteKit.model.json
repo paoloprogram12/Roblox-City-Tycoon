@@ -2,171 +2,6 @@
   "className": "Folder",
   "children": [
     {
-      "name": "Post",
-      "className": "MeshPart",
-      "attributes": {
-        "Resource": "Wood",
-        "Kind": "Post"
-      },
-      "properties": {
-        "MeshId": "rbxassetid://101438569884250",
-        "TextureID": "rbxassetid://116184209357408",
-        "InitialSize": [
-          1.1,
-          2.42,
-          1.1
-        ],
-        "Size": [
-          1.1,
-          2.42,
-          1.1
-        ],
-        "DoubleSided": true,
-        "Anchored": true,
-        "Color": [
-          1,
-          1,
-          1
-        ],
-        "CFrame": {
-          "CFrame": {
-            "position": [
-              -0.0,
-              1.21,
-              -0.0
-            ],
-            "orientation": [
-              [
-                1,
-                0,
-                0
-              ],
-              [
-                0,
-                1,
-                0
-              ],
-              [
-                0,
-                0,
-                1
-              ]
-            ]
-          }
-        }
-      }
-    },
-    {
-      "name": "Crate",
-      "className": "MeshPart",
-      "attributes": {
-        "Resource": "Wood",
-        "Kind": "Base"
-      },
-      "properties": {
-        "MeshId": "rbxassetid://122431130280102",
-        "TextureID": "rbxassetid://116184209357408",
-        "InitialSize": [
-          4.18,
-          3.21542,
-          3.17
-        ],
-        "Size": [
-          4.18,
-          3.21542,
-          3.17
-        ],
-        "DoubleSided": true,
-        "Anchored": true,
-        "Color": [
-          1,
-          1,
-          1
-        ],
-        "CFrame": {
-          "CFrame": {
-            "position": [
-              -0.0,
-              1.59771,
-              -0.0
-            ],
-            "orientation": [
-              [
-                1,
-                0,
-                0
-              ],
-              [
-                0,
-                1,
-                0
-              ],
-              [
-                0,
-                0,
-                1
-              ]
-            ]
-          }
-        }
-      }
-    },
-    {
-      "name": "HardHat",
-      "className": "MeshPart",
-      "attributes": {
-        "Resource": "Wood",
-        "Kind": "Brim"
-      },
-      "properties": {
-        "MeshId": "rbxassetid://80067166645427",
-        "TextureID": "rbxassetid://116184209357408",
-        "InitialSize": [
-          1.48,
-          0.885,
-          1.68
-        ],
-        "Size": [
-          1.48,
-          0.885,
-          1.68
-        ],
-        "DoubleSided": true,
-        "Anchored": true,
-        "Color": [
-          1,
-          1,
-          1
-        ],
-        "CFrame": {
-          "CFrame": {
-            "position": [
-              -0.0,
-              0.4425,
-              -0.13
-            ],
-            "orientation": [
-              [
-                1,
-                0,
-                0
-              ],
-              [
-                0,
-                1,
-                0
-              ],
-              [
-                0,
-                0,
-                1
-              ]
-            ]
-          }
-        }
-      }
-    },
-    {
       "name": "Wood",
       "className": "MeshPart",
       "attributes": {
@@ -309,6 +144,281 @@
               -0.0,
               0.0,
               -0.0
+            ],
+            "orientation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "Post",
+      "className": "MeshPart",
+      "attributes": {
+        "Resource": "Site",
+        "Kind": "Post"
+      },
+      "properties": {
+        "MeshId": "rbxassetid://124456459370403",
+        "TextureID": "rbxassetid://108481756449145",
+        "InitialSize": [
+          1.14,
+          2.555,
+          1.14
+        ],
+        "Size": [
+          1.14,
+          2.555,
+          1.14
+        ],
+        "DoubleSided": true,
+        "Anchored": true,
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "CFrame": {
+          "CFrame": {
+            "position": [
+              0,
+              1.2775,
+              0
+            ],
+            "orientation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "Tape",
+      "className": "MeshPart",
+      "attributes": {
+        "Resource": "Site",
+        "Kind": "Tape"
+      },
+      "properties": {
+        "MeshId": "rbxassetid://92261453053645",
+        "TextureID": "rbxassetid://108481756449145",
+        "InitialSize": [
+          20.0,
+          0.78,
+          0.07
+        ],
+        "Size": [
+          20.0,
+          0.78,
+          0.07
+        ],
+        "DoubleSided": true,
+        "Anchored": true,
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "CFrame": {
+          "CFrame": {
+            "position": [
+              0,
+              0.39,
+              0
+            ],
+            "orientation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "Crate",
+      "className": "MeshPart",
+      "attributes": {
+        "Resource": "Site",
+        "Kind": "Crate"
+      },
+      "properties": {
+        "MeshId": "rbxassetid://98171916500719",
+        "TextureID": "rbxassetid://108481756449145",
+        "InitialSize": [
+          3.75,
+          3.18758,
+          3.17
+        ],
+        "Size": [
+          3.75,
+          3.18758,
+          3.17
+        ],
+        "DoubleSided": true,
+        "Anchored": true,
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "CFrame": {
+          "CFrame": {
+            "position": [
+              0,
+              1.59379,
+              0
+            ],
+            "orientation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "Worktable",
+      "className": "MeshPart",
+      "attributes": {
+        "Resource": "Site",
+        "Kind": "Worktable"
+      },
+      "properties": {
+        "MeshId": "rbxassetid://124754348056191",
+        "TextureID": "rbxassetid://108481756449145",
+        "InitialSize": [
+          3.78,
+          2.72704,
+          2.501
+        ],
+        "Size": [
+          3.78,
+          2.72704,
+          2.501
+        ],
+        "DoubleSided": true,
+        "Anchored": true,
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "CFrame": {
+          "CFrame": {
+            "position": [
+              0,
+              1.36352,
+              0
+            ],
+            "orientation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "HardHat",
+      "className": "MeshPart",
+      "attributes": {
+        "Resource": "Site",
+        "Kind": "HardHat"
+      },
+      "properties": {
+        "MeshId": "rbxassetid://84673278341229",
+        "TextureID": "rbxassetid://108481756449145",
+        "InitialSize": [
+          1.92,
+          1.124,
+          2.26557
+        ],
+        "Size": [
+          1.92,
+          1.124,
+          2.26557
+        ],
+        "DoubleSided": true,
+        "Anchored": true,
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "CFrame": {
+          "CFrame": {
+            "position": [
+              0,
+              0.562,
+              0
             ],
             "orientation": [
               [

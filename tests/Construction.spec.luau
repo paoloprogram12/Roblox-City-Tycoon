@@ -33,6 +33,16 @@ local function test(level, container)
 	local owner = {Character=character,SetAttribute=function(_,k,v) character:SetAttribute(k,v) end}
 	construction.start(owner,plot,site,catalog.shacks[level],5,5,width,depth)
 	local crate = site.SiteKit.Crate
+	local kit = site.SiteKit
+	local counts = {}
+	for _,prop in kit:GetChildren() do
+		counts[prop.Name] = (counts[prop.Name] or 0) + 1
+		assert(not prop.CanCollide and prop.CanQuery == (prop == crate))
+	end
+	assert(counts.Tape == 4 and counts.Post == 4 and counts.Crate == 1)
+	assert(counts.Worktable == 1 and counts.HardHat == 1)
+	local hatBase = kit.HardHat.Position.Y - kit.HardHat.Size.Y/2
+	assert(math.abs(hatBase - (plot.Ground.Position.Y + plot.Ground.Size.Y/2 + 2.61)) < .001)
 	local function act(target)
 		root.CFrame = target.CFrame
 		return construction.interact(owner,site,target)

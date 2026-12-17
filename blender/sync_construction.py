@@ -5,6 +5,13 @@ root = Path(__file__).resolve().parent
 assets = json.loads((root/'export/ConstructionAssets.json').read_text())
 boards = json.loads((root/"export/PlankAssets.json").read_text())
 items = json.loads((root/'export/ConstructionKit.json').read_text())
+# The dedicated worksite file replaces the original blockout scenery.
+worksite = json.loads((root/'export/WorksiteAssets.json').read_text())
+sizes = json.loads((root/'export/Worksite.json').read_text())
+items = [i for i in items if i['level'] or i['section'] not in sizes]
+for name,size in sizes.items():
+    items.append(dict(name=name,section=name,source=name,kind=name,level=0,
+                      center=[0,size[1]/2,0],size=size,material='Site'))
 def frame(pos):
     return dict(CFrame=dict(position=pos,orientation=[[1,0,0],[0,1,0],[0,0,1]]))
 for level in range(4):
@@ -16,7 +23,7 @@ for level in range(4):
         # Studio turns glTF mesh-local space 180 degrees about Y during import.
         x,y,z=item['center']
         timber = level > 0 and item["material"] == "Wood"
-        library = boards if timber else assets
+        library = worksite if item["material"]=="Site" else boards if timber else assets
         color = [round(int(item["color"][j:j+2],16)/255,5) for j in (0,2,4)] if timber else [1,1,1]
         parts.append(dict(name=item['name'] if level else section,className='MeshPart',
             attributes=dict(Resource=item["material"],Kind=item["kind"]),properties=dict(

@@ -15,60 +15,49 @@ local function prop(folder, name, cf)
 	return part
 end
 
-local function tape(parent, a, b)
-	local beam = Instance.new("Beam")
-	beam.Attachment0, beam.Attachment1 = a, b
-	beam.Width0, beam.Width1 = 0.37, 0.37
-	beam.FaceCamera = true
-	beam.Color = ColorSequence.new(Color3.fromRGB(255,189,13))
-	beam.LightEmission = 0.12
-	beam.Parent = parent
-	local delta = b.WorldPosition - a.WorldPosition
-	local strips = math.floor(delta.Magnitude / 1.6)
-	local cf = CFrame.lookAt(a.WorldPosition, b.WorldPosition)
-	for i = 1, strips do
-		local stripe = Instance.new("Part")
-		stripe.Name = "Stripe"
-		stripe.Size = Vector3.new(.055,.39,.52)
-		stripe.Color = Color3.fromRGB(41,31,23)
-		stripe.Anchored = true
-		stripe.CanCollide, stripe.CanQuery, stripe.CanTouch = false, false, false
-		stripe.CastShadow = false
-		stripe.CFrame = cf * CFrame.new(0,0,-(i-.5)*delta.Magnitude/strips) * CFrame.Angles(.42,0,0)
-		stripe.Parent = parent
+-- The tape mesh has its own continuous diagonal bands and a shallow sag.
+-- Only stretch it along X so the ribbon stays level with the post clips.
+local function tape(folder, frame, length)
+	local ribbon = prop(folder,"Tape",frame * CFrame.new(0,1.325,0))
+	ribbon.Size = Vector3.new(length,ribbon.Size.Y,ribbon.Size.Z)
+	ribbon.CastShadow = false
+end
+
+-- The crate and table fill a two-cell strip on whichever side is free.
+local function station(plot,x,z,w,d)
+	local ground = plot.Ground
+	local midX, midZ = x+math.floor(w/2)-1, z+math.floor(d/2)-1
+	for _, candidate in {
+		{midX,z-1,2,1,0}, {x+w,midZ,1,2,-1},
+		{x-1,midZ,1,2,1}, {midX,z+d,2,1,2},
+	} do
+		local cx,cz,cw,cd,turn = table.unpack(candidate)
+		if Grid.inside(ground,cx,cz,cw,cd) and not Grid.blocked(plot,cx,cz,cw,cd) then
+			return Grid.center(ground,cx,cz,cw,cd)*CFrame.Angles(0,turn*math.pi/2,0)
+		end
 	end
+	return Grid.center(ground,midX,z,2,1)
 end
 
 function SiteKit.create(site, plot, x, z, w, d)
 	local folder = Instance.new("Folder")
 	folder.Name = "SiteKit"
-	local ground = plot.Ground
-	local frame = Grid.center(ground,x,z,w,d)
-	local dx,dz = w*Grid.CELL/2+.45,d*Grid.CELL/2+.45
-	local points = {}
 	folder.Parent = site
-	for _, signs in {{-1,-1},{1,-1},{1,1},{-1,1}} do
-		local post = prop(folder,"Post",frame*CFrame.new(dx*signs[1],0,dz*signs[2]))
-		local point = Instance.new("Attachment")
-		point.Position = Vector3.new(0,.55,0)
-		point.Parent = post
-		table.insert(points,point)
-	end
-	for i, a in points do
-		tape(folder,a,points[i%4+1])
-	end
-	-- Prefer the front, then the sides, with an inside corner for a packed plot.
-	local spot = frame * CFrame.new(0,0,-dz+2.6)
-	for _, candidate in {{x+math.floor(w/2)-1,z-1},{x+w,z+math.floor(d/2)},{x-2,z+math.floor(d/2)},{x+math.floor(w/2)-1,z+d}} do
-		local cx, cz = candidate[1],candidate[2]
-		if Grid.inside(ground,cx,cz,2,1) and not Grid.blocked(plot,cx,cz,2,1) then
-			spot = Grid.center(ground,cx,cz,2,1)
-			break
+	local frame = Grid.center(plot.Ground,x,z,w,d)
+	local dx,dz = w*Grid.CELL/2, d*Grid.CELL/2
+	for _,sign in {-1,1} do
+		for _,side in {-1,1} do
+			prop(folder,"Post",frame*CFrame.new(dx*sign,0,dz*side))
 		end
+		tape(folder,frame*CFrame.new(0,0,dz*sign),2*dx-.54)
+		tape(folder,frame*CFrame.new(dx*sign,0,0)*CFrame.Angles(0,math.pi/2,0),2*dz-.54)
 	end
-	local crate = prop(folder,"Crate",spot)
-	prop(folder,"HardHat",spot*CFrame.new(2.8,0,0))
-	return crate
+	local spot = station(plot,x,z,w,d)
+	local bench = spot*CFrame.new(-2,0,0)
+	prop(folder,"Worktable",bench)
+	-- The pencil sits above the 2.6-stud tabletop, so use the wood surface.
+	prop(folder,"HardHat",bench*CFrame.new(.9,2.61,0))
+	return prop(folder,"Crate",spot*CFrame.new(2,0,0))
 end
 
 function SiteKit.carry(root, material)
