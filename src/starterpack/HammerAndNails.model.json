@@ -1,5 +1,34 @@
 {
   "className": "Tool",
   "attributes": { "ToolId": "HammerAndNails" },
-  "properties": { "RequiresHandle": false, "CanBeDropped": false, "ToolTip": "Hammer & Nails" }
+  "properties": {
+    "RequiresHandle": true,
+    "CanBeDropped": false,
+    "ToolTip": "Hammer & Nails",
+    "Grip": {
+      "CFrame": {
+        "position": [0, -0.5928, 0],
+        "orientation": [[0, 0, 1], [0, 1, 0], [-1, 0, 0]]
+      }
+    }
+  },
+  "children": [
+    {
+      "name": "Handle",
+      "className": "MeshPart",
+      "properties": {
+        "MeshId": "rbxassetid://121980004149547",
+        "TextureID": "rbxassetid://140463268655892",
+        "InitialSize": [2.29, 2.98, 0.862],
+        "Size": [1.7404, 2.2648, 0.65512],
+        "Color": [1, 1, 1],
+        "DoubleSided": true,
+        "Anchored": false,
+        "Massless": true,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false
+      }
+    }
+  ]
 }
