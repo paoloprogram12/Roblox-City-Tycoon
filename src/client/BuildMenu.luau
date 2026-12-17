@@ -1,5 +1,7 @@
+local player = game:GetService("Players").LocalPlayer
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Style = require(ReplicatedStorage.Shared.UIStyle)
+local Catalog = require(ReplicatedStorage.Shared.BuildingCatalog)
 local Panel = require(script.Parent.Panel)
 local Art = require(script.Parent.Artwork)
 local create = Style.create
@@ -7,7 +9,7 @@ local colors = Style.Colors
 
 local BuildMenu = {}
 local holder, box
-local onPick -- called with the building's name when an unlocked card is clicked
+local onPick -- called with the building's ID when an unlocked card is clicked
 
 local function label(parent, text, y, size, color)
 	return Style.text({
@@ -87,7 +89,8 @@ local function preview(card, name)
 	end
 end
 
-local function card(parent, name, index, locked)
+local function card(parent, building)
+	local name, index, locked = building.name, building.order, not building.unlocked
 	local frame = create("Frame", {
 		Name = name,
 		Position = UDim2.fromOffset(15 + (index - 1) * 192, 16),
@@ -106,13 +109,33 @@ local function card(parent, name, index, locked)
 	else
 		local tag = create("Frame", {
 			Name = "Price",
-			Position = UDim2.fromOffset(37, 168),
-			Size = UDim2.fromOffset(104, 36),
+			Position = UDim2.fromOffset(18, 168),
+			Size = UDim2.fromOffset(142, 36),
 			Parent = frame,
 		}, { Style.corner(10), Style.outline(3) })
 		Art.fill(tag, "97DE29")
-		label(tag, Style.formatMoney(50), 1, 28)
-		label(frame, "+$1/s", 208, 22, Color3.fromHex("B1F52E"))
+		local price = label(tag, "Build  " .. Style.formatMoney(building.cost), 3, 23)
+		-- Players can still preview the footprint before they have enough cash.
+		task.spawn(function()
+			local cash = player:WaitForChild("leaderstats"):WaitForChild("Cash")
+			local function refreshPrice()
+				local needed = building.cost - cash.Value
+				if needed > 0 then
+					tag.UIGradient.Enabled = false
+					tag.BackgroundColor3 = Color3.fromHex("A04A31")
+					price.TextSize = 18
+					price.Text = "Need " .. Style.formatMoney(needed) .. " more"
+				else
+					tag.UIGradient.Enabled = true
+					tag.BackgroundColor3 = colors.White
+					price.TextSize = 23
+					price.Text = "Build  " .. Style.formatMoney(building.cost)
+				end
+			end
+			cash.Changed:Connect(refreshPrice)
+			refreshPrice()
+		end)
+		label(frame, "+" .. Style.formatMoney(building.income) .. "/s", 208, 22, Color3.fromHex("B1F52E"))
 
 		-- Invisible button over the whole card: clicking it enters build mode.
 		local pick = create("TextButton", {
@@ -122,9 +145,15 @@ local function card(parent, name, index, locked)
 			Size = UDim2.fromScale(1, 1),
 			Parent = frame,
 		})
+		pick.MouseEnter:Connect(function()
+			frame.UIStroke.Color = colors.Gold
+		end)
+		pick.MouseLeave:Connect(function()
+			frame.UIStroke.Color = colors.Orange
+		end)
 		pick.Activated:Connect(function()
 			if onPick then
-				onPick(name)
+				onPick(building.id)
 			end
 		end)
 	end
@@ -153,9 +182,9 @@ function BuildMenu.start(pickCallback)
 		Parent = body,
 	}, { Style.corner(16), Style.outline(3) })
 	Art.fill(tray, "3B2C26")
-	card(tray, "Shack", 1, false)
-	card(tray, "House", 2, true)
-	card(tray, "Apartment", 3, true)
+	for _, building in Catalog.list do
+		card(tray, building)
+	end
 end
 
 return BuildMenu

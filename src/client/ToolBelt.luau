@@ -265,9 +265,9 @@ local function cycle(direction: number)
 	ToolInventory.toggle(tools[nextIndex])
 end
 
-local function bindKeys()
+local function bindKeys(screen: ScreenGui)
 	ContextActionService:BindAction("ToolBeltSlot", function(_, inputState, input)
-		if inputState == Enum.UserInputState.Begin then
+		if screen.Enabled and inputState == Enum.UserInputState.Begin then
 			local index = table.find(KEYS, input.KeyCode)
 			local pouch = index and pouches[index]
 			if pouch and pouch.tool then
@@ -278,14 +278,14 @@ local function bindKeys()
 	end, false, table.unpack(KEYS))
 
 	ContextActionService:BindAction("ToolBeltBuckle", function(_, inputState)
-		if inputState == Enum.UserInputState.Begin and callbacks.onBuckle then
+		if screen.Enabled and inputState == Enum.UserInputState.Begin and callbacks.onBuckle then
 			callbacks.onBuckle()
 		end
 		return Enum.ContextActionResult.Sink
 	end, false, Enum.KeyCode.B)
 
 	ContextActionService:BindAction("ToolBeltCycle", function(_, inputState, input)
-		if inputState == Enum.UserInputState.Begin then
+		if screen.Enabled and inputState == Enum.UserInputState.Begin then
 			cycle(if input.KeyCode == Enum.KeyCode.ButtonR1 then 1 else -1)
 		end
 		return Enum.ContextActionResult.Sink
@@ -328,7 +328,7 @@ function ToolBelt.start(options: { onBuckle: (() -> ())?, onLockedPouch: ((any) 
 
 	ToolInventory.Changed:Connect(refresh)
 	refresh()
-	bindKeys()
+	bindKeys(screen)
 end
 
 return ToolBelt

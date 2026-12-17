@@ -19,7 +19,7 @@ local create = UIStyle.create
 local player = Players.LocalPlayer
 local camera = workspace.CurrentCamera
 
-local VALID_COLOR = Color3.fromRGB(85, 255, 120)
+local VALID_COLOR = Color3.fromRGB(147, 235, 64)
 local INVALID_COLOR = Color3.fromRGB(255, 70, 70)
 local PITCH = math.rad(55) -- how steeply the camera looks down
 local START_ZOOM, MIN_ZOOM, MAX_ZOOM = 75, 25, 130
@@ -40,7 +40,8 @@ local BuildMode = {}
 local active = false
 local placing = false
 local state: any = {} -- everything about the current build session; reset on exit
-local ui: any = {}
+local PlacementBar = require(script.Parent.PlacementBar)
+local GuiService = game:GetService("GuiService")
 
 local function findMyPlot(): Model?
 	local plots = workspace:FindFirstChild("Plots")
@@ -112,7 +113,7 @@ local function makeGrid(ground: BasePart): Folder
 			CastShadow = false,
 			Material = Enum.Material.SmoothPlastic,
 			Color = Colors.White,
-			Transparency = 0.55,
+			Transparency = 0.7,
 			Size = size,
 			CFrame = cframe,
 			Parent = folder,
@@ -145,7 +146,7 @@ local function makeGhost(template: Model): (Model, Highlight)
 		end
 	end
 	local highlight = create("Highlight", {
-		FillTransparency = 0.6,
+		FillTransparency = 0.78,
 		OutlineTransparency = 0.1,
 		DepthMode = Enum.HighlightDepthMode.Occluded,
 		Parent = ghost,
@@ -177,11 +178,17 @@ local function groundPointFromRay(ray: Ray): Vector3?
 end
 
 local function rotate()
-	if not active then
+	if not active or placing then
 		return
 	end
 	state.rotation = (state.rotation + 1) % 4
 	state.dirty = true
+end
+
+local function cancel()
+	if not placing then
+		BuildMode.stop()
+	end
 end
 
 local function tryPlace()
@@ -197,9 +204,15 @@ local function tryPlace()
 		return
 	end
 	placing = true
+	state.dirty = true
 	local remote = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("PlaceBuilding") :: RemoteFunction
+	local session = state
 	local ok, success, message = pcall(remote.InvokeServer, remote, state.building.id, state.cellX, state.cellZ, state.rotation)
 	placing = false
+	state.dirty = true
+	if session ~= state then
+		return
+	end
 	if not ok then
 		HUD.toast("Couldn't reach the server")
 		return
@@ -230,9 +243,13 @@ local function update(deltaTime: number)
 
 	-- Aim: the mouse on PC, the middle of the screen on touch.
 	local aim = state.focus
-	if UserInputService.MouseEnabled then
+	if UserInputService.PreferredInput ~= Enum.PreferredInput.Touch then
 		local mouse = UserInputService:GetMouseLocation()
-		aim = groundPointFromRay(camera:ViewportPointToRay(mouse.X, mouse.Y)) or state.lastAim or state.focus
+		if PlacementBar.contains(mouse - GuiService:GetGuiInset()) then
+			aim = state.lastAim or state.focus
+		else
+			aim = groundPointFromRay(camera:ViewportPointToRay(mouse.X, mouse.Y)) or state.lastAim or state.focus
+		end
 	end
 	state.lastAim = aim
 
@@ -241,7 +258,9 @@ local function update(deltaTime: number)
 	if cellX ~= state.cellX or cellZ ~= state.cellZ or state.dirty then
 		state.cellX, state.cellZ, state.dirty = cellX, cellZ, false
 		state.valid = not PlotGrid.blocked(state.plot, cellX, cellZ, width, depth)
-		local color = if state.valid and canAfford() then VALID_COLOR else INVALID_COLOR
+		local affordable = canAfford()
+		PlacementBar.update(state.valid, affordable, placing, width, depth)
+		local color = if state.valid and affordable then VALID_COLOR else INVALID_COLOR
 		state.highlight.FillColor = color
 		state.highlight.OutlineColor = color
 		state.plate.Color = color
@@ -256,71 +275,6 @@ local function update(deltaTime: number)
 	state.ghost:PivotTo(state.current)
 end
 
-local function button(parent: Instance, text: string, color: Color3, order: number, onClick: () -> ())
-	local face = create("TextButton", {
-		Text = "",
-		AutoButtonColor = false,
-		LayoutOrder = order,
-		Size = UDim2.fromOffset(124, 48),
-		BackgroundColor3 = color,
-		Parent = parent,
-	}, { UIStyle.corner(12), UIStyle.outline(3) })
-	UIStyle.pressable(face)
-	UIStyle.text({ Text = text, TextSize = 20, Stroke = 2, Size = UDim2.fromScale(1, 1), Parent = face })
-	face.Activated:Connect(onClick)
-end
-
--- Simple placeholder bar at the bottom of the screen (to be restyled later).
-local function buildUI()
-	local screen = UIStyle.screen("BuildModeUI", 5)
-	screen.Enabled = false
-	local holder = create("Frame", {
-		Name = "Bar",
-		BackgroundTransparency = 1,
-		AnchorPoint = Vector2.new(0.5, 1),
-		Position = UDim2.new(0.5, 0, 1, -18),
-		Size = UDim2.fromOffset(590, 130),
-		Parent = screen,
-	})
-	UIStyle.autoScale(holder)
-	local hint = UIStyle.text({ Text = "", TextSize = 18, Stroke = 2, Size = UDim2.new(1, 0, 0, 24), Parent = holder })
-	local bar = create("Frame", {
-		Position = UDim2.fromOffset(0, 32),
-		Size = UDim2.new(1, 0, 0, 96),
-		BackgroundColor3 = Colors.Panel,
-		Parent = holder,
-	}, { UIStyle.corner(18), UIStyle.outline(4) })
-	local title = UIStyle.text({
-		Text = "",
-		TextSize = 24,
-		Stroke = 2.5,
-		TextXAlignment = Enum.TextXAlignment.Left,
-		Position = UDim2.fromOffset(20, 0),
-		Size = UDim2.new(0, 160, 1, 0),
-		Parent = bar,
-	})
-	local buttons = create("Frame", {
-		BackgroundTransparency = 1,
-		AnchorPoint = Vector2.new(1, 0.5),
-		Position = UDim2.new(1, -16, 0.5, 0),
-		Size = UDim2.fromOffset(396, 48),
-		Parent = bar,
-	}, {
-		create("UIListLayout", {
-			FillDirection = Enum.FillDirection.Horizontal,
-			HorizontalAlignment = Enum.HorizontalAlignment.Right,
-			Padding = UDim.new(0, 12),
-			SortOrder = Enum.SortOrder.LayoutOrder,
-		}),
-	})
-	button(buttons, "Rotate (R)", Colors.Orange, 1, rotate)
-	button(buttons, "Place", Colors.Green, 2, tryPlace)
-	button(buttons, "Cancel (Q)", Colors.Red, 3, function()
-		BuildMode.stop()
-	end)
-	ui = { screen = screen, title = title, hint = hint }
-end
-
 local function connect(signal: RBXScriptSignal, callback: (...any) -> ())
 	table.insert(state.connections, signal:Connect(callback))
 end
@@ -331,14 +285,16 @@ local function bindInput()
 			return
 		end
 		if input.UserInputType == Enum.UserInputType.MouseButton1 then
-			tryPlace()
+			if not PlacementBar.contains(UserInputService:GetMouseLocation() - GuiService:GetGuiInset()) then
+				tryPlace()
+			end
 		elseif input.UserInputType == Enum.UserInputType.MouseButton2 then
 			state.turning = true
 			UserInputService.MouseBehavior = Enum.MouseBehavior.LockCurrentPosition
 		elseif input.KeyCode == Enum.KeyCode.R then
 			rotate()
 		elseif input.KeyCode == Enum.KeyCode.Q then
-			BuildMode.stop()
+			cancel()
 		end
 	end)
 	connect(UserInputService.InputEnded, function(input)
@@ -438,11 +394,8 @@ function BuildMode.start(buildingId: string)
 
 	camera.CameraType = Enum.CameraType.Scriptable
 	setOtherUIVisible(false)
-	ui.title.Text = building.name .. "  " .. UIStyle.formatMoney(building.cost)
-	ui.hint.Text = if UserInputService.TouchEnabled and not UserInputService.MouseEnabled
-		then "Drag to move · Pinch to zoom"
-		else "WASD move · Scroll zoom · Hold right-click to turn · Click to place"
-	ui.screen.Enabled = true
+	PlacementBar.show(building)
+	update(0)
 
 	bindInput()
 	if humanoid then
@@ -479,7 +432,7 @@ function BuildMode.stop()
 	if humanoid then
 		camera.CameraSubject = humanoid
 	end
-	ui.screen.Enabled = false
+	PlacementBar.hide()
 	setOtherUIVisible(true)
 	state = {}
 end
@@ -489,7 +442,7 @@ function BuildMode.isActive(): boolean
 end
 
 function BuildMode.init()
-	buildUI()
+	PlacementBar.init(rotate, tryPlace, cancel)
 end
 
 return BuildMode
