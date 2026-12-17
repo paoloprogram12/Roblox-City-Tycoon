@@ -2,19 +2,16 @@
   "name": "Roblox-City-Tycoon",
   "tree": {
     "$className": "DataModel",
-
     "ReplicatedStorage": {
       "Shared": {
         "$path": "src/shared"
       }
     },
-
     "ServerScriptService": {
       "Server": {
         "$path": "src/server"
       }
     },
-
     "StarterPlayer": {
       "StarterPlayerScripts": {
         "Client": {
@@ -22,13 +19,14 @@
         }
       }
     },
-
+    "StarterPack": {
+      "$path": "src/starterpack"
+    },
     "ServerStorage": {
       "Buildings": {
         "$path": "src/buildings"
       }
     },
-
     "Workspace": {
       "Plots": {
         "$path": "src/workspace/Plots"

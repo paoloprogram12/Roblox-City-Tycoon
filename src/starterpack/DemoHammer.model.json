@@ -1,0 +1,5 @@
+{
+  "className": "Tool",
+  "attributes": { "ToolId": "DemoHammer" },
+  "properties": { "RequiresHandle": false, "CanBeDropped": false, "ToolTip": "Hammer" }
+}

@@ -1,0 +1,223 @@
+-- Idle HUD: cash + income at the top, the Build button on the left, and pop-up messages.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+
+local UIStyle = require(ReplicatedStorage.Shared.UIStyle)
+local Colors = UIStyle.Colors
+local create = UIStyle.create
+
+local player = Players.LocalPlayer
+
+local HUD = {}
+
+local toastFrame: Frame? = nil
+local toastLabel: TextLabel? = nil
+local toastCount = 0
+
+-- Shows a short message under the cash display, e.g. HUD.toast("Shack built!")
+function HUD.toast(message: string)
+	if not toastFrame or not toastLabel then
+		return
+	end
+	toastCount += 1
+	local thisToast = toastCount
+	toastLabel.Text = message
+	toastFrame.Visible = true
+	local pop = toastFrame:FindFirstChild("PopScale") :: UIScale
+	pop.Scale = 0.6
+	TweenService:Create(pop, TweenInfo.new(0.3, Enum.EasingStyle.Back), { Scale = 1 }):Play()
+	task.delay(2, function()
+		if toastCount == thisToast and toastFrame then
+			toastFrame.Visible = false
+		end
+	end)
+end
+
+-- "+$50" text that floats up from the cash display and fades away.
+local function floatText(parent: GuiObject, text: string, color: Color3)
+	local label = UIStyle.text({
+		Text = text,
+		TextSize = 26,
+		TextColor3 = color,
+		AnchorPoint = Vector2.new(0, 0.5),
+		Position = UDim2.new(0.5, 128, 0, 30),
+		Size = UDim2.fromOffset(120, 30),
+		TextXAlignment = Enum.TextXAlignment.Left,
+		Parent = parent,
+	})
+	local info = TweenInfo.new(0.9, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	TweenService:Create(label, info, { Position = UDim2.new(0.5, 128, 0, 0), TextTransparency = 1 }):Play()
+	TweenService:Create(label:FindFirstChildOfClass("UIStroke") :: UIStroke, info, { Transparency = 1 }):Play()
+	task.delay(1, function()
+		label:Destroy()
+	end)
+end
+
+local function buildCashPill(parent: GuiObject)
+	local pill = create("Frame", {
+		Name = "CashPill",
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.fromScale(0.5, 0),
+		Size = UDim2.fromOffset(230, 72),
+		BackgroundColor3 = Colors.Panel,
+		Parent = parent,
+	}, { UIStyle.corner(18), UIStyle.outline(4), create("UIScale", { Name = "PopScale" }) })
+
+	-- Gold coin hanging off the left edge
+	local coin = create("Frame", {
+		Name = "Coin",
+		AnchorPoint = Vector2.new(0, 0.5),
+		Position = UDim2.new(0, -16, 0.5, 0),
+		Size = UDim2.fromOffset(62, 62),
+		BackgroundColor3 = Colors.Gold,
+		Parent = pill,
+	}, { UIStyle.corner(31), UIStyle.outline(3) })
+	create("Frame", {
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromOffset(44, 44),
+		BackgroundColor3 = Color3.fromHex("FFD95A"),
+		Parent = coin,
+	}, { UIStyle.corner(22), UIStyle.outline(2.5, Color3.fromHex("C98A12")) })
+	UIStyle.text({ Text = "$", TextSize = 32, TextColor3 = Color3.fromHex("C98A12"), Stroke = 0, Size = UDim2.fromScale(1, 1), Parent = coin })
+
+	local amount = UIStyle.text({
+		Name = "Amount",
+		Text = "$0",
+		TextSize = 38,
+		Stroke = 3,
+		Position = UDim2.fromOffset(52, 2),
+		Size = UDim2.new(1, -60, 0, 44),
+		Parent = pill,
+	})
+	local incomeLabel = UIStyle.text({
+		Name = "Income",
+		Text = "+$0/s",
+		TextSize = 20,
+		TextColor3 = Colors.Green,
+		Stroke = 2,
+		Position = UDim2.fromOffset(52, 44),
+		Size = UDim2.new(1, -60, 0, 22),
+		Parent = pill,
+	})
+
+	local leaderstats = player:WaitForChild("leaderstats")
+	local cash = leaderstats:WaitForChild("Cash") :: IntValue
+	local income = leaderstats:WaitForChild("Income") :: IntValue
+
+	-- The number on screen counts up to the real value instead of jumping.
+	local shown = create("NumberValue", { Value = cash.Value })
+	local function render()
+		amount.Text = UIStyle.formatMoney(shown.Value)
+	end
+	shown.Changed:Connect(render)
+	render()
+
+	local lastCash = cash.Value
+	cash.Changed:Connect(function(newCash)
+		local difference = newCash - lastCash
+		lastCash = newCash
+		TweenService:Create(shown, TweenInfo.new(0.4, Enum.EasingStyle.Quad), { Value = newCash }):Play()
+		local pop = pill.PopScale :: UIScale
+		pop.Scale = 1.08
+		TweenService:Create(pop, TweenInfo.new(0.25, Enum.EasingStyle.Back), { Scale = 1 }):Play()
+		if difference > 0 then
+			floatText(parent, "+" .. UIStyle.formatMoney(difference), Colors.Green)
+		elseif difference < 0 then
+			floatText(parent, "-" .. UIStyle.formatMoney(difference), Colors.Red)
+		end
+	end)
+
+	local function renderIncome()
+		incomeLabel.Text = "+" .. UIStyle.formatMoney(income.Value) .. "/s"
+	end
+	income.Changed:Connect(renderIncome)
+	renderIncome()
+end
+
+local function buildToast(parent: GuiObject)
+	local frame = create("Frame", {
+		Name = "Toast",
+		Visible = false,
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.new(0.5, 0, 0, 86),
+		Size = UDim2.fromOffset(0, 46),
+		AutomaticSize = Enum.AutomaticSize.X,
+		BackgroundColor3 = Colors.Panel,
+		Parent = parent,
+	}, {
+		UIStyle.corner(16),
+		UIStyle.outline(4),
+		create("UIPadding", { PaddingLeft = UDim.new(0, 22), PaddingRight = UDim.new(0, 22) }),
+		create("UIScale", { Name = "PopScale" }),
+	})
+	toastLabel = UIStyle.text({
+		Text = "",
+		TextSize = 28,
+		Stroke = 3,
+		Size = UDim2.fromScale(0, 1),
+		AutomaticSize = Enum.AutomaticSize.X,
+		Parent = frame,
+	})
+	UIStyle.sparkles(UDim2.new(0, -40, 0.5, 0), -90).Parent = frame
+	UIStyle.sparkles(UDim2.new(1, 40, 0.5, 0), 90).Parent = frame
+	toastFrame = frame
+end
+
+local function buildBuildButton(screen: ScreenGui)
+	local holder = create("Frame", {
+		Name = "BuildButton",
+		BackgroundTransparency = 1,
+		AnchorPoint = Vector2.new(0, 0.5),
+		Position = UDim2.new(0, 20, 0.5, 0),
+		Size = UDim2.fromOffset(112, 120),
+		Parent = screen,
+	})
+	UIStyle.autoScale(holder)
+
+	-- A darker copy peeking out underneath makes the button look chunky and 3D.
+	create("Frame", {
+		Name = "Shadow",
+		Position = UDim2.fromOffset(0, 8),
+		Size = UDim2.new(1, 0, 1, -8),
+		BackgroundColor3 = Color3.fromHex("A9461A"),
+		Parent = holder,
+	}, { UIStyle.corner(26), UIStyle.outline(4) })
+	local face = create("TextButton", {
+		Name = "Face",
+		Text = "",
+		AutoButtonColor = false,
+		Size = UDim2.new(1, 0, 1, -8),
+		BackgroundColor3 = Colors.Orange,
+		Parent = holder,
+	}, { UIStyle.corner(26), UIStyle.outline(4) })
+	UIStyle.pressable(face)
+
+	UIStyle.text({ Text = "🔨", TextSize = 52, Stroke = 0, Position = UDim2.fromOffset(0, 6), Size = UDim2.new(1, 0, 0, 62), Parent = face })
+	UIStyle.text({ Text = "BUILD", TextSize = 28, Stroke = 3, Position = UDim2.new(0, 0, 1, -40), Size = UDim2.new(1, 0, 0, 30), Parent = face })
+
+	face.Activated:Connect(function()
+		HUD.toast("Build menu coming soon!")
+	end)
+end
+
+function HUD.start()
+	local screen = UIStyle.screen("HUD", 1)
+
+	-- Cash and messages share one column at the top center.
+	local top = create("Frame", {
+		Name = "TopCenter",
+		BackgroundTransparency = 1,
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.new(0.5, 0, 0, 6),
+		Size = UDim2.fromOffset(320, 140),
+		Parent = screen,
+	})
+	UIStyle.autoScale(top)
+	buildToast(top)
+	buildBuildButton(screen)
+	task.spawn(buildCashPill, top) -- waits for leaderstats, so run it on its own
+end
+
+return HUD
