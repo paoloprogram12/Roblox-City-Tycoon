@@ -65,21 +65,53 @@ function Art.icon(parent, id, position, size)
 			draw(rock[1]-3,rock[2]-5,rock[3]-12,5,2, "B9BDC9")
 		end
 	elseif id == "Axe" then
-		root.Rotation = 30
-		draw(32,38,8,50,3,"98491E",2)
-		draw(30,40,4,40,2,"C9752F")
-		draw(42,16,22,20,4,"676170",2)
-		draw(50,16,6,24,2,"D8D2DE",1)
-		draw(31,16,8,10,2,"4A4553",1)
+		root.Rotation = 36
+		-- Hickory handle with a shadow under the head.
+		draw(26,34,12,59,4,"924815",3)
+		draw(25,38,9,44,3,"D57B27")
+		draw(23,41,3,32,1,"F7AC4A")
+		draw(26,27,12,7,1,"763613")
+
+		-- Forged cheek with a broad, polished cutting edge.
+		draw(29,17,27,13,3,"554F61",3)
+		draw(40,16,18,15,3,"554F61",3,-9)
+		draw(41,20,18,14,3,"554F61",3,17)
+		draw(50,18,10,25,4,"858093",3)
+		draw(29,17,27,13,3,"554F61")
+		draw(40,16,18,15,3,"777185",nil,-9)
+		draw(41,20,18,14,3,"554F61",nil,17)
+		draw(30,15,27,10,2,"858093")
+		draw(40,15,17,13,2,"858093",nil,-9)
+		draw(40,20,16,9,2,"858093",nil,17)
+		draw(26,12,15,3,1,"C4BDCC")
+		draw(50,18,10,25,4,"A69EAE")
+		draw(51,17,8,22,3,"D8D2DE")
+		draw(53,16,3,17,2,"F5F1FA")
+		draw(18,17,5,12,2,"A69EAE")
+		draw(18,14,5,5,2,"E5DFEA")
 	elseif id == "Pickaxe" then
 		root.Rotation = 35
-		draw(32,38,8,48,3,"98491E",2)
-		draw(30,40,4,38,2,"C9752F")
-		draw(18,16,26,8,4,"676170",2,-14)
-		draw(46,16,26,8,4,"676170",2,14)
-		draw(32,14,12,12,3,"4A4553",2)
-		draw(8,20,6,6,2,"D8D2DE")
-		draw(56,20,6,6,2,"D8D2DE")
+		draw(32,35,12,57,4,"924815",3)
+		draw(31,39,9,42,3,"D57B27")
+		draw(29,41,3,32,1,"F7AC4A")
+		draw(32,25,12,7,1,"763613")
+
+		-- A shallow bend with one rounded end on each side.
+		for _, side in {-1, 1} do
+			local shoulder = 32 + side * 10
+			local tip = 32 + side * 20
+			draw(shoulder,16,21,11,6,"554F61",2.5,side*10)
+			draw(tip,20,16,8,4,"554F61",2.5,side*28)
+			draw(shoulder,16,21,11,6,"554F61",nil,side*10)
+			draw(tip,20,16,8,4,"858093",nil,side*28)
+			draw(shoulder,15,20,8,4,"A69EAE",nil,side*10)
+			draw(tip,19,15,5,3,"C4BDCC",nil,side*28)
+			draw(shoulder,13,14,3,2,"E5DFEA",nil,side*10)
+		end
+		-- Raised socket where the handle meets the head.
+		draw(32,15,15,16,3,"554F61",2)
+		draw(32,13,15,12,3,"858093")
+		draw(32,10,13,5,2,"C4BDCC")
 	elseif id == "Steel" or id == "Metal" then
 		root.Rotation = -18
 		draw(32,32,52,32,4,silver,2)
