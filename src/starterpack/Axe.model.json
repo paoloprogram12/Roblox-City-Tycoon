@@ -10,8 +10,8 @@
     "Grip": {
       "CFrame": {
         "position": [
-          0,
-          -1.05,
+          0.32,
+          -0.984,
           0
         ],
         "orientation": [
@@ -37,202 +37,30 @@
   "children": [
     {
       "name": "Handle",
-      "className": "Part",
+      "className": "MeshPart",
       "properties": {
+        "MeshId": "rbxassetid://138618270068393",
+        "TextureID": "rbxassetid://100990206092667",
         "Size": [
-          0.32,
-          3.4,
-          0.32
+          1.74,
+          3.268,
+          0.508
         ],
-        "CFrame": {
-          "CFrame": {
-            "position": [
-              0,
-              0,
-              0
-            ],
-            "orientation": [
-              [
-                1,
-                0,
-                0
-              ],
-              [
-                0,
-                1.0,
-                -0.0
-              ],
-              [
-                0,
-                0.0,
-                1.0
-              ]
-            ]
-          }
-        },
+        "InitialSize": [
+          1.74,
+          3.268,
+          0.508
+        ],
         "Color": [
-          0.55,
-          0.33,
-          0.17
+          1,
+          1,
+          1
         ],
-        "Material": "Wood",
-        "Anchored": false,
         "Massless": true,
+        "Anchored": false,
         "CanCollide": false,
         "CanQuery": false,
-        "CanTouch": false,
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
-      }
-    },
-    {
-      "name": "Head",
-      "className": "Part",
-      "properties": {
-        "Size": [
-          0.26,
-          0.95,
-          1.2
-        ],
-        "CFrame": {
-          "CFrame": {
-            "position": [
-              0,
-              1.25,
-              0.55
-            ],
-            "orientation": [
-              [
-                1,
-                0,
-                0
-              ],
-              [
-                0,
-                1.0,
-                -0.0
-              ],
-              [
-                0,
-                0.0,
-                1.0
-              ]
-            ]
-          }
-        },
-        "Color": [
-          0.45,
-          0.45,
-          0.5
-        ],
-        "Material": "Metal",
-        "Anchored": false,
-        "Massless": true,
-        "CanCollide": false,
-        "CanQuery": false,
-        "CanTouch": false,
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
-      }
-    },
-    {
-      "name": "Edge",
-      "className": "Part",
-      "properties": {
-        "Size": [
-          0.14,
-          1.2,
-          0.3
-        ],
-        "CFrame": {
-          "CFrame": {
-            "position": [
-              0,
-              1.25,
-              1.2
-            ],
-            "orientation": [
-              [
-                1,
-                0,
-                0
-              ],
-              [
-                0,
-                1.0,
-                -0.0
-              ],
-              [
-                0,
-                0.0,
-                1.0
-              ]
-            ]
-          }
-        },
-        "Color": [
-          0.86,
-          0.87,
-          0.9
-        ],
-        "Material": "Metal",
-        "Anchored": false,
-        "Massless": true,
-        "CanCollide": false,
-        "CanQuery": false,
-        "CanTouch": false,
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
-      }
-    },
-    {
-      "name": "Collar",
-      "className": "Part",
-      "properties": {
-        "Size": [
-          0.42,
-          0.55,
-          0.42
-        ],
-        "CFrame": {
-          "CFrame": {
-            "position": [
-              0,
-              1.25,
-              -0.02
-            ],
-            "orientation": [
-              [
-                1,
-                0,
-                0
-              ],
-              [
-                0,
-                1.0,
-                -0.0
-              ],
-              [
-                0,
-                0.0,
-                1.0
-              ]
-            ]
-          }
-        },
-        "Color": [
-          0.28,
-          0.27,
-          0.31
-        ],
-        "Material": "Metal",
-        "Anchored": false,
-        "Massless": true,
-        "CanCollide": false,
-        "CanQuery": false,
-        "CanTouch": false,
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
+        "CanTouch": false
       }
     }
   ]

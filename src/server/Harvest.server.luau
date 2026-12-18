@@ -58,7 +58,7 @@ local lastHit: { [Player]: number } = {}
 local dropsOf: { [Player]: { BasePart } } = {}
 
 ------------------------------------------------------------------------------------------
--- Tools: the axe and pickaxe are built from a few parts; weld them to the handle.
+-- Attach any extra parts on multipart tools. The axe and pickaxe each use a single mesh.
 ------------------------------------------------------------------------------------------
 
 local function weldTool(tool: Instance)
