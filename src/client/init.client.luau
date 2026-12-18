@@ -19,6 +19,7 @@ local ToolBelt = require(script.ToolBelt)
 local BuildMenu = require(script.BuildMenu)
 local BuildMode = require(script.BuildMode)
 require(script.CarryPose) -- arms-out pose for anyone carrying construction pieces
+require(script.SiteEffects) -- sounds, particles and animations for building
 
 Toolbox.start()
 BuildMode.init()

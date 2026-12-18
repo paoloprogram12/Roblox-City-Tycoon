@@ -118,7 +118,9 @@ local function test(level, container)
 			assert(part:GetAttribute("Fastened") and part.CanCollide and part.CFrame:FuzzyEq(targets[part]),part.Name)
 		end
 	end
-	assert(site:GetAttribute("Finished") and not site:FindFirstChild("SiteKit"))
+	assert(site:GetAttribute("Finished"))
+	task.wait(1.5) -- the site props stay briefly so clients can pop them away
+	assert(not site:FindFirstChild("SiteKit"))
 	return count
 end
 

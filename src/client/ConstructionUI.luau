@@ -6,7 +6,7 @@ local Input = game:GetService("UserInputService")
 local RunService = game:GetService("RunService")
 local Style = require(Storage.Shared.UIStyle)
 local Tools = require(Storage.Shared.ToolCatalog)
-local HammerReach = require(Storage.Shared.HammerReach)
+local Reach = require(Storage.Shared.Reach)
 local ToolSwing = require(script.Parent.ToolSwing)
 local HUD = require(script.Parent.HUD)
 local BuildMode = require(script.Parent.BuildMode)
@@ -140,7 +140,10 @@ function ConstructionUI.start()
 				local canSet = carry and not part:GetAttribute("Set") and part:GetAttribute("Resource")==carry
 				local canHit = not carry and section:GetAttribute("Ready")
 				if canSet or canHit then
-					local dist = distance(root,part)
+					-- Prefer the slot or section you're facing and can reach; otherwise the nearest.
+					local reachable = if canSet then Reach.check(root, part, Reach.PLACE)
+						else Reach.check(root, section:GetChildren(), Reach.HAMMER)
+					local dist = distance(root,part) + (if reachable then 0 else 1000)
 					if dist < best then best,target,ready = dist,part,canHit end
 				end
 			end
@@ -148,7 +151,7 @@ function ConstructionUI.start()
 		local material = carry or current:GetAttribute("NextSupply")
 		local supply = if material == "Metal" then "metal sheet" else "plank"
 		local verb
-		if not target or (ready and remaining and distance(root,crate)<best and not player.Character:FindFirstChildOfClass("Tool")) then
+		if not target or (ready and remaining and distance(root,crate)<distance(root,target) and not player.Character:FindFirstChildOfClass("Tool")) then
 			target = crate
 			verb = (if carry then "Return " else "Take ") .. supply
 		elseif ready then
@@ -161,10 +164,11 @@ function ConstructionUI.start()
 		local touch = Input.PreferredInput == Enum.PreferredInput.Touch
 		caption.Text = (if touch then "" else "[E]  ") .. verb
 		title.Text = stageNames[stage] .. "   •   " .. current:GetAttribute("FinishedSections") .. "/" .. current:GetAttribute("TotalSections") .. " sections"
-		details.Text = if target==crate then "Go to the supply box"
+		-- The hint matches what the server will say: move closer / face it, else what to do.
+		details.Text = if target==crate then (select(2, Reach.check(root, crate, Reach.CRATE)) or (if carry then "Press E to put it back" else "Press E to take"))
 			elseif ready and not buildTool() then "Equip a build tool"
-			elseif ready then (select(2, HammerReach.check(root, target.Parent:GetChildren())) or "Click or press E to swing")
-			else string.format("%s  %d/%d",target.Parent.Name:gsub("(%l)(%u)", "%1 %2"),target.Parent:GetAttribute("Placed"),#target.Parent:GetChildren())
+			elseif ready then (select(2, Reach.check(root, target.Parent:GetChildren(), Reach.HAMMER)) or "Click or press E to swing")
+			else (select(2, Reach.check(root, target, Reach.PLACE)) or string.format("%s  %d/%d",target.Parent.Name:gsub("(%l)(%u)", "%1 %2"),target.Parent:GetAttribute("Placed"),#target.Parent:GetChildren()))
 		focus.Adornee = target
 		focus.Enabled = true
 		bar.Position = UDim2.new(.5,0,1,-18-108*scale.Scale)

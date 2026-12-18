@@ -2,10 +2,24 @@
 local Players = game:GetService("Players")
 local Storage = game:GetService("ReplicatedStorage")
 local Tools = require(Storage.Shared.ToolCatalog)
-local HammerReach = require(Storage.Shared.HammerReach)
+local Reach = require(Storage.Shared.Reach)
 local Kit = require(script.Parent.SiteKit)
 local Construction = {}
 local sites, carrying, lastAction = {}, {}, {}
+
+-- Effects: tell every client what just happened so they can play sounds, particles and
+-- little animations (client/SiteEffects.luau). Purely cosmetic; never waited on.
+local remotes = Storage:FindFirstChild("Remotes") or Instance.new("Folder")
+remotes.Name = "Remotes"
+remotes.Parent = Storage
+local siteFX = Instance.new("RemoteEvent")
+siteFX.Name = "SiteFX"
+siteFX.Parent = remotes
+local function fx(...)
+	siteFX:FireAllClients(...)
+end
+-- How long the site props stay after the building finishes, so clients can pop them away.
+local KIT_POP_TIME = 1.3
 -- Blueprint look for pieces that haven't been set yet.
 -- Active = the stage you're building now: soft blue glow with crisp outlines.
 -- Next = later stages: plain faint glass with no glow or outlines, so the many
@@ -126,7 +140,11 @@ local function advance(data)
 	end
 	local site = data.model
 	if stage == math.huge then
-		site.SiteKit:Destroy()
+		local kit = site:FindFirstChild("SiteKit")
+		fx("finish", site, kit, data.name, data.income)
+		task.delay(KIT_POP_TIME, function()
+			if kit and kit.Parent then kit:Destroy() end
+		end)
 		site:SetAttribute("Finished",true)
 		site:SetAttribute("Stage",nil)
 		sites[site] = nil
@@ -146,14 +164,7 @@ local function advance(data)
 	return false
 end
 
-local function near(root,part,limit)
-	local localPoint = part.CFrame:PointToObjectSpace(root.Position)
-	local half = part.Size/2
-	local nearest = localPoint:Max(-half):Min(half)
-	return (localPoint-nearest).Magnitude <= limit
-end
-
-local function fasten(data,section,power)
+local function fasten(data,section,power,player,target)
 	section.work = math.min(section.goal,section.work+power)
 	section.folder:SetAttribute("Progress",section.work)
 	local alpha = section.work/section.goal
@@ -167,7 +178,9 @@ local function fasten(data,section,power)
 			part:SetAttribute("Fastened",true)
 		end
 	end
+	fx("hit", section.folder, section.work, section.goal, player, target, power)
 	if alpha < 1 then return string.format("Fastening  %d / %d",section.work,section.goal) end
+	fx("section", section.folder)
 	section.done = true
 	data.finished += 1
 	data.model:SetAttribute("FinishedSections",data.finished)
@@ -192,13 +205,16 @@ function Construction.interact(player,site,target)
 	local carry = carrying[player]
 	if carry and carry.site ~= site then return "Return your supplies to the first crate" end
 	if target == data.crate then
-		if not near(root,target,9) then return "Move closer to the crate" end
+		local ok, why = Reach.check(root, target, Reach.CRATE)
+		if not ok then return why end
 		if carry then
 			returnPiece(player)
 			return "Returned to the crate"
 		end
 		local material = site:GetAttribute("NextSupply")
 		if not material then return "Equip your hammer to fasten" end
+		-- Effects go out first so clients can hide the piece the moment it reaches the hands.
+		fx("take", target, player, material)
 		take(player,data,material,humanoid,root)
 		local count = #carrying[player].pieces
 		local name = if material == "Metal" then "metal sheet" elseif material == "Stone" then "stone block" else "plank"
@@ -206,21 +222,28 @@ function Construction.interact(player,site,target)
 	end
 	local section = item.section
 	if section.stage ~= data.stage or section.done then return end
-	if not near(root,target,if data.stage==3 then 17 else 11) then return "Move closer" end
 	if section.count == #section.parts then
 		if carry then return "Place what you’re carrying first" end
 		local tool = character:FindFirstChildOfClass("Tool")
 		local entry = tool and Tools.byId[tool:GetAttribute("ToolId")]
 		if not entry or entry.side ~= "Build" then return "Equip your hammer" end
 		-- You have to be right next to the section and facing it to hammer it.
-		local ok, why = HammerReach.check(root, section.parts)
+		local ok, why = Reach.check(root, section.parts, Reach.HAMMER)
 		if not ok then return why end
 		lastAction[player] = now+.4
-		return fasten(data,section,entry.power)
+		return fasten(data,section,entry.power,player,target)
 	end
 	if target:GetAttribute("Set") then return "Fill the remaining slots" end
 	if not carry then return "Pick up supplies at the crate" end
 	if target:GetAttribute("Resource") ~= carry.material then return "Choose a matching slot" end
+	-- Like hammering: you have to be right next to the slot and facing it.
+	local ok, why = Reach.check(root, target, Reach.PLACE)
+	if not ok then return why end
+	-- Where the piece was in the player's hands, so clients can fly it into the slot.
+	local top = carry.pieces[#carry.pieces]
+	local from = if top then top.CFrame else target.CFrame
+	-- Effects go out first so clients can hide the held piece and the ghost before they change.
+	fx("place", target, from, carry.material, player)
 	useOne(player)
 	target:SetAttribute("Set",true)
 	local edge = target:FindFirstChild("BlueprintOutline")
@@ -243,7 +266,7 @@ function Construction.interact(player,site,target)
 end
 
 function Construction.start(player,plot,model,building,x,z,w,d)
-	local data = {player=player,model=model,name=building.name,parts={},sections={},finished=0}
+	local data = {player=player,model=model,name=building.name,income=building.income,parts={},sections={},finished=0}
 	for _,folder in model.Pieces:GetChildren() do
 		local section = {folder=folder,stage=folder:GetAttribute("Stage"),goal=folder:GetAttribute("Work") or 6,
 			parts=folder:GetChildren(),work=0,count=0}
