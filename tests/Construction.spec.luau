@@ -30,7 +30,8 @@ local function test(level, container)
 	local humanoid = Instance.new("Humanoid")
 	humanoid.RequiresNeck = false
 	humanoid.Parent = character
-	local owner = {Character=character,SetAttribute=function(_,k,v) character:SetAttribute(k,v) end}
+	local owner = {Character=character,SetAttribute=function(_,k,v) character:SetAttribute(k,v) end,
+		GetAttribute=function(_,k) return character:GetAttribute(k) end}
 	construction.start(owner,plot,site,catalog.shacks[level],5,5,width,depth)
 	local crate = site.SiteKit.Crate
 	local kit = site.SiteKit
@@ -72,12 +73,22 @@ local function test(level, container)
 		local parts = section:GetChildren()
 		table.sort(parts,function(a,b) return a.Name<b.Name end)
 		for i,part in parts do
-			act(crate)
-			assert(character:GetAttribute("Carrying")==part:GetAttribute("Resource"),part.Name)
-			assert(not act(part) and not part:GetAttribute("Set"))
-			task.wait(.18)
+			-- Up to 3 pieces per trip: only go back to the crate when out of the right material.
+			local need = part:GetAttribute("Resource")
+			if character:GetAttribute("Carrying") and character:GetAttribute("Carrying") ~= need then
+				act(crate)
+				task.wait(.18)
+			end
+			if not character:GetAttribute("Carrying") then
+				act(crate)
+				assert(character:GetAttribute("CarryCount") >= 1 and character:GetAttribute("CarryCount") <= 3)
+				task.wait(.18)
+			end
+			assert(character:GetAttribute("Carrying")==need,part.Name)
+			local before = character:GetAttribute("CarryCount")
 			act(part)
-			assert(part:GetAttribute("Set") and not character:GetAttribute("Carrying"))
+			assert(part:GetAttribute("Set"))
+			assert(character:GetAttribute("CarryCount")==(if before==1 then nil else before-1))
 			if part:GetAttribute("Resource") == "Wood" then
 				assert(part.Timber.ColorMap ~= "" and part.Timber.Color == part.Color)
 			end
@@ -85,6 +96,11 @@ local function test(level, container)
 			assert((section:GetAttribute("Ready")==true)==(i==#parts))
 			assert((part.CFrame.Position-targets[part].Position-Vector3.new(0,.08,0)).Magnitude<.001)
 			count+=1
+			task.wait(.18)
+		end
+		-- Leftover pieces for another section go back before hammering.
+		if character:GetAttribute("Carrying") then
+			act(crate)
 			task.wait(.18)
 		end
 		local tool = Instance.new("Tool")

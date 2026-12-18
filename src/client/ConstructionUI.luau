@@ -155,7 +155,8 @@ function ConstructionUI.start()
 			targetReady = true
 			verb = "Hammer  " .. target.Parent:GetAttribute("Progress") .. " / " .. target.Parent:GetAttribute("Work")
 		else
-			verb = "Set " .. supply
+			local left = player:GetAttribute("CarryCount") or 1
+			verb = "Set " .. supply .. (if left > 1 then "  (" .. left .. " left)" else "")
 		end
 		local touch = Input.PreferredInput == Enum.PreferredInput.Touch
 		caption.Text = (if touch then "" else "[E]  ") .. verb

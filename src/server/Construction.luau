@@ -21,6 +21,11 @@ local activeEdge = Color3.fromRGB(150,230,255)
 local GHOST_SHRINK = Vector3.new(.06,.06,.06)
 local GHOST_LIFT = Vector3.new(0,.05,0)
 
+-- Pieces a player can carry per trip to the crate. Carrying more will be an upgrade:
+-- set the player's "CarryCapacity" attribute (on the server) to raise it, e.g. to 3.
+local DEFAULT_CARRY = 1
+
+-- Drops everything the player is carrying (back into the crate).
 local function returnPiece(player)
 	local carry = carrying[player]
 	if not carry then return end
@@ -28,16 +33,47 @@ local function returnPiece(player)
 	carry.site:SetAttribute("Supplying",nil)
 	carry.death:Disconnect()
 	carry.equip:Disconnect()
-	carry.part:Destroy()
+	for _, piece in carry.pieces do piece:Destroy() end
 	player:SetAttribute("Carrying",nil)
+	player:SetAttribute("CarryCount",nil)
+end
+
+-- Uses up the top piece of the stack; the carry ends when the stack is empty.
+local function useOne(player)
+	local carry = carrying[player]
+	if not carry then return end
+	local piece = table.remove(carry.pieces)
+	if piece then piece:Destroy() end
+	if #carry.pieces == 0 then
+		returnPiece(player)
+	else
+		player:SetAttribute("CarryCount",#carry.pieces)
+	end
+end
+
+-- Empty slots of this material in the stage being built (so players never take
+-- more than the stage can use).
+local function openSlots(data, material)
+	local open = 0
+	for _, section in data.sections do
+		if section.stage == data.stage and not section.done then
+			for _, part in section.parts do
+				if not part:GetAttribute("Set") and part:GetAttribute("Resource") == material then open += 1 end
+			end
+		end
+	end
+	return open
 end
 
 local function take(player, data, material, humanoid, root)
 	humanoid:UnequipTools()
-	local carry = {site=data.model, material=material, part=Kit.carry(root,material)}
+	local capacity = player:GetAttribute("CarryCapacity") or DEFAULT_CARRY
+	local count = math.clamp(openSlots(data,material),1,math.max(capacity,1))
+	local carry = {site=data.model, material=material, pieces=Kit.carry(root.Parent,material,count)}
 	carrying[player] = carry
 	data.model:SetAttribute("Supplying",true)
 	player:SetAttribute("Carrying",material)
+	player:SetAttribute("CarryCount",count)
 	carry.death = humanoid.Died:Connect(function() returnPiece(player) end)
 	carry.equip = root.Parent.ChildAdded:Connect(function(child)
 		if child:IsA("Tool") and carrying[player] == carry then humanoid:UnequipTools() end
@@ -164,7 +200,9 @@ function Construction.interact(player,site,target)
 		local material = site:GetAttribute("NextSupply")
 		if not material then return "Equip your hammer to fasten" end
 		take(player,data,material,humanoid,root)
-		return if material == "Metal" then "Carrying a metal sheet" else "Carrying a plank"
+		local count = #carrying[player].pieces
+		local name = if material == "Metal" then "metal sheet" elseif material == "Stone" then "stone block" else "plank"
+		return if count == 1 then "Carrying a " .. name else string.format("Carrying %d %ss",count,name)
 	end
 	local section = item.section
 	if section.stage ~= data.stage or section.done then return end
@@ -183,7 +221,7 @@ function Construction.interact(player,site,target)
 	if target:GetAttribute("Set") then return "Fill the remaining slots" end
 	if not carry then return "Pick up supplies at the crate" end
 	if target:GetAttribute("Resource") ~= carry.material then return "Choose a matching slot" end
-	returnPiece(player)
+	useOne(player)
 	target:SetAttribute("Set",true)
 	local edge = target:FindFirstChild("BlueprintOutline")
 	if edge then edge:Destroy() end
@@ -198,7 +236,8 @@ function Construction.interact(player,site,target)
 	section.folder:SetAttribute("Placed",section.count)
 	if section.count == #section.parts then
 		section.folder:SetAttribute("Ready",true)
-		return "Section ready! Equip your hammer"
+		return if carrying[player] then "Section ready! Set your other pieces, then hammer it"
+			else "Section ready! Equip your hammer"
 	end
 	return string.format("%s  %d / %d",section.folder.Name,section.count,#section.parts)
 end

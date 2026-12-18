@@ -3,6 +3,7 @@ local storage = game:GetService("ReplicatedStorage")
 local kit = storage.Buildings.SiteKit
 local Grid = require(storage.Shared.PlotGrid)
 local CollisionGroups = require(script.Parent.CollisionGroups)
+local CarryRig = require(storage.Shared.CarryRig)
 local SiteKit = {}
 
 -- Props players shouldn't walk through. Each gets an invisible box collider, so
@@ -86,27 +87,51 @@ function SiteKit.create(site, plot, x, z, w, d)
 	return prop(folder,"Crate",spot*CFrame.new(2,0,0))
 end
 
-function SiteKit.carry(root, material)
-	local part
-	if material == "Wood" then
-		-- Carry the same textured lumber as the floor, scaled to the hand prop.
-		part = storage.Buildings.ShackLevel1.Pieces.Floor.L1_Floor_01_Plank:Clone()
-		local size = kit.Wood.Size
-		part.Size = Vector3.new(size.Z,size.Y,size.X)
+-- Builds the stack of pieces a player is carrying and rests it on their hands
+-- (CarryPose.luau on the client raises the arms into the carrying pose).
+-- Returns the pieces, bottom first, so one can be removed from the top as it's used.
+local CHEST = CFrame.new(0,-.55,-1.45) -- fallback for rigs we can't measure (R6)
+function SiteKit.carry(character, material, count)
+	local body = character:FindFirstChild("UpperTorso") or character:FindFirstChild("Torso")
+	local anchor = body or character:FindFirstChild("HumanoidRootPart")
+	local base
+	local hand = CarryRig.handPosition(character)
+	if hand and body then
+		-- Centered left-right, sitting just above where the posed hands grip.
+		base = body.CFrame*CFrame.new(0,hand.Y+.1,hand.Z)
+	elseif body then
+		base = body.CFrame*CHEST
 	else
-		part = kit[material]:Clone()
+		base = anchor.CFrame*CFrame.new(0,.25,-2.1)
 	end
-	part.Name = "CarriedPiece"
-	part.CanCollide,part.CanTouch,part.CanQuery = false,false,false
-	part.Massless = true
-	part.Anchored = false
-	part.CFrame = root.CFrame*CFrame.new(0,.25,-2.1)
-	if material == "Wood" then part.CFrame *= CFrame.Angles(0,math.pi/2,0) end
-	local weld = Instance.new("WeldConstraint")
-	weld.Part0,weld.Part1 = root,part
-	weld.Parent = part
-	part.Parent = root.Parent
-	return part
+	local pieces = {}
+	local height = 0
+	for i = 1, count do
+		local part
+		if material == "Wood" then
+			-- Carry the same textured lumber as the floor, scaled to the hand prop.
+			part = storage.Buildings.ShackLevel1.Pieces.Floor.L1_Floor_01_Plank:Clone()
+			local size = kit.Wood.Size
+			part.Size = Vector3.new(size.Z,size.Y,size.X)
+		else
+			part = kit[material]:Clone()
+		end
+		part.Name = "CarriedPiece"
+		part.CanCollide,part.CanTouch,part.CanQuery = false,false,false
+		part.Massless = true
+		part.Anchored = false
+		-- Stack them, each a little crooked so it looks like a real armful.
+		local wobble = CFrame.Angles(0, math.rad(({0,6,-5})[(i-1)%3+1]), 0)
+		part.CFrame = base*CFrame.new(0,height+part.Size.Y/2,0)*wobble
+		if material == "Wood" then part.CFrame *= CFrame.Angles(0,math.pi/2,0) end
+		height += part.Size.Y
+		local weld = Instance.new("WeldConstraint")
+		weld.Part0,weld.Part1 = anchor,part
+		weld.Parent = part
+		part.Parent = character
+		table.insert(pieces, part)
+	end
+	return pieces
 end
 
 return SiteKit
