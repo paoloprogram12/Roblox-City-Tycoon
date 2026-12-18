@@ -19,7 +19,7 @@ Reach.PLACE = {
 	far = "Move closer to place it", turn = "Face the slot to place it",
 } :: Rule
 Reach.CRATE = {
-	reach = 4.5, height = 8, angle = 70,
+	reach = 6, height = 8, angle = 85,
 	far = "Move closer to the crate", turn = "Face the crate",
 } :: Rule
 
