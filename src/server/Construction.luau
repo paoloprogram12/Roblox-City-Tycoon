@@ -6,8 +6,20 @@ local HammerReach = require(Storage.Shared.HammerReach)
 local Kit = require(script.Parent.SiteKit)
 local Construction = {}
 local sites, carrying, lastAction = {}, {}, {}
-local activeColor = Color3.fromRGB(43,225,255)
-local nextColor = Color3.fromRGB(175,205,236)
+-- Blueprint look for pieces that haven't been set yet.
+-- Active = the stage you're building now: soft blue glow with crisp outlines.
+-- Next = later stages: plain faint glass with no glow or outlines, so the many
+-- overlapping wall and roof planks don't pile up into a bright tangle.
+local activeColor = Color3.fromRGB(55,150,205)
+local nextColor = Color3.fromRGB(200,220,240)
+local ACTIVE_TRANSPARENCY = .82 -- higher = less glow
+local NEXT_TRANSPARENCY = .9
+local activeEdge = Color3.fromRGB(150,230,255)
+-- Blueprint pieces are drawn a hair smaller and lifted off the ground, so they never
+-- share a surface with the grass or a neighboring plank (shared surfaces flicker).
+-- The real size and position come back as soon as the piece is set.
+local GHOST_SHRINK = Vector3.new(.06,.06,.06)
+local GHOST_LIFT = Vector3.new(0,.05,0)
 
 local function returnPiece(player)
 	local carry = carrying[player]
@@ -32,15 +44,32 @@ local function take(player, data, material, humanoid, root)
 	end)
 end
 
-local function ghost(part, active)
+local function ghost(part, active, item)
+	part.Size = item.size - GHOST_SHRINK
+	part.CFrame = item.target + GHOST_LIFT
 	part.CanCollide = false
 	part.CanQuery = active
 	part.CanTouch = false
 	part.CastShadow = false
-	part.Transparency = if active then .64 else .94
+	part.Transparency = if active then ACTIVE_TRANSPARENCY else NEXT_TRANSPARENCY
 	part.TextureID = ""
-	part.Material = Enum.Material.Neon
+	part.Material = if active then Enum.Material.Neon else Enum.Material.SmoothPlastic
 	part.Color = if active then activeColor else nextColor
+	-- Crisp edges so each slot of the current stage reads clearly through the glow.
+	-- Removed once the piece is set (see Construction.interact).
+	local edge = part:FindFirstChild("BlueprintOutline")
+	if not active then
+		if edge then edge:Destroy() end
+		return
+	end
+	edge = edge or Instance.new("SelectionBox")
+	edge.Name = "BlueprintOutline"
+	edge.Adornee = part
+	edge.SurfaceTransparency = 1
+	edge.Color3 = activeEdge
+	edge.LineThickness = .03
+	edge.Transparency = .35
+	edge.Parent = part
 end
 
 local function nextSupply(data)
@@ -74,7 +103,7 @@ local function advance(data)
 		if not section.done and section.ghostStage ~= stage then
 			section.ghostStage = stage
 			for _, part in section.parts do
-				if not part:GetAttribute("Set") then ghost(part,section.stage==stage) end
+				if not part:GetAttribute("Set") then ghost(part,section.stage==stage,data.parts[part]) end
 			end
 		end
 	end
@@ -156,10 +185,13 @@ function Construction.interact(player,site,target)
 	if target:GetAttribute("Resource") ~= carry.material then return "Choose a matching slot" end
 	returnPiece(player)
 	target:SetAttribute("Set",true)
+	local edge = target:FindFirstChild("BlueprintOutline")
+	if edge then edge:Destroy() end
 	target.TextureID = item.texture
 	if item.finish then item.finish.Parent = target end
 	target.Color, target.Material, target.Transparency = item.color,item.material,0
 	target.CastShadow = true
+	target.Size = item.size
 	target.CFrame = item.loose
 	site:SetAttribute("NextSupply",nextSupply(data))
 	section.count += 1
@@ -184,7 +216,7 @@ function Construction.start(player,plot,model,building,x,z,w,d)
 			-- Keep the blueprint neon until this specific board is delivered.
 			local finish = part:FindFirstChildOfClass("SurfaceAppearance")
 			if finish then finish.Parent = nil end
-			data.parts[part] = {section=section,target=part.CFrame,texture=part.TextureID,finish=finish,
+			data.parts[part] = {section=section,target=part.CFrame,size=part.Size,texture=part.TextureID,finish=finish,
 				color=part.Color,material=part.Material,
 				loose=part.CFrame + Vector3.new(0,.08,0)}
 		end
