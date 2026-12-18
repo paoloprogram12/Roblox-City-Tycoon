@@ -1,0 +1,339 @@
+{
+  "className": "Tool",
+  "attributes": {
+    "ToolId": "Pickaxe"
+  },
+  "properties": {
+    "RequiresHandle": true,
+    "CanBeDropped": false,
+    "ToolTip": "Pickaxe: mine stone and ore",
+    "Grip": {
+      "CFrame": {
+        "position": [
+          0,
+          -1.05,
+          0
+        ],
+        "orientation": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "children": [
+    {
+      "name": "Handle",
+      "className": "Part",
+      "properties": {
+        "Size": [
+          0.32,
+          3.4,
+          0.32
+        ],
+        "CFrame": {
+          "CFrame": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "orientation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1.0,
+                -0.0
+              ],
+              [
+                0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        },
+        "Color": [
+          0.55,
+          0.33,
+          0.17
+        ],
+        "Material": "Wood",
+        "Anchored": false,
+        "Massless": true,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+      }
+    },
+    {
+      "name": "HeadFront",
+      "className": "Part",
+      "properties": {
+        "Size": [
+          0.28,
+          0.32,
+          1.6
+        ],
+        "CFrame": {
+          "CFrame": {
+            "position": [
+              0,
+              1.3436550751154253,
+              0.7335231860431112
+            ],
+            "orientation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0.978,
+                -0.2085
+              ],
+              [
+                0,
+                0.2085,
+                0.978
+              ]
+            ]
+          }
+        },
+        "Color": [
+          0.45,
+          0.45,
+          0.5
+        ],
+        "Material": "Metal",
+        "Anchored": false,
+        "Massless": true,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+      }
+    },
+    {
+      "name": "HeadBack",
+      "className": "Part",
+      "properties": {
+        "Size": [
+          0.28,
+          0.32,
+          1.6
+        ],
+        "CFrame": {
+          "CFrame": {
+            "position": [
+              0,
+              1.3436550751154253,
+              -0.7335231860431112
+            ],
+            "orientation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0.978,
+                0.2085
+              ],
+              [
+                0,
+                -0.2085,
+                0.978
+              ]
+            ]
+          }
+        },
+        "Color": [
+          0.45,
+          0.45,
+          0.5
+        ],
+        "Material": "Metal",
+        "Anchored": false,
+        "Massless": true,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+      }
+    },
+    {
+      "name": "TipFront",
+      "className": "Part",
+      "properties": {
+        "Size": [
+          0.2,
+          0.22,
+          0.35
+        ],
+        "CFrame": {
+          "CFrame": {
+            "position": [
+              0,
+              1.1768871552385458,
+              1.5159479178224298
+            ],
+            "orientation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0.978,
+                -0.2085
+              ],
+              [
+                0,
+                0.2085,
+                0.978
+              ]
+            ]
+          }
+        },
+        "Color": [
+          0.86,
+          0.87,
+          0.9
+        ],
+        "Material": "Metal",
+        "Anchored": false,
+        "Massless": true,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+      }
+    },
+    {
+      "name": "TipBack",
+      "className": "Part",
+      "properties": {
+        "Size": [
+          0.2,
+          0.22,
+          0.35
+        ],
+        "CFrame": {
+          "CFrame": {
+            "position": [
+              0,
+              1.1768871552385458,
+              -1.5159479178224298
+            ],
+            "orientation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0.978,
+                0.2085
+              ],
+              [
+                0,
+                -0.2085,
+                0.978
+              ]
+            ]
+          }
+        },
+        "Color": [
+          0.86,
+          0.87,
+          0.9
+        ],
+        "Material": "Metal",
+        "Anchored": false,
+        "Massless": true,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+      }
+    },
+    {
+      "name": "Collar",
+      "className": "Part",
+      "properties": {
+        "Size": [
+          0.44,
+          0.5,
+          0.44
+        ],
+        "CFrame": {
+          "CFrame": {
+            "position": [
+              0,
+              1.5,
+              0
+            ],
+            "orientation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1.0,
+                -0.0
+              ],
+              [
+                0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        },
+        "Color": [
+          0.28,
+          0.27,
+          0.31
+        ],
+        "Material": "Metal",
+        "Anchored": false,
+        "Massless": true,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+      }
+    }
+  ]
+}

@@ -129,25 +129,31 @@ local function card(parent, building)
 			Parent = frame,
 		}, { Style.corner(10), Style.outline(3) })
 		Art.fill(tag, "97DE29")
-		local price = label(tag, "Build  " .. Style.formatMoney(building.cost), 3, 23)
-		-- Players can still preview the footprint before they have enough cash.
+		local price = label(tag, Catalog.costText(building), 4, 20)
+		-- Long material lists shrink to fit the tag.
+		price.TextScaled = true
+		price.Size = UDim2.new(1, -12, 1, -8)
+		price.Position = UDim2.fromOffset(6, 4)
+		-- Players can still preview the footprint before they have the materials.
 		task.spawn(function()
-			local cash = player:WaitForChild("leaderstats"):WaitForChild("Cash")
+			local materials = player:WaitForChild("Materials")
 			local function refreshPrice()
-				local needed = building.cost - cash.Value
-				if needed > 0 then
+				local short = Catalog.missing(building, materials)
+				if next(short) then
 					tag.UIGradient.Enabled = false
 					tag.BackgroundColor3 = Color3.fromHex("A04A31")
-					price.TextSize = 18
-					price.Text = "Need " .. Style.formatMoney(needed) .. " more"
+					price.Text = "Need " .. Catalog.costText(building, short)
 				else
 					tag.UIGradient.Enabled = true
 					tag.BackgroundColor3 = colors.White
-					price.TextSize = 23
-					price.Text = "Build  " .. Style.formatMoney(building.cost)
+					price.Text = Catalog.costText(building)
 				end
 			end
-			cash.Changed:Connect(refreshPrice)
+			for _, value in materials:GetChildren() do
+				if value:IsA("IntValue") then
+					value.Changed:Connect(refreshPrice)
+				end
+			end
 			refreshPrice()
 		end)
 		label(frame, "+" .. Style.formatMoney(building.income) .. "/s", 208, 22, Color3.fromHex("B1F52E"))

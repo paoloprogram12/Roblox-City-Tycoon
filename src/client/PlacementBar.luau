@@ -2,6 +2,8 @@
 local Input = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
 local Style = require(game:GetService("ReplicatedStorage").Shared.UIStyle)
+local BuildingCatalog = require(game:GetService("ReplicatedStorage").Shared.BuildingCatalog)
+local player = game:GetService("Players").LocalPlayer
 local Art = require(script.Parent.Artwork)
 local create, colors = Style.create, Style.Colors
 
@@ -9,6 +11,7 @@ local PlacementBar = {}
 local screen, holder, title, detail, place, caption, pop
 local shortcuts = {}
 local price
+local current -- the building being placed
 
 local function panel(parent, name, x, y, w, h, color, radius, stroke)
 	local frame = create("Frame", {
@@ -102,7 +105,8 @@ end
 
 function PlacementBar.show(building)
 	title.Text = building.name
-	price = Style.formatMoney(building.cost)
+	current = building
+	price = BuildingCatalog.costText(building)
 	screen.Enabled = true
 	pop.Scale = 0.92
 	TweenService:Create(pop, TweenInfo.new(0.18, Enum.EasingStyle.Back), { Scale = 1 }):Play()
@@ -112,11 +116,11 @@ function PlacementBar.update(valid, affordable, pending, width, depth)
 	local ready = valid and affordable and not pending
 	place.Interactable = ready
 	place.BackgroundColor3 = Color3.fromHex(if ready then "75CF31" else "806E62")
-	caption.Text = if pending then "Placing..." else "Place  " .. price
+	caption.Text = if pending then "Placing..." else "Place"
 	detail.TextColor3 = if ready or pending then colors.Cream else Color3.fromHex("FFAA87")
-	detail.Text = if not affordable then "Not enough cash"
+	detail.Text = if not affordable then "Need " .. BuildingCatalog.costText(current, BuildingCatalog.missing(current, player:FindFirstChild("Materials")))
 		elseif not valid then "Spot blocked"
-		else string.format("%d × %d tiles", width, depth)
+		else price
 end
 
 function PlacementBar.hide()

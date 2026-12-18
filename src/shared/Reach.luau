@@ -1,5 +1,6 @@
 -- Is the player close enough to something, and facing it, to interact with it?
--- Used for hammering a section, placing a piece in a slot, and taking from the crate.
+-- Used for hammering a section, placing a piece in a slot, taking from the crate, and
+-- chopping trees / mining rocks.
 -- Shared so the client can show the same hint the server enforces.
 --
 -- Rules: some part of the target must be within `reach` studs along the ground (height
@@ -17,6 +18,10 @@ Reach.HAMMER = {
 Reach.PLACE = {
 	reach = 7.5, height = 16, angle = 70,
 	far = "Move closer to place it", turn = "Face the slot to place it",
+} :: Rule
+Reach.HARVEST = {
+	reach = 6.5, height = 14, angle = 75,
+	far = "Move closer", turn = "Face it to swing",
 } :: Rule
 Reach.CRATE = {
 	reach = 6, height = 8, angle = 85,

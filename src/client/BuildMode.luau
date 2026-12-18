@@ -22,7 +22,7 @@ local camera = workspace.CurrentCamera
 local VALID_COLOR = Color3.fromRGB(147, 235, 64)
 local INVALID_COLOR = Color3.fromRGB(255, 70, 70)
 local PITCH = math.rad(55) -- how steeply the camera looks down
-local START_ZOOM, MIN_ZOOM, MAX_ZOOM = 75, 25, 130
+local START_ZOOM, MIN_ZOOM, MAX_ZOOM = 75, 25, 360
 
 local MOVE_KEYS = {
 	[Enum.KeyCode.W] = Vector3.new(0, 0, -1),
@@ -76,9 +76,7 @@ local function freezeCharacter(humanoid: Humanoid?): () -> ()
 end
 
 local function canAfford(): boolean
-	local stats = player:FindFirstChild("leaderstats")
-	local cash = stats and stats:FindFirstChild("Cash")
-	return cash ~= nil and cash.Value >= state.building.cost
+	return BuildingCatalog.canAfford(state.building, player:FindFirstChild("Materials"))
 end
 
 -- Hide the tool belt and Build button while building; show them again after.
@@ -196,7 +194,8 @@ local function tryPlace()
 		return
 	end
 	if not canAfford() then
-		HUD.toast("Not enough cash")
+		local short = BuildingCatalog.missing(state.building, player:FindFirstChild("Materials"))
+		HUD.toast("Need " .. BuildingCatalog.costText(state.building, short) .. " more")
 		return
 	end
 	if not state.valid then

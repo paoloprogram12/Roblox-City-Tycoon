@@ -1,6 +1,6 @@
 -- Creates each player's stats when they join.
 --   leaderstats (shown in Roblox's built-in player list): Cash, Income
---   Materials (not shown there; our own HUD will show them later): Wood, Brick, Steel
+--   Materials (shown in the Toolbox): Wood, Stone, Metal, gathered by clearing your plot
 local Players = game:GetService("Players")
 
 local STARTING_CASH = 50 -- enough to build the first Shack
@@ -24,8 +24,8 @@ local function setUpStats(player: Player)
 	local materials = Instance.new("Folder")
 	materials.Name = "Materials"
 	addValue(materials, "Wood", 0)
-	addValue(materials, "Brick", 0)
-	addValue(materials, "Steel", 0)
+	addValue(materials, "Stone", 0)
+	addValue(materials, "Metal", 0)
 	materials.Parent = player
 end
 

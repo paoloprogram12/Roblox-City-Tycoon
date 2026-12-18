@@ -1,9 +1,12 @@
 -- Every building players can place. `model` is the template's name in ReplicatedStorage.Buildings.
--- Costs and income come from the design doc's "Buildings" table.
+-- `cost` is in materials (Wood / Stone / Metal), gathered by clearing your plot.
+-- Income comes from the design doc's "Buildings" table.
+local MATERIALS = { "Wood", "Stone", "Metal" }
+
 local list = {
-	{ id = "Shack", name = "Shack", model = "ShackLevel1", cost = 50, income = 1, unlocked = true },
-	{ id = "House", name = "House", model = "House", cost = 500, income = 8, unlocked = false },
-	{ id = "Apartment", name = "Apartment", model = "Apartment", cost = 5000, income = 60, unlocked = false },
+	{ id = "Shack", name = "Shack", model = "ShackLevel1", cost = { Wood = 10, Stone = 4, Metal = 2 }, income = 1, unlocked = true },
+	{ id = "House", name = "House", model = "House", cost = { Wood = 40, Stone = 25, Metal = 10 }, income = 8, unlocked = false },
+	{ id = "Apartment", name = "Apartment", model = "Apartment", cost = { Wood = 120, Stone = 150, Metal = 80 }, income = 60, unlocked = false },
 }
 
 local byId = {}
@@ -22,8 +25,43 @@ for level = 2, 3 do
 	table.insert(shacks, entry)
 end
 
+-- What's still missing to afford `building`, given the player's Materials folder.
+-- Returns a table like { Stone = 3 } (empty when they can afford it).
+local function missing(building, materials: Instance?): { [string]: number }
+	local short = {}
+	for _, name in MATERIALS do
+		local need = building.cost[name] or 0
+		local value = materials and materials:FindFirstChild(name)
+		local have = if value then value.Value else 0
+		if need > have then
+			short[name] = need - have
+		end
+	end
+	return short
+end
+
+local function canAfford(building, materials: Instance?): boolean
+	return next(missing(building, materials)) == nil
+end
+
+-- "10 Wood  4 Stone  2 Metal" (or what's missing: "Need 3 Stone")
+local function costText(building, amounts: { [string]: number }?): string
+	local parts = {}
+	for _, name in MATERIALS do
+		local amount = (amounts or building.cost)[name]
+		if amount and amount > 0 then
+			table.insert(parts, amount .. " " .. name)
+		end
+	end
+	return table.concat(parts, "  ")
+end
+
 return {
+	MATERIALS = MATERIALS,
 	shacks = shacks,
 	list = list,
 	byId = byId,
+	missing = missing,
+	canAfford = canAfford,
+	costText = costText,
 }

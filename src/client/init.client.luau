@@ -20,6 +20,7 @@ local BuildMenu = require(script.BuildMenu)
 local BuildMode = require(script.BuildMode)
 require(script.CarryPose) -- arms-out pose for anyone carrying construction pieces
 require(script.SiteEffects) -- sounds, particles and animations for building
+require(script.HarvestEffects) -- trees falling, rocks bursting, materials flying to you
 
 Toolbox.start()
 BuildMode.init()
@@ -45,3 +46,4 @@ ToolBelt.start({
 })
 
 task.spawn(require(script.ConstructionUI).start)
+task.spawn(require(script.HarvestUI).start) -- chopping and mining with the axe and pickaxe

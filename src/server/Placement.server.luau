@@ -132,9 +132,9 @@ placeBuilding.OnServerInvoke = function(player: Player, buildingId: any, cellX: 
 	if not plot then
 		return false, "You don't have a plot yet"
 	end
-	local cash = player:FindFirstChild("leaderstats") and player.leaderstats:FindFirstChild("Cash")
-	if not cash or cash.Value < building.cost then
-		return false, "Not enough cash"
+	local materials = player:FindFirstChild("Materials")
+	if not BuildingCatalog.canAfford(building, materials) then
+		return false, "Need " .. BuildingCatalog.costText(building, BuildingCatalog.missing(building, materials)) .. " more"
 	end
 
 	local ground = plot.Ground
@@ -163,7 +163,12 @@ placeBuilding.OnServerInvoke = function(player: Player, buildingId: any, cellX: 
 		warn(message)
 		return false, "Site could not be created"
 	end
-	cash.Value -= building.cost
+	for name, amount in building.cost do
+		local value = materials:FindFirstChild(name)
+		if value then
+			value.Value -= amount
+		end
+	end
 
 	return true, "Site ready! Pick up wood at the crate"
 end

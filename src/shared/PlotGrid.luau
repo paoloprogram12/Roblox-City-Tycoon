@@ -81,11 +81,17 @@ function PlotGrid.blocked(plot: Model, cellX: number, cellZ: number, width: numb
 	local ground = plot:FindFirstChild("Ground") :: BasePart
 	local params = OverlapParams.new()
 	params.FilterType = Enum.RaycastFilterType.Include
-	params.FilterDescendantsInstances = { plot:FindFirstChild("Buildings") :: Instance }
+	local resources = plot:FindFirstChild("Resources")
+	params.FilterDescendantsInstances = { plot:FindFirstChild("Buildings") :: Instance, resources }
 	local boxCFrame = PlotGrid.center(ground, cellX, cellZ, width, depth) * CFrame.new(0, 10, 0)
 	-- Slightly smaller than the footprint so buildings can sit right next to each other.
 	local boxSize = Vector3.new(width * PlotGrid.CELL - 0.5, 19, depth * PlotGrid.CELL - 0.5)
 	for _, hit in workspace:GetPartBoundsInBox(boxCFrame, boxSize, params) do
+		if resources and hit:IsDescendantOf(resources) then
+			-- Trees, rocks and ore block building until they're cleared. Leaves overhead don't count.
+			if hit.CanCollide then return true end
+			continue
+		end
 		local model = hit:FindFirstAncestorOfClass("Model")
 		if not model or not model:GetAttribute("CellsWide") then return true end
 	end

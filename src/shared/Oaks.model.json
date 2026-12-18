@@ -1,0 +1,2201 @@
+{
+  "className": "Folder",
+  "children": [
+    {
+      "name": "RoundOak",
+      "className": "Model",
+      "children": [
+        {
+          "name": "Log1",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Log"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://87716997184531",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              2.950000047683716,
+              3.200000047683716,
+              2.8910000324249268
+            ],
+            "Size": [
+              2.950000047683716,
+              3.200000047683716,
+              2.8910000324249268
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  1.600000023841858,
+                  0.0
+                ],
+                "orientation": [
+                  [
+                    1.0,
+                    0,
+                    0.0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.0,
+                    0,
+                    1.0
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": true,
+            "CanCollide": true,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Log2",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Log"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://122990184627982",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              2.0689332485198975,
+              3.200000047683716,
+              2.0689332485198975
+            ],
+            "Size": [
+              2.0689332485198975,
+              3.200000047683716,
+              2.0689332485198975
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  4.800000190734863,
+                  0.0
+                ],
+                "orientation": [
+                  [
+                    1.0,
+                    0,
+                    0.0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.0,
+                    0,
+                    1.0
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": true,
+            "CanCollide": true,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Log3",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Log"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://75517939562667",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              1.7778667211532593,
+              3.200000286102295,
+              1.7778667211532593
+            ],
+            "Size": [
+              1.7778667211532593,
+              3.200000286102295,
+              1.7778667211532593
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  8.0,
+                  0.0
+                ],
+                "orientation": [
+                  [
+                    1.0,
+                    0,
+                    0.0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.0,
+                    0,
+                    1.0
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": true,
+            "CanCollide": true,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Crown1",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Crown"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://80544619940049",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              9.085508346557617,
+              6.626519203186035,
+              8.829345703125
+            ],
+            "Size": [
+              9.085508346557617,
+              6.626519203186035,
+              8.829345703125
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.25853943824768066,
+                  12.49325942993164,
+                  0.10442948341369629
+                ],
+                "orientation": [
+                  [
+                    1.0,
+                    0,
+                    0.0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.0,
+                    0,
+                    1.0
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Crown2",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Crown"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://138055788094552",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              7.196681022644043,
+              6.26481819152832,
+              6.665440082550049
+            ],
+            "Size": [
+              7.196681022644043,
+              6.26481819152832,
+              6.665440082550049
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  3.0833566188812256,
+                  9.214040756225586,
+                  -0.052512407302856445
+                ],
+                "orientation": [
+                  [
+                    1.0,
+                    0,
+                    0.0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.0,
+                    0,
+                    1.0
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Crown3",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Crown"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://104350236061439",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              7.2689666748046875,
+              6.659946441650391,
+              7.042875289916992
+            ],
+            "Size": [
+              7.2689666748046875,
+              6.659946441650391,
+              7.042875289916992
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -2.941159248352051,
+                  9.692249298095703,
+                  0.568489670753479
+                ],
+                "orientation": [
+                  [
+                    1.0,
+                    0,
+                    0.0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.0,
+                    0,
+                    1.0
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Crown4",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Crown"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://129402130153254",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              5.775193214416504,
+              5.8566365242004395,
+              5.219829082489014
+            ],
+            "Size": [
+              5.775193214416504,
+              5.8566365242004395,
+              5.219829082489014
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.6666496992111206,
+                  9.798162460327148,
+                  -2.3827931880950928
+                ],
+                "orientation": [
+                  [
+                    1.0,
+                    0,
+                    0.0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.0,
+                    0,
+                    1.0
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "DoubleSided": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "YoungOak",
+      "className": "Model",
+      "children": [
+        {
+          "name": "Log1",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Log"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://87716997184531",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              2.950000047683716,
+              3.200000047683716,
+              2.8910000324249268
+            ],
+            "Size": [
+              2.1240000343322754,
+              2.620000039041042,
+              2.081520023345947
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  1.3100000619888306,
+                  0.0
+                ],
+                "orientation": [
+                  [
+                    1.0,
+                    0,
+                    0.0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.0,
+                    0,
+                    1.0
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": true,
+            "CanCollide": true,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Log2",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Log"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://122990184627982",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              2.0689332485198975,
+              3.200000047683716,
+              2.0689332485198975
+            ],
+            "Size": [
+              1.4896319389343262,
+              2.620000039041042,
+              1.4896319389343262
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  3.9300003051757812,
+                  0.0
+                ],
+                "orientation": [
+                  [
+                    1.0,
+                    0,
+                    0.0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.0,
+                    0,
+                    1.0
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": true,
+            "CanCollide": true,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Log3",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Log"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://75517939562667",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              1.7778667211532593,
+              3.200000286102295,
+              1.7778667211532593
+            ],
+            "Size": [
+              1.2800640392303466,
+              2.620000234246254,
+              1.2800640392303466
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  6.550000190734863,
+                  0.0
+                ],
+                "orientation": [
+                  [
+                    1.0,
+                    0,
+                    0.0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.0,
+                    0,
+                    1.0
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": true,
+            "CanCollide": true,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Crown1",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Crown"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://80544619940049",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              9.085508346557617,
+              6.626519203186035,
+              8.829345703125
+            ],
+            "Size": [
+              7.631827011108398,
+              6.891579971313477,
+              7.416650390625
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.1627182513475418,
+                  10.518989562988281,
+                  0.1684691607952118
+                ],
+                "orientation": [
+                  [
+                    0.9135454529015278,
+                    0,
+                    0.40673665372442463
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.40673665372442463,
+                    0,
+                    0.9135454529015278
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Crown2",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Crown"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://129402130153254",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              5.775193214416504,
+              5.8566365242004395,
+              5.219829082489014
+            ],
+            "Size": [
+              4.273642978668213,
+              4.333911027908325,
+              3.86267352104187
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -1.1922893524169922,
+                  7.246640205383301,
+                  -1.3895761966705322
+                ],
+                "orientation": [
+                  [
+                    0.9063077861035319,
+                    0,
+                    0.42261826374177747
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.42261826374177747,
+                    0,
+                    0.9063077861035319
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "DoubleSided": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "SpreadingOak",
+      "className": "Model",
+      "children": [
+        {
+          "name": "Log1",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Log"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://87716997184531",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              2.950000047683716,
+              3.200000047683716,
+              2.8910000324249268
+            ],
+            "Size": [
+              3.451500055789947,
+              2.8200000420212743,
+              3.382470037937164
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  1.4100000858306885,
+                  0.0
+                ],
+                "orientation": [
+                  [
+                    1.0,
+                    0,
+                    0.0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.0,
+                    0,
+                    1.0
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": true,
+            "CanCollide": true,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Log2",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Log"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://122990184627982",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              2.0689332485198975,
+              3.200000047683716,
+              2.0689332485198975
+            ],
+            "Size": [
+              2.42065190076828,
+              2.8200000420212743,
+              2.42065190076828
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  4.2300004959106445,
+                  0.0
+                ],
+                "orientation": [
+                  [
+                    1.0,
+                    0,
+                    0.0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.0,
+                    0,
+                    1.0
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": true,
+            "CanCollide": true,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Log3",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Log"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://75517939562667",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              1.7778667211532593,
+              3.200000286102295,
+              1.7778667211532593
+            ],
+            "Size": [
+              2.0801040637493133,
+              2.820000252127647,
+              2.0801040637493133
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  7.050000190734863,
+                  0.0
+                ],
+                "orientation": [
+                  [
+                    1.0,
+                    0,
+                    0.0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.0,
+                    0,
+                    1.0
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": true,
+            "CanCollide": true,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Crown1",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Crown"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://80544619940049",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              9.085508346557617,
+              6.626519203186035,
+              8.829345703125
+            ],
+            "Size": [
+              10.448334598541258,
+              6.891579971313477,
+              10.15374755859375
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.1699477881193161,
+                  11.5889892578125,
+                  0.27191850543022156
+                ],
+                "orientation": [
+                  [
+                    0.8090169840977831,
+                    0,
+                    0.587785266437776
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.587785266437776,
+                    0,
+                    0.8090169840977831
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Crown2",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Crown"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://138055788094552",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              7.196681022644043,
+              6.26481819152832,
+              6.665440082550049
+            ],
+            "Size": [
+              8.49208360671997,
+              6.515410919189454,
+              7.865219297409057
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  3.5943286418914795,
+                  8.508602142333984,
+                  -0.5677235722541809
+                ],
+                "orientation": [
+                  [
+                    0.9902680688920995,
+                    0,
+                    0.13917309988899462
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.13917309988899462,
+                    0,
+                    0.9902680688920995
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Crown3",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Crown"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://104350236061439",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              7.2689666748046875,
+              6.659946441650391,
+              7.042875289916992
+            ],
+            "Size": [
+              8.213932342529295,
+              7.259341621398926,
+              7.9584490776062005
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -3.3805694580078125,
+                  9.740551948547363,
+                  0.17359840869903564
+                ],
+                "orientation": [
+                  [
+                    0.9902680688920995,
+                    0,
+                    -0.13917309988899462
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0.13917309988899462,
+                    0,
+                    0.9902680688920995
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Crown4",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Crown"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://129402130153254",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              5.775193214416504,
+              5.8566365242004395,
+              5.219829082489014
+            ],
+            "Size": [
+              6.352712535858155,
+              5.8566365242004395,
+              5.741811990737916
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.8694860339164734,
+                  8.398162841796875,
+                  -2.5791015625
+                ],
+                "orientation": [
+                  [
+                    0.9986295346783179,
+                    0,
+                    0.05233595769799333
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.05233595769799333,
+                    0,
+                    0.9986295346783179
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Crown5",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Crown"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://129402130153254",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              5.775193214416504,
+              5.8566365242004395,
+              5.219829082489014
+            ],
+            "Size": [
+              6.468216400146485,
+              6.149468350410461,
+              5.846208572387696
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.3199741542339325,
+                  9.308069229125977,
+                  2.752673387527466
+                ],
+                "orientation": [
+                  [
+                    -0.9876883442630557,
+                    0,
+                    0.15643444188190603
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.15643444188190603,
+                    0,
+                    -0.9876883442630557
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "DoubleSided": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "TallOak",
+      "className": "Model",
+      "children": [
+        {
+          "name": "Log1",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Log"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://87716997184531",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              2.950000047683716,
+              3.200000047683716,
+              2.8910000324249268
+            ],
+            "Size": [
+              2.5370000410079956,
+              3.520000052452087,
+              2.4862600278854368
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  1.7600001096725464,
+                  0.0
+                ],
+                "orientation": [
+                  [
+                    1.0,
+                    0,
+                    0.0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.0,
+                    0,
+                    1.0
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": true,
+            "CanCollide": true,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Log2",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Log"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://122990184627982",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              2.0689332485198975,
+              3.200000047683716,
+              2.0689332485198975
+            ],
+            "Size": [
+              1.7792825937271117,
+              3.520000052452087,
+              1.7792825937271117
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  5.28000020980835,
+                  0.0
+                ],
+                "orientation": [
+                  [
+                    1.0,
+                    0,
+                    0.0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.0,
+                    0,
+                    1.0
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": true,
+            "CanCollide": true,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Log3",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Log"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://75517939562667",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              1.7778667211532593,
+              3.200000286102295,
+              1.7778667211532593
+            ],
+            "Size": [
+              1.528965380191803,
+              3.520000314712524,
+              1.528965380191803
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  8.800000190734863,
+                  0.0
+                ],
+                "orientation": [
+                  [
+                    1.0,
+                    0,
+                    0.0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.0,
+                    0,
+                    1.0
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": true,
+            "CanCollide": true,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Log4",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Log"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://75517939562667",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              1.7778667211532593,
+              3.200000286102295,
+              1.7778667211532593
+            ],
+            "Size": [
+              1.2786480391869504,
+              3.520000314712524,
+              1.2786480391869504
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  12.319999694824219,
+                  0.0
+                ],
+                "orientation": [
+                  [
+                    1.0,
+                    0,
+                    0.0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.0,
+                    0,
+                    1.0
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": true,
+            "CanCollide": true,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Crown1",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Crown"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://80544619940049",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              9.085508346557617,
+              6.626519203186035,
+              8.829345703125
+            ],
+            "Size": [
+              8.54037784576416,
+              7.156640739440919,
+              8.2995849609375
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.2173069715499878,
+                  16.964719772338867,
+                  0.14654678106307983
+                ],
+                "orientation": [
+                  [
+                    0.9781475995220578,
+                    0,
+                    0.20791169651858482
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.20791169651858482,
+                    0,
+                    0.9781475995220578
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Crown2",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Crown"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://138055788094552",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              7.196681022644043,
+              6.26481819152832,
+              6.665440082550049
+            ],
+            "Size": [
+              6.333079299926758,
+              7.0792445564270015,
+              5.865587272644043
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  2.595505714416504,
+                  12.613865852355957,
+                  -0.7923224568367004
+                ],
+                "orientation": [
+                  [
+                    0.9612616965345758,
+                    0,
+                    0.27563735373760395
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.27563735373760395,
+                    0,
+                    0.9612616965345758
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Crown3",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Crown"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://104350236061439",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              7.2689666748046875,
+              6.659946441650391,
+              7.042875289916992
+            ],
+            "Size": [
+              6.324001007080078,
+              7.459140014648439,
+              6.127301502227783
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -2.3819689750671387,
+                  14.473319053649902,
+                  1.0575164556503296
+                ],
+                "orientation": [
+                  [
+                    0.974370065599612,
+                    0,
+                    0.2249510508164115
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.2249510508164115,
+                    0,
+                    0.974370065599612
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Crown4",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Crown"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://129402130153254",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              5.775193214416504,
+              5.8566365242004395,
+              5.219829082489014
+            ],
+            "Size": [
+              5.4864335536956785,
+              6.325167446136475,
+              4.958837628364563
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.09718692302703857,
+                  13.864015579223633,
+                  -2.3485684394836426
+                ],
+                "orientation": [
+                  [
+                    0.9510565135936411,
+                    0,
+                    -0.3090170026893479
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0.3090170026893479,
+                    0,
+                    0.9510565135936411
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Crown5",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Crown"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://129402130153254",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              5.775193214416504,
+              5.8566365242004395,
+              5.219829082489014
+            ],
+            "Size": [
+              4.851162300109863,
+              5.8566365242004395,
+              4.3846564292907715
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.04967820644378662,
+                  14.828163146972656,
+                  2.0778119564056396
+                ],
+                "orientation": [
+                  [
+                    -0.9563047849178868,
+                    0,
+                    0.29237161001566847
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.29237161001566847,
+                    0,
+                    -0.9563047849178868
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "DoubleSided": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "ForkedOak",
+      "className": "Model",
+      "children": [
+        {
+          "name": "Log1",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Log"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://87716997184531",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              2.950000047683716,
+              3.200000047683716,
+              2.8910000324249268
+            ],
+            "Size": [
+              3.156500051021576,
+              2.8600000426173207,
+              3.0933700346946718
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  1.4300000667572021,
+                  0.0
+                ],
+                "orientation": [
+                  [
+                    1.0,
+                    0,
+                    0.0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.0,
+                    0,
+                    1.0
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": true,
+            "CanCollide": true,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Log2",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Log"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://122990184627982",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              2.0689332485198975,
+              3.200000047683716,
+              2.0689332485198975
+            ],
+            "Size": [
+              2.2137585759162905,
+              2.8600000426173207,
+              2.2137585759162905
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  4.2900004386901855,
+                  0.0
+                ],
+                "orientation": [
+                  [
+                    1.0,
+                    0,
+                    0.0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.0,
+                    0,
+                    1.0
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": true,
+            "CanCollide": true,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Log3",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Log"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://75517939562667",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              1.7778667211532593,
+              3.200000286102295,
+              1.7778667211532593
+            ],
+            "Size": [
+              1.9023173916339875,
+              2.860000255703926,
+              1.9023173916339875
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  7.150000095367432,
+                  0.0
+                ],
+                "orientation": [
+                  [
+                    1.0,
+                    0,
+                    0.0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.0,
+                    0,
+                    1.0
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": true,
+            "CanCollide": true,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Log4",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Log"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://75517939562667",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              1.7778667211532593,
+              3.200000286102295,
+              1.7778667211532593
+            ],
+            "Size": [
+              1.590876048755857,
+              2.860000255703926,
+              1.590876048755857
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  10.010000228881836,
+                  0.0
+                ],
+                "orientation": [
+                  [
+                    1.0,
+                    0,
+                    0.0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.0,
+                    0,
+                    1.0
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": true,
+            "CanCollide": true,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Crown1",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Crown"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://138055788094552",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              7.196681022644043,
+              6.26481819152832,
+              6.665440082550049
+            ],
+            "Size": [
+              7.700448694229126,
+              7.8936709213256835,
+              7.132020888328553
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  3.2592642307281494,
+                  13.203691482543945,
+                  -0.5148001909255981
+                ],
+                "orientation": [
+                  [
+                    0.9902680688920995,
+                    0,
+                    0.13917309988899462
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.13917309988899462,
+                    0,
+                    0.9902680688920995
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Crown2",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Crown"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://104350236061439",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              7.2689666748046875,
+              6.659946441650391,
+              7.042875289916992
+            ],
+            "Size": [
+              7.4143460083007815,
+              7.52573947906494,
+              7.183732795715332
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -3.053757667541504,
+                  12.864241600036621,
+                  0.10341975092887878
+                ],
+                "orientation": [
+                  [
+                    0.987688339911341,
+                    0,
+                    -0.1564344693575539
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0.1564344693575539,
+                    0,
+                    0.987688339911341
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Crown3",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Crown"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://80544619940049",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              9.085508346557617,
+              6.626519203186035,
+              8.829345703125
+            ],
+            "Size": [
+              7.359261760711671,
+              5.433745746612549,
+              7.15177001953125
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.1390342116355896,
+                  13.952472686767578,
+                  0.1779889017343521
+                ],
+                "orientation": [
+                  [
+                    -0.27563736710785786,
+                    0,
+                    0.9612616927007172
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -0.9612616927007172,
+                    0,
+                    -0.27563736710785786
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Crown4",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Crown"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://129402130153254",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              5.775193214416504,
+              5.8566365242004395,
+              5.219829082489014
+            ],
+            "Size": [
+              5.4286816215515135,
+              5.8566365242004395,
+              4.906639337539673
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.14727094769477844,
+                  11.778162002563477,
+                  -2.3211679458618164
+                ],
+                "orientation": [
+                  [
+                    0.9781475995220578,
+                    0,
+                    -0.20791169651858482
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0.20791169651858482,
+                    0,
+                    0.9781475995220578
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "DoubleSided": true
+          }
+        },
+        {
+          "name": "Crown5",
+          "className": "MeshPart",
+          "attributes": {
+            "TreePart": "Crown"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://129402130153254",
+            "TextureID": "rbxassetid://74956470764506",
+            "InitialSize": [
+              5.775193214416504,
+              5.8566365242004395,
+              5.219829082489014
+            ],
+            "Size": [
+              5.255425825119019,
+              6.26660108089447,
+              4.750044465065002
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.6066514253616333,
+                  12.222034454345703,
+                  2.168341875076294
+                ],
+                "orientation": [
+                  [
+                    -0.9999999999999962,
+                    0,
+                    -8.742278000372475e-08
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    8.742278000372475e-08,
+                    0,
+                    -0.9999999999999962
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "DoubleSided": true
+          }
+        }
+      ]
+    }
+  ]
+}

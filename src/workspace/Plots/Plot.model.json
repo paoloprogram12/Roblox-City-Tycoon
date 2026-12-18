@@ -1,15 +1,256 @@
 {
-  "className": "Model",
-  "attributes": { "OwnerUserId": 0 },
-  "children": [
-    { "name": "Ground", "className": "Part",
-      "properties": {"Anchored": true, "Size": [100, 1, 100], "CFrame": {"CFrame": {"position": [-55, 0.5, 70], "orientation": [[1,0,0],[0,1,0],[0,0,1]]}}, "Material": "Grass", "Color": [0.43, 0.63, 0.35], "TopSurface": "Smooth", "BottomSurface": "Smooth"} },
-    { "name": "Border", "className": "Folder", "children": [
-        { "name": "Front", "className": "Part", "properties": {"Anchored": true, "Size": [101, 0.6, 1], "CFrame": {"CFrame": {"position": [-55, 1.3, 20], "orientation": [[1,0,0],[0,1,0],[0,0,1]]}}, "Material": "WoodPlanks", "Color": [0.55, 0.35, 0.17], "TopSurface": "Smooth", "BottomSurface": "Smooth"} },
-        { "name": "Back", "className": "Part", "properties": {"Anchored": true, "Size": [101, 0.6, 1], "CFrame": {"CFrame": {"position": [-55, 1.3, 120], "orientation": [[1,0,0],[0,1,0],[0,0,1]]}}, "Material": "WoodPlanks", "Color": [0.55, 0.35, 0.17], "TopSurface": "Smooth", "BottomSurface": "Smooth"} },
-        { "name": "Left", "className": "Part", "properties": {"Anchored": true, "Size": [1, 0.6, 99], "CFrame": {"CFrame": {"position": [-105, 1.3, 70], "orientation": [[1,0,0],[0,1,0],[0,0,1]]}}, "Material": "WoodPlanks", "Color": [0.55, 0.35, 0.17], "TopSurface": "Smooth", "BottomSurface": "Smooth"} },
-        { "name": "Right", "className": "Part", "properties": {"Anchored": true, "Size": [1, 0.6, 99], "CFrame": {"CFrame": {"position": [-5, 1.3, 70], "orientation": [[1,0,0],[0,1,0],[0,0,1]]}}, "Material": "WoodPlanks", "Color": [0.55, 0.35, 0.17], "TopSurface": "Smooth", "BottomSurface": "Smooth"} }
-    ] },
-    { "name": "Buildings", "className": "Folder" }
-  ]
+ "className": "Model",
+ "attributes": {
+  "OwnerUserId": 0
+ },
+ "children": [
+  {
+   "name": "Ground",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     320,
+     1,
+     320
+    ],
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -170,
+       0.5,
+       170
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Material": "Grass",
+    "Color": [
+     0.43,
+     0.63,
+     0.35
+    ],
+    "TopSurface": "Smooth",
+    "BottomSurface": "Smooth"
+   }
+  },
+  {
+   "name": "Border",
+   "className": "Folder",
+   "children": [
+    {
+     "name": "Front",
+     "className": "Part",
+     "properties": {
+      "Anchored": true,
+      "Size": [
+       321,
+       0.6,
+       1
+      ],
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -170,
+         1.3,
+         10
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Material": "WoodPlanks",
+      "Color": [
+       0.55,
+       0.35,
+       0.17
+      ],
+      "TopSurface": "Smooth",
+      "BottomSurface": "Smooth"
+     }
+    },
+    {
+     "name": "Back",
+     "className": "Part",
+     "properties": {
+      "Anchored": true,
+      "Size": [
+       321,
+       0.6,
+       1
+      ],
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -170,
+         1.3,
+         330
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Material": "WoodPlanks",
+      "Color": [
+       0.55,
+       0.35,
+       0.17
+      ],
+      "TopSurface": "Smooth",
+      "BottomSurface": "Smooth"
+     }
+    },
+    {
+     "name": "Left",
+     "className": "Part",
+     "properties": {
+      "Anchored": true,
+      "Size": [
+       1,
+       0.6,
+       319
+      ],
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -330,
+         1.3,
+         170
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Material": "WoodPlanks",
+      "Color": [
+       0.55,
+       0.35,
+       0.17
+      ],
+      "TopSurface": "Smooth",
+      "BottomSurface": "Smooth"
+     }
+    },
+    {
+     "name": "Right",
+     "className": "Part",
+     "properties": {
+      "Anchored": true,
+      "Size": [
+       1,
+       0.6,
+       319
+      ],
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -10,
+         1.3,
+         170
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Material": "WoodPlanks",
+      "Color": [
+       0.55,
+       0.35,
+       0.17
+      ],
+      "TopSurface": "Smooth",
+      "BottomSurface": "Smooth"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Buildings",
+   "className": "Folder"
+  },
+  {
+   "name": "Resources",
+   "className": "Folder"
+  },
+  {
+   "name": "Drops",
+   "className": "Folder"
+  }
+ ]
 }

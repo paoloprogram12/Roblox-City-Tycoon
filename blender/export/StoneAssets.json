@@ -1,0 +1,16 @@
+{
+  "model": "89552273185796",
+  "texture": "",
+  "meshes": {
+    "StoneCrown_1": "rbxassetid://121729583550431",
+    "StoneCrown_2": "rbxassetid://138873728804760",
+    "StoneCrown_3": "rbxassetid://107103293419210",
+    "StoneDome_1": "rbxassetid://101914608381930",
+    "StoneDome_2": "rbxassetid://111649123806766",
+    "StoneFin_1": "rbxassetid://74706668765955",
+    "StoneFin_2": "rbxassetid://121985799397189",
+    "StoneFin_3": "rbxassetid://88353261454301",
+    "StoneLedge_1": "rbxassetid://138020459334658",
+    "StoneLedge_2": "rbxassetid://134457819047883"
+  }
+}

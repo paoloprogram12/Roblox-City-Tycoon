@@ -1,0 +1,1597 @@
+{
+  "className": "Folder",
+  "children": [
+    {
+      "name": "IronRidge",
+      "className": "Model",
+      "children": [
+        {
+          "name": "IronRidge_Host1",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://134358177552956",
+            "TextureID": "rbxassetid://106392909656141",
+            "Size": [
+              3.868006944656372,
+              3.8962345123291016,
+              3.118471145629883
+            ],
+            "InitialSize": [
+              3.868006944656372,
+              3.8962345123291016,
+              3.118471145629883
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.03880596160888672,
+                  1.9481172561645508,
+                  0.06731069087982178
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "OrePart": "Host"
+          }
+        },
+        {
+          "name": "IronRidge_Host2",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://101435656130199",
+            "TextureID": "rbxassetid://106392909656141",
+            "Size": [
+              2.6739468574523926,
+              2.9031031131744385,
+              2.433631420135498
+            ],
+            "InitialSize": [
+              2.6739468574523926,
+              2.9031031131744385,
+              2.433631420135498
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  1.5952537059783936,
+                  1.4515515565872192,
+                  0.4759616255760193
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "OrePart": "Host"
+          }
+        },
+        {
+          "name": "IronRidge_Host3",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://79214335689007",
+            "TextureID": "rbxassetid://106392909656141",
+            "Size": [
+              2.4211835861206055,
+              1.5333425998687744,
+              2.7233009338378906
+            ],
+            "InitialSize": [
+              2.4211835861206055,
+              1.5333425998687744,
+              2.7233009338378906
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -1.856217384338379,
+                  0.7666712999343872,
+                  0.2986939549446106
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "OrePart": "Host"
+          }
+        },
+        {
+          "name": "IronRidge_Host4",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://108424950685297",
+            "TextureID": "rbxassetid://106392909656141",
+            "Size": [
+              2.5756213665008545,
+              1.1595497131347656,
+              1.8973841667175293
+            ],
+            "InitialSize": [
+              2.5756213665008545,
+              1.1595497131347656,
+              1.8973841667175293
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.6909657716751099,
+                  0.5797748565673828,
+                  -1.2789514064788818
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "OrePart": "Host"
+          }
+        },
+        {
+          "name": "IronRidge_Metal1",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://133464350704194",
+            "TextureID": "rbxassetid://106392909656141",
+            "Size": [
+              1.7288564443588257,
+              1.5886491537094116,
+              1.5373547077178955
+            ],
+            "InitialSize": [
+              1.7288564443588257,
+              1.5886491537094116,
+              1.5373547077178955
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  1.3012332916259766,
+                  2.1143245697021484,
+                  -0.9377741813659668
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "OrePart": "Metal"
+          }
+        },
+        {
+          "name": "IronRidge_Metal2",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://84086181429819",
+            "TextureID": "rbxassetid://106392909656141",
+            "Size": [
+              2.085664987564087,
+              1.505603551864624,
+              1.6772215366363525
+            ],
+            "InitialSize": [
+              2.085664987564087,
+              1.505603551864624,
+              1.6772215366363525
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.8586493730545044,
+                  3.662801742553711,
+                  -0.15842735767364502
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "OrePart": "Metal"
+          }
+        }
+      ]
+    },
+    {
+      "name": "IronSpire",
+      "className": "Model",
+      "children": [
+        {
+          "name": "IronSpire_Host1",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://110673513046518",
+            "TextureID": "rbxassetid://106392909656141",
+            "Size": [
+              2.969787359237671,
+              5.041986465454102,
+              2.9532790184020996
+            ],
+            "InitialSize": [
+              2.969787359237671,
+              5.041986465454102,
+              2.9532790184020996
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.03543519973754883,
+                  2.520993232727051,
+                  -0.024756908416748047
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "OrePart": "Host"
+          }
+        },
+        {
+          "name": "IronSpire_Host2",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://106561191114691",
+            "TextureID": "rbxassetid://106392909656141",
+            "Size": [
+              2.4532113075256348,
+              3.302377939224243,
+              2.9178287982940674
+            ],
+            "InitialSize": [
+              2.4532113075256348,
+              3.302377939224243,
+              2.9178287982940674
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  1.4437344074249268,
+                  1.6511889696121216,
+                  0.3745843172073364
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "OrePart": "Host"
+          }
+        },
+        {
+          "name": "IronSpire_Host3",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://85192458138251",
+            "TextureID": "rbxassetid://106392909656141",
+            "Size": [
+              2.7133073806762695,
+              2.3312079906463623,
+              2.7277698516845703
+            ],
+            "InitialSize": [
+              2.7133073806762695,
+              2.3312079906463623,
+              2.7277698516845703
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -1.4912939071655273,
+                  1.1656039953231812,
+                  0.3044845461845398
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "OrePart": "Host"
+          }
+        },
+        {
+          "name": "IronSpire_Host4",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://126498633861794",
+            "TextureID": "rbxassetid://106392909656141",
+            "Size": [
+              2.825101852416992,
+              1.475035548210144,
+              1.8280209302902222
+            ],
+            "InitialSize": [
+              2.825101852416992,
+              1.475035548210144,
+              1.8280209302902222
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.5807289481163025,
+                  0.737517774105072,
+                  -1.0954504013061523
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "OrePart": "Host"
+          }
+        },
+        {
+          "name": "IronSpire_Metal1",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://110181101367704",
+            "TextureID": "rbxassetid://106392909656141",
+            "Size": [
+              1.6912732124328613,
+              1.7155084609985352,
+              1.3916230201721191
+            ],
+            "InitialSize": [
+              1.6912732124328613,
+              1.7155084609985352,
+              1.3916230201721191
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.6384226083755493,
+                  3.7277541160583496,
+                  -0.8691673278808594
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "OrePart": "Metal"
+          }
+        },
+        {
+          "name": "IronSpire_Metal2",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://100806272827436",
+            "TextureID": "rbxassetid://106392909656141",
+            "Size": [
+              1.8605562448501587,
+              1.8861167430877686,
+              1.4485636949539185
+            ],
+            "InitialSize": [
+              1.8605562448501587,
+              1.8861167430877686,
+              1.4485636949539185
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -1.4072637557983398,
+                  2.2030582427978516,
+                  -0.7613422274589539
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "OrePart": "Metal"
+          }
+        },
+        {
+          "name": "IronSpire_Metal3",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://140355965303999",
+            "TextureID": "rbxassetid://106392909656141",
+            "Size": [
+              1.7322767972946167,
+              1.822601079940796,
+              1.5789356231689453
+            ],
+            "InitialSize": [
+              1.7322767972946167,
+              1.822601079940796,
+              1.5789356231689453
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  1.7111091613769531,
+                  2.9013004302978516,
+                  0.4505729377269745
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "OrePart": "Metal"
+          }
+        }
+      ]
+    },
+    {
+      "name": "IronSplit",
+      "className": "Model",
+      "children": [
+        {
+          "name": "IronSplit_Host1",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://122455978660614",
+            "TextureID": "rbxassetid://106392909656141",
+            "Size": [
+              4.4492998123168945,
+              1.9446208477020264,
+              3.4798905849456787
+            ],
+            "InitialSize": [
+              4.4492998123168945,
+              1.9446208477020264,
+              3.4798905849456787
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.04571700096130371,
+                  0.9723104238510132,
+                  0.03394663333892822
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "OrePart": "Host"
+          }
+        },
+        {
+          "name": "IronSplit_Host2",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://115686860219807",
+            "TextureID": "rbxassetid://106392909656141",
+            "Size": [
+              2.67318058013916,
+              3.8927555084228516,
+              3.1482150554656982
+            ],
+            "InitialSize": [
+              2.67318058013916,
+              3.8927555084228516,
+              3.1482150554656982
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  1.4576091766357422,
+                  1.9463777542114258,
+                  0.5233241319656372
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "OrePart": "Host"
+          }
+        },
+        {
+          "name": "IronSplit_Host3",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://123615978385085",
+            "TextureID": "rbxassetid://106392909656141",
+            "Size": [
+              2.8578848838806152,
+              3.376677989959717,
+              2.898013114929199
+            ],
+            "InitialSize": [
+              2.8578848838806152,
+              3.376677989959717,
+              2.898013114929199
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -1.3514845371246338,
+                  1.6883389949798584,
+                  0.5435553193092346
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "OrePart": "Host"
+          }
+        },
+        {
+          "name": "IronSplit_Host4",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://127472906173733",
+            "TextureID": "rbxassetid://106392909656141",
+            "Size": [
+              2.3760623931884766,
+              1.376612663269043,
+              1.9208505153656006
+            ],
+            "InitialSize": [
+              2.3760623931884766,
+              1.376612663269043,
+              1.9208505153656006
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  1.686903476715088,
+                  0.6883063316345215,
+                  -1.034794569015503
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "OrePart": "Host"
+          }
+        },
+        {
+          "name": "IronSplit_Host5",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://99184360487166",
+            "TextureID": "rbxassetid://106392909656141",
+            "Size": [
+              2.3051199913024902,
+              1.2715457677841187,
+              1.6433000564575195
+            ],
+            "InitialSize": [
+              2.3051199913024902,
+              1.2715457677841187,
+              1.6433000564575195
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -1.6515223979949951,
+                  0.6357728838920593,
+                  -1.1349080801010132
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "OrePart": "Host"
+          }
+        },
+        {
+          "name": "IronSplit_Metal1",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://131537476481253",
+            "TextureID": "rbxassetid://106392909656141",
+            "Size": [
+              1.9973297119140625,
+              1.6805903911590576,
+              1.7005101442337036
+            ],
+            "InitialSize": [
+              1.9973297119140625,
+              1.6805903911590576,
+              1.7005101442337036
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.2833680808544159,
+                  2.1202950477600098,
+                  -0.3782382607460022
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "OrePart": "Metal"
+          }
+        },
+        {
+          "name": "IronSplit_Metal2",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://81371970660914",
+            "TextureID": "rbxassetid://106392909656141",
+            "Size": [
+              1.7096397876739502,
+              1.359187126159668,
+              1.3641612529754639
+            ],
+            "InitialSize": [
+              1.7096397876739502,
+              1.359187126159668,
+              1.3641612529754639
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.9630507230758667,
+                  1.4395935535430908,
+                  -1.1039677858352661
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "OrePart": "Metal"
+          }
+        },
+        {
+          "name": "IronSplit_Metal3",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://97914003660131",
+            "TextureID": "rbxassetid://106392909656141",
+            "Size": [
+              1.7417311668395996,
+              1.2834746837615967,
+              1.4882633686065674
+            ],
+            "InitialSize": [
+              1.7417311668395996,
+              1.2834746837615967,
+              1.4882633686065674
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -1.2072863578796387,
+                  2.9117374420166016,
+                  0.5532642602920532
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "OrePart": "Metal"
+          }
+        }
+      ]
+    },
+    {
+      "name": "IronShelf",
+      "className": "Model",
+      "children": [
+        {
+          "name": "IronShelf_Host1",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://107528660627326",
+            "TextureID": "rbxassetid://106392909656141",
+            "Size": [
+              4.1567816734313965,
+              2.019662618637085,
+              3.6490330696105957
+            ],
+            "InitialSize": [
+              4.1567816734313965,
+              2.019662618637085,
+              3.6490330696105957
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.03041529655456543,
+                  1.0098313093185425,
+                  0.044701576232910156
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "OrePart": "Host"
+          }
+        },
+        {
+          "name": "IronShelf_Host2",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://89335084291578",
+            "TextureID": "rbxassetid://106392909656141",
+            "Size": [
+              4.319611072540283,
+              2.4587674140930176,
+              2.8614587783813477
+            ],
+            "InitialSize": [
+              4.319611072540283,
+              2.4587674140930176,
+              2.8614587783813477
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  1.4412422180175781,
+                  1.2293837070465088,
+                  0.5627338886260986
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "OrePart": "Host"
+          }
+        },
+        {
+          "name": "IronShelf_Host3",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://92612409677271",
+            "TextureID": "rbxassetid://106392909656141",
+            "Size": [
+              2.6656606197357178,
+              1.5449168682098389,
+              2.8014259338378906
+            ],
+            "InitialSize": [
+              2.6656606197357178,
+              1.5449168682098389,
+              2.8014259338378906
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -1.9971386194229126,
+                  0.7724584341049194,
+                  -0.3094444274902344
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "OrePart": "Host"
+          }
+        },
+        {
+          "name": "IronShelf_Host4",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://104428412102899",
+            "TextureID": "rbxassetid://106392909656141",
+            "Size": [
+              2.8349881172180176,
+              0.9545687437057495,
+              2.1738357543945312
+            ],
+            "InitialSize": [
+              2.8349881172180176,
+              0.9545687437057495,
+              2.1738357543945312
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  1.884382963180542,
+                  0.47728437185287476,
+                  -1.027040958404541
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "OrePart": "Host"
+          }
+        },
+        {
+          "name": "IronShelf_Host5",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://88363991251757",
+            "TextureID": "rbxassetid://106392909656141",
+            "Size": [
+              2.305957794189453,
+              0.8080260157585144,
+              1.7234528064727783
+            ],
+            "InitialSize": [
+              2.305957794189453,
+              0.8080260157585144,
+              1.7234528064727783
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.04353970289230347,
+                  0.4040130078792572,
+                  -1.6828864812850952
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "OrePart": "Host"
+          }
+        },
+        {
+          "name": "IronShelf_Metal1",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://82800661874388",
+            "TextureID": "rbxassetid://106392909656141",
+            "Size": [
+              2.17010760307312,
+              1.5322175025939941,
+              1.2033298015594482
+            ],
+            "InitialSize": [
+              2.17010760307312,
+              1.5322175025939941,
+              1.2033298015594482
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  1.2554014921188354,
+                  1.7861087322235107,
+                  -0.8115772008895874
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "OrePart": "Metal"
+          }
+        },
+        {
+          "name": "IronShelf_Metal2",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://137076281249035",
+            "TextureID": "rbxassetid://106392909656141",
+            "Size": [
+              2.162611246109009,
+              1.270646333694458,
+              1.8445193767547607
+            ],
+            "InitialSize": [
+              2.162611246109009,
+              1.270646333694458,
+              1.8445193767547607
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -1.4110959768295288,
+                  2.1253232955932617,
+                  0.3842843472957611
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "OrePart": "Metal"
+          }
+        }
+      ]
+    }
+  ]
+}

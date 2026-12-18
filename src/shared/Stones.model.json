@@ -1,0 +1,589 @@
+{
+  "className": "Folder",
+  "children": [
+    {
+      "name": "StoneDome",
+      "className": "Model",
+      "children": [
+        {
+          "name": "StoneDome_1",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://101914608381930",
+            "TextureID": "",
+            "Size": [
+              3.7442703247070312,
+              3.556314468383789,
+              4.795665740966797
+            ],
+            "InitialSize": [
+              3.7442703247070312,
+              3.556314468383789,
+              4.795665740966797
+            ],
+            "Color": [
+              0.5843137254901961,
+              0.6,
+              0.6745098039215687
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.8364913463592529,
+                  1.7781572341918945,
+                  0.0026911497116088867
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "StonePart": "Stone"
+          }
+        },
+        {
+          "name": "StoneDome_2",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://111649123806766",
+            "TextureID": "",
+            "Size": [
+              3.680666923522949,
+              3.5615134239196777,
+              5.067709445953369
+            ],
+            "InitialSize": [
+              3.680666923522949,
+              3.5615134239196777,
+              5.067709445953369
+            ],
+            "Color": [
+              0.5843137254901961,
+              0.6,
+              0.6745098039215687
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -1.074406623840332,
+                  1.7807567119598389,
+                  0.15319538116455078
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "StonePart": "Stone"
+          }
+        }
+      ]
+    },
+    {
+      "name": "StoneFin",
+      "className": "Model",
+      "children": [
+        {
+          "name": "StoneFin_1",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://74706668765955",
+            "TextureID": "",
+            "Size": [
+              3.347810983657837,
+              4.148879528045654,
+              4.657485485076904
+            ],
+            "InitialSize": [
+              3.347810983657837,
+              4.148879528045654,
+              4.657485485076904
+            ],
+            "Color": [
+              0.5843137254901961,
+              0.6,
+              0.6745098039215687
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.8732603788375854,
+                  2.074439764022827,
+                  -0.04666399955749512
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "StonePart": "Stone"
+          }
+        },
+        {
+          "name": "StoneFin_2",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://121985799397189",
+            "TextureID": "",
+            "Size": [
+              3.3313488960266113,
+              4.024633407592773,
+              3.6800899505615234
+            ],
+            "InitialSize": [
+              3.3313488960266113,
+              4.024633407592773,
+              3.6800899505615234
+            ],
+            "Color": [
+              0.5843137254901961,
+              0.6,
+              0.6745098039215687
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  1.3734920024871826,
+                  2.0123167037963867,
+                  -0.4252399802207947
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "StonePart": "Stone"
+          }
+        },
+        {
+          "name": "StoneFin_3",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://88353261454301",
+            "TextureID": "",
+            "Size": [
+              3.2021756172180176,
+              4.368268013000488,
+              3.4555177688598633
+            ],
+            "InitialSize": [
+              3.2021756172180176,
+              4.368268013000488,
+              3.4555177688598633
+            ],
+            "Color": [
+              0.5843137254901961,
+              0.6,
+              0.6745098039215687
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  1.4311213493347168,
+                  2.184134006500244,
+                  0.4732363820075989
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "StonePart": "Stone"
+          }
+        }
+      ]
+    },
+    {
+      "name": "StoneLedge",
+      "className": "Model",
+      "children": [
+        {
+          "name": "StoneLedge_1",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://138020459334658",
+            "TextureID": "",
+            "Size": [
+              4.183886528015137,
+              2.6884703636169434,
+              4.887475967407227
+            ],
+            "InitialSize": [
+              4.183886528015137,
+              2.6884703636169434,
+              4.887475967407227
+            ],
+            "Color": [
+              0.5843137254901961,
+              0.6,
+              0.6745098039215687
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.7418102025985718,
+                  1.3442351818084717,
+                  0.2569175958633423
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "StonePart": "Stone"
+          }
+        },
+        {
+          "name": "StoneLedge_2",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://134457819047883",
+            "TextureID": "",
+            "Size": [
+              4.141857147216797,
+              2.8097727298736572,
+              4.816794395446777
+            ],
+            "InitialSize": [
+              4.141857147216797,
+              2.8097727298736572,
+              4.816794395446777
+            ],
+            "Color": [
+              0.5843137254901961,
+              0.6,
+              0.6745098039215687
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.9358722567558289,
+                  1.4048863649368286,
+                  -0.03870594501495361
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "StonePart": "Stone"
+          }
+        }
+      ]
+    },
+    {
+      "name": "StoneCrown",
+      "className": "Model",
+      "children": [
+        {
+          "name": "StoneCrown_1",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://121729583550431",
+            "TextureID": "",
+            "Size": [
+              3.83095121383667,
+              3.8282485008239746,
+              5.09244441986084
+            ],
+            "InitialSize": [
+              3.83095121383667,
+              3.8282485008239746,
+              5.09244441986084
+            ],
+            "Color": [
+              0.5843137254901961,
+              0.6,
+              0.6745098039215687
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.8118447661399841,
+                  1.9141242504119873,
+                  0.07598221302032471
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "StonePart": "Stone"
+          }
+        },
+        {
+          "name": "StoneCrown_2",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://138873728804760",
+            "TextureID": "",
+            "Size": [
+              3.5616185665130615,
+              4.278654098510742,
+              3.3982784748077393
+            ],
+            "InitialSize": [
+              3.5616185665130615,
+              4.278654098510742,
+              3.3982784748077393
+            ],
+            "Color": [
+              0.5843137254901961,
+              0.6,
+              0.6745098039215687
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -1.1517597436904907,
+                  2.139327049255371,
+                  -0.6539701223373413
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "StonePart": "Stone"
+          }
+        },
+        {
+          "name": "StoneCrown_3",
+          "className": "MeshPart",
+          "properties": {
+            "MeshId": "rbxassetid://107103293419210",
+            "TextureID": "",
+            "Size": [
+              3.2581593990325928,
+              4.274367332458496,
+              3.5673439502716064
+            ],
+            "InitialSize": [
+              3.2581593990325928,
+              4.274367332458496,
+              3.5673439502716064
+            ],
+            "Color": [
+              0.5843137254901961,
+              0.6,
+              0.6745098039215687
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CanTouch": false,
+            "DoubleSided": true,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -1.2971464395523071,
+                  2.137183666229248,
+                  0.8809958696365356
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "StonePart": "Stone"
+          }
+        }
+      ]
+    }
+  ]
+}

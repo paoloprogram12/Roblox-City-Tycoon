@@ -58,7 +58,29 @@ function Art.icon(parent, id, position, size)
 			draw(pos[1],pos[2],27,19,2, "DF6533",1.5)
 			draw(pos[1],pos[2]-5,23,4,1, "FB9751")
 		end
-	elseif id == "Steel" then
+	elseif id == "Stone" then
+		-- A small heap of grey rocks.
+		for _, rock in {{20,44,26,20},{44,44,26,22},{32,26,28,22}} do
+			draw(rock[1],rock[2],rock[3],rock[4],8, "8E93A3",2)
+			draw(rock[1]-3,rock[2]-5,rock[3]-12,5,2, "B9BDC9")
+		end
+	elseif id == "Axe" then
+		root.Rotation = 30
+		draw(32,38,8,50,3,"98491E",2)
+		draw(30,40,4,40,2,"C9752F")
+		draw(42,16,22,20,4,"676170",2)
+		draw(50,16,6,24,2,"D8D2DE",1)
+		draw(31,16,8,10,2,"4A4553",1)
+	elseif id == "Pickaxe" then
+		root.Rotation = 35
+		draw(32,38,8,48,3,"98491E",2)
+		draw(30,40,4,38,2,"C9752F")
+		draw(18,16,26,8,4,"676170",2,-14)
+		draw(46,16,26,8,4,"676170",2,14)
+		draw(32,14,12,12,3,"4A4553",2)
+		draw(8,20,6,6,2,"D8D2DE")
+		draw(56,20,6,6,2,"D8D2DE")
+	elseif id == "Steel" or id == "Metal" then
 		root.Rotation = -18
 		draw(32,32,52,32,4,silver,2)
 		draw(32,22,48,10,2, "DEDDE5")

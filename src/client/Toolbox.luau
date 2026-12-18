@@ -221,8 +221,8 @@ local function build()
 		}),
 	})
 	materialCard(cards, "Wood", 1)
-	materialCard(cards, "Brick", 2)
-	materialCard(cards, "Steel", 3)
+	materialCard(cards, "Stone", 2)
+	materialCard(cards, "Metal", 3)
 
 	holder = outer
 	box = inner
