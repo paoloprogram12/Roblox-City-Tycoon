@@ -27,7 +27,7 @@ local function bolt(parent: GuiObject, position: UDim2)
 	}, { UIStyle.corner(7), UIStyle.outline(2) })
 end
 
-function Panel.create(name: string, title: string, onClose: () -> ())
+function Panel.create(name: string, title: string, onClose: () -> (), emblem: string?)
 	local screen = UIStyle.screen(name, 10)
 	local outer = create("Frame", {
 		Name = name,
@@ -106,9 +106,9 @@ function Panel.create(name: string, title: string, onClose: () -> ())
 		Parent = body,
 	}, { UIStyle.corner(16), UIStyle.outline(3) })
 	Art.fill(plate, "BB2E1E")
-	Art.icon(plate, "Wrench", UDim2.fromOffset(32,28), 36).Rotation = -45
+	Art.icon(plate, emblem or "Wrench", UDim2.fromOffset(32,28), 36).Rotation = -45
 	UIStyle.text({ Text = title, TextSize = 36, Stroke = 3, Size = UDim2.fromScale(1, 1), Parent = plate })
-	Art.icon(plate, "Wrench", UDim2.fromOffset(268,28), 36).Rotation = 45
+	Art.icon(plate, emblem or "Wrench", UDim2.fromOffset(268,28), 36).Rotation = 45
 
 	-- Close button in the top-right corner
 	local close = create("TextButton", {

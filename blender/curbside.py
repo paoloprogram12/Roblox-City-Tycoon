@@ -106,38 +106,31 @@ def nail(x, z, y, s=-1, r=.085):
     add(current.flat, pts, [list(range(8)),list(range(8,16))]+[[k,(k+1)%8,(k+1)%8+8,k+8] for k in range(8)], IRON)
 
 
-def stroke(points, width, y, s, color, deep=.03):
-    """A painted line on a face at y. s is -1 on the front and 1 on the back."""
-    pts = [Vector(p) for p in points]
-    rows = []
-    for i, p in enumerate(pts):
-        ways = [(pts[b]-pts[a]).normalized() for a, b in ((i-1,i),(i,i+1)) if a >= 0 and b < len(pts)]
-        way = sum(ways, Vector((0,0))).normalized()
-        out = Vector((-way.y, way.x))*(width/2/max(way.dot(ways[0]), .55))
-        rows += [(-s*q.x, y+s*d, q.y) for q in (p+out, p-out) for d in (-.02, deep)]
-    n = len(pts)
-    faces = [[4*k+i,4*k+j,4*k+4+j,4*k+4+i] for k in range(n-1) for i, j in ((0,1),(1,3),(3,2),(2,0))]
-    add(current.flat, rows, faces+[[0,1,3,2],[4*n-4,4*n-3,4*n-1,4*n-2]], color)
-
-
+# Closed block letters with flat terminals. Each board carries its own letters
+# and a short section of the painted border, including on the reverse face.
 LETTERS = {
-    'V': [[(0,1),(.48,0)], [(1,1),(.52,.02)]],
-    'A': [[(0,0),(.48,1)], [(1,0),(.52,.98)], [(.2,.33),(.8,.33)]],
-    'C': [[(1,.8),(.76,1),(.26,1),(0,.74),(0,.26),(.26,0),(.76,0),(1,.2)]],
-    'N': [[(0,0),(0,1)], [(.04,.97),(.96,.03)], [(1,0),(1,1)]],
-    'T': [[(0,1),(1,1)], [(.5,1),(.5,0)]],
-    'M': [[(0,0),(0,1)], [(.03,.96),(.5,.35)], [(.97,.96),(.5,.35)], [(1,0),(1,1)]],
-    'I': [[(.5,0),(.5,1)]],
-    'L': [[(0,1),(0,0),(.9,0)]],
+    'V': [[(0,1),(.28,1),(.5,.27),(.72,1),(1,1),(.68,0),(.32,0)]],
+    'A': [[(0,0),(.31,1),(.69,1),(1,0),(.73,0),(.5,.79),(.27,0)],
+          [(.32,.22),(.68,.22),(.63,.40),(.37,.40)]],
+    'C': [[(1,.78),(.75,.67),(.67,.79),(.36,.79),(.27,.69),(.27,.31),
+           (.36,.21),(.67,.21),(.75,.33),(1,.22),(.81,0),(.21,0),
+           (0,.19),(0,.81),(.21,1),(.81,1)]],
+    'N': [[(0,0),(0,1),(.26,1),(.74,.44),(.74,1),(1,1),(1,0),(.74,0),(.26,.56),(.26,0)]],
+    'T': [[(0,1),(1,1),(1,.78),(.64,.78),(.64,0),(.36,0),(.36,.78),(0,.78)]],
 }
-def write(word, only, y, s, pitch, wide, high, weight, wobble):
-    """Hand-painted letters. only: which ones, so each chunk of board carries its own."""
-    for i in only:
-        lift, lean, size = wobble[i % len(wobble)]
-        x0 = (i-(len(word)-1)/2)*pitch
-        for line in LETTERS[word[i]]:
-            pts = [Matrix.Rotation(lean,2) @ Vector(((u-.5)*wide*size,(v-.5)*high*size)) for u, v in line]
-            stroke([(x0+p.x, lift+p.y) for p in pts], weight, y, s, PAINT)
+
+
+def vacancy(indices, side):
+    y = -.38 if side < 0 else .37
+    for i in indices:
+        x = (i-2.5)*.58
+        for outline in LETTERS['VACANT'[i]]:
+            for d, offset, color in [(.019,-.034,'522D23'),(.033,0,'FFF2CE')]:
+                pts = [(-side*(x+(u-.5)*.46), (v-.5)*.665+.026+offset) for u,v in outline]
+                prism(current.flat, pts, *sorted((y+side*.006,y+side*d)), color)
+    for z in (-.428,.45):
+        x = ((indices[0]+indices[-1])/2-2.5)*.58
+        block((-side*x,y+side*.012,z), (len(indices)*.58-.14,.021,.027), 'E4B264')
 
 
 def rocks(spots):
@@ -183,15 +176,34 @@ def moss(outline, y, s=-1, i=0):
 def tin(x0, x1, folds, y0, y1, z, colors, skew=0):
     """Folded tin like the shack roofs, folds running front to back."""
     vs, faces, ids = [], [], []
+    ridge = []
     for i in range(folds+1):
-        x = x0+(x1-x0)*i/folds
+        x = x1 if i == folds else x0+(x1-x0)*i/folds
+        height = z(x)+(i%2)*.125
+        ridge.append((x, height))
         for y, d in ((y0+.07*(i%3==1),0),(y1,0),(y1,-.07),(y0+.07*(i%3==1),-.07)):
-            vs.append((x, y+skew*(x-x0), z(x)+(i%2)*.125+d))
+            vs.append((x, y+skew*(x-x0), height+d))
     for i in range(folds):
         for k in range(4):
             faces.append([4*i+k,4*i+(k+1)%4,4*i+4+(k+1)%4,4*i+4+k]); ids.append(colors[i%4])
     for e in (0, 4*folds): faces.append([e,e+1,e+2,e+3]); ids.append(colors[0])
     add(current.flat, vs, faces, ids)
+    return ridge
+
+
+def roof_deck(ridge, left, right):
+    """Seat the roof on both wall tops, leaving just the exposed tin overhang."""
+    def height_at(x):
+        for (a, h), (b, k) in zip(ridge, ridge[1:]):
+            if a <= x <= b:
+                return h + (k-h)*(x-a)/(b-a)
+        raise ValueError(x)
+
+    # Follow every fold, embedding the wood 0.025 studs into the tin.
+    xs = [left] + [x for x, _ in ridge if left < x < right] + [right]
+    bottom = 1.01  # side boards end at 1.065, rear boards at 1.08
+    outline = [(left,bottom),(right,bottom)] + [(x,height_at(x)-.045) for x in reversed(xs)]
+    prism(current.flat, outline, -1.04, 1.045, WOODS[1][0])
 
 
 def at(*parts):
@@ -214,34 +226,30 @@ with piece('Post'):
     rough(snap[::-1]+[(.2,4.55),(.05,4.88),(-.05,4.62),(-.2,4.8)], -.18, .18, WOODS[1], [(0,3.35,2.2,.4)], True)
 with piece('Brace'): plank((.03,.66,1.12), (.3,.19,2.45), WOODS[3], .42, 'X')
 face = move(0,0,3.72) @ spin(-7)
-wobble = [(.03,.06,1.05),(-.04,-.08,.96),(.02,.05,1),(-.02,.1,1.03),(.04,-.05,.93),(-.02,.09,1.06)]
-word = dict(pitch=.6, wide=.352, high=.72, weight=.135)
 a, b = [(-.62,-.6),(-.57,-.16),(-.63,.22),(-.58,.655)], [(.57,-.62),(.63,-.2),(.57,.2),(.62,.645)]
 at(lean, face)
 with piece('Board'):
     rough([(-2.05,-.58)]+a+[(-1.72,.66),(-1.98,.44),(-1.84,.2),(-2.16,-.06),(-1.92,-.3)], -.38, -.18, WOODS[4], [(-1.27,0,1.25,1.1)])
-    write('VACANT', (0,1), -.38, -1, wobble=wobble, **word)
-    stroke([(-1.07,-.34),(-1.07,-.54)], .06, -.38, -1, PAINT)
+    vacancy((0,1), -1)
     nail(-1.86,-.13,-.38)
     moss([(-1.75,.68),(-.86,.67),(-.93,.55),(-1.05,.6),(-1.14,.5),(-1.3,.58),(-1.5,.52),(-1.62,.59),(-1.8,.55)], -.38)
 with piece('Board'):
     rough(a+b[::-1], -.38, -.18, WOODS[4], [(0,0,1.1,1.1)])
-    write('VACANT', (2,3), -.38, -1, wobble=wobble, **word)
-    nail(-.02,.54,-.38); nail(.03,-.5,-.38)
+    vacancy((2,3), -1)
+    nail(0,.542,-.38,r=.055); nail(0,-.516,-.38,r=.055)
 with piece('Board'):
     rough(b+[(2.06,.62),(1.94,.34),(2.12,.1),(1.82,-.12),(1.98,-.42),(1.7,-.64)], -.38, -.18, WOODS[4], [(1.24,0,1.2,1.1)])
-    write('VACANT', (4,5), -.38, -1, wobble=wobble, **word)
-    stroke([(1.47,-.32),(1.47,-.5)], .06, -.38, -1, PAINT)
+    vacancy((4,5), -1)
     nail(1.83,.47,-.38)
 split = [(.0,-.55),(-.05,-.2),(.04,.15),(-.02,.56)]                     # the back, on another scrap
 with piece('Board'):
     rough([(-1.95,-.52)]+split+[(-1.8,.56),(-2.04,.2),(-1.88,-.1)], .18, .37, WOODS[2], [(-1.0,0,1.7,.95)])
-    write('VACANT', (3,4,5), .37, 1, wobble=wobble[::-1], **word)
-    nail(-1.8,-.32,.37,1); nail(-.12,-.44,.37,1)
+    vacancy((3,4,5), 1)
+    nail(-1.8,-.32,.37,1); nail(-.067,-.456,.37,1,r=.043)
 with piece('Board'):
     rough(split+[(2.0,.55),(1.86,.08),(2.02,-.2),(1.9,-.56)], .18, .37, WOODS[2], [(1.0,0,1.7,.95)])
-    write('VACANT', (0,1,2), .37, 1, wobble=wobble[::-1], **word)
-    nail(1.8,.4,.37,1); nail(.1,.45,.37,1)
+    vacancy((0,1,2), 1)
+    nail(1.8,.4,.37,1); nail(.067,.455,.37,1,r=.043)
 at(lean, face, move(.12,0,-.97), spin(13))
 with piece('Scrap'):
     rough([(-1.25,-.21),(1.0,-.24),(1.18,-.02),(1.02,.2),(-1.12,.22),(-1.32,.05)], -.35, -.18, WOODS[0], [(-.05,0,2.1,.42)])
@@ -279,30 +287,45 @@ for s in (-1,1):
                              ((.42,WOODS[2],.03,-.03),(.86,WOODS[5],-.04,.04))):
         with piece('Side'):
             plank((s*.67,y,z), (.18,1.98,.41), wood, tilt)
+            for end in (-.79,.73):
+                block((s*.764,end,z), (.045,.135,.39), TIN[0])
+                block((s*.79,end,z), (.042,.074,.074), TIN[3], .4, 'X')
 for x, wood in ((-.29,WOODS[3]),(.29,WOODS[0])):
     with piece('Back'): plank((x,.86,.64), (.56,.16,.88), wood)
-at(*top, move(-.33,-1.1,.08), spin(20), move(.46,0,-.32))              # swings from its last nail
-with piece('Door'):
-    plank((0,0,0), (1.24,.13,.8), WOODS[4])
-    write('MAIL', range(4), -.065, -1, .26, .17, .36, .075, [(.02,.05,1),(-.02,-.06,1),(.01,.08,1),(-.01,-.05,1.05)])
-    nail(-.47,.28,-.065); block((.48,-.066,.28), (.08,.012,.08), '3B2418')
-at(*top)
+# Short folded front lip, fastened at each corner. Keep the opening clear.
+with piece('Lip', 'Metal', TIN[0]):
+    block((0,-1.04,.215), (1.51,.075,.235), TIN[0])
+    block((0,-1.06,.33), (1.55,.095,.055), TIN[3])
+    for x in (-.64,.64):
+        block((x,-1.083,.25), (.16,.032,.29), RUST[0])
+        nail(x,.25,-1.102,r=.048)
 with piece('Mail', color=PAPER):
-    block((-.1,-.62,.25), (.78,.62,.05), PAPER, .07); block((.12,-.72,.33), (.74,.6,.05), PAINT, -.1)
-    m = move(.12,-.72,.33) @ spin(-5.7)
-    turn = turn @ m
-    block((.24,-.17,.032), (.15,.17,.012), RAG)
-    for k, long in enumerate((.32,.24)): block((-.1,-.08+k*.12,.03), (long,.04,.01), INK)
+    block((-.12,-.54,.24), (.78,.62,.06), PAPER, .07)
+    block((.06,-.57,.31), (.82,.59,.055), PAINT, -.08)
+    # Tuck a sealed envelope behind the lip.
+    at(*top, move(-.03,-.84,.515), spin(-7), spin(-17,'X'))
+    block((0,0,0), (.88,.055,.51), PAPER)
+    prism(current.flat, [(-.44,.255),(0,-.098),(.44,.255)], -.039,-.025,'C79A61')
+    prism(current.flat, [(-.44,.255),(0,-.052),(.44,.255)], -.045,-.037,'FFF2CE')
+    block((.29,-.05,.13), (.15,.02,.162), RAG, .09)
+    block((.29,-.062,.13), (.082,.01,.09), 'FFB66B', .09)
+    for i,width in enumerate((.31,.22)):
+        block((-.355+width/2,-.032,-.117-.063*i),(width,.016,.026),INK)
     at(*top)
 line = lambda x: 1.17-.1*x
-with piece('Tin', 'Metal', RUST[1]): tin(-1.05, .22, 7, -1.28, 1.12, lambda x: line(x)-.02, RUST, .03)
-with piece('Tin', 'Metal', TIN[1]): tin(.02, 1.04, 6, -1.12, 1.2, lambda x: line(x)+.085, TIN, -.05)
+with piece('Tin', 'Metal', RUST[1]):
+    ridge = tin(-1.05, .22, 7, -1.28, 1.12, lambda x: line(x)-.02, RUST, .03)
+    roof_deck(ridge, -.80, .22)
+with piece('Tin', 'Metal', TIN[1]):
+    ridge = tin(.02, 1.04, 6, -1.12, 1.2, lambda x: line(x)+.085, TIN, -.05)
+    roof_deck(ridge, .22, .80)
 at(*top, move(-.3,.25,1.26), spin(4))
 with piece('Rock', 'Stone'): rocks([(0,0,0,.33)])                       # keeps the roof on
 at(*top)
 with piece('Flag', color=RAG):
     block((1.0,-.35,1.12), (.11,.11,1.95), WOODS[1][0], .1)
     prism(current.flat, [(1.13,2.08),(1.52,2.12),(1.95,1.94),(1.7,1.74),(1.92,1.5),(1.46,1.6),(1.09,1.44)], -.39, -.32, RAG)
+    prism(current.flat, [(1.18,2.04),(1.51,2.078),(1.81,1.954),(1.5,2.0),(1.18,1.973)], -.398,-.389,'F47544')
     turn = turn @ move(1.07,-.35,1.72) @ spin(6)
     for k in (-.18,.26): block((0,0,k), (.17,.17,.07), ROPE)
 at()
@@ -407,8 +430,9 @@ world.node_tree.nodes['Background'].inputs[0].default_value = (.62,.78,.95,1)
 world.node_tree.nodes['Background'].inputs[1].default_value = .6
 cam = bpy.data.objects.new('Camera', bpy.data.cameras.new('Camera'))
 scene.collection.objects.link(cam); scene.camera = cam
-engines = [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties['engine'].enum_items]
-scene.render.engine = 'BLENDER_EEVEE' if 'BLENDER_EEVEE' in engines else 'BLENDER_EEVEE_NEXT'
+scene.render.engine = 'CYCLES'
+scene.cycles.samples = 6
+scene.cycles.use_denoising = True
 scene.view_settings.view_transform = 'Standard'
 scene.render.resolution_x, scene.render.resolution_y = 1800, 1000
 

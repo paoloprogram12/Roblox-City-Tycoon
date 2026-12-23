@@ -42,7 +42,7 @@
           },
           "properties": {
             "MeshId": "rbxassetid://97900852752916",
-            "TextureID": "rbxassetid://105861530801917",
+            "TextureID": "rbxassetid://114771892724783",
             "InitialSize": [
               0.69713,
               2.41239,
@@ -97,7 +97,7 @@
           },
           "properties": {
             "MeshId": "rbxassetid://111507438897319",
-            "TextureID": "rbxassetid://105861530801917",
+            "TextureID": "rbxassetid://114771892724783",
             "InitialSize": [
               0.58895,
               2.83411,
@@ -152,7 +152,7 @@
           },
           "properties": {
             "MeshId": "rbxassetid://86076282246859",
-            "TextureID": "rbxassetid://105861530801917",
+            "TextureID": "rbxassetid://114771892724783",
             "InitialSize": [
               0.45352,
               2.28694,
@@ -206,8 +206,8 @@
             "Kind": "Board"
           },
           "properties": {
-            "MeshId": "rbxassetid://90264550494699",
-            "TextureID": "rbxassetid://105861530801917",
+            "MeshId": "rbxassetid://80038854449242",
+            "TextureID": "rbxassetid://114771892724783",
             "InitialSize": [
               1.55966,
               1.30884,
@@ -261,8 +261,8 @@
             "Kind": "Board"
           },
           "properties": {
-            "MeshId": "rbxassetid://128848364390694",
-            "TextureID": "rbxassetid://105861530801917",
+            "MeshId": "rbxassetid://115222971273346",
+            "TextureID": "rbxassetid://114771892724783",
             "InitialSize": [
               1.28025,
               1.30461,
@@ -316,8 +316,8 @@
             "Kind": "Board"
           },
           "properties": {
-            "MeshId": "rbxassetid://109310435851884",
-            "TextureID": "rbxassetid://105861530801917",
+            "MeshId": "rbxassetid://117846089318067",
+            "TextureID": "rbxassetid://114771892724783",
             "InitialSize": [
               1.52426,
               1.31315,
@@ -371,8 +371,8 @@
             "Kind": "Board"
           },
           "properties": {
-            "MeshId": "rbxassetid://132197261200156",
-            "TextureID": "rbxassetid://105861530801917",
+            "MeshId": "rbxassetid://81211097046534",
+            "TextureID": "rbxassetid://114771892724783",
             "InitialSize": [
               2.0568,
               1.17551,
@@ -426,8 +426,8 @@
             "Kind": "Board"
           },
           "properties": {
-            "MeshId": "rbxassetid://73106534937144",
-            "TextureID": "rbxassetid://105861530801917",
+            "MeshId": "rbxassetid://100245702933662",
+            "TextureID": "rbxassetid://114771892724783",
             "InitialSize": [
               2.05617,
               1.19891,
@@ -481,8 +481,8 @@
             "Kind": "Scrap"
           },
           "properties": {
-            "MeshId": "rbxassetid://127940446200010",
-            "TextureID": "rbxassetid://105861530801917",
+            "MeshId": "rbxassetid://75230691492557",
+            "TextureID": "rbxassetid://114771892724783",
             "InitialSize": [
               2.42614,
               0.80451,
@@ -536,8 +536,8 @@
             "Kind": "Flyer"
           },
           "properties": {
-            "MeshId": "rbxassetid://138927246150550",
-            "TextureID": "rbxassetid://105861530801917",
+            "MeshId": "rbxassetid://73927356624967",
+            "TextureID": "rbxassetid://114771892724783",
             "InitialSize": [
               0.72074,
               0.89433,
@@ -591,8 +591,8 @@
             "Kind": "Rocks"
           },
           "properties": {
-            "MeshId": "rbxassetid://73615691607193",
-            "TextureID": "rbxassetid://105861530801917",
+            "MeshId": "rbxassetid://134661781087706",
+            "TextureID": "rbxassetid://114771892724783",
             "InitialSize": [
               1.49411,
               0.4262,
@@ -646,8 +646,8 @@
             "Kind": "Grass"
           },
           "properties": {
-            "MeshId": "rbxassetid://138051276589717",
-            "TextureID": "rbxassetid://105861530801917",
+            "MeshId": "rbxassetid://126740108532032",
+            "TextureID": "rbxassetid://114771892724783",
             "InitialSize": [
               2.06619,
               0.52121,

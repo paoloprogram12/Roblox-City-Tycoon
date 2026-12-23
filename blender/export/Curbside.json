@@ -69,7 +69,7 @@
    1.30884,
    0.254
   ],
-  "triangles": 260
+  "triangles": 332
  },
  {
   "name": "ShackSign_05_Board",
@@ -87,7 +87,7 @@
    1.30461,
    0.254
   ],
-  "triangles": 248
+  "triangles": 368
  },
  {
   "name": "ShackSign_06_Board",
@@ -105,7 +105,7 @@
    1.31315,
    0.254
   ],
-  "triangles": 228
+  "triangles": 308
  },
  {
   "name": "ShackSign_07_Board",
@@ -123,7 +123,7 @@
    1.17551,
    0.244
   ],
-  "triangles": 256
+  "triangles": 384
  },
  {
   "name": "ShackSign_08_Board",
@@ -141,7 +141,7 @@
    1.19891,
    0.244
   ],
-  "triangles": 280
+  "triangles": 424
  },
  {
   "name": "ShackSign_09_Scrap",
@@ -312,16 +312,16 @@
   "material": "Wood",
   "color": "B06B3E",
   "center": [
-   -0.89618,
+   -0.91408,
    3.40449,
    0.07
   ],
   "size": [
-   0.21648,
+   0.25228,
    0.41693,
    1.98
   ],
-  "triangles": 64
+  "triangles": 112
  },
  {
   "name": "ShackMailbox_07_Side",
@@ -330,16 +330,16 @@
   "material": "Wood",
   "color": "AA6235",
   "center": [
-   -0.86549,
+   -0.88689,
    3.84342,
    0.0
   ],
   "size": [
-   0.20247,
+   0.24527,
    0.41397,
    1.98
   ],
-  "triangles": 64
+  "triangles": 112
  },
  {
   "name": "ShackMailbox_08_Side",
@@ -348,16 +348,16 @@
   "material": "Wood",
   "color": "AA6235",
   "center": [
-   0.44056,
+   0.46268,
    3.31101,
    0.02
   ],
   "size": [
-   0.1996,
+   0.24384,
    0.41326,
    1.98
   ],
-  "triangles": 64
+  "triangles": 112
  },
  {
   "name": "ShackMailbox_09_Side",
@@ -366,16 +366,16 @@
   "material": "Wood",
   "color": "794830",
   "center": [
-   0.47125,
+   0.48846,
    3.74994,
    0.09
   ],
   "size": [
-   0.21922,
+   0.25365,
    0.41739,
    1.98
   ],
-  "triangles": 64
+  "triangles": 112
  },
  {
   "name": "ShackMailbox_10_Back",
@@ -414,22 +414,22 @@
   "triangles": 64
  },
  {
-  "name": "ShackMailbox_12_Door",
+  "name": "ShackMailbox_12_Lip",
   "prop": "ShackMailbox",
-  "kind": "Door",
-  "material": "Wood",
-  "color": "B06B3E",
+  "kind": "Lip",
+  "material": "Metal",
+  "color": "837F89",
   "center": [
-   -0.29065,
-   2.56217,
-   1.173
+   -0.23409,
+   3.1832,
+   1.12725
   ],
   "size": [
-   1.42158,
-   1.19858,
-   0.184
+   1.55006,
+   0.39967,
+   0.1495
   ],
-  "triangles": 220
+  "triangles": 104
  },
  {
   "name": "ShackMailbox_13_Mail",
@@ -438,16 +438,16 @@
   "material": "Wood",
   "color": "F4EAD3",
   "center": [
-   -0.23645,
-   3.21148,
-   0.715
+   -0.25791,
+   3.4184,
+   0.63543
   ],
   "size": [
-   0.98531,
-   0.19089,
-   0.71
+   0.98508,
+   0.6318,
+   0.71085
   ],
-  "triangles": 60
+  "triangles": 100
  },
  {
   "name": "ShackMailbox_14_Tin",
@@ -457,15 +457,15 @@
   "color": "C9522B",
   "center": [
    -0.58607,
-   4.18375,
+   4.14444,
    0.11095
   ],
   "size": [
    1.27165,
-   0.3483,
+   0.42694,
    2.4381
   ],
-  "triangles": 60
+  "triangles": 92
  },
  {
   "name": "ShackMailbox_15_Tin",
@@ -475,15 +475,15 @@
   "color": "A29DA7",
   "center": [
    0.35301,
-   4.1139,
+   4.08686,
    0.0355
   ],
   "size": [
    1.01528,
-   0.33861,
+   0.3927,
    2.371
   ],
-  "triangles": 52
+  "triangles": 76
  },
  {
   "name": "ShackMailbox_16_Rock",
@@ -519,7 +519,7 @@
    1.94054,
    0.17
   ],
-  "triangles": 60
+  "triangles": 76
  },
  {
   "name": "ShackMailbox_18_Rocks",

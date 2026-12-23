@@ -1,6 +1,6 @@
 -- The Vacant sign's menu (three NPCs to choose from), the mailbox's (who lives
 -- here, the timer to their next rent, and what's waiting to be collected).
--- Basic look for now. The server decides everything; see server/Tenants.
+-- The server decides everything; see server/Tenants.
 local Players = game:GetService("Players")
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -45,10 +45,10 @@ local function button(parent, name, text, x, y, w, h, hex, onClick)
 	return face, caption
 end
 
-local function noob(parent, x, y, w, h)
+local function portrait(parent, w, h, name)
 	local view = create("ViewportFrame", {
 		Name = "Avatar", BackgroundTransparency = 1,
-		Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, h),
+		Size = UDim2.fromOffset(w, h),
 		Ambient = Color3.fromRGB(190, 185, 180), LightColor = Color3.fromRGB(255, 244, 224),
 		LightDirection = Vector3.new(-1, -1.5, 1.2), Parent = parent,
 	})
@@ -57,18 +57,30 @@ local function noob(parent, x, y, w, h)
 		local body = source:Clone()
 		body:PivotTo(CFrame.new())
 		body.Parent = create("WorldModel", { Parent = view })
-		local at = body:GetBoundingBox().Position
+		-- Frame the face above the rate badge and vary the pose by name.
+		local at = body.Head.Position - Vector3.yAxis * (if h > 110 then 1.03 else 0.73)
+		local angle = (string.byte(name) % 5 - 2) * 0.16
+		local eye = Vector3.new(math.sin(angle), 0.09, -math.cos(angle))
 		view.CurrentCamera = create("Camera", {
-			FieldOfView = 30, CFrame = CFrame.lookAt(at + Vector3.new(-2.8, 0.9, -10.6), at), Parent = view,
+			FieldOfView = 30, CFrame = CFrame.lookAt(at + eye * (if h > 110 then 6.8 else 5.5), at), Parent = view,
 		})
 	end
 	return view
 end
 
+local function clearTray(tray)
+	-- Destroying the cards also stops their countdowns.
+	for _, child in tray:GetChildren() do
+		if child:IsA("GuiObject") then child:Destroy() end
+	end
+end
+
 function TenantUI.close()
-	open = nil
-	for _, one in menus do
-		one.holder.Visible = false
+	if open then
+		local menu = menus[open.state]
+		menu.holder.Visible = false
+		clearTray(menu.tray)
+		open = nil
 	end
 	ProximityPromptService.Enabled = true
 end
@@ -132,38 +144,71 @@ local function clock(seconds: number): string
 	return string.format("%d:%02d", whole // 60, whole % 60)
 end
 
+local ink = Color3.fromHex("482718")
+local lime = Color3.fromHex("B1F52E")
+local function inset(parent, name, x, y, w, h, radius, hex, stroke)
+	local frame = create("Frame", {
+		Name = name, Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, h),
+		BackgroundColor3 = Color3.fromHex(hex), BorderSizePixel = 0, Parent = parent,
+	}, { Style.corner(radius) })
+	if stroke then Style.outline(stroke).Parent = frame end
+	return frame
+end
+
+local function printLabel(parent, text, x, y, w, h, size)
+	return Style.text({
+		Text = text, TextSize = size, Stroke = 0, TextColor3 = ink,
+		Position = UDim2.fromOffset(x,y), Size = UDim2.fromOffset(w,h), Parent = parent,
+	})
+end
+
+-- Same tenant portrait on the rental offer and the signed lease.
+local function profile(card, tenant, height)
+	local skies = { Homeless = "73BDD2", Musician = "AD99D7", Handyman = "6BBCAB" }
+	local photo = inset(card, "Portrait", 8, 8, 162, height, 9, skies[tenant.kind] or "73BDD2", 2)
+	inset(photo, "Cloud", 8, 22, 37, 8, 4, "FFF2DA")
+	inset(photo, "Cloud", 17, 16, 18, 12, 6, "FFF2DA")
+	inset(photo, "Cloud", 122, 37, 31, 7, 4, "FFF2DA")
+	inset(photo, "Cloud", 130, 32, 14, 10, 5, "FFF2DA")
+	portrait(photo, 162, height, tenant.name)
+	local rate = inset(card, "Rate", 23, height - 9, 132, 31, 15, "30462C", 2)
+	local coin = inset(rate, "Coin", 5, 4, 23, 23, 12, "F7C531", 2)
+	label(coin, "$", 0, -1, 23, 23, 17, Color3.fromHex("FFF489"))
+	label(rate, money(tenant.rent), 29, 0, 98, 30, 21, lime)
+	printLabel(card, tenant.name, 0, height + 24, 178, 27, 24)
+	printLabel(card, tenant.title, 0, height + 50, 178, 20, 16).TextColor3 = Color3.fromHex("815030")
+end
+
 local function offerCard(tray, slot: number, offer)
-	local card = create("Frame", {
-		Name = "Offer" .. slot, Position = UDim2.fromOffset(15 + (slot - 1) * 192, 12),
-		Size = UDim2.fromOffset(178, 220), Parent = tray,
-	}, { Style.corner(14), Style.outline(3, if offer.name then colors.Orange else Color3.fromHex("A78C78")) })
-	Art.fill(card, if offer.name then "73432A" else "443531")
+	local card = inset(tray, "Offer" .. slot, 15 + (slot - 1) * 192, 12, 178, 220, 14,
+		if offer.name then "FFE8BB" else "543B30", 3)
 	if not offer.name then
-		label(card, "Turned away", 0, 62, 178, 28, 22, colors.Cream)
-		local wait = label(card, "", 9, 96, 160, 50, 18, colors.Cream)
+		Art.icon(card, "Key", UDim2.fromOffset(89, 48), 54).Rotation = 35
+		label(card, "Next applicant", 0, 84, 178, 26, 20, colors.Cream)
+		local countdown = label(card, "", 0, 112, 178, 42, 34, colors.Gold)
+		local progress = meter(card, 20, 169, 138, 12, "F7C531")
 		task.spawn(function()
 			while card.Parent do
-				local left = math.ceil(offer.readyAt - workspace:GetServerTimeNow())
+				local left = offer.readyAt - workspace:GetServerTimeNow()
 				if left <= 0 then
 					ask("look")
 					return
 				end
-				wait.Text = "Someone new in " .. left .. "s"
+				countdown.Text = clock(left)
+				progress(1 - left / TenantCatalog.REFILL_TIME)
 				task.wait(0.25)
 			end
 		end)
 		return
 	end
-	label(card, offer.name, 0, 5, 178, 28, 25)
-	label(card, offer.title, 0, 32, 178, 20, 17, colors.Cream)
-	noob(card, 34, 50, 110, 92)
-	label(card, money(offer.rent), 0, 142, 178, 28, 25, Color3.fromHex("B1F52E"))
-	button(card, "MoveIn", "Move in", 10, 174, 112, 36, GREEN, function()
+	profile(card, offer, 98)
+	button(card, "MoveIn", "Move in", 9, 175, 96, 35, GREEN, function()
 		ask("pick", slot)
 	end)
-	button(card, "TurnAway", "X", 130, 174, 38, 36, RED, function()
+	local _, pass = button(card, "TurnAway", "Pass", 112, 175, 57, 35, RED, function()
 		ask("refuse", slot)
 	end)
+	pass.TextSize = 17
 end
 
 local function showVacant(tray, view)
@@ -176,28 +221,27 @@ local function showVacant(tray, view)
 end
 
 local function showTaken(tray, view)
-	local tenant = view.tenant
-	local card = create("Frame", {
-		Name = "Tenant", Position = UDim2.fromOffset(15, 12), Size = UDim2.fromOffset(200, 220), Parent = tray,
-	}, { Style.corner(14), Style.outline(3, colors.Orange) })
-	Art.fill(card, "73432A")
-	noob(card, 10, 10, 180, 200)
+	local tenant, spot = view.tenant, view.anchor
+	open.confirmUntil = 0
+	menus.taken.body.Leave.Caption.Text = "Ask to leave"
+	local card = inset(tray, "Tenant", 15, 12, 178, 220, 14, "FFE8BB", 3)
+	profile(card, tenant, 139)
 	local left, right = Enum.TextXAlignment.Left, Enum.TextXAlignment.Right
-	local spot = view.anchor
-	label(tray, tenant.name, 236, 8, 200, 38, 34, colors.White, left)
-	label(tray, money(tenant.rent), 416, 10, 158, 34, 27, Color3.fromHex("B1F52E"), right)
-	label(tray, tenant.title, 236, 46, 338, 22, 19, colors.Cream, left)
-	label(tray, "“" .. tenant.line .. "”", 236, 68, 338, 24, 18, colors.White, left)
+	local note = inset(tray, "Note", 209, 13, 368, 42, 12, "FFE8BB", 2)
+	printLabel(note, "“" .. tenant.line .. "”", 5, 0, 358, 42, 19)
+	label(tray, "Next rent", 214, 65, 155, 26, 20, colors.White, left)
+	local timer = label(tray, "", 372, 65, 200, 26, 21, colors.Gold, right)
+	local setTimer = meter(tray, 214, 96, 358, 14, "F7C531")
 
-	label(tray, "Next rent", 236, 100, 170, 24, 20, colors.White, left)
-	local timer = label(tray, "", 404, 100, 170, 24, 20, colors.White, right)
-	local setTimer = meter(tray, 238, 126, 336, 20, "F7C531")
-
-	label(tray, "In the mailbox", 236, 156, 170, 24, 20, colors.White, left)
-	local inside = label(tray, "", 404, 156, 170, 24, 20, Color3.fromHex("B1F52E"), right)
-	local setInside = meter(tray, 238, 182, 336, 20, "6FBF2A")
-	local paid = label(tray, "", 236, 212, 338, 22, 17, colors.Cream, left)
-
+	label(tray, "Mailbox", 214, 124, 154, 26, 20, colors.White, left)
+	local inside = label(tray, "", 368, 124, 204, 26, 21, lime, right)
+	local capacity = TenantCatalog.MAILBOX_HOLDS
+	local cells = {}
+	local pitch = 362 / capacity
+	for i = 1, capacity do
+		cells[i] = inset(tray, "Payment" .. i, 214 + (i-1)*pitch, 155, pitch-4, 20, 5, "241915", 2)
+	end
+	local paid = label(tray, "", 210, 190, 366, 32, 18, colors.Cream)
 	local collect = menus.taken.collect
 	task.spawn(function()
 		while paid.Parent and spot.Parent do
@@ -205,12 +249,15 @@ local function showTaken(tray, view)
 			local mail, payments = spot:GetAttribute("Mail") or 0, spot:GetAttribute("Payments") or 0
 			timer.Text = if wait then clock(wait) else "Mailbox full!"
 			setTimer(progress)
-			inside.Text = Style.formatMoney(mail) .. " of " .. Style.formatMoney(tenant.rent * TenantCatalog.MAILBOX_HOLDS)
-			setInside(payments / TenantCatalog.MAILBOX_HOLDS)
+			inside.Text = Style.formatMoney(mail) .. " / " .. Style.formatMoney(tenant.rent * capacity)
+			for i, cell in cells do
+				cell.BackgroundColor3 = if i <= payments then colors.Green else Color3.fromHex("241915")
+			end
 			paid.Text = "Paid " .. Style.formatMoney(math.max(view.earned, spot:GetAttribute("Earned") or 0)) .. " since moving in"
 			collect.caption.Text = if mail > 0 then "Collect " .. Style.formatMoney(mail) else "Nothing yet"
 			collect.dim.Visible = mail <= 0
-			task.wait(0.1)
+			collect.face.Interactable = mail > 0
+			task.wait(0.25)
 		end
 	end)
 end
@@ -226,11 +273,8 @@ function show(model: Model, view)
 		TenantUI.close()
 		open = { model = model, state = view.state, spot = view.spot }
 		ProximityPromptService.Enabled = false -- no "press E" over the menu
-	end
-	for _, child in menu.tray:GetChildren() do
-		if child:IsA("GuiObject") then
-			child:Destroy()
-		end
+	else
+		clearTray(menu.tray)
 	end
 	if view.state == "vacant" then
 		showVacant(menu.tray, view)
@@ -243,7 +287,7 @@ function show(model: Model, view)
 end
 
 local function build(state: string, name: string, title: string)
-	local holder, box, body = Panel.create(name, title, TenantUI.close)
+	local holder, box, body = Panel.create(name, title, TenantUI.close, "Key")
 	local tray = create("Frame", {
 		Name = "Tray", Position = UDim2.fromOffset(24, 88), Size = UDim2.fromOffset(592, 244), Parent = body,
 	}, { Style.corner(16), Style.outline(3) })
@@ -258,24 +302,27 @@ function TenantUI.start(onOpen: () -> ())
 	action = remotes:WaitForChild("TenantAction") :: RemoteFunction
 	local menu = remotes:WaitForChild("TenantMenu") :: RemoteEvent
 
-	button(build("vacant", "VacantMenu", "VACANT"), "SignDown", "Take down sign", 220, 344, 200, 38, BROWN, function()
+	local vacant = build("vacant", "VacantMenu", "RENTALS")
+	label(vacant, "Choose a tenant for this home", 34, 344, 353, 38, 20, colors.Cream, Enum.TextXAlignment.Left)
+	button(vacant, "SignDown", "Take down sign", 410, 344, 192, 38, BROWN, function()
 		ask("signDown")
 	end)
 	-- Asks twice, so nobody is sent away by a stray click.
-	local sure = 0
 	local _, caption
 	local mailbox = build("taken", "MailboxMenu", "MAILBOX")
 	_, caption = button(mailbox, "Leave", "Ask to leave", 60, 344, 190, 38, RED, function()
-		if os.clock() < sure then
-			sure = 0
+		local current = open
+		if not current or current.state ~= "taken" then return end
+		if os.clock() < current.confirmUntil then
+			current.confirmUntil = 0
 			caption.Text = "Ask to leave"
 			ask("leave")
 			return
 		end
-		sure = os.clock() + 3
+		current.confirmUntil = os.clock() + 3
 		caption.Text = "Are you sure?"
 		task.delay(3, function()
-			if os.clock() >= sure then
+			if open == current and os.clock() >= current.confirmUntil then
 				caption.Text = "Ask to leave"
 			end
 		end)
@@ -285,7 +332,7 @@ function TenantUI.start(onOpen: () -> ())
 		ask("collect")
 	end)
 	menus.taken.collect = {
-		caption = collectCaption,
+		face = face, caption = collectCaption,
 		dim = create("Frame", { -- greys the button out while there's nothing to collect
 			Name = "Dim", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.fromHex("2A1D18"),
 			BackgroundTransparency = 0.45, Visible = false, Parent = face,

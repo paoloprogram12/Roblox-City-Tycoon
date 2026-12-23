@@ -42,7 +42,7 @@
           },
           "properties": {
             "MeshId": "rbxassetid://134683552424514",
-            "TextureID": "rbxassetid://105861530801917",
+            "TextureID": "rbxassetid://114771892724783",
             "InitialSize": [
               0.58909,
               1.74725,
@@ -97,7 +97,7 @@
           },
           "properties": {
             "MeshId": "rbxassetid://140031408310477",
-            "TextureID": "rbxassetid://105861530801917",
+            "TextureID": "rbxassetid://114771892724783",
             "InitialSize": [
               0.52407,
               1.46195,
@@ -151,8 +151,8 @@
             "Kind": "Splint"
           },
           "properties": {
-            "MeshId": "rbxassetid://101268980893341",
-            "TextureID": "rbxassetid://105861530801917",
+            "MeshId": "rbxassetid://119785536124267",
+            "TextureID": "rbxassetid://114771892724783",
             "InitialSize": [
               0.28157,
               1.00221,
@@ -207,7 +207,7 @@
           },
           "properties": {
             "MeshId": "rbxassetid://92727292400091",
-            "TextureID": "rbxassetid://105861530801917",
+            "TextureID": "rbxassetid://114771892724783",
             "InitialSize": [
               0.32256,
               0.94681,
@@ -261,8 +261,8 @@
             "Kind": "Floor"
           },
           "properties": {
-            "MeshId": "rbxassetid://86470260753515",
-            "TextureID": "rbxassetid://105861530801917",
+            "MeshId": "rbxassetid://133256197276963",
+            "TextureID": "rbxassetid://114771892724783",
             "InitialSize": [
               1.56387,
               0.30206,
@@ -316,15 +316,15 @@
             "Kind": "Side"
           },
           "properties": {
-            "MeshId": "rbxassetid://88367292727920",
-            "TextureID": "rbxassetid://105861530801917",
+            "MeshId": "rbxassetid://101497643240962",
+            "TextureID": "rbxassetid://114771892724783",
             "InitialSize": [
-              0.21648,
+              0.25228,
               0.41693,
               1.98
             ],
             "Size": [
-              0.21648,
+              0.25228,
               0.41693,
               1.98
             ],
@@ -338,7 +338,7 @@
             "CFrame": {
               "CFrame": {
                 "position": [
-                  0.89618,
+                  0.91408,
                   3.40449,
                   -0.07
                 ],
@@ -371,15 +371,15 @@
             "Kind": "Side"
           },
           "properties": {
-            "MeshId": "rbxassetid://117378661832869",
-            "TextureID": "rbxassetid://105861530801917",
+            "MeshId": "rbxassetid://129061010156791",
+            "TextureID": "rbxassetid://114771892724783",
             "InitialSize": [
-              0.20247,
+              0.24527,
               0.41397,
               1.98
             ],
             "Size": [
-              0.20247,
+              0.24527,
               0.41397,
               1.98
             ],
@@ -393,7 +393,7 @@
             "CFrame": {
               "CFrame": {
                 "position": [
-                  0.86549,
+                  0.88689,
                   3.84342,
                   -0.0
                 ],
@@ -426,15 +426,15 @@
             "Kind": "Side"
           },
           "properties": {
-            "MeshId": "rbxassetid://134906798595764",
-            "TextureID": "rbxassetid://105861530801917",
+            "MeshId": "rbxassetid://71569774742951",
+            "TextureID": "rbxassetid://114771892724783",
             "InitialSize": [
-              0.1996,
+              0.24384,
               0.41326,
               1.98
             ],
             "Size": [
-              0.1996,
+              0.24384,
               0.41326,
               1.98
             ],
@@ -448,7 +448,7 @@
             "CFrame": {
               "CFrame": {
                 "position": [
-                  -0.44056,
+                  -0.46268,
                   3.31101,
                   -0.02
                 ],
@@ -481,15 +481,15 @@
             "Kind": "Side"
           },
           "properties": {
-            "MeshId": "rbxassetid://94611976213550",
-            "TextureID": "rbxassetid://105861530801917",
+            "MeshId": "rbxassetid://127333323411843",
+            "TextureID": "rbxassetid://114771892724783",
             "InitialSize": [
-              0.21922,
+              0.25365,
               0.41739,
               1.98
             ],
             "Size": [
-              0.21922,
+              0.25365,
               0.41739,
               1.98
             ],
@@ -503,7 +503,7 @@
             "CFrame": {
               "CFrame": {
                 "position": [
-                  -0.47125,
+                  -0.48846,
                   3.74994,
                   -0.09
                 ],
@@ -537,7 +537,7 @@
           },
           "properties": {
             "MeshId": "rbxassetid://132640705808839",
-            "TextureID": "rbxassetid://105861530801917",
+            "TextureID": "rbxassetid://114771892724783",
             "InitialSize": [
               0.61374,
               0.91064,
@@ -591,8 +591,8 @@
             "Kind": "Back"
           },
           "properties": {
-            "MeshId": "rbxassetid://71084297357809",
-            "TextureID": "rbxassetid://105861530801917",
+            "MeshId": "rbxassetid://75109712221293",
+            "TextureID": "rbxassetid://114771892724783",
             "InitialSize": [
               0.61374,
               0.91064,
@@ -639,38 +639,38 @@
           }
         },
         {
-          "name": "ShackMailbox_12_Door",
+          "name": "ShackMailbox_12_Lip",
           "className": "MeshPart",
           "attributes": {
-            "Resource": "Wood",
-            "Kind": "Door"
+            "Resource": "Metal",
+            "Kind": "Lip"
           },
           "properties": {
-            "MeshId": "rbxassetid://125132668861609",
-            "TextureID": "rbxassetid://105861530801917",
+            "MeshId": "rbxassetid://77347809872290",
+            "TextureID": "rbxassetid://114771892724783",
             "InitialSize": [
-              1.42158,
-              1.19858,
-              0.184
+              1.55006,
+              0.39967,
+              0.1495
             ],
             "Size": [
-              1.42158,
-              1.19858,
-              0.184
+              1.55006,
+              0.39967,
+              0.1495
             ],
             "DoubleSided": true,
             "Anchored": true,
             "Color": [
-              0.6902,
-              0.41961,
-              0.24314
+              0.51373,
+              0.49804,
+              0.53725
             ],
             "CFrame": {
               "CFrame": {
                 "position": [
-                  0.29065,
-                  2.56217,
-                  -1.173
+                  0.23409,
+                  3.1832,
+                  -1.12725
                 ],
                 "orientation": [
                   [
@@ -701,17 +701,17 @@
             "Kind": "Mail"
           },
           "properties": {
-            "MeshId": "rbxassetid://129527824583476",
-            "TextureID": "rbxassetid://105861530801917",
+            "MeshId": "rbxassetid://85206086168888",
+            "TextureID": "rbxassetid://114771892724783",
             "InitialSize": [
-              0.98531,
-              0.19089,
-              0.71
+              0.98508,
+              0.6318,
+              0.71085
             ],
             "Size": [
-              0.98531,
-              0.19089,
-              0.71
+              0.98508,
+              0.6318,
+              0.71085
             ],
             "DoubleSided": true,
             "Anchored": true,
@@ -723,9 +723,9 @@
             "CFrame": {
               "CFrame": {
                 "position": [
-                  0.23645,
-                  3.21148,
-                  -0.715
+                  0.25791,
+                  3.4184,
+                  -0.63543
                 ],
                 "orientation": [
                   [
@@ -756,16 +756,16 @@
             "Kind": "Tin"
           },
           "properties": {
-            "MeshId": "rbxassetid://126754567386368",
-            "TextureID": "rbxassetid://105861530801917",
+            "MeshId": "rbxassetid://88269579323108",
+            "TextureID": "rbxassetid://114771892724783",
             "InitialSize": [
               1.27165,
-              0.3483,
+              0.42694,
               2.4381
             ],
             "Size": [
               1.27165,
-              0.3483,
+              0.42694,
               2.4381
             ],
             "DoubleSided": true,
@@ -779,7 +779,7 @@
               "CFrame": {
                 "position": [
                   0.58607,
-                  4.18375,
+                  4.14444,
                   -0.11095
                 ],
                 "orientation": [
@@ -811,16 +811,16 @@
             "Kind": "Tin"
           },
           "properties": {
-            "MeshId": "rbxassetid://134132693477988",
-            "TextureID": "rbxassetid://105861530801917",
+            "MeshId": "rbxassetid://96685857369104",
+            "TextureID": "rbxassetid://114771892724783",
             "InitialSize": [
               1.01528,
-              0.33861,
+              0.3927,
               2.371
             ],
             "Size": [
               1.01528,
-              0.33861,
+              0.3927,
               2.371
             ],
             "DoubleSided": true,
@@ -834,7 +834,7 @@
               "CFrame": {
                 "position": [
                   -0.35301,
-                  4.1139,
+                  4.08686,
                   -0.0355
                 ],
                 "orientation": [
@@ -866,8 +866,8 @@
             "Kind": "Rock"
           },
           "properties": {
-            "MeshId": "rbxassetid://91748689693443",
-            "TextureID": "rbxassetid://105861530801917",
+            "MeshId": "rbxassetid://136011356290039",
+            "TextureID": "rbxassetid://114771892724783",
             "InitialSize": [
               0.60004,
               0.40363,
@@ -921,8 +921,8 @@
             "Kind": "Flag"
           },
           "properties": {
-            "MeshId": "rbxassetid://117963145177761",
-            "TextureID": "rbxassetid://105861530801917",
+            "MeshId": "rbxassetid://107602255419053",
+            "TextureID": "rbxassetid://114771892724783",
             "InitialSize": [
               1.22387,
               1.94054,
@@ -976,8 +976,8 @@
             "Kind": "Rocks"
           },
           "properties": {
-            "MeshId": "rbxassetid://125591177769853",
-            "TextureID": "rbxassetid://105861530801917",
+            "MeshId": "rbxassetid://108220064761242",
+            "TextureID": "rbxassetid://114771892724783",
             "InitialSize": [
               1.58159,
               0.41001,
@@ -1031,8 +1031,8 @@
             "Kind": "Grass"
           },
           "properties": {
-            "MeshId": "rbxassetid://79889408944878",
-            "TextureID": "rbxassetid://105861530801917",
+            "MeshId": "rbxassetid://111258904789542",
+            "TextureID": "rbxassetid://114771892724783",
             "InitialSize": [
               2.00755,
               0.52121,
