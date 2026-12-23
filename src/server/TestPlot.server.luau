@@ -51,16 +51,10 @@ plot:SetAttribute("Test", true) -- PlotSetup never hands this one out
 plot:SetAttribute("OwnerUserId", -1)
 local ground = block("Ground", Vector3.new(SIZE, 1, SIZE), CENTER, Enum.Material.Grass, Color3.new(0.43, 0.63, 0.35))
 ground.Parent = plot
-for _, name in { "Border", "Buildings", "Resources", "Drops" } do
+for _, name in { "Buildings", "Resources", "Drops" } do
 	local folder = Instance.new("Folder")
 	folder.Name = name
 	folder.Parent = plot
-end
-local WOOD = Color3.new(0.55, 0.35, 0.17)
-for _, side in { -1, 1 } do
-	local edge = side * SIZE / 2
-	block("Edge", Vector3.new(SIZE + 1, 0.6, 1), CENTER + Vector3.new(0, 0.8, edge), Enum.Material.WoodPlanks, WOOD).Parent = plot.Border
-	block("Edge", Vector3.new(1, 0.6, SIZE - 1), CENTER + Vector3.new(edge, 0.8, 0), Enum.Material.WoodPlanks, WOOD).Parent = plot.Border
 end
 plot.Parent = workspace:WaitForChild("Plots")
 
