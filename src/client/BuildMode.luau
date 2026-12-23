@@ -360,7 +360,7 @@ function BuildMode.start(buildingId: string)
 		dirty = true,
 		valid = false,
 		focus = Vector3.zero, -- set just below
-		yaw = math.pi, -- start looking across the plot from its front edge
+		yaw = PlotGrid.yaw(ground) + math.pi, -- start looking across the plot from its front edge
 		zoom = START_ZOOM,
 		connections = {},
 	}

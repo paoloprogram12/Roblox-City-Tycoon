@@ -1,251 +1,85 @@
 local player = game:GetService("Players").LocalPlayer
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local Style = require(ReplicatedStorage.Shared.UIStyle)
-local Catalog = require(ReplicatedStorage.Shared.BuildingCatalog)
-local PlotGrid = require(ReplicatedStorage.Shared.PlotGrid)
-local RoadCatalog = require(ReplicatedStorage.Shared.RoadCatalog)
-local RoadLook = require(ReplicatedStorage.Shared.RoadLook)
+local Storage = game:GetService("ReplicatedStorage")
+local Shared = Storage.Shared
+local Style = require(Shared.UIStyle)
+local Catalog = require(Shared.BuildingCatalog)
+local RoadCatalog = require(Shared.RoadCatalog)
+local RoadGrid = require(Shared.RoadGrid)
+local RoadLook = require(Shared.RoadLook)
 local Panel = require(script.Parent.Panel)
 local Art = require(script.Parent.Artwork)
-local create = Style.create
-local colors = Style.Colors
+local create, colors = Style.create, Style.Colors
 
 local BuildMenu = {}
 local holder, box
-local onPick -- called with the building's ID when an unlocked card is clicked
-local onPickRoad -- the same for the kinds of road
 
-local function label(parent, text, y, size, color)
+local function tile(parent, name, x, y, w, h, color, click)
+	local obj = create(if click then "TextButton" else "Frame", {
+		Name = name, AnchorPoint = Vector2.new(.5,.5), Position = UDim2.fromOffset(x+w/2,y+h/2),
+		Size = UDim2.fromOffset(w,h), BackgroundColor3 = Color3.fromHex(color), Parent = parent,
+	}, {Style.corner(12), Style.outline(3)})
+	if click then
+		obj.Text, obj.AutoButtonColor = "", false
+		Style.pressable(obj)
+		obj.Activated:Connect(click)
+	end
+	return obj
+end
+
+local function label(parent, text, x, y, w, h, size, color, left)
 	return Style.text({
-		Text = text,
-		TextSize = size,
-		TextColor3 = color or colors.White,
-		Position = UDim2.fromOffset(0, y),
-		Size = UDim2.new(1, 0, 0, size + 6),
-		Parent = parent,
+		Text = text, TextSize = size, TextColor3 = color or colors.White,
+		TextXAlignment = if left then Enum.TextXAlignment.Left else Enum.TextXAlignment.Center,
+		Position = UDim2.fromOffset(x,y), Size = UDim2.fromOffset(w,h), Parent = parent,
 	})
 end
 
-local function preview(card, building)
-	local name = building.name
+local function selectFace(face, selected)
+	face.BackgroundColor3 = if selected then colors.Orange else Color3.fromHex("704029")
+	face.UIStroke.Color = if selected then colors.Gold else colors.Outline
+end
+
+-- A short path with a junction, drawn with the same corners as a finished plot.
+local function roadPreview(view, kind)
+	local n = RoadGrid.PATCH
+	local size = n * RoadGrid.CELL
+	local finish = RoadCatalog.letter(kind, #kind.steps)
+	RoadLook.draw(view, CFrame.new(-size/2,0,-size/2), n,n,0,0,function(x,z)
+		if (z >= 5 and z <= 7 and x >= 1 and x <= 14) or (x >= 4 and x <= 6 and z >= 1 and z <= 12)
+			or (z >= 10 and z <= 12 and x >= 4 and x <= 13) then
+			return finish
+		end
+		return nil
+	end)
+	return CFrame.lookAt(Vector3.new(.23,1,.49)*size*1.68, Vector3.zero)
+end
+
+local function preview(parent, entry, road)
 	local view = create("ViewportFrame", {
-		Name = "Preview",
-		BackgroundTransparency = 1,
-		Position = UDim2.fromOffset(0, if name == "Shack" then 25 else 38),
-		Size = UDim2.fromOffset(178, 144),
-		Ambient = Color3.fromRGB(190, 181, 176),
-		LightDirection = Vector3.new(-1, -2, -2),
-		LightColor = Color3.fromRGB(255, 242, 219),
-		Parent = card,
+		Name = "Preview", BackgroundTransparency = 1, Size = UDim2.fromScale(1,1),
+		Ambient = Color3.fromRGB(195,187,180), LightColor = Color3.fromRGB(255,244,224),
+		LightDirection = Vector3.new(-1,-2,-1), Parent = parent,
 	})
-	local camera = create("Camera", {
-		FieldOfView = 31,
-		CFrame = CFrame.lookAt(Vector3.new(24, 15, 44), Vector3.zero),
-		Parent = view,
-	})
+	local camera = create("Camera", {FieldOfView = 38, Parent = view})
 	view.CurrentCamera = camera
-	if name == "Shack" or building.shop then
-		local function show(entry)
-			local previous = view:FindFirstChildOfClass("Model")
-			if previous then previous:Destroy() end
-			local model = ReplicatedStorage.Buildings[entry.model]:Clone()
-			model.Parent = view
-			local cf, size = model:GetBoundingBox()
-			local eye = Vector3.new(-.48,.33,-.93).Unit * math.max(size.X*2.14, size.Y*2.75)
-			camera.CFrame = CFrame.lookAt(cf.Position+eye,cf.Position)
-			card:SetAttribute("BuildingId",entry.id)
-		end
-		camera.FieldOfView = 38
-		if building.shop then
-			view.Size = UDim2.fromOffset(178, 126)
-			show(building)
-			return
-		end
-		view.Position = UDim2.fromOffset(0, 34)
-		view.Size = UDim2.fromOffset(178, 96)
-		local tabs = {}
-		local function selectLevel(index)
-			show(Catalog.menuShacks[index])
-			for i, tab in tabs do
-				tab.BackgroundColor3 = if i == index then colors.Orange else colors.Outline
-			end
-		end
-		for i in Catalog.menuShacks do
-			local tab = create("TextButton", {
-				Name = "Level" .. i, Text = "Lv " .. i, Font = Style.Font, TextSize = 17,
-				TextColor3 = colors.White, Size = UDim2.fromOffset(48, 28),
-				Position = UDim2.fromOffset(11 + (i-1)*54,131), ZIndex = 3, Parent = card,
-			}, {Style.corner(7), Style.outline(2)})
-			tabs[i] = tab
-			tab.Activated:Connect(function() selectLevel(i) end)
-		end
-		selectLevel(1)
-		return
-	end
-
-	-- Muted silhouettes distinguish upcoming buildings without promising a final design.
-	local function block(x, y, z, w, h, d, hex, tilt)
+	if road then
+		camera.CFrame = roadPreview(view, entry)
+	else
+		local model = Storage.Buildings[entry.model]:Clone()
+		model.Parent = view
+		local cf, size = model:GetBoundingBox()
+		local edge = math.max(size.X,size.Z) * 1.14
+		local thickness = edge * .05
 		create("Part", {
-			Anchored = true,
-			Size = Vector3.new(w, h, d),
-			CFrame = CFrame.new(x, y, z) * CFrame.Angles(0, 0, math.rad(tilt or 0)),
-			Color = Color3.fromHex(hex),
-			Material = Enum.Material.SmoothPlastic,
-			Parent = view,
+			Name = "Lawn", Anchored = true, Color = Color3.fromHex("88B954"),
+			Size = Vector3.new(edge,thickness,edge),
+			Position = cf.Position - Vector3.yAxis * ((size.Y + thickness)/2), Parent = view,
 		})
+		local eye = Vector3.new(-.48,.33,-.93).Unit * math.max(edge*2.13,size.Y*2.62)
+		local focus = cf.Position - Vector3.yAxis * edge * .115
+		camera.CFrame = CFrame.lookAt(focus + eye, focus)
 	end
-	if name == "House" then
-		block(0, -3, 0, 20, 13, 16, "856D5C")
-		block(6, 6, -3, 3, 9, 4, "705846")
-		for _, side in {-1, 1} do
-			block(side * 5.5, 6, 0, 14, 2, 19, "50423D", -side * 31)
-			block(side * 6, -2, 8, 4, 4, 0.5, "382D29")
-		end
-		block(0, -5, 8, 5, 9, 0.6, "493B34")
-	else
-		block(0, 0, 0, 17, 22, 13, "79665A")
-		for floor = -1, 1 do
-			block(0, floor * 7 + 4, 0, 19, 1, 15, "473A34")
-			for column = -1, 1 do
-				block(column * 5, floor * 7, 6.5, 3, 4, 0.5, "342C29")
-			end
-		end
-	end
-end
-
-local function card(parent, building)
-	local name, index, locked = building.name, building.order, not building.unlocked
-	local frame = create("Frame", {
-		Name = name,
-		Position = UDim2.fromOffset(15 + (index - 1) * 192, 16),
-		Size = UDim2.fromOffset(178, 244),
-		Parent = parent,
-	}, {
-		Style.corner(14),
-		Style.outline(3, if locked then Color3.fromHex("A78C78") else colors.Orange),
-	})
-	Art.fill(frame, if locked then "443531" else "73432A")
-	label(frame, name, 8, 26, if locked then colors.Cream else colors.White)
-	preview(frame, building)
-	if locked then
-		Art.icon(frame, "Lock", UDim2.fromOffset(89, 143), 52)
-		label(frame, "Locked", 188, 23, colors.Cream)
-	else
-		local tag = create("Frame", {
-			Name = "Price",
-			Position = UDim2.fromOffset(18, 168),
-			Size = UDim2.fromOffset(142, 36),
-			Parent = frame,
-		}, { Style.corner(10), Style.outline(3) })
-		Art.fill(tag, "97DE29")
-		local price = label(tag, Catalog.costText(building), 4, 20)
-		-- Long material lists shrink to fit the tag.
-		price.TextScaled = true
-		price.Size = UDim2.new(1, -12, 1, -8)
-		price.Position = UDim2.fromOffset(6, 4)
-		-- Players can still preview the footprint before they have the materials.
-		task.spawn(function()
-			local materials = player:WaitForChild("Materials")
-			local function refreshPrice()
-				local short = Catalog.missing(building, materials)
-				if next(short) then
-					tag.UIGradient.Enabled = false
-					tag.BackgroundColor3 = Color3.fromHex("A04A31")
-					price.Text = "Need " .. Catalog.costText(building, short)
-				else
-					tag.UIGradient.Enabled = true
-					tag.BackgroundColor3 = colors.White
-					price.Text = Catalog.costText(building)
-				end
-			end
-			for _, value in materials:GetChildren() do
-				if value:IsA("IntValue") then
-					value.Changed:Connect(refreshPrice)
-				end
-			end
-			refreshPrice()
-		end)
-		label(frame, if building.shop then "Your tool shop" else "Earns rent", 208, 22, Color3.fromHex("B1F52E"))
-
-		-- Invisible button over the whole card: clicking it enters build mode.
-		local pick = create("TextButton", {
-			Name = "Pick",
-			Text = "",
-			BackgroundTransparency = 1,
-			Size = UDim2.fromScale(1, 1),
-			Parent = frame,
-		})
-		pick.MouseEnter:Connect(function()
-			frame.UIStroke.Color = colors.Gold
-		end)
-		pick.MouseLeave:Connect(function()
-			frame.UIStroke.Color = colors.Orange
-		end)
-		pick.Activated:Connect(function()
-			if onPick then
-				onPick(frame:GetAttribute("BuildingId") or building.id)
-			end
-		end)
-	end
-end
-
--- A bend and a crossing of finished road, on grass.
-local ROAD_SAMPLE = {
-	"..##....",
-	"..##....",
-	"########",
-	"########",
-	"..##....",
-	"..#####.",
-	"...####.",
-	"........",
-}
-
-local function roadCard(parent, kind, index)
-	local frame = create("Frame", {
-		Name = kind.id, Position = UDim2.fromOffset(15 + (index - 1) * 192, 16), Size = UDim2.fromOffset(178, 244), Parent = parent,
-	}, { Style.corner(14), Style.outline(3, if kind.unlocked then colors.Orange else Color3.fromHex("A78C78")) })
-	Art.fill(frame, if kind.unlocked then "73432A" else "443531")
-	label(frame, kind.name, 8, 26, if kind.unlocked then colors.White else colors.Cream)
-	if not kind.unlocked then
-		Art.icon(frame, "Lock", UDim2.fromOffset(89, 118), 52)
-		label(frame, "Coming soon", 188, 21, colors.Cream)
-		return
-	end
-
-	local view = create("ViewportFrame", {
-		Name = "Preview", BackgroundColor3 = Color3.fromRGB(110, 161, 89), Position = UDim2.fromOffset(17, 42), Size = UDim2.fromOffset(144, 118),
-		Ambient = Color3.fromRGB(190, 185, 180), LightColor = Color3.fromRGB(255, 244, 224), LightDirection = Vector3.new(-1, -2, -1), Parent = frame,
-	}, { Style.corner(10), Style.outline(3) })
-	local size = #ROAD_SAMPLE * PlotGrid.CELL
-	local finished = RoadCatalog.letter(kind, #kind.steps)
-	for x = 0, 1 do
-		for z = 0, 1 do
-			RoadLook.draw(view, CFrame.new(-size / 2, 0, -size / 2), #ROAD_SAMPLE, #ROAD_SAMPLE, x, z, function(cellX, cellZ)
-				return if string.sub(ROAD_SAMPLE[cellZ + 1], cellX + 1, cellX + 1) == "#" then finished else nil
-			end)
-		end
-	end
-	view.CurrentCamera = create("Camera", { FieldOfView = 30, CFrame = CFrame.lookAt(Vector3.new(0, 52, 22), Vector3.zero), Parent = view })
-
-	local tag = create("Frame", {
-		Name = "Price", Position = UDim2.fromOffset(18, 170), Size = UDim2.fromOffset(142, 34), Parent = frame,
-	}, { Style.corner(10), Style.outline(3) })
-	Art.fill(tag, "97DE29")
-	label(tag, kind.cost, 4, 20)
-	label(frame, "Paint it anywhere", 209, 18, colors.Cream)
-	local pick = create("TextButton", { Name = "Pick", Text = "", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Parent = frame })
-	pick.MouseEnter:Connect(function()
-		frame.UIStroke.Color = colors.Gold
-	end)
-	pick.MouseLeave:Connect(function()
-		frame.UIStroke.Color = colors.Orange
-	end)
-	pick.Activated:Connect(function()
-		if onPickRoad then
-			onPickRoad(kind.id)
-		end
-	end)
+	return view
 end
 
 function BuildMenu.close()
@@ -253,66 +87,134 @@ function BuildMenu.close()
 end
 
 function BuildMenu.toggle()
-	if holder.Visible then
-		BuildMenu.close()
-	else
-		Panel.show(holder, box)
-	end
+	if holder.Visible then BuildMenu.close() else Panel.show(holder, box) end
 end
 
-function BuildMenu.start(pickCallback, pickRoadCallback)
-	onPick, onPickRoad = pickCallback, pickRoadCallback
+function BuildMenu.start(pickBuilding, pickRoad)
 	local body
-	holder, box, body = Panel.create("BuildMenu", "BUILD", BuildMenu.close)
-	local tray = create("Frame", {
-		Name = "Tray",
-		Position = UDim2.fromOffset(24, 92),
-		Size = UDim2.fromOffset(592, 276),
-		Parent = body,
-	}, { Style.corner(16), Style.outline(3) })
-	Art.fill(tray, "3B2C26")
-	-- Scrolls sideways once there are more cards than fit.
-	local function makeRow(name, count)
-		return create("ScrollingFrame", {
-			Name = name,
-			BackgroundTransparency = 1,
-			BorderSizePixel = 0,
-			Size = UDim2.fromScale(1, 1),
-			CanvasSize = UDim2.fromOffset(16 + count * 192, 0),
-			ScrollingDirection = Enum.ScrollingDirection.X,
-			ScrollBarThickness = 8,
-			ScrollBarImageColor3 = colors.Orange,
-			Parent = tray,
-		})
-	end
-	local rows = { Buildings = makeRow("Buildings", #Catalog.list), Roads = makeRow("Roads", #RoadCatalog.list) }
-	for _, building in Catalog.list do
-		card(rows.Buildings, building)
-	end
-	for index, kind in RoadCatalog.list do
-		roadCard(rows.Roads, kind, index)
-	end
-
-	-- One tab on each side of the title.
-	local tabs = {}
-	local function choose(name)
-		for each, row in rows do
-			row.Visible = each == name
-			tabs[each].BackgroundColor3 = if each == name then colors.Orange else Color3.fromHex("8E1F14")
+	holder, box, body = Panel.create("BuildMenu", "BUILD", BuildMenu.close, nil, function(header)
+		Art.icon(header, "HammerAndNails", UDim2.fromOffset(61,37), 55)
+		label(header,"BUILD",96,8,130,58,36,colors.Cream,true)
+	end)
+	local tray = tile(body,"Tray",22,90,596,284,"412A21")
+	local stage = tile(tray,"Stage",223,12,361,195,"89CDD5")
+	local sky = create("Frame", { Name = "Sky", BackgroundTransparency = 1, Size = UDim2.fromScale(1,1), Parent = stage })
+	for _, point in {Vector2.new(45,81),Vector2.new(298,23)} do
+		for _, puff in {{50,10,0},{26,16,-5}} do
+			create("Frame", {
+				AnchorPoint = Vector2.new(.5,.5), Position = UDim2.fromOffset(point.X,point.Y+puff[3]),
+				Size = UDim2.fromOffset(puff[1],puff[2]), BackgroundColor3 = Color3.fromHex("FFF5D8"),
+				BorderSizePixel = 0, Parent = sky,
+			}, {Style.corner(8)})
 		end
 	end
-	for name, x in { Buildings = 34, Roads = 466 } do
-		tabs[name] = create("TextButton", {
-			Name = name .. "Tab", Text = "", AutoButtonColor = false, AnchorPoint = Vector2.new(0.5, 0.5),
-			Position = UDim2.fromOffset(x + 60, 36), Size = UDim2.fromOffset(if name == "Roads" then 96 else 124, 42), Parent = body,
-		}, { Style.corner(12), Style.outline(3) })
-		Style.pressable(tabs[name])
-		Style.text({ Text = name, TextSize = 21, Size = UDim2.fromScale(1, 1), Parent = tabs[name] })
-		tabs[name].Activated:Connect(function()
-			choose(name)
+	local footer = tile(tray,"Details",223,217,361,55,"75412A")
+	local action = tile(footer,"Pick",241,6,113,43,"76C832",function()
+		local id = stage:GetAttribute("Selection")
+		if stage:GetAttribute("Road") then pickRoad(id) else pickBuilding(id) end
+	end)
+	local verb = label(action,"Place",0,0,113,43,22)
+	local cost = label(footer,"",6,1,230,53,16,colors.Cream)
+	cost.TextWrapped = true
+	local name = label(stage,"",12,5,337,32,24,colors.White,true)
+	name.ZIndex = 3
+	local levels = create("Frame", {
+		Name = "Levels", BackgroundTransparency = 1, Position = UDim2.fromOffset(287,40),
+		Size = UDim2.fromOffset(62,150), ZIndex = 3, Parent = stage,
+	})
+	local current, view
+	local level = 1
+	local function refresh()
+		if not current then return end
+		if stage:GetAttribute("Road") then
+			cost.Text, cost.TextColor3 = current.cost .. "  •  Dig, then pack", colors.Cream
+			return
+		end
+		local short = Catalog.missing(current,player:FindFirstChild("Materials"))
+		cost.TextColor3 = if next(short) then Color3.fromHex("FFD09C") else colors.Cream
+		cost.Text = if next(short) then "Need " .. Catalog.costText(current,short) else Catalog.costText(current)
+	end
+	local function show(entry, road)
+		if current == entry then return end
+		current = entry
+		if view then view:Destroy() end
+		stage:SetAttribute("Selection",entry.id)
+		stage:SetAttribute("Road",road)
+		stage.BackgroundColor3 = Color3.fromHex(if road then "85B566" else "83C9DC")
+		name.Text = if road then entry.name .. " road" else entry.name
+		sky.Visible = not road
+		levels.Visible = entry.home == "Shack"
+		for i, button in levels:GetChildren() do
+			selectFace(button,i == entry.level)
+		end
+		verb.Text = if road then "Paint" else "Place"
+		view = preview(stage,entry,road)
+		if not road then
+			view.Position = UDim2.fromOffset(0,7)
+			view.Size = UDim2.new(1,if levels.Visible then -58 else 0,1,-12)
+		end
+		refresh()
+	end
+	for i, entry in Catalog.menuShacks do
+		local button = tile(levels,"Level"..i,0,(i-1)*50,61,40,"704029",function()
+			level = i
+			show(entry,false)
 		end)
+		label(button,"Lv "..i,0,0,61,40,18)
+	end
+
+	local tabs, lists, selected = {}, {}, {}
+	local function choose(category)
+		for key,list in lists do
+			list.Visible = key == category
+			selectFace(tabs[key],key == category)
+		end
+		local entry = selected[category]
+		for _, row in lists[category]:GetChildren() do
+			if row:IsA("TextButton") then selectFace(row,row.Name == entry.id) end
+		end
+		show(if entry.home == "Shack" then Catalog.menuShacks[level] else entry,category == "Roads")
+	end
+	for _, category in {"Buildings","Roads"} do
+		local road = category == "Roads"
+		local entries = if road then RoadCatalog.list else Catalog.list
+		local tab = tile(body,category.."Tab",if road then 433 else 238,13,if road then 141 else 181,50,"704029",function()
+			choose(category)
+		end)
+		tabs[category] = tab
+		Art.icon(tab,category,UDim2.fromOffset(29,25),39)
+		label(tab,category,52,0,if road then 82 else 121,50,22,nil,true)
+		local list = create("ScrollingFrame", {
+			Name = category, Position = UDim2.fromOffset(3,4), Size = UDim2.fromOffset(216,276),
+			CanvasSize = UDim2.fromOffset(0,#entries*67+8), BackgroundTransparency = 1,
+			ScrollingDirection = Enum.ScrollingDirection.Y, BorderSizePixel = 0, ScrollBarThickness = 4,
+			ScrollBarImageColor3 = colors.Gold, Parent = tray,
+		})
+		lists[category] = list
+		for i, entry in entries do
+			local function pick()
+				selected[category] = entry
+				choose(category)
+			end
+			local row = tile(list,entry.id,9,9+(i-1)*67,198,56,"503A32",if entry.unlocked then pick else nil)
+			local icon = if not entry.unlocked then "Lock" elseif road then "Roads" elseif entry.shop then "Lantern" else "Buildings"
+			Art.icon(row,icon,UDim2.fromOffset(28,28),40)
+			label(row,entry.name,55,3,142,27,20,if entry.unlocked then colors.White else colors.Cream,true)
+			local info = if not entry.unlocked then "Locked" elseif road then entry.cost elseif entry.shop then "Tool shop" else "Earns rent"
+			label(row,info,55,28,138,23,15,colors.Cream,true)
+			if entry.unlocked and not selected[category] then selected[category] = entry end
+		end
 	end
 	choose("Buildings")
+	task.spawn(function()
+		local materials = player:WaitForChild("Materials")
+		local function watch(value)
+			if value:IsA("IntValue") then value.Changed:Connect(refresh) end
+			refresh()
+		end
+		materials.ChildAdded:Connect(watch)
+		for _, value in materials:GetChildren() do watch(value) end
+	end)
 end
 
 return BuildMenu

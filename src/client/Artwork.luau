@@ -40,7 +40,37 @@ function Art.icon(parent, id, position, size)
 	end
 	local silver = "ACA9BA"
 	local honey = "D7842B"
-	if id == "Lock" then
+	if id == "Buildings" then
+		draw(32,39,42,36,4,"ECA355",3)
+		draw(32,28,36,17,3,"ECA355")
+		draw(21,20,37,10,3,"C54B32",3,-38)
+		draw(44,20,36,10,3,"C54B32",3,38)
+		draw(25,45,13,23,2,"894528",3)
+		draw(43,40,12,13,2,"ABE1EA",3)
+		draw(32,58,52,6,2,"F8D594",2)
+	elseif id == "Roads" then
+		root.Rotation = 24
+		draw(32,32,39,54,5,"DDD6C8",3)
+		draw(32,32,29,54,2,"525463")
+		for _, y in {14,32,50} do draw(32,y,4,11,1,"FFCF58") end
+	elseif id == "Brush" then
+		root.Rotation = 32
+		draw(32,43,12,34,5,"DA8539",3)
+		draw(32,17,36,24,4,"FFCD71",3)
+		draw(32,30,36,12,3,silver,3)
+		for _, x in {24,32,40} do draw(x,11,3,12,1,"C77836") end
+	elseif id == "Box" then
+		draw(32,32,47,42,4,"FFCF58",3)
+		draw(32,32,32,27,2,"84502D",2)
+		for _, x in {9,55} do
+			for _, y in {11,53} do draw(x,y,12,12,2,"FFF0CA",2) end
+		end
+	elseif id == "Erase" then
+		root.Rotation = 38
+		draw(32,32,33,53,6,"FF9370",3)
+		draw(32,44,33,27,4,"FFEDC4",3)
+		draw(32,33,33,9,2,silver,2)
+	elseif id == "Lock" then
 		draw(32,24,34,40,17,silver,3)
 		draw(32,25,18,26,9, "41241B",2)
 		draw(32,43,50,33,7, "FAC833",3)

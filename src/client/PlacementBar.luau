@@ -10,7 +10,8 @@ local create, colors = Style.create, Style.Colors
 local PlacementBar = {}
 local screen, holder, title, detail, place, caption, pop
 local shortcuts = {}
-local price
+local footprint, price
+local PlotGrid = require(game:GetService("ReplicatedStorage").Shared.PlotGrid)
 local current -- the building being placed
 
 local function panel(parent, name, x, y, w, h, color, radius, stroke)
@@ -63,7 +64,7 @@ function PlacementBar.init(rotate, tryPlace, cancel)
 	holder = create("Frame", {
 		Name = "Bar", BackgroundTransparency = 1, Active = true,
 		AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -16),
-		Size = UDim2.fromOffset(692, 134), Parent = screen,
+		Size = UDim2.fromOffset(774, 134), Parent = screen,
 	})
 	Style.autoScale(holder)
 	local tray = create("Frame", {
@@ -72,39 +73,44 @@ function PlacementBar.init(rotate, tryPlace, cancel)
 		Size = UDim2.fromScale(1, 1), Parent = holder,
 	})
 	pop = create("UIScale", { Parent = tray })
-	local guide = panel(tray, "Guide", 57, 0, 578, 51, "47291C", 15, 3)
+	local guide = panel(tray, "Guide", 160, 0, 594, 51, "47291C", 15, 3)
+	local sizeBadge = panel(tray, "Footprint", 18, 0, 132, 51, "8B502B", 14, 3)
+	footprint = label(sizeBadge, "", 17, colors.Gold)
+	footprint.Size = UDim2.new(1, 0, 0, 36)
 	local hint = label(guide, "", 17, colors.Cream)
 	hint.Size = UDim2.new(1, 0, 0, 36)
 	local function updateHints()
 		local touch = Input.PreferredInput == Enum.PreferredInput.Touch
 		hint.Text = if touch then "Drag to move   •   Pinch to zoom   •   Tap Place to build"
-			else "WASD to move   •   Scroll to zoom   •   Right-drag to turn   •   Click to place"
+			else "WASD move   •   Scroll zoom   •   Right-drag turn   •   Click to place"
 		for _, shortcut in shortcuts do
 			shortcut.badge.Visible = not touch
 			shortcut.text.Position = UDim2.fromOffset(if touch then 0 else 17, 0)
 		end
 	end
-	local body = panel(tray, "Case", 0, 38, 692, 96, "CB3523", 21, 4)
-	panel(body, "Inset", 9, 9, 674, 78, "4F2E21", 15, 3)
+	local body = panel(tray, "Case", 0, 38, 774, 96, "CB3523", 21, 4)
+	panel(body, "Inset", 9, 9, 756, 78, "4F2E21", 15, 3)
 	panel(body, "Tool", 20, 19, 58, 58, "995227", 12, 2)
-	Art.icon(body, "HammerAndNails", UDim2.fromOffset(49, 46), 53)
+	Art.icon(body, "Buildings", UDim2.fromOffset(49, 46), 53)
 	title = label(body, "", 26)
 	detail = label(body, "", 17, colors.Cream)
 	for _, item in {title, detail} do
 		item.TextXAlignment = Enum.TextXAlignment.Left
-		item.Size = UDim2.fromOffset(140, 29)
+		item.Size = UDim2.fromOffset(211, 29)
 	end
+	detail.TextScaled = true
+	create("UITextSizeConstraint", {MaxTextSize = 17, Parent = detail})
 	title.Position = UDim2.fromOffset(91, 21)
 	detail.Position = UDim2.fromOffset(91, 48)
-	action(body, "Rotate", 230, 132, "F5802D", "R", rotate)
-	place, caption = action(body, "Place", 374, 154, "75CF31", nil, tryPlace)
-	action(body, "Cancel", 540, 132, "E84332", "Q", cancel)
+	action(body, "Rotate", 309, 132, "F5802D", "R", rotate)
+	place, caption = action(body, "Place", 453, 154, "75CF31", nil, tryPlace)
+	action(body, "Cancel", 619, 132, "E84332", "Q", cancel)
 	Input:GetPropertyChangedSignal("PreferredInput"):Connect(updateHints)
 	updateHints()
 end
 
 function PlacementBar.show(building)
-	title.Text = building.name
+	title.Text = building.name .. (if building.level then "  Lv " .. building.level else "")
 	current = building
 	price = BuildingCatalog.costText(building)
 	screen.Enabled = true
@@ -113,6 +119,7 @@ function PlacementBar.show(building)
 end
 
 function PlacementBar.update(valid, affordable, pending, width, depth)
+	footprint.Text = width * PlotGrid.CELL .. " × " .. depth * PlotGrid.CELL .. " studs"
 	local ready = valid and affordable and not pending
 	place.Interactable = ready
 	place.BackgroundColor3 = Color3.fromHex(if ready then "75CF31" else "806E62")

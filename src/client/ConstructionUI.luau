@@ -7,6 +7,7 @@ local RunService = game:GetService("RunService")
 local Style = require(Storage.Shared.UIStyle)
 local Tools = require(Storage.Shared.ToolCatalog)
 local Reach = require(Storage.Shared.Reach)
+local Art = require(script.Parent.Artwork)
 local Aim = require(script.Parent.Aim)
 local ToolSwing = require(script.Parent.ToolSwing)
 local HUD = require(script.Parent.HUD)
@@ -50,20 +51,29 @@ function ConstructionUI.start()
 	local bar = Style.create("Frame",{
 		Name="Progress", BackgroundColor3=Style.Colors.Panel, Visible=false,
 		AnchorPoint=Vector2.new(.5,1), Position=UDim2.new(.5,0,1,-12),
-		Size=UDim2.fromOffset(500,58), Parent=gui,
+		Size=UDim2.fromOffset(580,76), Parent=gui,
 	},{Style.corner(16),Style.outline(3)})
 	local scale = Style.autoScale(bar)
+	Art.fill(bar,"553020")
+	Art.icon(bar,"HammerAndNails",UDim2.fromOffset(36,37),54)
+	local track = Style.create("Frame",{
+		Size=UDim2.fromOffset(215,8),Position=UDim2.fromOffset(73,56),
+		BackgroundColor3=Style.Colors.Outline,Parent=bar,
+	},{Style.corner(4),Style.outline(2)})
+	local progress = Style.create("Frame",{
+		BackgroundColor3=Style.Colors.Gold,BorderSizePixel=0,Parent=track,
+	},{Style.corner(4)})
 	local title = Style.text({
 		TextSize=19, TextColor3=Style.Colors.Cream,
-		Size=UDim2.fromOffset(224,30), Parent=bar,
+		Position=UDim2.fromOffset(68,2), Size=UDim2.fromOffset(224,30), Parent=bar,
 	})
 	local details = Style.text({
-		TextSize=16, Position=UDim2.fromOffset(0,27),
+		TextSize=16, Position=UDim2.fromOffset(68,27),
 		Size=UDim2.fromOffset(224,24), Parent=bar,
 	})
 	local action = Style.create("TextButton",{
 		Name="Action", Text="", BackgroundColor3=Style.Colors.Orange,
-		Position=UDim2.fromOffset(223,8), Size=UDim2.fromOffset(267,42),Parent=bar,
+		AnchorPoint=Vector2.new(.5,.5), Position=UDim2.fromOffset(436,38), Size=UDim2.fromOffset(265,52),Parent=bar,
 	},{Style.corner(10),Style.outline(2)})
 	Style.pressable(action)
 	local caption = Style.text({TextSize=19,Size=UDim2.fromScale(1,1),Parent=action})
@@ -157,6 +167,9 @@ function ConstructionUI.start()
 		local crate = current.SiteKit:FindFirstChild("Crate")
 		if not crate or not current:FindFirstChild("Pieces") then return end
 		local stage = current:GetAttribute("Stage")
+		local finished, total = current:GetAttribute("FinishedSections"), current:GetAttribute("TotalSections")
+		progress.Size = UDim2.fromScale(finished / math.max(total,1),1)
+		title.Text = stageName(current,stage) .. "   •   " .. finished .. "/" .. total .. " sections"
 		local best = math.huge
 		local ready = false
 		local remaining
@@ -202,7 +215,6 @@ function ConstructionUI.start()
 			end
 			caption.Text = "Look at " .. (if carry then "a glowing slot" elseif anyReady then "the loose boards" else "the crate")
 			details.Text = if carry then "Place your " .. supply .. " there" elseif anyReady then "Hammer them down" else "Grab a " .. supply
-			title.Text = stageName(current,stage) .. "   •   " .. current:GetAttribute("FinishedSections") .. "/" .. current:GetAttribute("TotalSections") .. " sections"
 			bar.Position = UDim2.new(.5,0,1,-18-108*scale.Scale)
 			return
 		end
@@ -218,7 +230,6 @@ function ConstructionUI.start()
 		end
 		local touch = Input.PreferredInput == Enum.PreferredInput.Touch
 		caption.Text = (if touch then "" else "[E]  ") .. verb
-		title.Text = stageName(current,stage) .. "   •   " .. current:GetAttribute("FinishedSections") .. "/" .. current:GetAttribute("TotalSections") .. " sections"
 		-- The hint matches what the server will say: move closer / face it, else what to do.
 		details.Text = if target==crate then (select(2, Reach.check(root, crate, Reach.CRATE)) or (if carry then "Press E to put it back" else "Press E to take"))
 			elseif ready and not buildTool() then "Equip a build tool"

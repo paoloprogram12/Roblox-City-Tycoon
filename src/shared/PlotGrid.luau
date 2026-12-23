@@ -38,6 +38,12 @@ function PlotGrid.corner(ground: BasePart): CFrame
 	return ground.CFrame * CFrame.new(-ground.Size.X / 2, ground.Size.Y / 2, -ground.Size.Z / 2)
 end
 
+-- Which way the plot is turned, in radians. Its front (-Z) faces the city.
+function PlotGrid.yaw(ground: BasePart): number
+	local _, yaw = ground.CFrame:ToOrientation()
+	return yaw
+end
+
 -- How many cells the plot has along X and Z.
 function PlotGrid.cellCount(ground: BasePart): (number, number)
 	return math.floor(ground.Size.X / PlotGrid.CELL), math.floor(ground.Size.Z / PlotGrid.CELL)

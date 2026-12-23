@@ -9,13 +9,14 @@ local Style = require(ReplicatedStorage.Shared.UIStyle)
 local Art = require(script.Parent.Artwork)
 local create, colors = Style.create, Style.Colors
 
-local WIDTH = 904
-local TRACK = 168 -- how long the slider is
+local WIDTH = 934
+local TRACK = 152 -- how long the slider is
 local ON, OFF = Color3.fromHex("F5802D"), Color3.fromHex("8A5A3C")
 
 local RoadBar = {}
 
 local screen, holder, pop, title, detail, widthText, knob, done, doneText
+local trackFill
 local tools: { [string]: TextButton } = {}
 local smallest, largest = 1, 2
 
@@ -53,40 +54,52 @@ function RoadBar.init(on, minWidth: number, maxWidth: number)
 	Style.autoScale(holder)
 	local tray = create("Frame", { Name = "Controls", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 1), Size = UDim2.fromScale(1, 1), Parent = holder })
 	pop = create("UIScale", { Parent = tray })
-	local guide = panel(tray, "Guide", 130, 0, WIDTH - 260, 51, "47291C", 15, 3)
+	local guide = panel(tray, "Guide", 199, 0, WIDTH - 219, 51, "47291C", 15, 3)
+	local mode = panel(tray, "Mode", 18, 0, 171, 51, "8B502B", 14, 3)
+	local modeText = label(mode, "ROAD PLAN", 18, colors.Gold)
+	modeText.Size = UDim2.new(1,0,0,36)
 	local hint = label(guide, "", 17, colors.Cream)
 	hint.Size = UDim2.new(1, 0, 0, 36)
 	local function updateHint()
 		hint.Text = if UserInputService.PreferredInput == Enum.PreferredInput.Touch
 			then "Drag to paint   •   Two fingers to move and zoom"
-			else "Drag to paint  •  Z / X for width  •  WASD to move  •  Scroll to zoom  •  Right-drag to turn"
+			else "Drag to paint   •   Z / X width   •   WASD move   •   Scroll zoom   •   Right-drag turn"
 	end
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(updateHint)
 	updateHint()
 
 	local body = panel(tray, "Case", 0, 38, WIDTH, 96, "CB3523", 21, 4)
 	panel(body, "Inset", 9, 9, WIDTH - 18, 78, "4F2E21", 15, 3)
-	title = label(body, "", 25)
+	panel(body, "Tool", 20, 19, 54, 58, "995227", 12, 2)
+	Art.icon(body, "Roads", UDim2.fromOffset(47,48), 46)
+	title = label(body, "", 22)
 	detail = label(body, "", 17, colors.Cream)
 	for _, item in { title, detail } do
 		item.TextXAlignment = Enum.TextXAlignment.Left
-		item.Size = UDim2.fromOffset(140, 29)
+		item.Size = UDim2.fromOffset(126, 29)
 	end
-	title.Position, detail.Position = UDim2.fromOffset(28, 20), UDim2.fromOffset(28, 47)
+	title.Position, detail.Position = UDim2.fromOffset(85, 20), UDim2.fromOffset(85, 47)
 
 	for i, name in { "Brush", "Box", "Erase" } do
-		tools[name] = button(body, name, name, 166 + (i - 1) * 88, 22, 80, 52, OFF, function()
+		local face, caption = button(body, name, name, 213 + (i - 1) * 85, 16, 76, 64, OFF, function()
 			on.tool(name)
 		end)
+		tools[name] = face
+		Art.icon(face, name, UDim2.fromOffset(38,21), 35)
+		caption.TextSize = 17
+		caption.Position, caption.Size = UDim2.fromOffset(0,38), UDim2.fromOffset(76,24)
 	end
 
 	-- The width slider.
 	widthText = label(body, "", 18, colors.Cream)
-	widthText.Position, widthText.Size = UDim2.fromOffset(446, 17), UDim2.fromOffset(TRACK, 26)
+	widthText.Position, widthText.Size = UDim2.fromOffset(484, 17), UDim2.fromOffset(TRACK, 26)
 	local track = create("TextButton", {
 		Name = "Width", Text = "", AutoButtonColor = false, BackgroundColor3 = colors.Outline,
-		Position = UDim2.fromOffset(446, 53), Size = UDim2.fromOffset(TRACK, 12), Parent = body,
+		Position = UDim2.fromOffset(484, 53), Size = UDim2.fromOffset(TRACK, 12), Parent = body,
 	}, { Style.corner(6), Style.outline(2) })
+	trackFill = create("Frame", {
+		Name = "Fill", BackgroundColor3 = colors.Orange, BorderSizePixel = 0, Parent = track,
+	}, {Style.corner(6)})
 	knob = create("Frame", {
 		Name = "Knob", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0, 0.5), Size = UDim2.fromOffset(24, 30),
 		BackgroundColor3 = colors.Gold, Parent = track,
@@ -115,8 +128,8 @@ function RoadBar.init(on, minWidth: number, maxWidth: number)
 		end
 	end)
 
-	done, doneText = button(body, "Done", "✓ Done", 638, 20, 122, 56, Color3.fromHex("75CF31"), on.done)
-	button(body, "Cancel", "Cancel", 770, 20, 112, 56, Color3.fromHex("E84332"), on.cancel)
+	done, doneText = button(body, "Done", "Done", 665, 20, 122, 56, Color3.fromHex("75CF31"), on.done)
+	button(body, "Cancel", "Cancel", 799, 20, 112, 56, Color3.fromHex("E84332"), on.cancel)
 end
 
 function RoadBar.show(name: string)
@@ -132,13 +145,16 @@ end
 
 function RoadBar.update(tool: string, width: number, patches: number, changed: boolean, sending: boolean)
 	for name, face in tools do
+		face.UIStroke.Color = if name == tool then colors.Gold else colors.Outline
 		face.BackgroundColor3 = if name == tool then ON else OFF
 	end
 	widthText.Text = "Width: " .. width * RoadGrid.CELL .. " studs"
-	knob.Position = UDim2.fromScale((width - smallest) / (largest - smallest), 0.5)
-	detail.Text = if patches == 0 then "Nothing new yet" elseif patches == 1 then "1 patch" else patches .. " patches"
+	local fraction = (width - smallest) / math.max(1, largest - smallest)
+	knob.Position = UDim2.fromScale(fraction, 0.5)
+	trackFill.Size = UDim2.fromScale(fraction, 1)
+	detail.Text = if patches == 0 then (if changed then "Edited" else "No patches") elseif patches == 1 then "1 patch" else patches .. " patches"
 	done.BackgroundColor3 = Color3.fromHex(if changed and not sending then "75CF31" else "806E62")
-	doneText.Text = if sending then "..." else "✓ Done"
+	doneText.Text = if sending then "..." else "Done"
 end
 
 -- Is this point (in screen pixels, below the top bar) on the bar?

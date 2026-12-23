@@ -470,7 +470,7 @@ function RoadMode.start(kindId: string)
 		new = {}, added = {}, dirty = {}, road = RoadGrid.reader(plot), taken = RoadGrid.buildings(plot),
 		studLines = makeStudLines(corner, wide, deep), preview = preview, place = place, marker = marker,
 		cursor = marker(preview, 0, 0, 1, 1, PAINT_COLOR, 1),
-		yaw = math.pi, zoom = START_ZOOM, connections = {}, sending = false,
+		yaw = PlotGrid.yaw(ground) + math.pi, zoom = START_ZOOM, connections = {}, sending = false,
 	}
 	state.focus = clampFocus(if root then root.Position else ground.Position)
 	state.grid = BuildMode.makeGrid(ground)

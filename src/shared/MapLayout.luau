@@ -16,7 +16,9 @@ MapLayout.CITY = MapLayout.PLOT * 2 + MapLayout.ROAD
 -- From the centre to the edge of the map.
 MapLayout.EDGE = MapLayout.CITY / 2 + MapLayout.ROAD + MapLayout.PLOT + MapLayout.ROAD
 
--- For each plot: `center`, and `gate`, a point on the road between it and the city.
+-- For each plot: `center`, `gate`, a point on the road between it and the city, and `cframe`, its
+-- center turned so the plot's front (-Z) faces the city. That way everything on a plot is in the
+-- same place compared to the city, whichever plot a player gets.
 MapLayout.plots = {}
 -- The empty squares at the map's corners.
 MapLayout.corners = {}
@@ -28,7 +30,12 @@ do
 	for _, half in { 1, -1 } do
 		for _, side in { Vector3.zAxis, -Vector3.zAxis, Vector3.xAxis, -Vector3.xAxis } do
 			local beside = Vector3.new(side.Z, 0, -side.X) * half * along
-			table.insert(MapLayout.plots, { center = side * out + beside, gate = side * road + beside })
+			local center = side * out + beside
+			table.insert(MapLayout.plots, {
+				center = center,
+				gate = side * road + beside,
+				cframe = CFrame.fromMatrix(center, Vector3.yAxis:Cross(side), Vector3.yAxis, side),
+			})
 		end
 	end
 	for _, x in { -1, 1 } do

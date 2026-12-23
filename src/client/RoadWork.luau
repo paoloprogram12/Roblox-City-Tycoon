@@ -11,6 +11,8 @@ local RoadGrid = require(ReplicatedStorage.Shared.RoadGrid)
 local RoadLook = require(ReplicatedStorage.Shared.RoadLook)
 local ToolCatalog = require(ReplicatedStorage.Shared.ToolCatalog)
 local Style = require(ReplicatedStorage.Shared.UIStyle)
+local Art = require(script.Parent.Artwork)
+local Input = game:GetService("UserInputService")
 local Aim = require(script.Parent.Aim)
 local BuildMode = require(script.Parent.BuildMode)
 local EffectKit = require(script.Parent.EffectKit)
@@ -134,15 +136,25 @@ local function makeHint()
 
 	local gui = Instance.new("BillboardGui")
 	gui.Name = "RoadHint"
-	gui.Size = UDim2.fromOffset(300, 46)
+	gui.Size = UDim2.fromOffset(310, 66)
 	gui.StudsOffsetWorldSpace = Vector3.new(0, 3.5, 0)
 	gui.AlwaysOnTop, gui.LightInfluence, gui.ResetOnSpawn = true, 0, false
 	gui.Adornee = frame
 	gui.Parent = player:WaitForChild("PlayerGui")
-	local text = Style.text({ Text = "", TextSize = 20, Stroke = 2.5, Size = UDim2.new(1, 0, 0, 26), Parent = gui })
+	local card = Style.create("Frame", {
+		Position = UDim2.fromOffset(4,4), Size = UDim2.fromOffset(302,58), Parent = gui,
+	}, { Style.corner(14), Style.outline(3) })
+	Art.fill(card, "553020")
+	local pick = Art.icon(card,"Pickaxe",UDim2.fromOffset(28,29),43)
+	local hammer = Art.icon(card,"HammerAndNails",UDim2.fromOffset(28,29),43)
+	local text = Style.text({
+		Text = "", TextScaled = true, TextColor3 = Style.Colors.Cream,
+		Position = UDim2.fromOffset(55,4), Size = UDim2.fromOffset(235,33), Parent = card,
+	})
+	Style.create("UITextSizeConstraint", {MaxTextSize = 18, Parent = text})
 	local back = Style.create("Frame", {
-		AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 30), Size = UDim2.fromOffset(110, 10),
-		BackgroundColor3 = Style.Colors.Outline, Parent = gui,
+		Position = UDim2.fromOffset(56,39), Size = UDim2.fromOffset(232,9),
+		BackgroundColor3 = Style.Colors.Outline, Parent = card,
 	}, { Style.corner(5), Style.outline(2) })
 	local fill = Style.create("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = Style.Colors.Gold, Parent = back }, { Style.corner(5) })
 
@@ -177,13 +189,16 @@ local function makeHint()
 		frame.Parent = workspace
 		gui.Enabled = true
 		local ready = RoadCatalog.fits(current.step, held())
-		text.Text = if not ready then current.step.need elseif not current.reachable then "Move closer" else "Click to " .. current.step.verb
+		pick.Visible = current.step.tool == "Pickaxe"
+		hammer.Visible = not pick.Visible
+		local prompt = if Input.PreferredInput == Enum.PreferredInput.Touch then "Tap to " else "Click to "
+		text.Text = if not ready then current.step.need elseif not current.reachable then "Move closer" else prompt .. current.step.verb
 		local color = if ready and current.reachable then Color3.fromRGB(255, 244, 214) else Color3.fromRGB(255, 170, 110)
 		for _, bit in frame:GetChildren() do
 			(bit :: BasePart).Color = color
 		end
 		local hits = current.patch:GetAttribute("Hits") or 0
-		back.Visible = hits > 0
+		fill.Visible = hits > 0
 		fill.Size = UDim2.fromScale(hits / RoadGrid.hits(current.step, current.squares), 1)
 	end
 end

@@ -15,7 +15,9 @@ for number, spot in MapLayout.plots do
 	plot.Name = "Plot" .. number
 	plot:SetAttribute("Number", number)
 	local ground = plot:FindFirstChild("Ground") :: BasePart
-	plot:PivotTo(plot:GetPivot() + (spot.center - ground.Position) * Vector3.new(1, 0, 1))
+	-- Moved and turned to its spot, at the height it already has.
+	local place = spot.cframe + Vector3.yAxis * ground.Position.Y
+	plot:PivotTo(place * ground.CFrame:ToObjectSpace(plot:GetPivot()))
 	plot.Parent = plotsFolder
 end
 
