@@ -18,7 +18,7 @@ local function setUpStats(player: Player)
 	local leaderstats = Instance.new("Folder")
 	leaderstats.Name = "leaderstats"
 	addValue(leaderstats, "Cash", STARTING_CASH)
-	addValue(leaderstats, "Income", 0) -- dollars per second from all standing buildings
+	addValue(leaderstats, "Income", 0) -- rent per minute from all tenants
 	leaderstats.Parent = player
 
 	local materials = Instance.new("Folder")

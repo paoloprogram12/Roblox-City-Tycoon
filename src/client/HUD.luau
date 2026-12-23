@@ -98,7 +98,7 @@ local function buildCashPill(parent: GuiObject)
 	create("UITextSizeConstraint", { MaxTextSize = 44, Parent = amount })
 	local incomeLabel = UIStyle.text({
 		Name = "Income",
-		Text = "+$0/s",
+		Text = "+$0/min",
 		TextSize = 20,
 		TextColor3 = Colors.Green,
 		Stroke = 2,
@@ -139,7 +139,7 @@ local function buildCashPill(parent: GuiObject)
 	end)
 
 	local function renderIncome()
-		incomeLabel.Text = "+" .. UIStyle.formatMoney(income.Value) .. "/s"
+		incomeLabel.Text = "+" .. UIStyle.formatMoney(income.Value) .. "/min"
 	end
 	income.Changed:Connect(renderIncome)
 	renderIncome()

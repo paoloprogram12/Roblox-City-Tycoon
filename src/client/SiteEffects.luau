@@ -123,7 +123,7 @@ local function debris(position: Vector3, colors: { Color3 }, count: number, size
 	end
 end
 
--- Floating text that rises and fades, e.g. hammer progress or "+$1/s".
+-- Floating text that rises and fades, e.g. hammer progress or "+$10/min".
 local function floatText(position: Vector3, text: string, color: Color3, size: number, duration: number, rise: number)
 	local holder = Instance.new("Attachment")
 	holder.WorldPosition = position
@@ -510,7 +510,7 @@ local function onFinish(site: Model, kit: Instance?, name: string, income: numbe
 			pcall(site.ScaleTo, site, 1)
 		end
 		if income then
-			floatText(top + Vector3.new(0, 1, 0), "+" .. UIStyle.formatMoney(income) .. "/s", Color3.fromRGB(150, 230, 90), 34, 2.2, 6)
+			floatText(top + Vector3.new(0, 1, 0), "+" .. UIStyle.formatMoney(income) .. "/min", Color3.fromRGB(150, 230, 90), 34, 2.2, 6)
 		end
 		if site:GetAttribute("OwnerUserId") == player.UserId then
 			showBanner(string.upper(name) .. " BUILT!")

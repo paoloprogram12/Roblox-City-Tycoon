@@ -1,4 +1,5 @@
--- The Vacant sign's menu (three NPCs to choose from) and the mailbox's (who lives here).
+-- The Vacant sign's menu (three NPCs to choose from), the mailbox's (who lives
+-- here, the timer to their next rent, and what's waiting to be collected).
 -- Basic look for now. The server decides everything; see server/Tenants.
 local Players = game:GetService("Players")
 local ProximityPromptService = game:GetService("ProximityPromptService")
@@ -95,7 +96,40 @@ local function ask(what: string, slot: number?)
 end
 
 local function money(rent: number): string
-	return "+" .. Style.formatMoney(rent) .. "/s"
+	return Style.formatMoney(rent) .. "/min"
+end
+
+-- A rounded bar. Returns a function that sets how full it is, 0 to 1.
+local function meter(parent, x, y, w, h, hex)
+	local back = create("Frame", {
+		Name = "Meter", Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, h),
+		BackgroundColor3 = Color3.fromHex("241915"), Parent = parent,
+	}, { Style.corner(h / 2), Style.outline(2.5) })
+	local fill = create("Frame", {
+		Name = "Fill", Size = UDim2.fromScale(0, 1), Parent = back,
+	}, { Style.corner(h / 2) })
+	Art.fill(fill, hex)
+	return function(amount: number)
+		amount = math.clamp(amount, 0, 1)
+		fill.Visible = amount > 0.01
+		-- Never narrower than it is tall, so the round end keeps its shape.
+		fill.Size = UDim2.new(amount, math.max(h - amount * w, 0), 1, 0)
+	end
+end
+
+-- Seconds until the next rent, and how far along that is. nil when the mailbox is full.
+local function untilRent(spot: Instance): (number?, number)
+	local due = spot:GetAttribute("NextRent")
+	if not due then
+		return nil, 1
+	end
+	local left = math.clamp(due - workspace:GetServerTimeNow(), 0, TenantCatalog.RENT_TIME)
+	return left, 1 - left / TenantCatalog.RENT_TIME
+end
+
+local function clock(seconds: number): string
+	local whole = math.ceil(seconds)
+	return string.format("%d:%02d", whole // 60, whole % 60)
 end
 
 local function offerCard(tray, slot: number, offer)
@@ -148,17 +182,35 @@ local function showTaken(tray, view)
 	}, { Style.corner(14), Style.outline(3, colors.Orange) })
 	Art.fill(card, "73432A")
 	noob(card, 10, 10, 180, 200)
-	local left = Enum.TextXAlignment.Left
-	label(tray, tenant.name, 236, 14, 340, 40, 36, colors.White, left)
-	label(tray, tenant.title, 236, 54, 340, 26, 21, colors.Cream, left)
-	label(tray, "“" .. tenant.line .. "”", 236, 86, 340, 50, 20, colors.White, left)
-	label(tray, "Rent  " .. money(tenant.rent), 236, 146, 340, 30, 25, Color3.fromHex("B1F52E"), left)
-	local paid = label(tray, "", 236, 180, 340, 26, 20, colors.Cream, left)
-	local since, earned = os.clock(), view.earned
+	local left, right = Enum.TextXAlignment.Left, Enum.TextXAlignment.Right
+	local spot = view.anchor
+	label(tray, tenant.name, 236, 8, 200, 38, 34, colors.White, left)
+	label(tray, money(tenant.rent), 416, 10, 158, 34, 27, Color3.fromHex("B1F52E"), right)
+	label(tray, tenant.title, 236, 46, 338, 22, 19, colors.Cream, left)
+	label(tray, "“" .. tenant.line .. "”", 236, 68, 338, 24, 18, colors.White, left)
+
+	label(tray, "Next rent", 236, 100, 170, 24, 20, colors.White, left)
+	local timer = label(tray, "", 404, 100, 170, 24, 20, colors.White, right)
+	local setTimer = meter(tray, 238, 126, 336, 20, "F7C531")
+
+	label(tray, "In the mailbox", 236, 156, 170, 24, 20, colors.White, left)
+	local inside = label(tray, "", 404, 156, 170, 24, 20, Color3.fromHex("B1F52E"), right)
+	local setInside = meter(tray, 238, 182, 336, 20, "6FBF2A")
+	local paid = label(tray, "", 236, 212, 338, 22, 17, colors.Cream, left)
+
+	local collect = menus.taken.collect
 	task.spawn(function()
-		while paid.Parent do
-			paid.Text = "Paid you " .. Style.formatMoney(earned + math.floor(os.clock() - since) * tenant.rent) .. " so far"
-			task.wait(0.25)
+		while paid.Parent and spot.Parent do
+			local wait, progress = untilRent(spot)
+			local mail, payments = spot:GetAttribute("Mail") or 0, spot:GetAttribute("Payments") or 0
+			timer.Text = if wait then clock(wait) else "Mailbox full!"
+			setTimer(progress)
+			inside.Text = Style.formatMoney(mail) .. " of " .. Style.formatMoney(tenant.rent * TenantCatalog.MAILBOX_HOLDS)
+			setInside(payments / TenantCatalog.MAILBOX_HOLDS)
+			paid.Text = "Paid " .. Style.formatMoney(math.max(view.earned, spot:GetAttribute("Earned") or 0)) .. " since moving in"
+			collect.caption.Text = if mail > 0 then "Collect " .. Style.formatMoney(mail) else "Nothing yet"
+			collect.dim.Visible = mail <= 0
+			task.wait(0.1)
 		end
 	end)
 end
@@ -212,7 +264,8 @@ function TenantUI.start(onOpen: () -> ())
 	-- Asks twice, so nobody is sent away by a stray click.
 	local sure = 0
 	local _, caption
-	_, caption = button(build("taken", "MailboxMenu", "MAILBOX"), "Leave", "Ask to leave", 220, 344, 200, 38, RED, function()
+	local mailbox = build("taken", "MailboxMenu", "MAILBOX")
+	_, caption = button(mailbox, "Leave", "Ask to leave", 60, 344, 190, 38, RED, function()
 		if os.clock() < sure then
 			sure = 0
 			caption.Text = "Ask to leave"
@@ -227,6 +280,17 @@ function TenantUI.start(onOpen: () -> ())
 			end
 		end)
 	end)
+
+	local face, collectCaption = button(mailbox, "Collect", "Collect", 270, 344, 310, 38, GREEN, function()
+		ask("collect")
+	end)
+	menus.taken.collect = {
+		caption = collectCaption,
+		dim = create("Frame", { -- greys the button out while there's nothing to collect
+			Name = "Dim", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.fromHex("2A1D18"),
+			BackgroundTransparency = 0.45, Visible = false, Parent = face,
+		}, { Style.corner(10) }),
+	}
 
 	menu.OnClientEvent:Connect(function(kind: string, what: any, view: any)
 		if kind == "message" then

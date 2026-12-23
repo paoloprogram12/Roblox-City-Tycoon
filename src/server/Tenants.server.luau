@@ -1,14 +1,16 @@
 -- Tenants: NPCs who live in finished buildings and pay rent. An empty building earns nothing.
 --
 --   vacant  a Vacant sign stands out front. Press E for three NPCs who'd live there.
---   taken   one moved in: a mailbox replaces the sign and rent comes in every second.
---           Press E on it to see them or ask them to leave.
+--   taken   one moved in and a mailbox replaces the sign. Every minute they put their rent in it
+--           and the flag goes up. Tap E to collect it, hold E to open the mailbox's menu (the
+--           timer, who lives there, ask them to leave). A full mailbox stops filling.
 --   closed  the player took the sign down. Press E at the same spot to put it back.
 --
 -- The menus are in client/TenantUI, the NPC itself in TenantNPC, and who pays what in
 -- shared/TenantCatalog. The client only asks; everything is decided here.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
 
 local BuildingCatalog = require(ReplicatedStorage.Shared.BuildingCatalog)
 local TenantCatalog = require(ReplicatedStorage.Shared.TenantCatalog)
@@ -23,7 +25,7 @@ local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local menu = Instance.new("RemoteEvent")
 menu.Name = "TenantMenu"
 menu.Parent = remotes
--- Client to server: "look", "pick", "refuse", "signDown", "signUp", "leave".
+-- Client to server: "look", "pick", "refuse", "signDown", "signUp", "collect", "leave".
 local action = Instance.new("RemoteFunction")
 action.Name = "TenantAction"
 action.Parent = remotes
@@ -89,9 +91,30 @@ local function findSpot(model: Model, plot: Model): CFrame
 	return first
 end
 
+-- Copies the home's rent onto the spot, where the owner's menu reads the timer from,
+-- and puts the mailbox flag up when there's something inside.
+local function showRent(home)
+	local spot = home.anchor
+	spot:SetAttribute("Mail", home.mail)
+	spot:SetAttribute("Payments", home.payments)
+	spot:SetAttribute("NextRent", home.nextRent) -- nil while the mailbox is full or nobody lives here
+	if home.state == "taken" then
+		home.prompt.ActionText = if home.mail > 0 then "Collect $" .. home.mail else "No rent yet"
+	end
+	local up = home.mail > 0
+	if home.flag and home.flagUp ~= up then
+		home.flagUp = up
+		-- Down means folded back against the mailbox, turning on the bottom of its stick.
+		local hinge = home.flagRest * CFrame.new(0, -home.flag.Size.Y / 2 + 0.1, 0)
+		local target = if up then home.flagRest else hinge * CFrame.Angles(math.rad(82), 0, 0) * hinge:ToObjectSpace(home.flagRest)
+		TweenService:Create(home.flag, TweenInfo.new(0.35, Enum.EasingStyle.Back), { CFrame = target }):Play()
+	end
+end
+
+local HOLD_TIME = 0.5 -- seconds to hold E to open a mailbox; anything shorter is a tap
 local PROMPTS = {
 	vacant = { "Vacant", "Choose a tenant" },
-	taken = { "Mailbox", "See your tenant" },
+	taken = { "Mailbox", "No rent yet" },
 	closed = { "No sign", "Put up the Vacant sign" },
 }
 
@@ -99,7 +122,7 @@ local PROMPTS = {
 local function dress(home)
 	if home.prop then
 		home.prop:Destroy()
-		home.prop = nil
+		home.prop, home.flag, home.flagUp = nil, nil, nil
 	end
 	local folder = curbside(home.plot)
 	local names = PROPS[home.entry.home]
@@ -112,6 +135,9 @@ local function dress(home)
 			if part:IsA("BasePart") then
 				part.CanCollide = false
 				part.CanTouch = false
+				if part:GetAttribute("Kind") == "Flag" then
+					home.flag, home.flagRest = part, part.CFrame
+				end
 			end
 		end
 		-- One plain post to bump into, instead of every board.
@@ -127,9 +153,11 @@ local function dress(home)
 		home.prop = prop
 	end
 	local text = PROMPTS[home.state]
-	home.prompt.ObjectText = if home.state == "taken" then home.tenant.name .. "'s mailbox" else text[1]
+	home.prompt.ObjectText = if home.state == "taken" then home.tenant.name .. "'s mailbox (hold to open)" else text[1]
+	home.prompt.HoldDuration = if home.state == "taken" then HOLD_TIME else 0
 	home.prompt.ActionText = text[2]
 	home.model:SetAttribute("Tenancy", home.state)
+	showRent(home)
 end
 
 ------------------------------------------------------------------------------------------
@@ -175,6 +203,7 @@ local function view(home)
 		tenant = home.tenant,
 		earned = home.earned,
 		spot = home.spot.Position,
+		anchor = home.anchor, -- its attributes keep the timer up to date
 	}
 end
 
@@ -182,19 +211,44 @@ end
 -- Moving in and out
 ------------------------------------------------------------------------------------------
 
+-- Empties the mailbox into the player's cash. Returns how much was in it.
+local function collect(home): number
+	local amount = home.mail
+	local stats = home.player:FindFirstChild("leaderstats")
+	local cash = stats and stats:FindFirstChild("Cash")
+	if amount <= 0 or not cash then
+		return 0
+	end
+	cash.Value += amount
+	home.mail, home.payments = 0, 0
+	if home.tenant and not home.nextRent then
+		home.nextRent = workspace:GetServerTimeNow() + TenantCatalog.RENT_TIME -- it was full
+	end
+	return amount
+end
+
+local function collectMessage(home): string?
+	local amount = collect(home)
+	showRent(home)
+	return if amount > 0 then "Collected $" .. amount .. " rent" else nil
+end
+
+-- Tenants leave what they owe: anything still in the mailbox goes to the player.
 local function moveOut(home, state: string)
+	collect(home)
 	if home.npc then
 		home.npc.leave()
 		home.npc = nil
 	end
-	home.tenant = nil
+	home.tenant, home.nextRent = nil, nil
 	home.state = state
 	dress(home)
 end
 
 local function moveIn(home, slot: number)
 	home.tenant = home.offers[slot]
-	home.earned = 0
+	home.earned, home.mail, home.payments = 0, 0, 0
+	home.nextRent = workspace:GetServerTimeNow() + TenantCatalog.RENT_TIME
 	home.state = "taken"
 	empty(home, slot)
 	dress(home)
@@ -233,6 +287,9 @@ local actions = {
 			return "Vacant sign is up"
 		end
 		return nil
+	end,
+	collect = function(home)
+		return if home.state == "taken" then collectMessage(home) else nil
 	end,
 	leave = function(home)
 		if home.state == "taken" then
@@ -300,7 +357,8 @@ local function setUp(model: Model, plot: Model)
 
 	local home = {
 		model = model, plot = plot, player = player, entry = entry,
-		spot = spot, prompt = prompt, offers = {}, state = "vacant", earned = 0,
+		spot = spot, anchor = anchor, prompt = prompt, offers = {}, state = "vacant",
+		earned = 0, mail = 0, payments = 0,
 	}
 	homes[model] = home
 	dress(home)
@@ -309,17 +367,41 @@ local function setUp(model: Model, plot: Model)
 		if who ~= player then
 			return
 		end
+		home.held = true
 		if home.state == "closed" then
 			menu:FireClient(player, "message", actions.signUp(home))
 		else
 			menu:FireClient(player, "open", model, view(home))
 		end
 	end)
+	-- Letting go of E before the hold is done is a tap: collect the rent.
+	prompt.PromptButtonHoldBegan:Connect(function(who)
+		if who == player then
+			home.held = false
+		end
+	end)
+	prompt.PromptButtonHoldEnded:Connect(function(who)
+		if who ~= player then
+			return
+		end
+		task.wait(0.1) -- a finished hold also ends, just before Triggered says it was one
+		if homes[model] ~= home or home.held or home.state ~= "taken" then
+			return
+		end
+		home.held = true
+		local message = collectMessage(home)
+		if not message then
+			local left = math.ceil(math.max(home.nextRent - workspace:GetServerTimeNow(), 0))
+			message = "Next rent in " .. left .. (if left == 1 then " second" else " seconds")
+		end
+		menu:FireClient(player, "message", message)
+	end)
 	local function close()
 		if homes[model] ~= home then
 			return
 		end
 		homes[model] = nil
+		collect(home)
 		if home.npc then
 			home.npc.leave()
 		end
@@ -381,27 +463,33 @@ end)
 TenantNPC.template() -- ready before the first menu opens
 
 ------------------------------------------------------------------------------------------
--- Rent, once a second
+-- Rent, once a minute into each mailbox
 ------------------------------------------------------------------------------------------
 
 while true do
-	task.wait(1)
-	local total: { [Player]: number } = {}
+	task.wait(0.25)
+	local now = workspace:GetServerTimeNow()
+	local perMinute: { [Player]: number } = {}
 	for _, home in homes do
-		if home.tenant then
-			home.earned += home.tenant.rent
-			total[home.player] = (total[home.player] or 0) + home.tenant.rent
+		if not home.tenant then
+			continue
 		end
+		if home.nextRent and now >= home.nextRent then
+			home.mail += home.tenant.rent
+			home.earned += home.tenant.rent
+			home.payments += 1
+			-- Counted from when it was due, so the minutes never drift.
+			home.nextRent = if home.payments < TenantCatalog.MAILBOX_HOLDS then home.nextRent + TenantCatalog.RENT_TIME else nil
+			home.anchor:SetAttribute("Earned", home.earned)
+			showRent(home)
+		end
+		perMinute[home.player] = (perMinute[home.player] or 0) + home.tenant.rent * 60 / TenantCatalog.RENT_TIME
 	end
 	for _, player in Players:GetPlayers() do
 		local stats = player:FindFirstChild("leaderstats")
-		local cash, income = stats and stats:FindFirstChild("Cash"), stats and stats:FindFirstChild("Income")
-		if cash and income then
-			local rent = total[player] or 0
-			income.Value = rent
-			if rent > 0 then
-				cash.Value += rent
-			end
+		local income = stats and stats:FindFirstChild("Income")
+		if income then
+			income.Value = perMinute[player] or 0
 		end
 	end
 end
