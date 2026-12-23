@@ -46,6 +46,24 @@ function Art.icon(parent, id, position, size)
 		draw(32,43,50,33,7, "FAC833",3)
 		draw(32,41,12,12,6, "281511")
 		draw(32,48,6,10,2, "281511")
+	elseif id == "Lantern" then
+		draw(32,12,17,19,9,"77442A",3)
+		draw(32,12,8,10,4,"39261A")
+		draw(32,37,36,41,5,"70401F",3)
+		draw(32,36,27,30,4,"FFA92E",2)
+		draw(32,36,19,23,4,"FFE767")
+		draw(30,35,10,16,5,"FFF7BB")
+		draw(32,18,42,10,4,"996139",3)
+		draw(32,56,42,9,3,"77442A",3)
+		draw(30,16,31,3,1,"D69852")
+	elseif id == "Crate" then
+		draw(32,33,52,49,4,"C67531",3)
+		draw(32,33,39,36,1,"87451E",2)
+		draw(32,33,8,36,1,"AD5B23")
+		draw(32,33,8,52,2,"E59844",2,46)
+		for _, x in {11,53} do
+			for _, y in {14,52} do draw(x,y,4,4,2,silver,1) end
+		end
 	elseif id == "Wood" then
 		root.Rotation = -22
 		draw(32,32,55,29,3,honey,2)

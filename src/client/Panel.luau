@@ -27,7 +27,7 @@ local function bolt(parent: GuiObject, position: UDim2)
 	}, { UIStyle.corner(7), UIStyle.outline(2) })
 end
 
-function Panel.create(name: string, title: string, onClose: () -> (), emblem: string?)
+function Panel.create(name: string, title: string, onClose: () -> (), emblem: string?, header: ((Frame) -> ())?)
 	local screen = UIStyle.screen(name, 10)
 	local outer = create("Frame", {
 		Name = name,
@@ -97,18 +97,23 @@ function Panel.create(name: string, title: string, onClose: () -> (), emblem: st
 	Art.fill(handle, "B7B5BF")
 	Art.fill(body, "D93B2B")
 	Art.fill(body.Lid, "A82518")
-	-- Title plate
-	local plate = create("Frame", {
-		AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.new(0.5, 0, 0, 36),
-		Size = UDim2.fromOffset(300, 56),
-		BackgroundColor3 = Color3.fromHex("8E1F14"),
-		Parent = body,
-	}, { UIStyle.corner(16), UIStyle.outline(3) })
-	Art.fill(plate, "BB2E1E")
-	Art.icon(plate, emblem or "Wrench", UDim2.fromOffset(32,28), 36).Rotation = -45
-	UIStyle.text({ Text = title, TextSize = 36, Stroke = 3, Size = UDim2.fromScale(1, 1), Parent = plate })
-	Art.icon(plate, emblem or "Wrench", UDim2.fromOffset(268,28), 36).Rotation = 45
+	if header then
+		handle.Visible = false
+		header(body)
+	else
+		-- Title plate
+		local plate = create("Frame", {
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.new(0.5, 0, 0, 36),
+			Size = UDim2.fromOffset(300, 56),
+			BackgroundColor3 = Color3.fromHex("8E1F14"),
+			Parent = body,
+		}, { UIStyle.corner(16), UIStyle.outline(3) })
+		Art.fill(plate, "BB2E1E")
+		Art.icon(plate, emblem or "Wrench", UDim2.fromOffset(32,28), 36).Rotation = -45
+		UIStyle.text({ Text = title, TextSize = 36, Stroke = 3, Size = UDim2.fromScale(1, 1), Parent = plate })
+		Art.icon(plate, emblem or "Wrench", UDim2.fromOffset(268,28), 36).Rotation = 45
+	end
 
 	-- Close button in the top-right corner
 	local close = create("TextButton", {
