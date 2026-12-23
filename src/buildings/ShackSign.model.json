@@ -1,0 +1,699 @@
+{
+  "className": "Model",
+  "properties": {
+    "WorldPivot": {
+      "CFrame": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "orientation": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "children": [
+    {
+      "name": "Pieces",
+      "className": "Folder",
+      "children": [
+        {
+          "name": "ShackSign_01_Post",
+          "className": "MeshPart",
+          "attributes": {
+            "Resource": "Wood",
+            "Kind": "Post"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://97900852752916",
+            "TextureID": "rbxassetid://105861530801917",
+            "InitialSize": [
+              0.69713,
+              2.41239,
+              0.46476
+            ],
+            "Size": [
+              0.69713,
+              2.41239,
+              0.46476
+            ],
+            "DoubleSided": true,
+            "Anchored": true,
+            "Color": [
+              0.44314,
+              0.24706,
+              0.16078
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.09595,
+                  1.09284,
+                  -0.0
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "ShackSign_02_Post",
+          "className": "MeshPart",
+          "attributes": {
+            "Resource": "Wood",
+            "Kind": "Post"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://111507438897319",
+            "TextureID": "rbxassetid://105861530801917",
+            "InitialSize": [
+              0.58895,
+              2.83411,
+              0.368
+            ],
+            "Size": [
+              0.58895,
+              2.83411,
+              0.368
+            ],
+            "DoubleSided": true,
+            "Anchored": true,
+            "Color": [
+              0.44314,
+              0.24706,
+              0.16078
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.22243,
+                  3.42027,
+                  -0.0
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "ShackSign_03_Brace",
+          "className": "MeshPart",
+          "attributes": {
+            "Resource": "Wood",
+            "Kind": "Brace"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://86076282246859",
+            "TextureID": "rbxassetid://105861530801917",
+            "InitialSize": [
+              0.45352,
+              2.28694,
+              1.1358
+            ],
+            "Size": [
+              0.45352,
+              2.28694,
+              1.1358
+            ],
+            "DoubleSided": true,
+            "Anchored": true,
+            "Color": [
+              0.52157,
+              0.28235,
+              0.16078
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.10805,
+                  1.11518,
+                  0.66
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "ShackSign_04_Board",
+          "className": "MeshPart",
+          "attributes": {
+            "Resource": "Wood",
+            "Kind": "Board"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://90264550494699",
+            "TextureID": "rbxassetid://105861530801917",
+            "InitialSize": [
+              1.55966,
+              1.30884,
+              0.254
+            ],
+            "Size": [
+              1.55966,
+              1.30884,
+              0.254
+            ],
+            "DoubleSided": true,
+            "Anchored": true,
+            "Color": [
+              0.6902,
+              0.41961,
+              0.24314
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  1.08118,
+                  3.68059,
+                  -0.303
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "ShackSign_05_Board",
+          "className": "MeshPart",
+          "attributes": {
+            "Resource": "Wood",
+            "Kind": "Board"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://128848364390694",
+            "TextureID": "rbxassetid://105861530801917",
+            "InitialSize": [
+              1.28025,
+              1.30461,
+              0.254
+            ],
+            "Size": [
+              1.28025,
+              1.30461,
+              0.254
+            ],
+            "DoubleSided": true,
+            "Anchored": true,
+            "Color": [
+              0.6902,
+              0.41961,
+              0.24314
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.25897,
+                  3.73322,
+                  -0.303
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "ShackSign_06_Board",
+          "className": "MeshPart",
+          "attributes": {
+            "Resource": "Wood",
+            "Kind": "Board"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://109310435851884",
+            "TextureID": "rbxassetid://105861530801917",
+            "InitialSize": [
+              1.52426,
+              1.31315,
+              0.254
+            ],
+            "Size": [
+              1.52426,
+              1.31315,
+              0.254
+            ],
+            "DoubleSided": true,
+            "Anchored": true,
+            "Color": [
+              0.6902,
+              0.41961,
+              0.24314
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -1.58038,
+                  3.77975,
+                  -0.303
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "ShackSign_07_Board",
+          "className": "MeshPart",
+          "attributes": {
+            "Resource": "Wood",
+            "Kind": "Board"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://132197261200156",
+            "TextureID": "rbxassetid://105861530801917",
+            "InitialSize": [
+              2.0568,
+              1.17551,
+              0.244
+            ],
+            "Size": [
+              2.0568,
+              1.17551,
+              0.244
+            ],
+            "DoubleSided": true,
+            "Anchored": true,
+            "Color": [
+              0.66667,
+              0.38431,
+              0.20784
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.73681,
+                  3.67901,
+                  0.298
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "ShackSign_08_Board",
+          "className": "MeshPart",
+          "attributes": {
+            "Resource": "Wood",
+            "Kind": "Board"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://73106534937144",
+            "TextureID": "rbxassetid://105861530801917",
+            "InitialSize": [
+              2.05617,
+              1.19891,
+              0.244
+            ],
+            "Size": [
+              2.05617,
+              1.19891,
+              0.244
+            ],
+            "DoubleSided": true,
+            "Anchored": true,
+            "Color": [
+              0.66667,
+              0.38431,
+              0.20784
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -1.24713,
+                  3.76327,
+                  0.298
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "ShackSign_09_Scrap",
+          "className": "MeshPart",
+          "attributes": {
+            "Resource": "Wood",
+            "Kind": "Scrap"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://127940446200010",
+            "TextureID": "rbxassetid://105861530801917",
+            "InitialSize": [
+              2.42614,
+              0.80451,
+              0.259
+            ],
+            "Size": [
+              2.42614,
+              0.80451,
+              0.259
+            ],
+            "DoubleSided": true,
+            "Anchored": true,
+            "Color": [
+              0.56863,
+              0.32549,
+              0.19216
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.35588,
+                  2.74921,
+                  -0.3055
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "ShackSign_10_Flyer",
+          "className": "MeshPart",
+          "attributes": {
+            "Resource": "Wood",
+            "Kind": "Flyer"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://138927246150550",
+            "TextureID": "rbxassetid://105861530801917",
+            "InitialSize": [
+              0.72074,
+              0.89433,
+              0.085
+            ],
+            "Size": [
+              0.72074,
+              0.89433,
+              0.085
+            ],
+            "DoubleSided": true,
+            "Anchored": true,
+            "Color": [
+              0.95686,
+              0.91765,
+              0.82745
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.13521,
+                  1.31469,
+                  -0.2325
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "ShackSign_11_Rocks",
+          "className": "MeshPart",
+          "attributes": {
+            "Resource": "Stone",
+            "Kind": "Rocks"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://73615691607193",
+            "TextureID": "rbxassetid://105861530801917",
+            "InitialSize": [
+              1.49411,
+              0.4262,
+              1.34641
+            ],
+            "Size": [
+              1.49411,
+              0.4262,
+              1.34641
+            ],
+            "DoubleSided": true,
+            "Anchored": true,
+            "Color": [
+              0.55294,
+              0.54118,
+              0.57647
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.00588,
+                  0.2131,
+                  -0.07085
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "ShackSign_12_Grass",
+          "className": "MeshPart",
+          "attributes": {
+            "Resource": "Grass",
+            "Kind": "Grass"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://138051276589717",
+            "TextureID": "rbxassetid://105861530801917",
+            "InitialSize": [
+              2.06619,
+              0.52121,
+              1.55496
+            ],
+            "Size": [
+              2.06619,
+              0.52121,
+              1.55496
+            ],
+            "DoubleSided": true,
+            "Anchored": true,
+            "Color": [
+              0.3098,
+              0.54118,
+              0.23529
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.02647,
+                  0.2606,
+                  -0.35914
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

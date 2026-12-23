@@ -18,6 +18,7 @@ local ToolBelt = require(script.ToolBelt)
 
 local BuildMenu = require(script.BuildMenu)
 local BuildMode = require(script.BuildMode)
+local TenantUI = require(script.TenantUI)
 require(script.CarryPose) -- arms-out pose for anyone carrying construction pieces
 require(script.SiteEffects) -- sounds, particles and animations for building
 require(script.HarvestEffects) -- trees falling, rocks bursting, materials flying to you
@@ -32,15 +33,18 @@ BuildMenu.start(function(buildingId)
 end)
 HUD.start(function()
 	Toolbox.close()
+	TenantUI.close()
 	BuildMenu.toggle()
 end)
 ToolBelt.start({
 	onBuckle = function()
 		BuildMenu.close()
+		TenantUI.close()
 		Toolbox.toggle()
 	end,
 	onLockedPouch = function()
 		BuildMenu.close()
+		TenantUI.close()
 		Toolbox.open()
 	end,
 })
@@ -49,3 +53,8 @@ task.spawn(require(script.CameraView).start) -- first person, V for third
 task.spawn(require(script.ConstructionUI).start)
 task.spawn(require(script.DemolitionUI).start) -- tearing down your own buildings
 task.spawn(require(script.HarvestUI).start) -- chopping and mining with the axe and pickaxe
+-- choosing who lives in your buildings
+task.spawn(TenantUI.start, function()
+	BuildMenu.close()
+	Toolbox.close()
+end)

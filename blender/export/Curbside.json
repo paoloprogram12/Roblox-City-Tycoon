@@ -1,0 +1,560 @@
+[
+ {
+  "name": "ShackSign_01_Post",
+  "prop": "ShackSign",
+  "kind": "Post",
+  "material": "Wood",
+  "color": "713F29",
+  "center": [
+   0.09595,
+   1.09284,
+   0.0
+  ],
+  "size": [
+   0.69713,
+   2.41239,
+   0.46476
+  ],
+  "triangles": 348
+ },
+ {
+  "name": "ShackSign_02_Post",
+  "prop": "ShackSign",
+  "kind": "Post",
+  "material": "Wood",
+  "color": "713F29",
+  "center": [
+   0.22243,
+   3.42027,
+   0.0
+  ],
+  "size": [
+   0.58895,
+   2.83411,
+   0.368
+  ],
+  "triangles": 120
+ },
+ {
+  "name": "ShackSign_03_Brace",
+  "prop": "ShackSign",
+  "kind": "Brace",
+  "material": "Wood",
+  "color": "854829",
+  "center": [
+   0.10805,
+   1.11518,
+   -0.66
+  ],
+  "size": [
+   0.45352,
+   2.28694,
+   1.1358
+  ],
+  "triangles": 84
+ },
+ {
+  "name": "ShackSign_04_Board",
+  "prop": "ShackSign",
+  "kind": "Board",
+  "material": "Wood",
+  "color": "B06B3E",
+  "center": [
+   -1.08118,
+   3.68059,
+   0.303
+  ],
+  "size": [
+   1.55966,
+   1.30884,
+   0.254
+  ],
+  "triangles": 260
+ },
+ {
+  "name": "ShackSign_05_Board",
+  "prop": "ShackSign",
+  "kind": "Board",
+  "material": "Wood",
+  "color": "B06B3E",
+  "center": [
+   0.25897,
+   3.73322,
+   0.303
+  ],
+  "size": [
+   1.28025,
+   1.30461,
+   0.254
+  ],
+  "triangles": 248
+ },
+ {
+  "name": "ShackSign_06_Board",
+  "prop": "ShackSign",
+  "kind": "Board",
+  "material": "Wood",
+  "color": "B06B3E",
+  "center": [
+   1.58038,
+   3.77975,
+   0.303
+  ],
+  "size": [
+   1.52426,
+   1.31315,
+   0.254
+  ],
+  "triangles": 228
+ },
+ {
+  "name": "ShackSign_07_Board",
+  "prop": "ShackSign",
+  "kind": "Board",
+  "material": "Wood",
+  "color": "AA6235",
+  "center": [
+   -0.73681,
+   3.67901,
+   -0.298
+  ],
+  "size": [
+   2.0568,
+   1.17551,
+   0.244
+  ],
+  "triangles": 256
+ },
+ {
+  "name": "ShackSign_08_Board",
+  "prop": "ShackSign",
+  "kind": "Board",
+  "material": "Wood",
+  "color": "AA6235",
+  "center": [
+   1.24713,
+   3.76327,
+   -0.298
+  ],
+  "size": [
+   2.05617,
+   1.19891,
+   0.244
+  ],
+  "triangles": 280
+ },
+ {
+  "name": "ShackSign_09_Scrap",
+  "prop": "ShackSign",
+  "kind": "Scrap",
+  "material": "Wood",
+  "color": "915331",
+  "center": [
+   0.35588,
+   2.74921,
+   0.3055
+  ],
+  "size": [
+   2.42614,
+   0.80451,
+   0.259
+  ],
+  "triangles": 280
+ },
+ {
+  "name": "ShackSign_10_Flyer",
+  "prop": "ShackSign",
+  "kind": "Flyer",
+  "material": "Wood",
+  "color": "F4EAD3",
+  "center": [
+   0.13521,
+   1.31469,
+   0.2325
+  ],
+  "size": [
+   0.72074,
+   0.89433,
+   0.085
+  ],
+  "triangles": 108
+ },
+ {
+  "name": "ShackSign_11_Rocks",
+  "prop": "ShackSign",
+  "kind": "Rocks",
+  "material": "Stone",
+  "color": "8D8A93",
+  "center": [
+   -0.00588,
+   0.2131,
+   0.07085
+  ],
+  "size": [
+   1.49411,
+   0.4262,
+   1.34641
+  ],
+  "triangles": 100
+ },
+ {
+  "name": "ShackSign_12_Grass",
+  "prop": "ShackSign",
+  "kind": "Grass",
+  "material": "Grass",
+  "color": "4F8A3C",
+  "center": [
+   -0.02647,
+   0.2606,
+   0.35914
+  ],
+  "size": [
+   2.06619,
+   0.52121,
+   1.55496
+  ],
+  "triangles": 52
+ },
+ {
+  "name": "ShackMailbox_01_Post",
+  "prop": "ShackMailbox",
+  "kind": "Post",
+  "material": "Wood",
+  "color": "713F29",
+  "center": [
+   -0.04154,
+   0.75614,
+   0.0
+  ],
+  "size": [
+   0.58909,
+   1.74725,
+   0.408
+  ],
+  "triangles": 88
+ },
+ {
+  "name": "ShackMailbox_02_Post",
+  "prop": "ShackMailbox",
+  "kind": "Post",
+  "material": "Wood",
+  "color": "713F29",
+  "center": [
+   -0.17816,
+   2.19142,
+   0.0
+  ],
+  "size": [
+   0.52407,
+   1.46195,
+   0.408
+  ],
+  "triangles": 88
+ },
+ {
+  "name": "ShackMailbox_03_Splint",
+  "prop": "ShackMailbox",
+  "kind": "Splint",
+  "material": "Wood",
+  "color": "B06B3E",
+  "center": [
+   -0.11255,
+   1.51596,
+   0.303
+  ],
+  "size": [
+   0.28157,
+   1.00221,
+   0.184
+  ],
+  "triangles": 120
+ },
+ {
+  "name": "ShackMailbox_04_Brace",
+  "prop": "ShackMailbox",
+  "kind": "Brace",
+  "material": "Wood",
+  "color": "854829",
+  "center": [
+   -0.20917,
+   2.39087,
+   -0.62
+  ],
+  "size": [
+   0.32256,
+   0.94681,
+   0.9594
+  ],
+  "triangles": 84
+ },
+ {
+  "name": "ShackMailbox_05_Floor",
+  "prop": "ShackMailbox",
+  "kind": "Floor",
+  "material": "Wood",
+  "color": "915331",
+  "center": [
+   -0.25013,
+   3.03853,
+   0.05
+  ],
+  "size": [
+   1.56387,
+   0.30206,
+   2.05
+  ],
+  "triangles": 64
+ },
+ {
+  "name": "ShackMailbox_06_Side",
+  "prop": "ShackMailbox",
+  "kind": "Side",
+  "material": "Wood",
+  "color": "B06B3E",
+  "center": [
+   -0.89618,
+   3.40449,
+   0.07
+  ],
+  "size": [
+   0.21648,
+   0.41693,
+   1.98
+  ],
+  "triangles": 64
+ },
+ {
+  "name": "ShackMailbox_07_Side",
+  "prop": "ShackMailbox",
+  "kind": "Side",
+  "material": "Wood",
+  "color": "AA6235",
+  "center": [
+   -0.86549,
+   3.84342,
+   0.0
+  ],
+  "size": [
+   0.20247,
+   0.41397,
+   1.98
+  ],
+  "triangles": 64
+ },
+ {
+  "name": "ShackMailbox_08_Side",
+  "prop": "ShackMailbox",
+  "kind": "Side",
+  "material": "Wood",
+  "color": "AA6235",
+  "center": [
+   0.44056,
+   3.31101,
+   0.02
+  ],
+  "size": [
+   0.1996,
+   0.41326,
+   1.98
+  ],
+  "triangles": 64
+ },
+ {
+  "name": "ShackMailbox_09_Side",
+  "prop": "ShackMailbox",
+  "kind": "Side",
+  "material": "Wood",
+  "color": "794830",
+  "center": [
+   0.47125,
+   3.74994,
+   0.09
+  ],
+  "size": [
+   0.21922,
+   0.41739,
+   1.98
+  ],
+  "triangles": 64
+ },
+ {
+  "name": "ShackMailbox_10_Back",
+  "prop": "ShackMailbox",
+  "kind": "Back",
+  "material": "Wood",
+  "color": "854829",
+  "center": [
+   -0.50176,
+   3.59745,
+   -0.81
+  ],
+  "size": [
+   0.61374,
+   0.91064,
+   0.168
+  ],
+  "triangles": 64
+ },
+ {
+  "name": "ShackMailbox_11_Back",
+  "prop": "ShackMailbox",
+  "kind": "Back",
+  "material": "Wood",
+  "color": "915331",
+  "center": [
+   0.07683,
+   3.55699,
+   -0.81
+  ],
+  "size": [
+   0.61374,
+   0.91064,
+   0.168
+  ],
+  "triangles": 64
+ },
+ {
+  "name": "ShackMailbox_12_Door",
+  "prop": "ShackMailbox",
+  "kind": "Door",
+  "material": "Wood",
+  "color": "B06B3E",
+  "center": [
+   -0.29065,
+   2.56217,
+   1.173
+  ],
+  "size": [
+   1.42158,
+   1.19858,
+   0.184
+  ],
+  "triangles": 220
+ },
+ {
+  "name": "ShackMailbox_13_Mail",
+  "prop": "ShackMailbox",
+  "kind": "Mail",
+  "material": "Wood",
+  "color": "F4EAD3",
+  "center": [
+   -0.23645,
+   3.21148,
+   0.715
+  ],
+  "size": [
+   0.98531,
+   0.19089,
+   0.71
+  ],
+  "triangles": 60
+ },
+ {
+  "name": "ShackMailbox_14_Tin",
+  "prop": "ShackMailbox",
+  "kind": "Tin",
+  "material": "Metal",
+  "color": "C9522B",
+  "center": [
+   -0.58607,
+   4.18375,
+   0.11095
+  ],
+  "size": [
+   1.27165,
+   0.3483,
+   2.4381
+  ],
+  "triangles": 60
+ },
+ {
+  "name": "ShackMailbox_15_Tin",
+  "prop": "ShackMailbox",
+  "kind": "Tin",
+  "material": "Metal",
+  "color": "A29DA7",
+  "center": [
+   0.35301,
+   4.1139,
+   0.0355
+  ],
+  "size": [
+   1.01528,
+   0.33861,
+   2.371
+  ],
+  "triangles": 52
+ },
+ {
+  "name": "ShackMailbox_16_Rock",
+  "prop": "ShackMailbox",
+  "kind": "Rock",
+  "material": "Stone",
+  "color": "8D8A93",
+  "center": [
+   -0.48781,
+   4.38125,
+   -0.20035
+  ],
+  "size": [
+   0.60004,
+   0.40363,
+   0.58228
+  ],
+  "triangles": 20
+ },
+ {
+  "name": "ShackMailbox_17_Flag",
+  "prop": "ShackMailbox",
+  "kind": "Flag",
+  "material": "Wood",
+  "color": "C93F2C",
+  "center": [
+   1.21153,
+   3.98629,
+   0.4
+  ],
+  "size": [
+   1.22387,
+   1.94054,
+   0.17
+  ],
+  "triangles": 60
+ },
+ {
+  "name": "ShackMailbox_18_Rocks",
+  "prop": "ShackMailbox",
+  "kind": "Rocks",
+  "material": "Stone",
+  "color": "8D8A93",
+  "center": [
+   0.03809,
+   0.205,
+   0.01616
+  ],
+  "size": [
+   1.58159,
+   0.41001,
+   1.4232
+  ],
+  "triangles": 100
+ },
+ {
+  "name": "ShackMailbox_19_Grass",
+  "prop": "ShackMailbox",
+  "kind": "Grass",
+  "material": "Grass",
+  "color": "4F8A3C",
+  "center": [
+   -0.06169,
+   0.2606,
+   -0.00836
+  ],
+  "size": [
+   2.00755,
+   0.52121,
+   1.68445
+  ],
+  "triangles": 52
+ }
+]

@@ -1,6 +1,7 @@
 -- Every building players can place. `model` is the template's name in ReplicatedStorage.Buildings.
 -- `cost` is in materials (Wood / Stone / Metal), gathered by clearing your plot.
--- Income comes from the design doc's "Buildings" table.
+-- `home` and `level` decide which NPCs would live there (TenantCatalog); their rent is the income.
+-- `income` is only a guide for buildings that don't take tenants yet.
 local MATERIALS = { "Wood", "Stone", "Metal" }
 
 -- Which shacks the build menu offers: true = the new ones with a load-bearing frame,
@@ -8,7 +9,7 @@ local MATERIALS = { "Wood", "Stone", "Metal" }
 local USE_FRAMED_SHACKS = true
 
 local list = {
-	{ id = "Shack", name = "Shack", model = "ShackLevel1", cost = { Wood = 10, Stone = 4, Metal = 2 }, income = 1, unlocked = true },
+	{ id = "Shack", name = "Shack", model = "ShackLevel1", cost = { Wood = 10, Stone = 4, Metal = 2 }, income = 1, home = "Shack", level = 1, unlocked = true },
 	{ id = "House", name = "House", model = "House", cost = { Wood = 40, Stone = 25, Metal = 10 }, income = 8, unlocked = false },
 	{ id = "Apartment", name = "Apartment", model = "Apartment", cost = { Wood = 120, Stone = 150, Metal = 80 }, income = 60, unlocked = false },
 }
@@ -24,6 +25,7 @@ local shacks = {list[1]}
 for level = 2, 3 do
 	local entry = table.clone(list[1])
 	entry.id = "ShackLevel" .. level
+	entry.level = level
 	entry.model = entry.id
 	byId[entry.id] = entry
 	table.insert(shacks, entry)
@@ -34,6 +36,7 @@ local framedShacks = {}
 for level = 1, 3 do
 	local entry = table.clone(list[1])
 	entry.id = "FramedShackLevel" .. level
+	entry.level = level
 	entry.model = entry.id
 	byId[entry.id] = entry
 	table.insert(framedShacks, entry)

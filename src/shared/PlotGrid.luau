@@ -82,7 +82,8 @@ function PlotGrid.blocked(plot: Model, cellX: number, cellZ: number, width: numb
 	local params = OverlapParams.new()
 	params.FilterType = Enum.RaycastFilterType.Include
 	local resources = plot:FindFirstChild("Resources")
-	params.FilterDescendantsInstances = { plot:FindFirstChild("Buildings") :: Instance, resources }
+	-- Curbside holds the Vacant signs and mailboxes in front of buildings.
+	params.FilterDescendantsInstances = { plot:FindFirstChild("Buildings") :: Instance, resources, plot:FindFirstChild("Curbside") }
 	local boxCFrame = PlotGrid.center(ground, cellX, cellZ, width, depth) * CFrame.new(0, 10, 0)
 	-- Slightly smaller than the footprint so buildings can sit right next to each other.
 	local boxSize = Vector3.new(width * PlotGrid.CELL - 0.5, 19, depth * PlotGrid.CELL - 0.5)

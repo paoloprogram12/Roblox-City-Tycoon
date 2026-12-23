@@ -1,0 +1,1084 @@
+{
+  "className": "Model",
+  "properties": {
+    "WorldPivot": {
+      "CFrame": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "orientation": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "children": [
+    {
+      "name": "Pieces",
+      "className": "Folder",
+      "children": [
+        {
+          "name": "ShackMailbox_01_Post",
+          "className": "MeshPart",
+          "attributes": {
+            "Resource": "Wood",
+            "Kind": "Post"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://134683552424514",
+            "TextureID": "rbxassetid://105861530801917",
+            "InitialSize": [
+              0.58909,
+              1.74725,
+              0.408
+            ],
+            "Size": [
+              0.58909,
+              1.74725,
+              0.408
+            ],
+            "DoubleSided": true,
+            "Anchored": true,
+            "Color": [
+              0.44314,
+              0.24706,
+              0.16078
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.04154,
+                  0.75614,
+                  -0.0
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "ShackMailbox_02_Post",
+          "className": "MeshPart",
+          "attributes": {
+            "Resource": "Wood",
+            "Kind": "Post"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://140031408310477",
+            "TextureID": "rbxassetid://105861530801917",
+            "InitialSize": [
+              0.52407,
+              1.46195,
+              0.408
+            ],
+            "Size": [
+              0.52407,
+              1.46195,
+              0.408
+            ],
+            "DoubleSided": true,
+            "Anchored": true,
+            "Color": [
+              0.44314,
+              0.24706,
+              0.16078
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.17816,
+                  2.19142,
+                  -0.0
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "ShackMailbox_03_Splint",
+          "className": "MeshPart",
+          "attributes": {
+            "Resource": "Wood",
+            "Kind": "Splint"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://101268980893341",
+            "TextureID": "rbxassetid://105861530801917",
+            "InitialSize": [
+              0.28157,
+              1.00221,
+              0.184
+            ],
+            "Size": [
+              0.28157,
+              1.00221,
+              0.184
+            ],
+            "DoubleSided": true,
+            "Anchored": true,
+            "Color": [
+              0.6902,
+              0.41961,
+              0.24314
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.11255,
+                  1.51596,
+                  -0.303
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "ShackMailbox_04_Brace",
+          "className": "MeshPart",
+          "attributes": {
+            "Resource": "Wood",
+            "Kind": "Brace"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://92727292400091",
+            "TextureID": "rbxassetid://105861530801917",
+            "InitialSize": [
+              0.32256,
+              0.94681,
+              0.9594
+            ],
+            "Size": [
+              0.32256,
+              0.94681,
+              0.9594
+            ],
+            "DoubleSided": true,
+            "Anchored": true,
+            "Color": [
+              0.52157,
+              0.28235,
+              0.16078
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.20917,
+                  2.39087,
+                  0.62
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "ShackMailbox_05_Floor",
+          "className": "MeshPart",
+          "attributes": {
+            "Resource": "Wood",
+            "Kind": "Floor"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://86470260753515",
+            "TextureID": "rbxassetid://105861530801917",
+            "InitialSize": [
+              1.56387,
+              0.30206,
+              2.05
+            ],
+            "Size": [
+              1.56387,
+              0.30206,
+              2.05
+            ],
+            "DoubleSided": true,
+            "Anchored": true,
+            "Color": [
+              0.56863,
+              0.32549,
+              0.19216
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.25013,
+                  3.03853,
+                  -0.05
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "ShackMailbox_06_Side",
+          "className": "MeshPart",
+          "attributes": {
+            "Resource": "Wood",
+            "Kind": "Side"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://88367292727920",
+            "TextureID": "rbxassetid://105861530801917",
+            "InitialSize": [
+              0.21648,
+              0.41693,
+              1.98
+            ],
+            "Size": [
+              0.21648,
+              0.41693,
+              1.98
+            ],
+            "DoubleSided": true,
+            "Anchored": true,
+            "Color": [
+              0.6902,
+              0.41961,
+              0.24314
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.89618,
+                  3.40449,
+                  -0.07
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "ShackMailbox_07_Side",
+          "className": "MeshPart",
+          "attributes": {
+            "Resource": "Wood",
+            "Kind": "Side"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://117378661832869",
+            "TextureID": "rbxassetid://105861530801917",
+            "InitialSize": [
+              0.20247,
+              0.41397,
+              1.98
+            ],
+            "Size": [
+              0.20247,
+              0.41397,
+              1.98
+            ],
+            "DoubleSided": true,
+            "Anchored": true,
+            "Color": [
+              0.66667,
+              0.38431,
+              0.20784
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.86549,
+                  3.84342,
+                  -0.0
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "ShackMailbox_08_Side",
+          "className": "MeshPart",
+          "attributes": {
+            "Resource": "Wood",
+            "Kind": "Side"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://134906798595764",
+            "TextureID": "rbxassetid://105861530801917",
+            "InitialSize": [
+              0.1996,
+              0.41326,
+              1.98
+            ],
+            "Size": [
+              0.1996,
+              0.41326,
+              1.98
+            ],
+            "DoubleSided": true,
+            "Anchored": true,
+            "Color": [
+              0.66667,
+              0.38431,
+              0.20784
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.44056,
+                  3.31101,
+                  -0.02
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "ShackMailbox_09_Side",
+          "className": "MeshPart",
+          "attributes": {
+            "Resource": "Wood",
+            "Kind": "Side"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://94611976213550",
+            "TextureID": "rbxassetid://105861530801917",
+            "InitialSize": [
+              0.21922,
+              0.41739,
+              1.98
+            ],
+            "Size": [
+              0.21922,
+              0.41739,
+              1.98
+            ],
+            "DoubleSided": true,
+            "Anchored": true,
+            "Color": [
+              0.47451,
+              0.28235,
+              0.18824
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.47125,
+                  3.74994,
+                  -0.09
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "ShackMailbox_10_Back",
+          "className": "MeshPart",
+          "attributes": {
+            "Resource": "Wood",
+            "Kind": "Back"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://132640705808839",
+            "TextureID": "rbxassetid://105861530801917",
+            "InitialSize": [
+              0.61374,
+              0.91064,
+              0.168
+            ],
+            "Size": [
+              0.61374,
+              0.91064,
+              0.168
+            ],
+            "DoubleSided": true,
+            "Anchored": true,
+            "Color": [
+              0.52157,
+              0.28235,
+              0.16078
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.50176,
+                  3.59745,
+                  0.81
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "ShackMailbox_11_Back",
+          "className": "MeshPart",
+          "attributes": {
+            "Resource": "Wood",
+            "Kind": "Back"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://71084297357809",
+            "TextureID": "rbxassetid://105861530801917",
+            "InitialSize": [
+              0.61374,
+              0.91064,
+              0.168
+            ],
+            "Size": [
+              0.61374,
+              0.91064,
+              0.168
+            ],
+            "DoubleSided": true,
+            "Anchored": true,
+            "Color": [
+              0.56863,
+              0.32549,
+              0.19216
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.07683,
+                  3.55699,
+                  0.81
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "ShackMailbox_12_Door",
+          "className": "MeshPart",
+          "attributes": {
+            "Resource": "Wood",
+            "Kind": "Door"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://125132668861609",
+            "TextureID": "rbxassetid://105861530801917",
+            "InitialSize": [
+              1.42158,
+              1.19858,
+              0.184
+            ],
+            "Size": [
+              1.42158,
+              1.19858,
+              0.184
+            ],
+            "DoubleSided": true,
+            "Anchored": true,
+            "Color": [
+              0.6902,
+              0.41961,
+              0.24314
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.29065,
+                  2.56217,
+                  -1.173
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "ShackMailbox_13_Mail",
+          "className": "MeshPart",
+          "attributes": {
+            "Resource": "Wood",
+            "Kind": "Mail"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://129527824583476",
+            "TextureID": "rbxassetid://105861530801917",
+            "InitialSize": [
+              0.98531,
+              0.19089,
+              0.71
+            ],
+            "Size": [
+              0.98531,
+              0.19089,
+              0.71
+            ],
+            "DoubleSided": true,
+            "Anchored": true,
+            "Color": [
+              0.95686,
+              0.91765,
+              0.82745
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.23645,
+                  3.21148,
+                  -0.715
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "ShackMailbox_14_Tin",
+          "className": "MeshPart",
+          "attributes": {
+            "Resource": "Metal",
+            "Kind": "Tin"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://126754567386368",
+            "TextureID": "rbxassetid://105861530801917",
+            "InitialSize": [
+              1.27165,
+              0.3483,
+              2.4381
+            ],
+            "Size": [
+              1.27165,
+              0.3483,
+              2.4381
+            ],
+            "DoubleSided": true,
+            "Anchored": true,
+            "Color": [
+              0.78824,
+              0.32157,
+              0.16863
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.58607,
+                  4.18375,
+                  -0.11095
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "ShackMailbox_15_Tin",
+          "className": "MeshPart",
+          "attributes": {
+            "Resource": "Metal",
+            "Kind": "Tin"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://134132693477988",
+            "TextureID": "rbxassetid://105861530801917",
+            "InitialSize": [
+              1.01528,
+              0.33861,
+              2.371
+            ],
+            "Size": [
+              1.01528,
+              0.33861,
+              2.371
+            ],
+            "DoubleSided": true,
+            "Anchored": true,
+            "Color": [
+              0.63529,
+              0.61569,
+              0.6549
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.35301,
+                  4.1139,
+                  -0.0355
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "ShackMailbox_16_Rock",
+          "className": "MeshPart",
+          "attributes": {
+            "Resource": "Stone",
+            "Kind": "Rock"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://91748689693443",
+            "TextureID": "rbxassetid://105861530801917",
+            "InitialSize": [
+              0.60004,
+              0.40363,
+              0.58228
+            ],
+            "Size": [
+              0.60004,
+              0.40363,
+              0.58228
+            ],
+            "DoubleSided": true,
+            "Anchored": true,
+            "Color": [
+              0.55294,
+              0.54118,
+              0.57647
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.48781,
+                  4.38125,
+                  0.20035
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "ShackMailbox_17_Flag",
+          "className": "MeshPart",
+          "attributes": {
+            "Resource": "Wood",
+            "Kind": "Flag"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://117963145177761",
+            "TextureID": "rbxassetid://105861530801917",
+            "InitialSize": [
+              1.22387,
+              1.94054,
+              0.17
+            ],
+            "Size": [
+              1.22387,
+              1.94054,
+              0.17
+            ],
+            "DoubleSided": true,
+            "Anchored": true,
+            "Color": [
+              0.78824,
+              0.24706,
+              0.17255
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -1.21153,
+                  3.98629,
+                  -0.4
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "ShackMailbox_18_Rocks",
+          "className": "MeshPart",
+          "attributes": {
+            "Resource": "Stone",
+            "Kind": "Rocks"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://125591177769853",
+            "TextureID": "rbxassetid://105861530801917",
+            "InitialSize": [
+              1.58159,
+              0.41001,
+              1.4232
+            ],
+            "Size": [
+              1.58159,
+              0.41001,
+              1.4232
+            ],
+            "DoubleSided": true,
+            "Anchored": true,
+            "Color": [
+              0.55294,
+              0.54118,
+              0.57647
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.03809,
+                  0.205,
+                  -0.01616
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "ShackMailbox_19_Grass",
+          "className": "MeshPart",
+          "attributes": {
+            "Resource": "Grass",
+            "Kind": "Grass"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://79889408944878",
+            "TextureID": "rbxassetid://105861530801917",
+            "InitialSize": [
+              2.00755,
+              0.52121,
+              1.68445
+            ],
+            "Size": [
+              2.00755,
+              0.52121,
+              1.68445
+            ],
+            "DoubleSided": true,
+            "Anchored": true,
+            "Color": [
+              0.3098,
+              0.54118,
+              0.23529
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.06169,
+                  0.2606,
+                  0.00836
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

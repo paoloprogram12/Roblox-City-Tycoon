@@ -156,7 +156,7 @@ local function card(parent, building)
 			end
 			refreshPrice()
 		end)
-		label(frame, "+" .. Style.formatMoney(building.income) .. "/s", 208, 22, Color3.fromHex("B1F52E"))
+		label(frame, if building.home then "Earns rent" else "+" .. Style.formatMoney(building.income) .. "/s", 208, 22, Color3.fromHex("B1F52E"))
 
 		-- Invisible button over the whole card: clicking it enters build mode.
 		local pick = create("TextButton", {

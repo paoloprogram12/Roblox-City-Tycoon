@@ -274,7 +274,7 @@ function Construction.interact(player,site,target)
 end
 
 function Construction.start(player,plot,model,building,x,z,w,d)
-	local data = {player=player,model=model,name=building.name,income=building.income,parts={},sections={},finished=0}
+	local data = {player=player,model=model,name=building.name,income=if building.home then nil else building.income,parts={},sections={},finished=0}
 	for _,folder in model.Pieces:GetChildren() do
 		local section = {folder=folder,stage=folder:GetAttribute("Stage"),goal=folder:GetAttribute("Work") or 6,
 			parts=folder:GetChildren(),work=0,count=0}

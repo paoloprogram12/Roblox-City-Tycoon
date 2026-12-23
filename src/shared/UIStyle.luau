@@ -104,7 +104,7 @@ function UIStyle.autoScale(gui: GuiObject): UIScale
 	local function update()
 		local viewport = camera.ViewportSize
 		local scale = math.clamp(viewport.Y / 800, 0.65, 1.25)
-		if gui.Name == "Toolbox" or gui.Name == "BuildMenu" then
+		if gui.Name == "Toolbox" or gui.Name:match("Menu$") then
 			scale = math.min(scale, (viewport.Y - 72) / 500)
 		end
 		uiScale.Scale = math.max(0.1, math.min(scale, (viewport.X - 32) / gui.Size.X.Offset))

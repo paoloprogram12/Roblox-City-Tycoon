@@ -11,6 +11,7 @@
 --   "Logs"         collectible trunk sections rest against the ground and one another.
 --   "Rubble"       boards from a collapsing building: they hit the ground, each other and what's
 --                  still standing, but never trap or shove a player.
+--   "Tenants"      NPCs: they walk on the ground and round walls and trees, but never block players.
 -- (CanQuery = false doesn't work here: Roblox ignores it on parts that have CanCollide on.)
 local Players = game:GetService("Players")
 local PhysicsService = game:GetService("PhysicsService")
@@ -23,6 +24,7 @@ local CollisionGroups = {
 	FALLING = "Falling",
 	LOGS = "Logs",
 	RUBBLE = "Rubble",
+	TENANTS = "Tenants",
 }
 
 for _, name in CollisionGroups do
@@ -41,6 +43,10 @@ end
 PhysicsService:CollisionGroupSetCollidable(CollisionGroups.GROUND, CollisionGroups.SITE_BLOCKERS, false)
 for _, other in { CollisionGroups.CHARACTERS, CollisionGroups.SITE_BLOCKERS, CollisionGroups.DROPS, CollisionGroups.FALLING, CollisionGroups.LOGS } do
 	PhysicsService:CollisionGroupSetCollidable(CollisionGroups.RUBBLE, other, false)
+end
+
+for _, other in { CollisionGroups.CHARACTERS, CollisionGroups.TENANTS, CollisionGroups.DROPS, CollisionGroups.FALLING, CollisionGroups.LOGS, CollisionGroups.RUBBLE } do
+	PhysicsService:CollisionGroupSetCollidable(CollisionGroups.TENANTS, other, false)
 end
 
 -- The ground: the baseplate and every plot's Ground part (plots are copied at start-up).
