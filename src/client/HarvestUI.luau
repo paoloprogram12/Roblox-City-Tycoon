@@ -15,6 +15,7 @@ local PlotGrid = require(ReplicatedStorage.Shared.PlotGrid)
 local Reach = require(ReplicatedStorage.Shared.Reach)
 local UIStyle = require(ReplicatedStorage.Shared.UIStyle)
 local Aim = require(script.Parent.Aim)
+local RoadWork = require(script.Parent.RoadWork)
 local ToolSwing = require(script.Parent.ToolSwing)
 
 local player = Players.LocalPlayer
@@ -205,6 +206,9 @@ local function swing()
 	local tool = gatherTool()
 	if not tool then
 		return
+	end
+	if RoadWork.swing() then
+		return -- digging out a road
 	end
 	scan()
 	local aimed, ready = target, targetReady

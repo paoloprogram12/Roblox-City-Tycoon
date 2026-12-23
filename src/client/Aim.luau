@@ -39,6 +39,16 @@ function Aim.part(): (BasePart?, number)
 	return nil, RANGE
 end
 
+-- Returns the part and the exact point on it.
+function Aim.point(): (BasePart?, Vector3?)
+	local part, distance = Aim.part()
+	if not part then
+		return nil, nil
+	end
+	local origin, look = line(player.Character :: Model)
+	return part, origin + look * distance
+end
+
 -- The first of `parts` that line goes through, seeing through everything else.
 function Aim.among(parts: { Instance }): (BasePart?, number)
 	local character = player.Character

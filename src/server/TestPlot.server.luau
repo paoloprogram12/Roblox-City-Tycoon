@@ -51,7 +51,7 @@ plot:SetAttribute("Test", true) -- PlotSetup never hands this one out
 plot:SetAttribute("OwnerUserId", -1)
 local ground = block("Ground", Vector3.new(SIZE, 1, SIZE), CENTER, Enum.Material.Grass, Color3.new(0.43, 0.63, 0.35))
 ground.Parent = plot
-for _, name in { "Buildings", "Resources", "Drops" } do
+for _, name in { "Buildings", "Resources", "Drops", "Roads" } do
 	local folder = Instance.new("Folder")
 	folder.Name = name
 	folder.Parent = plot
@@ -61,6 +61,7 @@ plot.Parent = workspace:WaitForChild("Plots")
 local function fill(player: Player)
 	plot.Buildings:ClearAllChildren()
 	plot.Drops:ClearAllChildren()
+	plot.Roads:ClearAllChildren()
 	plot:SetAttribute("OwnerUserId", player.UserId)
 	for _, item in BUILDINGS do
 		local id, x, z = table.unpack(item)

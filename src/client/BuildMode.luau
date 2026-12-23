@@ -36,6 +36,8 @@ local MOVE_KEYS = {
 }
 
 local BuildMode = {}
+BuildMode.MOVE_KEYS = MOVE_KEYS
+BuildMode.other = false -- another overhead mode is on (RoadMode), which counts as build mode too
 
 local active = false
 local placing = false
@@ -427,8 +429,13 @@ function BuildMode.stop()
 end
 
 function BuildMode.isActive(): boolean
-	return active
+	return active or BuildMode.other
 end
+
+-- RoadMode uses these too.
+BuildMode.freezeCharacter = freezeCharacter
+BuildMode.setOtherUIVisible = setOtherUIVisible
+BuildMode.makeGrid = makeGrid
 
 function BuildMode.init()
 	PlacementBar.init(rotate, tryPlace, cancel)

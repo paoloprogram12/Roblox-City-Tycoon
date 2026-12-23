@@ -2,6 +2,9 @@ local player = game:GetService("Players").LocalPlayer
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Style = require(ReplicatedStorage.Shared.UIStyle)
 local Catalog = require(ReplicatedStorage.Shared.BuildingCatalog)
+local PlotGrid = require(ReplicatedStorage.Shared.PlotGrid)
+local RoadCatalog = require(ReplicatedStorage.Shared.RoadCatalog)
+local RoadLook = require(ReplicatedStorage.Shared.RoadLook)
 local Panel = require(script.Parent.Panel)
 local Art = require(script.Parent.Artwork)
 local create = Style.create
@@ -10,6 +13,7 @@ local colors = Style.Colors
 local BuildMenu = {}
 local holder, box
 local onPick -- called with the building's ID when an unlocked card is clicked
+local onPickRoad -- the same for the kinds of road
 
 local function label(parent, text, y, size, color)
 	return Style.text({
@@ -185,6 +189,65 @@ local function card(parent, building)
 	end
 end
 
+-- A bend and a crossing of finished road, on grass.
+local ROAD_SAMPLE = {
+	"..##....",
+	"..##....",
+	"########",
+	"########",
+	"..##....",
+	"..#####.",
+	"...####.",
+	"........",
+}
+
+local function roadCard(parent, kind, index)
+	local frame = create("Frame", {
+		Name = kind.id, Position = UDim2.fromOffset(15 + (index - 1) * 192, 16), Size = UDim2.fromOffset(178, 244), Parent = parent,
+	}, { Style.corner(14), Style.outline(3, if kind.unlocked then colors.Orange else Color3.fromHex("A78C78")) })
+	Art.fill(frame, if kind.unlocked then "73432A" else "443531")
+	label(frame, kind.name, 8, 26, if kind.unlocked then colors.White else colors.Cream)
+	if not kind.unlocked then
+		Art.icon(frame, "Lock", UDim2.fromOffset(89, 118), 52)
+		label(frame, "Coming soon", 188, 21, colors.Cream)
+		return
+	end
+
+	local view = create("ViewportFrame", {
+		Name = "Preview", BackgroundColor3 = Color3.fromRGB(110, 161, 89), Position = UDim2.fromOffset(17, 42), Size = UDim2.fromOffset(144, 118),
+		Ambient = Color3.fromRGB(190, 185, 180), LightColor = Color3.fromRGB(255, 244, 224), LightDirection = Vector3.new(-1, -2, -1), Parent = frame,
+	}, { Style.corner(10), Style.outline(3) })
+	local size = #ROAD_SAMPLE * PlotGrid.CELL
+	local finished = RoadCatalog.letter(kind, #kind.steps)
+	for x = 0, 1 do
+		for z = 0, 1 do
+			RoadLook.draw(view, CFrame.new(-size / 2, 0, -size / 2), #ROAD_SAMPLE, #ROAD_SAMPLE, x, z, function(cellX, cellZ)
+				return if string.sub(ROAD_SAMPLE[cellZ + 1], cellX + 1, cellX + 1) == "#" then finished else nil
+			end)
+		end
+	end
+	view.CurrentCamera = create("Camera", { FieldOfView = 30, CFrame = CFrame.lookAt(Vector3.new(0, 52, 22), Vector3.zero), Parent = view })
+
+	local tag = create("Frame", {
+		Name = "Price", Position = UDim2.fromOffset(18, 170), Size = UDim2.fromOffset(142, 34), Parent = frame,
+	}, { Style.corner(10), Style.outline(3) })
+	Art.fill(tag, "97DE29")
+	label(tag, kind.cost, 4, 20)
+	label(frame, "Paint it anywhere", 209, 18, colors.Cream)
+	local pick = create("TextButton", { Name = "Pick", Text = "", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Parent = frame })
+	pick.MouseEnter:Connect(function()
+		frame.UIStroke.Color = colors.Gold
+	end)
+	pick.MouseLeave:Connect(function()
+		frame.UIStroke.Color = colors.Orange
+	end)
+	pick.Activated:Connect(function()
+		if onPickRoad then
+			onPickRoad(kind.id)
+		end
+	end)
+end
+
 function BuildMenu.close()
 	holder.Visible = false
 end
@@ -197,8 +260,8 @@ function BuildMenu.toggle()
 	end
 end
 
-function BuildMenu.start(pickCallback)
-	onPick = pickCallback
+function BuildMenu.start(pickCallback, pickRoadCallback)
+	onPick, onPickRoad = pickCallback, pickRoadCallback
 	local body
 	holder, box, body = Panel.create("BuildMenu", "BUILD", BuildMenu.close)
 	local tray = create("Frame", {
@@ -208,21 +271,48 @@ function BuildMenu.start(pickCallback)
 		Parent = body,
 	}, { Style.corner(16), Style.outline(3) })
 	Art.fill(tray, "3B2C26")
-	-- Scrolls sideways once there are more buildings than fit.
-	local row = create("ScrollingFrame", {
-		Name = "Buildings",
-		BackgroundTransparency = 1,
-		BorderSizePixel = 0,
-		Size = UDim2.fromScale(1, 1),
-		CanvasSize = UDim2.fromOffset(16 + #Catalog.list * 192, 0),
-		ScrollingDirection = Enum.ScrollingDirection.X,
-		ScrollBarThickness = 8,
-		ScrollBarImageColor3 = colors.Orange,
-		Parent = tray,
-	})
-	for _, building in Catalog.list do
-		card(row, building)
+	-- Scrolls sideways once there are more cards than fit.
+	local function makeRow(name, count)
+		return create("ScrollingFrame", {
+			Name = name,
+			BackgroundTransparency = 1,
+			BorderSizePixel = 0,
+			Size = UDim2.fromScale(1, 1),
+			CanvasSize = UDim2.fromOffset(16 + count * 192, 0),
+			ScrollingDirection = Enum.ScrollingDirection.X,
+			ScrollBarThickness = 8,
+			ScrollBarImageColor3 = colors.Orange,
+			Parent = tray,
+		})
 	end
+	local rows = { Buildings = makeRow("Buildings", #Catalog.list), Roads = makeRow("Roads", #RoadCatalog.list) }
+	for _, building in Catalog.list do
+		card(rows.Buildings, building)
+	end
+	for index, kind in RoadCatalog.list do
+		roadCard(rows.Roads, kind, index)
+	end
+
+	-- One tab on each side of the title.
+	local tabs = {}
+	local function choose(name)
+		for each, row in rows do
+			row.Visible = each == name
+			tabs[each].BackgroundColor3 = if each == name then colors.Orange else Color3.fromHex("8E1F14")
+		end
+	end
+	for name, x in { Buildings = 34, Roads = 466 } do
+		tabs[name] = create("TextButton", {
+			Name = name .. "Tab", Text = "", AutoButtonColor = false, AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromOffset(x + 60, 36), Size = UDim2.fromOffset(if name == "Roads" then 96 else 124, 42), Parent = body,
+		}, { Style.corner(12), Style.outline(3) })
+		Style.pressable(tabs[name])
+		Style.text({ Text = name, TextSize = 21, Size = UDim2.fromScale(1, 1), Parent = tabs[name] })
+		tabs[name].Activated:Connect(function()
+			choose(name)
+		end)
+	end
+	choose("Buildings")
 end
 
 return BuildMenu

@@ -1,0 +1,238 @@
+-- Building the roads you painted: walk up to a patch, dig it out with the pickaxe, then pack it
+-- down with the hammer. The patch you're looking at gets an outline, a hint and a progress bar.
+-- HarvestUI and ConstructionUI ask RoadWork.swing() first when you click with those tools.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local PlotGrid = require(ReplicatedStorage.Shared.PlotGrid)
+local RoadCatalog = require(ReplicatedStorage.Shared.RoadCatalog)
+local RoadGrid = require(ReplicatedStorage.Shared.RoadGrid)
+local RoadLook = require(ReplicatedStorage.Shared.RoadLook)
+local ToolCatalog = require(ReplicatedStorage.Shared.ToolCatalog)
+local Style = require(ReplicatedStorage.Shared.UIStyle)
+local Aim = require(script.Parent.Aim)
+local BuildMode = require(script.Parent.BuildMode)
+local EffectKit = require(script.Parent.EffectKit)
+local HUD = require(script.Parent.HUD)
+local ToolSwing = require(script.Parent.ToolSwing)
+
+local REACH = 8 -- a little less than the server allows
+local NOTICE = 14 -- hints show from this far away
+local SCAN_EVERY = 0.1
+local SIZE = RoadGrid.PATCH * RoadGrid.CELL
+
+local SOUNDS = {
+	dig = { id = "rbxassetid://9120950231", volume = 0.6, length = 0.35, speed = 0.55 },
+	pack = { id = "rbxassetid://9120957463", volume = 0.35, length = 0.3, speed = 1.5 },
+	done = { id = "rbxassetid://9120957463", volume = 0.6, length = 0.8, speed = 1.1 },
+}
+local SOIL = { Color3.fromRGB(104, 74, 50), Color3.fromRGB(126, 92, 62), Color3.fromRGB(84, 60, 42) }
+local DUST = Color3.fromRGB(176, 146, 108)
+
+local player = Players.LocalPlayer
+local RoadWork = {}
+local target: any = nil -- { plot, patch, x, z, step, reachable }
+local work: RemoteEvent
+
+local function held()
+	local tool = player.Character and player.Character:FindFirstChildOfClass("Tool")
+	return tool and ToolCatalog.byId[tool:GetAttribute("ToolId")]
+end
+
+-- How far you are from the nearest side of a patch, in studs along the ground.
+local function distanceTo(at: Vector3, x: number, z: number): number
+	local nearest = Vector3.new(math.clamp(at.X, x * SIZE, (x + 1) * SIZE), 0, math.clamp(at.Z, z * SIZE, (z + 1) * SIZE))
+	return (nearest - at * Vector3.new(1, 0, 1)).Magnitude
+end
+
+local function look(plot: Instance, x: number, z: number, at: Vector3)
+	local roads = plot:FindFirstChild("Roads")
+	local patch = roads and roads:FindFirstChild(RoadGrid.name(x, z))
+	local step, squares = RoadGrid.work(patch and patch:GetAttribute("Cells"), RoadCatalog)
+	if not patch or not step or not squares then
+		return nil
+	end
+	local distance = distanceTo(at, x, z)
+	return { plot = plot, patch = patch, x = x, z = z, step = step, waiting = squares, squares = #squares, distance = distance, reachable = distance <= REACH }
+end
+
+local function scan()
+	target = nil
+	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
+	local plot = PlotGrid.plotOf(player)
+	local roads = plot and plot:FindFirstChild("Roads")
+	if not root or not plot or not roads or BuildMode.isActive() or player:GetAttribute("Carrying") then
+		return
+	end
+	local ground = plot:FindFirstChild("Ground") :: BasePart
+	local corner = PlotGrid.corner(ground)
+	local at = corner:PointToObjectSpace(root.Position)
+	if math.abs(at.Y) > 12 then
+		return
+	end
+	-- With the dot on screen: the patch it's on, as long as nothing else is in front of it.
+	if Aim.active then
+		local part, point = Aim.point()
+		if part ~= ground or not point then
+			return
+		end
+		local spot = corner:PointToObjectSpace(point)
+		local found = look(plot, spot.X // SIZE, spot.Z // SIZE, at)
+		if found and found.distance <= NOTICE then
+			target = found
+		end
+		return
+	end
+	-- Otherwise the nearest one that needs work, first of all for the tool in your hand.
+	local entry, best, bestScore = held(), nil, math.huge
+	local middleX, middleZ = at.X // SIZE, at.Z // SIZE
+	for x = middleX - 1, middleX + 1 do
+		for z = middleZ - 1, middleZ + 1 do
+			local found = look(plot, x, z, at)
+			if found and found.distance <= NOTICE then
+				local score = found.distance + (if entry and not RoadCatalog.fits(found.step, entry) then 100 else 0)
+				if score < bestScore then
+					best, bestScore = found, score
+				end
+			end
+		end
+	end
+	target = best
+end
+
+-- Returns true if the click was a swing at a road.
+function RoadWork.swing(): boolean
+	scan()
+	local current = target
+	if not current or not RoadCatalog.fits(current.step, held()) then
+		return false
+	end
+	if ToolSwing.play() then
+		if current.reachable then
+			task.delay(ToolSwing.IMPACT, function()
+				work:FireServer(current.plot, current.x, current.z)
+			end)
+		else
+			HUD.toast("Move closer")
+		end
+	end
+	return true
+end
+
+------------------------------------------------------------------------------------------
+-- The outline and the hint
+------------------------------------------------------------------------------------------
+
+local function makeHint()
+	local frame = Instance.new("Part")
+	frame.Name = "RoadTarget"
+	frame.Anchored, frame.CanCollide, frame.CanTouch, frame.CanQuery, frame.CastShadow = true, false, false, false, false
+	frame.Transparency = 1
+	frame.Size = Vector3.one
+	local traced = nil -- which squares the outline is drawn round right now
+
+	local gui = Instance.new("BillboardGui")
+	gui.Name = "RoadHint"
+	gui.Size = UDim2.fromOffset(300, 46)
+	gui.StudsOffsetWorldSpace = Vector3.new(0, 3.5, 0)
+	gui.AlwaysOnTop, gui.LightInfluence, gui.ResetOnSpawn = true, 0, false
+	gui.Adornee = frame
+	gui.Parent = player:WaitForChild("PlayerGui")
+	local text = Style.text({ Text = "", TextSize = 20, Stroke = 2.5, Size = UDim2.new(1, 0, 0, 26), Parent = gui })
+	local back = Style.create("Frame", {
+		AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 30), Size = UDim2.fromOffset(110, 10),
+		BackgroundColor3 = Style.Colors.Outline, Parent = gui,
+	}, { Style.corner(5), Style.outline(2) })
+	local fill = Style.create("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = Style.Colors.Gold, Parent = back }, { Style.corner(5) })
+
+	return function()
+		local current = target
+		if not current or not current.patch.Parent then
+			frame.Parent, gui.Enabled = nil, false
+			return
+		end
+		local corner = PlotGrid.corner(current.plot:FindFirstChild("Ground") :: BasePart)
+		-- Round the squares that need work, following the shape of the road.
+		local which = current.plot.Name .. current.patch.Name .. current.patch:GetAttribute("Cells")
+		if which ~= traced then
+			traced = which
+			frame:ClearAllChildren()
+			local squares, middle = {}, Vector3.zero
+			for _, i in current.waiting do
+				local x = current.x * RoadGrid.PATCH + (i - 1) % RoadGrid.PATCH
+				local z = current.z * RoadGrid.PATCH + (i - 1) // RoadGrid.PATCH
+				table.insert(squares, { x, z })
+				middle += Vector3.new(x + 0.5, 0, z + 0.5) * RoadGrid.CELL / #current.waiting
+			end
+			frame.CFrame = corner * CFrame.new(middle)
+			local wide, deep = PlotGrid.cellCount(current.plot:FindFirstChild("Ground") :: BasePart)
+			wide, deep = wide * RoadGrid.PER_BUILDING_CELL, deep * RoadGrid.PER_BUILDING_CELL
+			local road = RoadGrid.reader(current.plot)
+			RoadLook.outline(frame, corner, squares, function(x, z): any
+				-- Past the plot's edge counts as road, like in RoadLook.draw.
+				return if x < 0 or z < 0 or x >= wide or z >= deep then true else road(x, z)
+			end)
+		end
+		frame.Parent = workspace
+		gui.Enabled = true
+		local ready = RoadCatalog.fits(current.step, held())
+		text.Text = if not ready then current.step.need elseif not current.reachable then "Move closer" else "Click to " .. current.step.verb
+		local color = if ready and current.reachable then Color3.fromRGB(255, 244, 214) else Color3.fromRGB(255, 170, 110)
+		for _, bit in frame:GetChildren() do
+			(bit :: BasePart).Color = color
+		end
+		local hits = current.patch:GetAttribute("Hits") or 0
+		back.Visible = hits > 0
+		fill.Size = UDim2.fromScale(hits / RoadGrid.hits(current.step, current.squares), 1)
+	end
+end
+
+local function effect(who: Player, middle: Vector3, verb: string, finished: boolean)
+	if not EffectKit.closeEnough(middle) then
+		return
+	end
+	local dig = verb == "dig"
+	-- In front of whoever's swinging, not in the middle of the patch.
+	local root = who.Character and who.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
+	local at = middle
+	if root then
+		local ahead = root.Position + root.CFrame.LookVector * 4
+		at = Vector3.new(ahead.X, middle.Y + 0.2, ahead.Z)
+	end
+	EffectKit.play(if dig then SOUNDS.dig else SOUNDS.pack, at, EffectKit.random(0.9, 1.1))
+	EffectKit.emit(at, EffectKit.dust(DUST, 0.8), if dig then 5 else 8)
+	if dig then
+		EffectKit.bits(at, SOIL, 7, Vector3.new(0.4, 0.35, 0.4), 8, 14, 1, nil, Enum.Material.Ground)
+	end
+	if finished then
+		EffectKit.play(SOUNDS.done, middle)
+		for _ = 1, 6 do
+			local spot = middle + Vector3.new(EffectKit.random(-7, 7), 0.3, EffectKit.random(-7, 7))
+			EffectKit.emit(spot, EffectKit.dust(DUST, 1.6), 4)
+		end
+	end
+	if who == player then
+		EffectKit.shake(if finished then 0.7 else 0.35)
+	end
+end
+
+function RoadWork.start()
+	local remotes = ReplicatedStorage:WaitForChild("Remotes")
+	work = remotes:WaitForChild("WorkRoad") :: RemoteEvent
+	work.OnClientEvent:Connect(HUD.toast)
+	local fx = remotes:WaitForChild("RoadFX") :: RemoteEvent
+	fx.OnClientEvent:Connect(effect)
+	local refresh = makeHint()
+	local sinceScan = 0
+	RunService.Heartbeat:Connect(function(deltaTime)
+		sinceScan += deltaTime
+		if sinceScan >= SCAN_EVERY then
+			sinceScan = 0
+			scan()
+			refresh()
+		end
+	end)
+end
+
+return RoadWork

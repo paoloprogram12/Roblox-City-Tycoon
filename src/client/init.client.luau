@@ -18,6 +18,7 @@ local ToolBelt = require(script.ToolBelt)
 
 local BuildMenu = require(script.BuildMenu)
 local BuildMode = require(script.BuildMode)
+local RoadMode = require(script.RoadMode)
 local TenantUI = require(script.TenantUI)
 local ShopUI = require(script.ShopUI)
 require(script.CarryPose) -- arms-out pose for anyone carrying construction pieces
@@ -26,11 +27,16 @@ require(script.HarvestEffects) -- trees falling, rocks bursting, materials flyin
 
 Toolbox.start()
 BuildMode.init()
+RoadMode.init()
 BuildMenu.start(function(buildingId)
 	-- Picking a building in the menu switches to the overhead build camera.
 	BuildMenu.close()
 	Toolbox.close()
 	BuildMode.start(buildingId)
+end, function(roadId)
+	BuildMenu.close()
+	Toolbox.close()
+	RoadMode.start(roadId)
 end)
 HUD.start(function()
 	Toolbox.close()
@@ -57,6 +63,7 @@ task.spawn(require(script.CameraView).start) -- V cycles third person, shift loc
 task.spawn(require(script.Sprint).start) -- hold Shift
 task.spawn(require(script.ConstructionUI).start)
 task.spawn(require(script.DemolitionUI).start) -- tearing down your own buildings
+task.spawn(require(script.RoadWork).start) -- digging and packing the roads you painted
 task.spawn(require(script.HarvestUI).start) -- chopping and mining with the axe and pickaxe
 -- choosing who lives in your buildings
 task.spawn(TenantUI.start, function()

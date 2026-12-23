@@ -12,6 +12,7 @@ local ToolSwing = require(script.Parent.ToolSwing)
 local HUD = require(script.Parent.HUD)
 local BuildMode = require(script.Parent.BuildMode)
 local DemolitionUI = require(script.Parent.DemolitionUI)
+local RoadWork = require(script.Parent.RoadWork)
 local player = Players.LocalPlayer
 -- Buildings with a frame section get an extra stage for it.
 local stageNames = {"Floor","Walls","Roof"}
@@ -107,6 +108,7 @@ function ConstructionUI.start()
 		end
 		local model = part and part:FindFirstAncestorOfClass("Model")
 		-- Swinging at a finished building demolishes it, unless there's a section to hammer.
+		if not targetReady and buildTool() and RoadWork.swing() then return end
 		if not targetReady and DemolitionUI.click(part) then return end
 		local onSite = model and model:GetAttribute("Stage") and model:GetAttribute("OwnerUserId")==player.UserId
 		-- With a hammer in hand every click is a swing. It hits the clicked section,

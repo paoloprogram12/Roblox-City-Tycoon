@@ -3,6 +3,8 @@
 --
 -- Positions are stored as grid cells: (0, 0) is the plot corner with the smallest X and Z.
 -- `rotation` is 0-3, in quarter turns.
+local RoadGrid = require(script.Parent.RoadGrid)
+
 local PlotGrid = {}
 
 PlotGrid.CELL = 4 -- studs per grid square
@@ -101,6 +103,9 @@ function PlotGrid.blocked(plot: Model, cellX: number, cellZ: number, width: numb
 		if x and z and w and d and cellX < x+w and x < cellX+width and cellZ < z+d and z < cellZ+depth then
 			return true
 		end
+	end
+	if RoadGrid.anyIn(plot, cellX, cellZ, width, depth) then
+		return true
 	end
 	local ground = plot:FindFirstChild("Ground") :: BasePart
 	local params = OverlapParams.new()

@@ -122,6 +122,7 @@ Restart Studio if it was open.
 | `Shift` | Hold to sprint |
 | `V` | Cycle the camera: third person, shift lock, first person |
 | `R` / `Q` | Rotate / cancel while choosing where to build |
+| Z / X | Narrower / wider road, while painting roads |
 
 With a tool or a plank in your hands, you can only hit or place what the dot is on.
 
@@ -145,6 +146,7 @@ Good files to start with:
 
 - `src/shared/BuildingCatalog.luau`: buildings, costs and income
 - `src/shared/ToolCatalog.luau`: tools, prices and power
+- `src/shared/RoadCatalog.luau`: the kinds of road and the steps to build them
 - `src/shared/Reach.luau`: how close you have to stand to do things
 - `src/server/Construction.luau`: how building works
 - `src/server/Demolition.server.luau`: how demolishing works
