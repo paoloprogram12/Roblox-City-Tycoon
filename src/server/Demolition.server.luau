@@ -37,6 +37,7 @@ local CLEAR_AT = 0.7 -- share of boards down that counts as cleared
 local CREAK_TIME = 0.45 -- an overloaded board groans this long before it snaps
 local STEP_TIME = 0.18 -- pause between steps of a collapse
 local PANEL_SIZE = 6 -- most boards that fall as one connected panel
+local LOOSE = 0.96 -- boards shrink this much as they come off
 local RUBBLE_TIME = 9 -- rubble lies this long, then fades
 local FADE_TIME = 1
 
@@ -58,6 +59,27 @@ local lastHit: { [Player]: number } = {}
 ------------------------------------------------------------------------------------------
 -- Setting up a building the first time it's hit
 ------------------------------------------------------------------------------------------
+
+-- Decorations (a lantern on the counter) come down with whatever they stand on. The ones on
+-- the ground stay until the site is cleared. They don't count as boards.
+local function restDecor(model: Model, pieces, pivot: CFrame)
+	local folder = model:FindFirstChild("Decor")
+	for _, part in if folder then folder:GetChildren() else {} do
+		local spot = pivot:PointToObjectSpace(part.Position)
+		local bottom = spot.Y - part.Size.Y / 2
+		for _, piece in pieces do
+			if
+				math.abs(piece.max[2] - bottom) < 0.2
+				and spot.X > piece.min[1] and spot.X < piece.max[1]
+				and spot.Z > piece.min[3] and spot.Z < piece.max[3]
+			then
+				piece.decor = piece.decor or {}
+				table.insert(piece.decor, part)
+				break
+			end
+		end
+	end
+end
 
 local function setUp(model: Model, player: Player)
 	local pivot = model:GetPivot()
@@ -82,6 +104,7 @@ local function setUp(model: Model, player: Player)
 			part = part,
 			section = part.Parent,
 			skin = role == "Skin", -- nailed on; holds nothing up
+			span = part:GetAttribute("Span") == true, -- falls unless both ends are held
 			pryable = if role then role == "Skin" else not FRAME[kind],
 			min = { low.X, low.Y, low.Z },
 			max = { high.X, high.Y, high.Z },
@@ -94,6 +117,7 @@ local function setUp(model: Model, player: Player)
 		byPart[part] = piece
 	end
 	Structure.prepare(pieces)
+	restDecor(model, pieces, pivot)
 
 	-- Every unit of material that comes back, spread evenly over the demolition.
 	local entry = BuildingCatalog.byId[model:GetAttribute("BuildingId")]
@@ -154,6 +178,7 @@ end
 
 local function release(data, part: BasePart, velocity: Vector3, spin: Vector3)
 	local plot = data.model.Parent and data.model.Parent.Parent
+	part.Size *= LOOSE -- a snug board would stay wedged between its neighbours
 	part.CollisionGroup = CollisionGroups.RUBBLE
 	part.CanCollide = true
 	part.CanQuery = false -- so clicks reach whatever is still standing behind it
@@ -174,6 +199,9 @@ local function takeOut(data, piece)
 	piece.gone = true
 	data.byPart[piece.part] = nil
 	data.down += 1
+	for _, part in piece.decor or {} do
+		release(data, part, Vector3.new(rng:NextNumber(-3, 3), 4, rng:NextNumber(-3, 3)), Vector3.new(rng:NextNumber(-4, 4), 0, rng:NextNumber(-4, 4)))
+	end
 end
 
 -- One board snaps where it is. Long straight ones break in two.
@@ -252,6 +280,10 @@ local function clear(data)
 	if #rest > 0 then
 		task.wait(CREAK_TIME)
 		fall(data, rest)
+	end
+	local decor = data.model:FindFirstChild("Decor")
+	for _, part in if decor then decor:GetChildren() else {} do
+		release(data, part, Vector3.new(0, 5, 0), Vector3.new(rng:NextNumber(-3, 3), 0, rng:NextNumber(-3, 3)))
 	end
 	pay(data, #data.refund, center)
 	fx:FireAllClients("cleared", center, data.player, data.name)

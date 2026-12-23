@@ -157,6 +157,7 @@ local function advance(data)
 	end
 	local site = data.model
 	if stage == math.huge then
+		if data.decor then data.decor.Parent = site end
 		local kit = site:FindFirstChild("SiteKit")
 		fx("finish", site, kit, data.name, data.income)
 		task.delay(KIT_POP_TIME, function()
@@ -291,6 +292,9 @@ function Construction.start(player,plot,model,building,x,z,w,d)
 				loose=part.CFrame + Vector3.new(0,.08,0)}
 		end
 	end
+	-- Decorations aren't built: they appear when the building is finished.
+	data.decor = model:FindFirstChild("Decor")
+	if data.decor then data.decor.Parent = nil end
 	table.sort(data.sections,function(a,b) return a.folder.Name < b.folder.Name end)
 	model:SetAttribute("TotalSections",#data.sections)
 	model:SetAttribute("FinishedSections",0)

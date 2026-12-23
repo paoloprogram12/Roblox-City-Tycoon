@@ -1,0 +1,21 @@
+{
+ "model": "85800101748325",
+ "texture": "rbxassetid://135111839273378",
+ "meshes": {
+  "V1_Frame_01_Post": "rbxassetid://132774706856416",
+  "V1_Frame_02_Post": "rbxassetid://77458620185172",
+  "V1_Frame_03_Post": "rbxassetid://83568821465556",
+  "V1_Frame_04_Post": "rbxassetid://119083453356415",
+  "V1_Frame_05_Beam": "rbxassetid://115401208571987",
+  "V1_Frame_06_Beam": "rbxassetid://108270934086807",
+  "V1_Counter_01_Plank": "rbxassetid://79034453593863",
+  "V1_Counter_02_Siding": "rbxassetid://121801435622270",
+  "V1_Counter_03_Siding": "rbxassetid://82976775074208",
+  "V1_Counter_04_Siding": "rbxassetid://86634938471144",
+  "V1_Roof_01_RoofBoard": "rbxassetid://111299959696269",
+  "V1_Roof_02_RoofBoard": "rbxassetid://94774223905673",
+  "V1_Decor_01_Crate": "rbxassetid://71373557294208",
+  "V1_Decor_02_Bucket": "rbxassetid://100574343531596",
+  "V1_Decor_03_Lantern": "rbxassetid://101455955798592"
+ }
+}

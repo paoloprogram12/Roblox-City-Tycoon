@@ -22,7 +22,8 @@ local function label(parent, text, y, size, color)
 	})
 end
 
-local function preview(card, name)
+local function preview(card, building)
+	local name = building.name
 	local view = create("ViewportFrame", {
 		Name = "Preview",
 		BackgroundTransparency = 1,
@@ -39,9 +40,8 @@ local function preview(card, name)
 		Parent = view,
 	})
 	view.CurrentCamera = camera
-	if name == "Shack" then
-		local function showLevel(index)
-			local entry = Catalog.menuShacks[index]
+	if name == "Shack" or building.shop then
+		local function show(entry)
 			local previous = view:FindFirstChildOfClass("Model")
 			if previous then previous:Destroy() end
 			local model = ReplicatedStorage.Buildings[entry.model]:Clone()
@@ -51,12 +51,17 @@ local function preview(card, name)
 			camera.CFrame = CFrame.lookAt(cf.Position+eye,cf.Position)
 			card:SetAttribute("BuildingId",entry.id)
 		end
+		camera.FieldOfView = 38
+		if building.shop then
+			view.Size = UDim2.fromOffset(178, 126)
+			show(building)
+			return
+		end
 		view.Position = UDim2.fromOffset(0, 34)
 		view.Size = UDim2.fromOffset(178, 96)
-		camera.FieldOfView = 38
 		local tabs = {}
 		local function selectLevel(index)
-			showLevel(index)
+			show(Catalog.menuShacks[index])
 			for i, tab in tabs do
 				tab.BackgroundColor3 = if i == index then colors.Orange else colors.Outline
 			end
@@ -117,7 +122,7 @@ local function card(parent, building)
 	})
 	Art.fill(frame, if locked then "443531" else "73432A")
 	label(frame, name, 8, 26, if locked then colors.Cream else colors.White)
-	preview(frame, name)
+	preview(frame, building)
 	if locked then
 		Art.icon(frame, "Lock", UDim2.fromOffset(89, 143), 52)
 		label(frame, "Locked", 188, 23, colors.Cream)
@@ -156,7 +161,7 @@ local function card(parent, building)
 			end
 			refreshPrice()
 		end)
-		label(frame, "Earns rent", 208, 22, Color3.fromHex("B1F52E"))
+		label(frame, if building.shop then "Your tool shop" else "Earns rent", 208, 22, Color3.fromHex("B1F52E"))
 
 		-- Invisible button over the whole card: clicking it enters build mode.
 		local pick = create("TextButton", {
@@ -197,14 +202,26 @@ function BuildMenu.start(pickCallback)
 	local body
 	holder, box, body = Panel.create("BuildMenu", "BUILD", BuildMenu.close)
 	local tray = create("Frame", {
-		Name = "Buildings",
+		Name = "Tray",
 		Position = UDim2.fromOffset(24, 92),
 		Size = UDim2.fromOffset(592, 276),
 		Parent = body,
 	}, { Style.corner(16), Style.outline(3) })
 	Art.fill(tray, "3B2C26")
+	-- Scrolls sideways once there are more buildings than fit.
+	local row = create("ScrollingFrame", {
+		Name = "Buildings",
+		BackgroundTransparency = 1,
+		BorderSizePixel = 0,
+		Size = UDim2.fromScale(1, 1),
+		CanvasSize = UDim2.fromOffset(16 + #Catalog.list * 192, 0),
+		ScrollingDirection = Enum.ScrollingDirection.X,
+		ScrollBarThickness = 8,
+		ScrollBarImageColor3 = colors.Orange,
+		Parent = tray,
+	})
 	for _, building in Catalog.list do
-		card(tray, building)
+		card(row, building)
 	end
 end
 

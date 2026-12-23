@@ -9,6 +9,8 @@
 --   Skin     (skin=true) siding, roofing and trim. It is nailed to the frame and holds nothing
 --            but other skin of its own section, so walls can be stripped off a standing frame,
 --            and fall when the frame behind them goes. The floor doesn't hold skin up.
+--   Span     (span=true) a wide roof panel that has to rest on something at both ends: it
+--            never hangs from one side.
 --   Load     every piece passes its weight, and all it carries, down to its supports. Lose
 --            some supports and the rest carry more; past their limit they snap too.
 -- (Kept to plain Lua syntax on purpose, so the outside test can run this exact file.)
@@ -17,6 +19,7 @@ local Structure = {}
 Structure.MAX_HANG = 2.6 -- studs a piece can hang out sideways from solid support
 Structure.SAFETY = 2.4 -- a piece snaps when it carries this many times its normal load
 
+local FLOOR_HEIGHT = 2 -- taller things standing on the ground are posts, which do hold skin up
 local TOUCH = 0.15 -- gaps smaller than this still count as touching
 
 local function overlap(a, b, axis)
@@ -42,7 +45,7 @@ function Structure.connect(pieces)
 				local z0, z1 = overlap(a, b, 3)
 				-- Skin can't hold up the frame, or other sections; the floor can't hold up skin.
 				local holds = not b.skin or (a.skin and a.section == b.section)
-				if a.skin and b.grounded and not b.skin then
+				if a.skin and b.grounded and not b.skin and b.max[2] - b.min[2] < FLOOR_HEIGHT then
 					holds = false
 				end
 				if holds and x1 - x0 > -TOUCH and y1 - y0 > -TOUCH and z1 - z0 > -TOUCH then
@@ -81,6 +84,9 @@ local function support(piece, held)
 	local cx, cz = (piece.min[1] + piece.max[1]) / 2, (piece.min[3] + piece.max[3]) / 2
 	if #bearers > 0 and cx >= x0 - 0.1 and cx <= x1 + 0.1 and cz >= z0 - 0.1 and cz <= z1 + 0.1 then
 		return nearest + 0.01, bearers
+	end
+	if piece.span then
+		return nil
 	end
 	local best, holder = Structure.MAX_HANG, nil
 	for _, link in ipairs(piece.links) do

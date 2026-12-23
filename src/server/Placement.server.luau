@@ -116,6 +116,15 @@ placeBuilding.OnServerInvoke = function(player: Player, buildingId: any, cellX: 
 	if not building or not building.unlocked then
 		return false, "That building is locked"
 	end
+	if building.shop then
+		local plot = findPlot(player)
+		for _, model in if plot then plot.Buildings:GetChildren() else {} do
+			local other = BuildingCatalog.byId[model:GetAttribute("BuildingId")]
+			if other and other.shop then
+				return false, "You already have a shop. Tear it down first"
+			end
+		end
+	end
 	local template = templates:FindFirstChild(building.model)
 	if not template then
 		return false, "That building isn't ready yet"

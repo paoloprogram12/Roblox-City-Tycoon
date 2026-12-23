@@ -16,6 +16,14 @@ local player = Players.LocalPlayer
 -- Buildings with a frame section get an extra stage for it.
 local stageNames = {"Floor","Walls","Roof"}
 local framedStageNames = {"Floor","Frame","Walls","Roof"}
+local standStageNames = {"Frame","Counter","Roof"}
+local function stageName(site, stage)
+	local pieces = site.Pieces
+	local names = if pieces:FindFirstChild("Counter") then standStageNames
+		elseif pieces:FindFirstChild("Frame") then framedStageNames
+		else stageNames
+	return names[stage]
+end
 -- Some slots are hidden behind other pieces (roof battens, the ridge from the ground). The dot
 -- reaches an open slot this far behind whatever is in the way.
 local BEHIND = 12
@@ -192,8 +200,7 @@ function ConstructionUI.start()
 			end
 			caption.Text = (if Aim.cursor then "Point at " else "Look at ") .. (if carry then "a glowing slot" elseif anyReady then "the loose boards" else "the crate")
 			details.Text = if carry then "Place your " .. supply .. " there" elseif anyReady then "Hammer them down" else "Grab a " .. supply
-			local names = if current.Pieces:FindFirstChild("Frame") then framedStageNames else stageNames
-			title.Text = names[stage] .. "   •   " .. current:GetAttribute("FinishedSections") .. "/" .. current:GetAttribute("TotalSections") .. " sections"
+			title.Text = stageName(current,stage) .. "   •   " .. current:GetAttribute("FinishedSections") .. "/" .. current:GetAttribute("TotalSections") .. " sections"
 			bar.Position = UDim2.new(.5,0,1,-18-108*scale.Scale)
 			return
 		end
@@ -209,8 +216,7 @@ function ConstructionUI.start()
 		end
 		local touch = Input.PreferredInput == Enum.PreferredInput.Touch
 		caption.Text = (if touch then "" else "[E]  ") .. verb
-		local names = if current.Pieces:FindFirstChild("Frame") then framedStageNames else stageNames
-		title.Text = names[stage] .. "   •   " .. current:GetAttribute("FinishedSections") .. "/" .. current:GetAttribute("TotalSections") .. " sections"
+		title.Text = stageName(current,stage) .. "   •   " .. current:GetAttribute("FinishedSections") .. "/" .. current:GetAttribute("TotalSections") .. " sections"
 		-- The hint matches what the server will say: move closer / face it, else what to do.
 		details.Text = if target==crate then (select(2, Reach.check(root, crate, Reach.CRATE)) or (if carry then "Press E to put it back" else "Press E to take"))
 			elseif ready and not buildTool() then "Equip a build tool"

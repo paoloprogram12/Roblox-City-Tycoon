@@ -1,0 +1,995 @@
+{
+  "className": "Model",
+  "properties": {
+    "WorldPivot": {
+      "CFrame": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "orientation": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "children": [
+    {
+      "name": "Pieces",
+      "className": "Folder",
+      "children": [
+        {
+          "name": "Frame",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 1,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "V1_Frame_01_Post",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Frame",
+                "Stage": 1,
+                "Material": "Wood",
+                "Kind": "Post",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://132774706856416",
+                "TextureID": "rbxassetid://135111839273378",
+                "InitialSize": [
+                  0.68,
+                  6.86,
+                  0.68
+                ],
+                "Size": [
+                  0.68,
+                  6.86,
+                  0.68
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      3.23,
+                      3.43,
+                      -2.08
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "V1_Frame_02_Post",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Frame",
+                "Stage": 1,
+                "Material": "Wood",
+                "Kind": "Post",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://77458620185172",
+                "TextureID": "rbxassetid://135111839273378",
+                "InitialSize": [
+                  0.68,
+                  6.86,
+                  0.68
+                ],
+                "Size": [
+                  0.68,
+                  6.86,
+                  0.68
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      3.23,
+                      3.43,
+                      2.08
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "V1_Frame_03_Post",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Frame",
+                "Stage": 1,
+                "Material": "Wood",
+                "Kind": "Post",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://83568821465556",
+                "TextureID": "rbxassetid://135111839273378",
+                "InitialSize": [
+                  0.68,
+                  6.86,
+                  0.68
+                ],
+                "Size": [
+                  0.68,
+                  6.86,
+                  0.68
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -3.23,
+                      3.43,
+                      -2.08
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "V1_Frame_04_Post",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Frame",
+                "Stage": 1,
+                "Material": "Wood",
+                "Kind": "Post",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://119083453356415",
+                "TextureID": "rbxassetid://135111839273378",
+                "InitialSize": [
+                  0.68,
+                  6.86,
+                  0.68
+                ],
+                "Size": [
+                  0.68,
+                  6.86,
+                  0.68
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -3.23,
+                      3.43,
+                      2.08
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "V1_Frame_05_Beam",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Frame",
+                "Stage": 1,
+                "Material": "Wood",
+                "Kind": "Beam",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://115401208571987",
+                "TextureID": "rbxassetid://135111839273378",
+                "InitialSize": [
+                  7.38,
+                  1.08,
+                  1.257
+                ],
+                "Size": [
+                  7.38,
+                  1.08,
+                  1.257
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -0.0,
+                      7.38,
+                      -2.2735
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "V1_Frame_06_Beam",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Frame",
+                "Stage": 1,
+                "Material": "Wood",
+                "Kind": "Beam",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://108270934086807",
+                "TextureID": "rbxassetid://135111839273378",
+                "InitialSize": [
+                  7.38,
+                  1.08,
+                  0.87
+                ],
+                "Size": [
+                  7.38,
+                  1.08,
+                  0.87
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -0.0,
+                      7.38,
+                      2.08
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Counter",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 2,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "V1_Counter_01_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Counter",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Plank",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://79034453593863",
+                "TextureID": "rbxassetid://135111839273378",
+                "InitialSize": [
+                  5.86,
+                  0.4,
+                  1.7
+                ],
+                "Size": [
+                  5.86,
+                  0.4,
+                  1.7
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -0.0,
+                      3.0,
+                      -2.08
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "V1_Counter_02_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Counter",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Siding",
+                "Role": "Skin",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://121801435622270",
+                "TextureID": "rbxassetid://135111839273378",
+                "InitialSize": [
+                  5.86,
+                  0.82,
+                  0.437
+                ],
+                "Size": [
+                  5.86,
+                  0.82,
+                  0.437
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -0.0,
+                      0.77,
+                      -2.2575
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "V1_Counter_03_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Counter",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Siding",
+                "Role": "Skin",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://82976775074208",
+                "TextureID": "rbxassetid://135111839273378",
+                "InitialSize": [
+                  5.86,
+                  0.82,
+                  0.437
+                ],
+                "Size": [
+                  5.86,
+                  0.82,
+                  0.437
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -0.0,
+                      1.59,
+                      -2.2575
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "V1_Counter_04_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Counter",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Siding",
+                "Role": "Skin",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://86634938471144",
+                "TextureID": "rbxassetid://135111839273378",
+                "InitialSize": [
+                  5.86,
+                  0.82,
+                  0.437
+                ],
+                "Size": [
+                  5.86,
+                  0.82,
+                  0.437
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -0.0,
+                      2.41,
+                      -2.2575
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Roof",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 3,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "V1_Roof_01_RoofBoard",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Roof",
+                "Stage": 3,
+                "Material": "Wood",
+                "Kind": "RoofBoard",
+                "Role": "Skin",
+                "Resource": "Wood",
+                "Span": true
+              },
+              "properties": {
+                "MeshId": "rbxassetid://111299959696269",
+                "TextureID": "rbxassetid://135111839273378",
+                "InitialSize": [
+                  3.92,
+                  1.085,
+                  7.36
+                ],
+                "Size": [
+                  3.92,
+                  1.085,
+                  7.36
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      1.96,
+                      8.4425,
+                      0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "V1_Roof_02_RoofBoard",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Roof",
+                "Stage": 3,
+                "Material": "Wood",
+                "Kind": "RoofBoard",
+                "Role": "Skin",
+                "Resource": "Wood",
+                "Span": true
+              },
+              "properties": {
+                "MeshId": "rbxassetid://94774223905673",
+                "TextureID": "rbxassetid://135111839273378",
+                "InitialSize": [
+                  3.92,
+                  1.085,
+                  7.36
+                ],
+                "Size": [
+                  3.92,
+                  1.085,
+                  7.36
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -1.96,
+                      8.4425,
+                      0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Decor",
+      "className": "Folder",
+      "attributes": {
+        "Stage": 0
+      },
+      "children": [
+        {
+          "name": "V1_Decor_01_Crate",
+          "className": "MeshPart",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Material": "Wood",
+            "Kind": "Crate",
+            "Role": "Decor",
+            "Resource": "Wood"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://71373557294208",
+            "TextureID": "rbxassetid://135111839273378",
+            "InitialSize": [
+              1.22,
+              1.18,
+              1.23
+            ],
+            "Size": [
+              1.22,
+              1.18,
+              1.23
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  2.24,
+                  0.59,
+                  -3.06
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "V1_Decor_02_Bucket",
+          "className": "MeshPart",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Material": "Wood",
+            "Kind": "Bucket",
+            "Role": "Decor",
+            "Resource": "Wood"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://100574343531596",
+            "TextureID": "rbxassetid://135111839273378",
+            "InitialSize": [
+              1.024,
+              1.124,
+              1.024
+            ],
+            "Size": [
+              1.024,
+              1.124,
+              1.024
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -1.94,
+                  3.762,
+                  -2.1
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "V1_Decor_03_Lantern",
+          "className": "MeshPart",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Material": "Wood",
+            "Kind": "Lantern",
+            "Role": "Decor",
+            "Resource": "Wood"
+          },
+          "properties": {
+            "MeshId": "rbxassetid://101455955798592",
+            "TextureID": "rbxassetid://135111839273378",
+            "InitialSize": [
+              0.83,
+              1.554,
+              0.83
+            ],
+            "Size": [
+              0.83,
+              1.554,
+              0.83
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  1.95,
+                  3.975,
+                  -2.09
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

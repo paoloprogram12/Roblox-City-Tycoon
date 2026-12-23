@@ -2,6 +2,7 @@
 
 pip install lupa, then: python -m unittest tests.test_structure
 """
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -55,6 +56,53 @@ def collapse(structure, table, pieces, hit):
 
 def standing(pieces, text=""):
     return [n for n, p in pieces.items() if not p["gone"] and text in n]
+
+
+def load_stand():
+    """The vendor stand, read from the template the game uses."""
+    lua = LuaRuntime(unpack_returned_tuples=True)
+    structure = lua.execute((ROOT / "src/shared/Structure.luau").read_text())
+    model = json.loads((ROOT / "src/buildings/VendorStand.model.json").read_text())
+    pieces, table = {}, lua.table()
+    for section in model["children"][0]["children"]:
+        for part in section["children"]:
+            size, pos = part["properties"]["Size"], part["properties"]["CFrame"]["CFrame"]["position"]
+            attrs = part["attributes"]
+            piece = lua.table(
+                name=part["name"], section=section["name"], health=1, skin=attrs["Role"] == "Skin",
+                span=attrs.get("Span", False), mass=size[0] * size[1] * size[2],
+                min=lua.table(*[pos[i] - size[i] / 2 for i in range(3)]),
+                max=lua.table(*[pos[i] + size[i] / 2 for i in range(3)]))
+            pieces[part["name"]] = piece
+            table[len(pieces)] = piece
+    floating = [p["name"] for p in structure.prepare(table).values()]
+    return structure, table, pieces, floating
+
+
+class VendorStand(unittest.TestCase):
+    def test_intact_stands(self):
+        structure, table, pieces, floating = load_stand()
+        self.assertEqual(floating, [])
+        self.assertFalse(any(p["trim"] for p in pieces.values()))
+        _, weight = structure.solve(table)
+        self.assertEqual(len(structure.overloaded(table, weight)), 0)
+
+    def test_skin_strips_off_the_frame(self):
+        structure, table, pieces, _ = load_stand()
+        frame = [n for n, p in pieces.items() if not p["skin"]]
+        collapse(structure, table, pieces, [n for n, p in pieces.items() if p["skin"]])
+        self.assertEqual(standing(pieces), frame)
+
+    def test_front_boards_break_one_at_a_time(self):
+        for name in [n for n in load_stand()[2] if "Siding" in n]:
+            structure, table, pieces, _ = load_stand()
+            self.assertEqual(collapse(structure, table, pieces, [name]), [(name, 0)])
+
+    def test_any_post_or_beam_drops_the_roof(self):
+        for name in [n for n in load_stand()[2] if "Post" in n or "Beam" in n]:
+            structure, table, pieces, _ = load_stand()
+            collapse(structure, table, pieces, [name])
+            self.assertEqual(standing(pieces, "Roof"), [], name)
 
 
 class Collapse(unittest.TestCase):
