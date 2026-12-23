@@ -1,15 +1,16 @@
 -- Every tool in the game, cheapest first. This order is used by the tool belt and the Toolbox.
 -- Prices and power come from the design doc's "Tools" table.
 -- Client artwork uses the same tool IDs.
+-- `demolish` is the damage a tool does to your own finished buildings (Demolition.server.luau).
 local list = {
-	{ id = "HammerAndNails", name = "Hammer & Nails", side = "Build", price = 0, power = 1 },
+	{ id = "HammerAndNails", name = "Hammer & Nails", side = "Build", price = 0, power = 1, demolish = 1 },
 	-- Gathering tools: `gathers` lists the resource kinds (ResourceCatalog) each one can clear.
 	{ id = "Axe", name = "Axe", side = "Gather", price = 0, power = 1, gathers = { Tree = true } },
 	{ id = "Pickaxe", name = "Pickaxe", side = "Gather", price = 0, power = 1, gathers = { Rock = true, Ore = true } },
 	{ id = "NailGun", name = "Nail Gun", side = "Build", price = 300, power = 4 },
-	{ id = "Sledgehammer", name = "Sledgehammer", side = "Destroy", price = 400, power = 5 },
+	{ id = "Sledgehammer", name = "Sledgehammer", side = "Destroy", price = 400, power = 5, demolish = 5 },
 	{ id = "PowerDrill", name = "Power Drill", side = "Build", price = 3000, power = 15 },
-	{ id = "WreckingBall", name = "Wrecking Ball", side = "Destroy", price = 4000, power = 20 },
+	{ id = "WreckingBall", name = "Wrecking Ball", side = "Destroy", price = 4000, power = 20, demolish = 20 },
 }
 
 local byId = {}

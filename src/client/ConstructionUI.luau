@@ -10,6 +10,7 @@ local Reach = require(Storage.Shared.Reach)
 local ToolSwing = require(script.Parent.ToolSwing)
 local HUD = require(script.Parent.HUD)
 local BuildMode = require(script.Parent.BuildMode)
+local DemolitionUI = require(script.Parent.DemolitionUI)
 local player = Players.LocalPlayer
 local stageNames = {"Floor","Walls","Roof"}
 local ConstructionUI = {}
@@ -86,6 +87,8 @@ function ConstructionUI.start()
 		local hit = workspace:Raycast(ray.Origin,ray.Direction*150,params)
 		local part = hit and hit.Instance
 		local model = part and part:FindFirstAncestorOfClass("Model")
+		-- Swinging at a finished building demolishes it, unless there's a section to hammer.
+		if not targetReady and DemolitionUI.click(part) then return end
 		local onSite = model and model:GetAttribute("Stage") and model:GetAttribute("OwnerUserId")==player.UserId
 		-- With a hammer in hand every click is a swing. It hits the clicked section,
 		-- or the highlighted one if the click landed somewhere else.

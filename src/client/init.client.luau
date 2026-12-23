@@ -46,4 +46,5 @@ ToolBelt.start({
 })
 
 task.spawn(require(script.ConstructionUI).start)
+task.spawn(require(script.DemolitionUI).start) -- tearing down your own buildings
 task.spawn(require(script.HarvestUI).start) -- chopping and mining with the axe and pickaxe

@@ -9,6 +9,8 @@
 --   "Ground"       each plot's ground and the baseplate (collides like "Default").
 --   "Falling"      loose crowns and temporary fragments only collide with ground.
 --   "Logs"         collectible trunk sections rest against the ground and one another.
+--   "Rubble"       boards from a collapsing building: they hit the ground, each other and what's
+--                  still standing, but never trap or shove a player.
 -- (CanQuery = false doesn't work here: Roblox ignores it on parts that have CanCollide on.)
 local Players = game:GetService("Players")
 local PhysicsService = game:GetService("PhysicsService")
@@ -20,6 +22,7 @@ local CollisionGroups = {
 	GROUND = "Ground",
 	FALLING = "Falling",
 	LOGS = "Logs",
+	RUBBLE = "Rubble",
 }
 
 for _, name in CollisionGroups do
@@ -36,6 +39,9 @@ for _, other in { "Default", CollisionGroups.CHARACTERS, CollisionGroups.SITE_BL
 	PhysicsService:CollisionGroupSetCollidable(CollisionGroups.LOGS, other, false)
 end
 PhysicsService:CollisionGroupSetCollidable(CollisionGroups.GROUND, CollisionGroups.SITE_BLOCKERS, false)
+for _, other in { CollisionGroups.CHARACTERS, CollisionGroups.SITE_BLOCKERS, CollisionGroups.DROPS, CollisionGroups.FALLING, CollisionGroups.LOGS } do
+	PhysicsService:CollisionGroupSetCollidable(CollisionGroups.RUBBLE, other, false)
+end
 
 -- The ground: the baseplate and every plot's Ground part (plots are copied at start-up).
 local function markGround(instance: Instance)

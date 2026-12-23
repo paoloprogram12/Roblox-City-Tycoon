@@ -23,6 +23,10 @@ Reach.HARVEST = {
 	reach = 6.5, height = 14, angle = 75,
 	far = "Move closer", turn = "Face it to swing",
 } :: Rule
+Reach.DEMOLISH = {
+	reach = 7.5, height = 16, angle = 75,
+	far = "Move closer to demolish", turn = "Face it to swing",
+} :: Rule
 Reach.CRATE = {
 	reach = 6, height = 8, angle = 85,
 	far = "Move closer to the crate", turn = "Face the crate",
