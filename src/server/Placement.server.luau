@@ -10,7 +10,6 @@ local AssetService = game:GetService("AssetService")
 
 local Construction = require(script.Parent.Construction)
 local templates = ReplicatedStorage:WaitForChild("Buildings")
-local plotsFolder = workspace:WaitForChild("Plots")
 
 -- Built places serialize InitialSize. Live sync can still skip this hidden property.
 local function repairMeshes()
@@ -89,15 +88,6 @@ end)
 
 local lastPlaceTime: { [Player]: number } = {}
 
-local function findPlot(player: Player): Model?
-	for _, plot in plotsFolder:GetChildren() do
-		if plot:GetAttribute("OwnerUserId") == player.UserId then
-			return plot
-		end
-	end
-	return nil
-end
-
 local function isWholeNumber(value: any): boolean
 	return typeof(value) == "number" and value % 1 == 0 -- also rejects NaN and infinity
 end
@@ -117,7 +107,7 @@ placeBuilding.OnServerInvoke = function(player: Player, buildingId: any, cellX: 
 		return false, "That building is locked"
 	end
 	if building.shop then
-		local plot = findPlot(player)
+		local plot = PlotGrid.plotOf(player)
 		for _, model in if plot then plot.Buildings:GetChildren() else {} do
 			local other = BuildingCatalog.byId[model:GetAttribute("BuildingId")]
 			if other and other.shop then
@@ -137,7 +127,7 @@ placeBuilding.OnServerInvoke = function(player: Player, buildingId: any, cellX: 
 	end
 	lastPlaceTime[player] = now
 
-	local plot = findPlot(player)
+	local plot = PlotGrid.plotOf(player)
 	if not plot then
 		return false, "You don't have a plot yet"
 	end

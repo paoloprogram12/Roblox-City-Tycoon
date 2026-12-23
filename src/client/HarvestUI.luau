@@ -11,6 +11,7 @@ local RunService = game:GetService("RunService")
 
 local ResourceCatalog = require(ReplicatedStorage.Shared.ResourceCatalog)
 local ToolCatalog = require(ReplicatedStorage.Shared.ToolCatalog)
+local PlotGrid = require(ReplicatedStorage.Shared.PlotGrid)
 local Reach = require(ReplicatedStorage.Shared.Reach)
 local UIStyle = require(ReplicatedStorage.Shared.UIStyle)
 local Aim = require(script.Parent.Aim)
@@ -84,12 +85,8 @@ UIStyle.corner(6).Parent = fill
 ------------------------------------------------------------------------------------------
 
 local function myResources(): Instance?
-	for _, plot in workspace:WaitForChild("Plots"):GetChildren() do
-		if plot:GetAttribute("OwnerUserId") == player.UserId then
-			return plot:FindFirstChild("Resources")
-		end
-	end
-	return nil
+	local plot = PlotGrid.plotOf(player)
+	return plot and plot:FindFirstChild("Resources")
 end
 
 -- The catalog entry of the gathering tool in hand (axe / pickaxe), if any.

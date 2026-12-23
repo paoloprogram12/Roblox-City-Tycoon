@@ -7,6 +7,30 @@ local PlotGrid = {}
 
 PlotGrid.CELL = 4 -- studs per grid square
 
+-- The plot a player is building on: the one of theirs they're standing on, otherwise their main
+-- one. (Only the Studio test plot can give someone two.)
+function PlotGrid.plotOf(player: Player): Model?
+	local plots = workspace:FindFirstChild("Plots")
+	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
+	local main = nil
+	for _, plot in if plots then plots:GetChildren() else {} do
+		if plot:GetAttribute("OwnerUserId") ~= player.UserId then
+			continue
+		end
+		local ground = plot:FindFirstChild("Ground") :: BasePart?
+		if ground and root then
+			local at = ground.CFrame:PointToObjectSpace(root.Position)
+			if math.abs(at.X) <= ground.Size.X / 2 and math.abs(at.Z) <= ground.Size.Z / 2 then
+				return plot :: Model
+			end
+		end
+		if not plot:GetAttribute("Test") then
+			main = plot
+		end
+	end
+	return main
+end
+
 -- The plot corner (smallest X and Z) on top of the ground.
 function PlotGrid.corner(ground: BasePart): CFrame
 	return ground.CFrame * CFrame.new(-ground.Size.X / 2, ground.Size.Y / 2, -ground.Size.Z / 2)

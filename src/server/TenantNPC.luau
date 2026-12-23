@@ -22,12 +22,17 @@ local rng = Random.new()
 
 local YELLOW, BLUE, GREEN = Color3.fromRGB(245, 205, 48), Color3.fromRGB(13, 105, 172), Color3.fromRGB(75, 151, 75)
 
--- One noob is made when the server starts; tenants and the menu pictures are copies of it.
+-- One noob is made when the server starts; tenants, the shop's vendor and the menu pictures are copies of it.
 local template: Model? = nil
+local making = false
 function TenantNPC.template(): Model
+	while making do
+		task.wait() -- someone else asked first
+	end
 	if template then
 		return template
 	end
+	making = true
 	local look = Instance.new("HumanoidDescription")
 	look.HeadColor, look.LeftArmColor, look.RightArmColor = YELLOW, YELLOW, YELLOW
 	look.TorsoColor, look.LeftLegColor, look.RightLegColor = BLUE, GREEN, GREEN
@@ -60,6 +65,7 @@ function TenantNPC.template(): Model
 	end
 	noob.Parent = ReplicatedStorage
 	template = noob
+	making = false
 	return noob
 end
 

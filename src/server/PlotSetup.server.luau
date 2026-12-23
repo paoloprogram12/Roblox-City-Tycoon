@@ -35,7 +35,7 @@ end)
 
 Players.PlayerRemoving:Connect(function(player)
 	for _, plot in plotsFolder:GetChildren() do
-		if plot:GetAttribute("OwnerUserId") == player.UserId then
+		if plot:GetAttribute("OwnerUserId") == player.UserId and not plot:GetAttribute("Test") then
 			plot.Buildings:ClearAllChildren()
 			ResourceField.clear(plot)
 			plot:SetAttribute("OwnerUserId", 0)

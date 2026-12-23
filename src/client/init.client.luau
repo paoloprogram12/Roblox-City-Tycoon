@@ -19,6 +19,7 @@ local ToolBelt = require(script.ToolBelt)
 local BuildMenu = require(script.BuildMenu)
 local BuildMode = require(script.BuildMode)
 local TenantUI = require(script.TenantUI)
+local ShopUI = require(script.ShopUI)
 require(script.CarryPose) -- arms-out pose for anyone carrying construction pieces
 require(script.SiteEffects) -- sounds, particles and animations for building
 require(script.HarvestEffects) -- trees falling, rocks bursting, materials flying to you
@@ -34,17 +35,20 @@ end)
 HUD.start(function()
 	Toolbox.close()
 	TenantUI.close()
+	ShopUI.close()
 	BuildMenu.toggle()
 end)
 ToolBelt.start({
 	onBuckle = function()
 		BuildMenu.close()
 		TenantUI.close()
+		ShopUI.close()
 		Toolbox.toggle()
 	end,
 	onLockedPouch = function()
 		BuildMenu.close()
 		TenantUI.close()
+		ShopUI.close()
 		Toolbox.open()
 	end,
 })
@@ -56,5 +60,12 @@ task.spawn(require(script.HarvestUI).start) -- chopping and mining with the axe 
 -- choosing who lives in your buildings
 task.spawn(TenantUI.start, function()
 	BuildMenu.close()
+	ShopUI.close()
 	Toolbox.close()
+end)
+-- the vendor and his shop
+task.spawn(ShopUI.start, function()
+	BuildMenu.close()
+	Toolbox.close()
+	TenantUI.close()
 end)

@@ -245,7 +245,8 @@ def gabled(level):
     mid = reach/2
     line = lambda y: peak-abs(y)*SLOPE  # roof line
     pitch = math.atan(SLOPE)
-    end = w/2+.5                        # middle of the gable trim
+    end = w/2+.34                       # middle of the gable trim, tight against the wall
+    inner_end = w/2+.15                 # battens run into the trim
     floor(level, w+.4, d+.4, 12)
 
     section(level, 'Frame', 2)
@@ -324,7 +325,7 @@ def gabled(level):
     long = reach*1.25
     spots = [-w/2+.45,0,w/2-.45] if level==2 else [-10.65,-6.5,-2.4,2.1,6.6,10.65]
     rows = [.36,mid+.1,reach-.17] if level==2 else [.36,2.9,5.5,7.87]
-    spans = [(-end+.35,end-.35)] if level==2 else [(-end+.35,0),(0,end-.35)]
+    spans = [(-inner_end,inner_end)] if level==2 else [(-inner_end,0),(0,inner_end)]
     for s in (-1,1):
         for x in spots:
             section(level, roof(s,x), 4)
@@ -332,7 +333,8 @@ def gabled(level):
         for y in rows:
             for a, b in spans:
                 section(level, roof(s,(a+b)/2), 4)
-                with piece('Batten'): box(((a+b)/2,s*y,line(y)-.055), (b-a,.46,.36), BATTEN, 'X', -s*pitch)
+                drop = .155 if y==rows[0] else .055     # the top one rests on the ridge beam
+                with piece('Batten'): box(((a+b)/2,s*y,line(y)-drop), (b-a,.46,.36), BATTEN, 'X', -s*pitch)
         for t in (-1,1):
             section(level, roof(s,t), 4)
             with piece('Fascia', color=TRIM):
@@ -343,15 +345,17 @@ def gabled(level):
                     box((t*(end+.33),0,peak+.02), (.23,.94,.94), TRIM, 'X', math.pi/4)
     k = end/11.5
     if level==3:
-        tin = [(-1,-11.12,-7,0,8.23,TIN,0),(-1,-7.15,-3.58,0,8.11,RUST,.19),(-1,-3.73,.46,3,8.39,TIN,0),
-               (-1,-3.83,2.23,0,6.39,RUST,.43),(-1,6.52,11.12,0,8.29,TIN,0),(-1,-11.12,-8.13,.36,5.4,TIN,.41),
-               (1,-11.12,-7,0,8.3,RUST,0),(1,-7.16,-2,0,8.2,TIN,.2),(1,-2.17,4,0,8.35,TIN,0),
-               (1,3.82,9,0,8.15,RUST,.24),(1,8.76,11.12,0,8.3,TIN,0),(1,-3,3,0,3.6,RUST,.53)]
-        caps = [(-8.5,6.4,.45,TRIM),(-1.42,7.63,.67,'AF4523'),(4.5,4.38,.58,'95542C'),(9.05,4.9,.41,TRIM)]
+        # The last number lifts a sheet. -.1 presses it onto the battens; overlaps sit just above.
+        tin = [(-1,-11.12,-7,0,8.23,TIN,-.1),(-1,-7.15,-3.58,0,8.11,RUST,.01),(-1,-3.73,.46,3,8.39,TIN,-.1),
+               (-1,-3.83,2.23,0,6.39,RUST,.05),(-1,6.52,11.12,0,8.29,TIN,-.1),(-1,-11.12,-8.13,.36,5.4,TIN,.05),
+               (1,-11.12,-7,0,8.3,RUST,-.1),(1,-7.16,-2,0,8.2,TIN,.01),(1,-2.17,4,0,8.35,TIN,-.1),
+               (1,3.82,9,0,8.15,RUST,-.01),(1,8.76,11.12,0,8.3,TIN,-.1),(1,-3,3,0,3.6,RUST,.16)]
+        # The caps sit down over the top battens and the ends of the tin.
+        caps = [(-8.5,6.4,.16,TRIM),(-1.5,7.63,.3,'AF4523'),(4.5,4.38,.15,'95542C'),(9.05,4.9,.13,TRIM)]
     else:
-        tin = [(-1,-9.1,-6.35,0,4.1,RUST,.05),(-1,6.7,9.1,3.3,7.2,TIN,.05),
-               (1,-9.1,-5.6,2.6,7.3,TIN,.05),(1,5.4,9.1,0,4.3,RUST,.05)]
-        caps = [(-6.0,6.6,.42,TRIM),(1.0,7.6,.36,'95542C'),(7.0,4.8,.42,TRIM)]
+        tin = [(-1,-9.1,-6.35,0,4.1,RUST,-.1),(-1,6.7,9.1,3.3,7.2,TIN,-.1),
+               (1,-9.1,-5.6,2.6,7.3,TIN,-.1),(1,5.4,9.1,0,4.3,RUST,-.1)]
+        caps = [(-6.0,6.6,.165,TRIM),(1.0,7.6,.12,'95542C'),(7.0,4.8,.165,TRIM)]
         for s, x, y, long2, i in ((-1,-8.45,5.5,3.2,0),(-1,-7.05,5.3,3.7,2),(-1,8.4,1.6,3.1,1),
                                   (1,-8.4,1.25,2.6,3),(1,8.35,5.75,3.0,4),(1,6.95,5.6,3.4,5)):
             section(2, roof(s,x), 4)

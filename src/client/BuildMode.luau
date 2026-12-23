@@ -43,19 +43,6 @@ local state: any = {} -- everything about the current build session; reset on ex
 local PlacementBar = require(script.Parent.PlacementBar)
 local GuiService = game:GetService("GuiService")
 
-local function findMyPlot(): Model?
-	local plots = workspace:FindFirstChild("Plots")
-	if not plots then
-		return nil
-	end
-	for _, plot in plots:GetChildren() do
-		if plot:GetAttribute("OwnerUserId") == player.UserId then
-			return plot
-		end
-	end
-	return nil
-end
-
 -- Stops the character from walking or jumping while the keyboard moves the camera.
 -- Returns a function that puts everything back.
 local function freezeCharacter(humanoid: Humanoid?): () -> ()
@@ -348,7 +335,7 @@ function BuildMode.start(buildingId: string)
 		HUD.toast("That building isn't ready yet")
 		return
 	end
-	local plot = findMyPlot()
+	local plot = PlotGrid.plotOf(player)
 	local ground = plot and plot:FindFirstChild("Ground")
 	if not plot or not ground then
 		HUD.toast("You don't have a plot yet")
