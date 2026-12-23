@@ -143,6 +143,21 @@ local function steadyArms(character: Model)
 	end
 end
 
+-- Roblox hangs the shoulder offset on your body, and your body turns a moment behind the mouse, so
+-- quick turns made the camera jerk. This moves it to where it would be if your body had kept up.
+local function steadyShoulder(character: Model, humanoid: Humanoid)
+	local root = character:FindFirstChild("HumanoidRootPart") :: BasePart?
+	local offset = humanoid.CameraOffset
+	if not root or offset == Vector3.zero then
+		return
+	end
+	local camera = workspace.CurrentCamera
+	local _, yaw = camera.CFrame:ToOrientation()
+	local fix = CFrame.Angles(0, yaw, 0):VectorToWorldSpace(offset) - root.CFrame:VectorToWorldSpace(offset)
+	camera.CFrame += fix
+	camera.Focus += fix
+end
+
 -- Something in your hands that you aim with. Touch screens tap things directly instead.
 local function handsFull(character: Model): boolean
 	return UserInputService.PreferredInput ~= Enum.PreferredInput.Touch
@@ -198,6 +213,9 @@ function CameraView.start()
 			local down = math.max(-workspace.CurrentCamera.CFrame.LookVector.Y, 0)
 			humanoid.CameraOffset = Vector3.new(0, 0, -(FORWARD + FORWARD_DOWN * down))
 		else
+			if not BuildMode.isActive() then
+				steadyShoulder(character, humanoid) -- before the offset changes: Roblox used this one
+			end
 			local goal = if shoulder then SHOULDER else Vector3.zero
 			local offset = humanoid.CameraOffset:Lerp(goal, math.min(deltaTime * 12, 1))
 			humanoid.CameraOffset = if (offset - goal).Magnitude < 0.01 then goal else offset
