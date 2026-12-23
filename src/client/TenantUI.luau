@@ -1,11 +1,14 @@
 -- The Vacant sign's menu (three NPCs to choose from), the mailbox's (who lives
 -- here, the timer to their next rent, and what's waiting to be collected).
 -- The server decides everything; see server/Tenants.
+local ContentProvider = game:GetService("ContentProvider")
 local Players = game:GetService("Players")
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
 
 local Style = require(ReplicatedStorage.Shared.UIStyle)
+local NPCLooks = require(ReplicatedStorage.Shared.NPCLooks)
 local TenantCatalog = require(ReplicatedStorage.Shared.TenantCatalog)
 local Art = require(script.Parent.Artwork)
 local HUD = require(script.Parent.HUD)
@@ -45,24 +48,25 @@ local function button(parent, name, text, x, y, w, h, hex, onClick)
 	return face, caption
 end
 
-local function portrait(parent, w, h, name)
+local function portrait(parent, w, h, kind, name)
 	local view = create("ViewportFrame", {
 		Name = "Avatar", BackgroundTransparency = 1,
 		Size = UDim2.fromOffset(w, h),
 		Ambient = Color3.fromRGB(190, 185, 180), LightColor = Color3.fromRGB(255, 244, 224),
 		LightDirection = Vector3.new(-1, -1.5, 1.2), Parent = parent,
 	})
-	local source = ReplicatedStorage:FindFirstChild("Noob")
+	local people = ReplicatedStorage:FindFirstChild("NPCs") -- made by server/TenantNPC
+	local source = people and people:FindFirstChild(NPCLooks.key(kind, name))
 	if source then
 		local body = source:Clone()
 		body:PivotTo(CFrame.new())
 		body.Parent = create("WorldModel", { Parent = view })
-		-- Frame the face above the rate badge and vary the pose by name.
-		local at = body.Head.Position - Vector3.yAxis * (if h > 110 then 1.03 else 0.73)
+		-- Frame the face and hat above the rate badge, and vary the pose by name.
+		local at = body.Head.Position - Vector3.yAxis * (if h > 110 then 0.75 else 0.4)
 		local angle = (string.byte(name) % 5 - 2) * 0.16
 		local eye = Vector3.new(math.sin(angle), 0.09, -math.cos(angle))
 		view.CurrentCamera = create("Camera", {
-			FieldOfView = 30, CFrame = CFrame.lookAt(at + eye * (if h > 110 then 6.8 else 5.5), at), Parent = view,
+			FieldOfView = 30, CFrame = CFrame.lookAt(at + eye * (if h > 110 then 7.4 else 6.6), at), Parent = view,
 		})
 	end
 	return view
@@ -164,13 +168,13 @@ end
 
 -- Same tenant portrait on the rental offer and the signed lease.
 local function profile(card, tenant, height)
-	local skies = { Homeless = "73BDD2", Musician = "AD99D7", Handyman = "6BBCAB" }
+	local skies = { Drifter = "73BDD2", Musician = "AD99D7", Handyman = "6BBCAB" }
 	local photo = inset(card, "Portrait", 8, 8, 162, height, 9, skies[tenant.kind] or "73BDD2", 2)
 	inset(photo, "Cloud", 8, 22, 37, 8, 4, "FFF2DA")
 	inset(photo, "Cloud", 17, 16, 18, 12, 6, "FFF2DA")
 	inset(photo, "Cloud", 122, 37, 31, 7, 4, "FFF2DA")
 	inset(photo, "Cloud", 130, 32, 14, 10, 5, "FFF2DA")
-	portrait(photo, 162, height, tenant.name)
+	portrait(photo, 162, height, tenant.kind, tenant.name)
 	local rate = inset(card, "Rate", 23, height - 9, 132, 31, 15, "30462C", 2)
 	local coin = inset(rate, "Coin", 5, 4, 23, 23, 12, "F7C531", 2)
 	label(coin, "$", 0, -1, 23, 23, 17, Color3.fromHex("FFF489"))
@@ -302,6 +306,15 @@ function TenantUI.start(onOpen: () -> ())
 	action = remotes:WaitForChild("TenantAction") :: RemoteFunction
 	local menu = remotes:WaitForChild("TenantMenu") :: RemoteEvent
 
+	-- Load everyone's clothes ahead of time, or NPCs turn up grey for a moment.
+	task.spawn(function()
+		local people = ReplicatedStorage:WaitForChild("NPCs")
+		people.ChildAdded:Connect(function(person)
+			ContentProvider:PreloadAsync({ person })
+		end)
+		ContentProvider:PreloadAsync(people:GetChildren())
+	end)
+
 	local vacant = build("vacant", "VacantMenu", "RENTALS")
 	label(vacant, "Choose a tenant for this home", 34, 344, 353, 38, 20, colors.Cream, Enum.TextXAlignment.Left)
 	button(vacant, "SignDown", "Take down sign", 410, 344, 192, 38, BROWN, function()
@@ -350,6 +363,27 @@ function TenantUI.start(onOpen: () -> ())
 		end
 	end)
 
+	-- With a mouse, clicking is for swinging tools: only E opens the menus. On a touch screen
+	-- you still tap them.
+	local clickable: { [ProximityPrompt]: boolean } = {}
+	local function setClickable(prompt: ProximityPrompt)
+		prompt.ClickablePrompt = UserInputService.PreferredInput == Enum.PreferredInput.Touch
+	end
+	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(function()
+		for prompt in clickable do
+			setClickable(prompt)
+		end
+	end)
+	local function watchPrompt(prompt: Instance)
+		if prompt:IsA("ProximityPrompt") and (prompt.Name == "TenantPrompt" or prompt.Name == "ShopPrompt") then
+			clickable[prompt] = true
+			setClickable(prompt)
+			prompt.Destroying:Connect(function()
+				clickable[prompt] = nil
+			end)
+		end
+	end
+
 	-- Only your own signs and mailboxes offer to be opened.
 	local function own(spot: Instance)
 		if spot.Name == "TenantSpot" and spot:GetAttribute("OwnerUserId") ~= player.UserId then
@@ -361,7 +395,9 @@ function TenantUI.start(onOpen: () -> ())
 	end
 	local plots = workspace:WaitForChild("Plots")
 	plots.DescendantAdded:Connect(own)
+	plots.DescendantAdded:Connect(watchPrompt)
 	for _, thing in plots:GetDescendants() do
+		watchPrompt(thing)
 		task.spawn(own, thing)
 	end
 

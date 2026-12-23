@@ -15,13 +15,13 @@ TenantCatalog.MAILBOX_HOLDS = 10
 
 TenantCatalog.kinds = {
 	{
-		id = "Homeless", title = "Homeless man", homes = { Shack = 1 }, rent = { 8, 12 },
-		names = { "Earl", "Gus", "Otis", "Walt", "Ray" },
+		id = "Drifter", title = "Drifter", homes = { Shack = 1 }, rent = { 8, 12 },
+		names = { "Earl", "Gus", "Otis", "Walt", "Rosie" },
 		lines = { "Any roof is a good roof.", "I travel light.", "I've slept in worse." },
 	},
 	{
 		id = "Musician", title = "Street musician", homes = { Shack = 1 }, rent = { 8, 18 },
-		names = { "Benny", "Miles", "Stevie", "Lou", "Frankie" },
+		names = { "Benny", "Ruby", "Stevie", "Lou", "Frankie" },
 		lines = { "Some days the hat fills up.", "Hope you like banjo.", "Great echo in here." },
 	},
 	{

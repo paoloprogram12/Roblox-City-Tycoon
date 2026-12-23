@@ -4,16 +4,22 @@
 --   taken   one moved in and a mailbox replaces the sign. Every minute they put their rent in it
 --           and the flag goes up. Tap E to collect it, hold E to open the mailbox's menu (the
 --           timer, who lives there, ask them to leave). A full mailbox stops filling.
---   closed  the player took the sign down. Press E at the same spot to put it back.
+--   closed  the player took the sign down, or smashed it. Press E at the same spot to put it back.
+--   noMailbox  the mailbox was smashed. The tenant stays but can't pay until E puts up a new one.
+--
+-- Signs and mailboxes are solid, and anything that demolishes buildings can break them.
 --
 -- The menus are in client/TenantUI, the NPC itself in TenantNPC, and who pays what in
 -- shared/TenantCatalog. The client only asks; everything is decided here.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
+local Debris = game:GetService("Debris")
 
 local BuildingCatalog = require(ReplicatedStorage.Shared.BuildingCatalog)
 local TenantCatalog = require(ReplicatedStorage.Shared.TenantCatalog)
+local ToolCatalog = require(ReplicatedStorage.Shared.ToolCatalog)
+local Reach = require(ReplicatedStorage.Shared.Reach)
 local CollisionGroups = require(script.Parent.CollisionGroups)
 local TenantNPC = require(script.Parent.TenantNPC)
 
@@ -34,6 +40,12 @@ local SETTLE_TIME = 1.5 -- wait for the construction props to pop away before th
 local REACH = 22 -- how close you have to be to use the menus
 -- Which sign and mailbox each kind of home gets.
 local PROPS = { Shack = { vacant = "ShackSign", taken = "ShackMailbox" } }
+local NOT_SOLID = { Grass = true, Flyer = true, Flag = true } -- the flag swings up and down
+local BODY = { Floor = true, Side = true, Back = true, Tin = true, Board = true, Scrap = true } -- the wide part
+local CORE_GAP = 0.45 -- how far below the top the smooth core stops, so you stand on the real thing
+local PROP_HEALTH = 4 -- damage to break a sign or mailbox: three swings of the crowbar
+local SWING_COOLDOWN = 0.35
+local RUBBLE_TIME, FADE_TIME = 5, 1 -- how long the broken bits lie there
 
 local rng = Random.new()
 local homes: { [Model]: any } = {}
@@ -116,7 +128,32 @@ local PROMPTS = {
 	vacant = { "Vacant", "Choose a tenant" },
 	taken = { "Mailbox", "No rent yet" },
 	closed = { "No sign", "Put up the Vacant sign" },
+	noMailbox = { "No mailbox", "Put up a new mailbox" },
 }
+
+-- Fills the gaps inside a sign or mailbox with one smooth block, from the ground to just under its
+-- top. Without it, players climb the pieces like the rungs of a ladder. Only players feel it.
+local function addCore(prop: Model, spot: CFrame)
+	local low, high = Vector3.one * math.huge, Vector3.one * -math.huge
+	for _, part in prop:GetDescendants() do
+		if part:IsA("BasePart") and BODY[part:GetAttribute("Kind")] then
+			local at, half = spot:PointToObjectSpace(part.Position), part.Size / 2
+			low, high = low:Min(at - half), high:Max(at + half)
+		end
+	end
+	if low.X > high.X then
+		return
+	end
+	local top = high.Y - CORE_GAP
+	local core = Instance.new("Part")
+	core.Name = "Core"
+	core.Anchored, core.CanTouch, core.CastShadow = true, false, false
+	core.Transparency = 1
+	core.Size = Vector3.new(high.X - low.X, top, high.Z - low.Z)
+	core.CFrame = spot * CFrame.new((low.X + high.X) / 2, top / 2, (low.Z + high.Z) / 2)
+	core.CollisionGroup = CollisionGroups.SITE_BLOCKERS -- clicks go straight through
+	core.Parent = prop
+end
 
 -- Swaps in the right prop and prompt for the home's state.
 local function dress(home)
@@ -133,24 +170,20 @@ local function dress(home)
 		prop:PivotTo(home.spot)
 		for _, part in prop:GetDescendants() do
 			if part:IsA("BasePart") then
-				part.CanCollide = false
+				part.CanCollide = not NOT_SOLID[part:GetAttribute("Kind")]
 				part.CanTouch = false
 				if part:GetAttribute("Kind") == "Flag" then
 					home.flag, home.flagRest = part, part.CFrame
 				end
 			end
 		end
-		-- One plain post to bump into, instead of every board.
-		local post = Instance.new("Part")
-		post.Name = "PostCollider"
-		post.Anchored, post.CanTouch, post.CastShadow = true, false, false
-		post.Transparency = 1
-		post.Size = Vector3.new(1, 5, 1)
-		post.CFrame = home.spot * CFrame.new(0, 2.5, 0)
-		post.CollisionGroup = CollisionGroups.SITE_BLOCKERS
-		post.Parent = prop
+		addCore(prop, home.spot)
+		-- The same marks a finished building has, so the client lets you aim at it and swing.
+		prop:SetAttribute("OwnerUserId", home.player.UserId)
+		prop:SetAttribute("Demolished", 0) -- skips the "swing again to demolish" warning
+		prop:SetAttribute("Finished", true)
 		prop.Parent = folder
-		home.prop = prop
+		home.prop, home.health = prop, PROP_HEALTH
 	end
 	local text = PROMPTS[home.state]
 	home.prompt.ObjectText = if home.state == "taken" then home.tenant.name .. "'s mailbox (hold to open)" else text[1]
@@ -288,6 +321,15 @@ local actions = {
 		end
 		return nil
 	end,
+	newMailbox = function(home)
+		if home.state == "noMailbox" then
+			home.state = "taken"
+			home.nextRent = workspace:GetServerTimeNow() + TenantCatalog.RENT_TIME
+			dress(home)
+			return "New mailbox is up"
+		end
+		return nil
+	end,
 	collect = function(home)
 		return if home.state == "taken" then collectMessage(home) else nil
 	end,
@@ -370,6 +412,8 @@ local function setUp(model: Model, plot: Model)
 		home.held = true
 		if home.state == "closed" then
 			menu:FireClient(player, "message", actions.signUp(home))
+		elseif home.state == "noMailbox" then
+			menu:FireClient(player, "message", actions.newMailbox(home))
 		else
 			menu:FireClient(player, "open", model, view(home))
 		end
@@ -426,6 +470,94 @@ local function setUp(model: Model, plot: Model)
 	model.Destroying:Connect(close)
 end
 
+------------------------------------------------------------------------------------------
+-- Smashing signs and mailboxes
+------------------------------------------------------------------------------------------
+
+local lastHit: { [Player]: number } = {}
+
+-- Everything comes apart and flies off. What's left lies there a moment, then fades.
+local function shatter(home, away: Vector3)
+	local drops = home.plot:FindFirstChild("Drops") or workspace
+	for _, part in home.prop:GetDescendants() do
+		if not part:IsA("BasePart") or part.Name == "Core" or part:GetAttribute("Kind") == "Grass" then
+			continue
+		end
+		part.Size *= 0.96 -- so pieces that touch don't jam together
+		part.CollisionGroup = CollisionGroups.RUBBLE
+		part.CanCollide = true
+		part.Anchored = false
+		part.Parent = drops
+		part.AssemblyLinearVelocity = away * rng:NextNumber(5, 12) + Vector3.new(rng:NextNumber(-4, 4), rng:NextNumber(3, 9), rng:NextNumber(-4, 4))
+		part.AssemblyAngularVelocity = Vector3.new(rng:NextNumber(-6, 6), rng:NextNumber(-6, 6), rng:NextNumber(-6, 6))
+		TweenService:Create(
+			part,
+			TweenInfo.new(FADE_TIME, Enum.EasingStyle.Quad, Enum.EasingDirection.In, 0, false, RUBBLE_TIME),
+			{ Transparency = 1 }
+		):Play()
+		Debris:AddItem(part, RUBBLE_TIME + FADE_TIME + 0.2)
+	end
+end
+
+local function smash(home, away: Vector3)
+	local player = home.player
+	shatter(home, away)
+	menu:FireClient(player, "close", home.model)
+	if home.state == "taken" then
+		local amount = collect(home) -- the money inside is still yours
+		home.nextRent = nil
+		home.state = "noMailbox"
+		dress(home)
+		menu:FireClient(player, "message", (if amount > 0 then "Got $" .. amount .. " from the mailbox. " else "")
+			.. home.tenant.name .. " can't pay rent without one!")
+	else
+		home.state = "closed"
+		dress(home)
+		menu:FireClient(player, "message", "Sign smashed")
+	end
+end
+
+-- The same swing that demolishes buildings (see Demolition.server.luau, which ignores these).
+local fx = remotes:WaitForChild("DemolitionFX") :: RemoteEvent
+local demolish = remotes:WaitForChild("Demolish") :: RemoteEvent
+demolish.OnServerEvent:Connect(function(player: Player, part: any)
+	if typeof(part) ~= "Instance" or not part:IsA("BasePart") then
+		return
+	end
+	local home
+	for _, each in homes do
+		if each.player == player and each.prop and part:IsDescendantOf(each.prop) then
+			home = each
+			break
+		end
+	end
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	local tool = character and character:FindFirstChildOfClass("Tool")
+	local entry = tool and ToolCatalog.byId[tool:GetAttribute("ToolId")]
+	if not home or not root or not humanoid or humanoid.Health <= 0 or not entry or not entry.demolish then
+		return
+	end
+	local now = os.clock()
+	if now < (lastHit[player] or 0) then
+		return
+	end
+	lastHit[player] = now + SWING_COOLDOWN
+	local ok, why = Reach.check(root, part, Reach.DEMOLISH)
+	if not ok then
+		demolish:FireClient(player, why)
+		return
+	end
+	home.health -= entry.pry or entry.demolish
+	fx:FireAllClients("hit", part, player, math.max(home.health / PROP_HEALTH, 0), root.Position, entry.pry ~= nil)
+	if home.health <= 0 then
+		fx:FireAllClients("snap", part.Position, part.Size)
+		local away = (home.spot.Position - root.Position) * Vector3.new(1, 0, 1)
+		smash(home, if away.Magnitude > 0.01 then away.Unit else root.CFrame.LookVector)
+	end
+end)
+
 local function watchPlot(plot: Instance)
 	local buildings = plot:WaitForChild("Buildings")
 	local function watch(model: Instance)
@@ -452,6 +584,7 @@ end
 
 Players.PlayerRemoving:Connect(function(player)
 	lastAction[player] = nil
+	lastHit[player] = nil
 	for _, home in homes do
 		if home.player == player and home.npc then
 			home.npc.remove() -- their buildings are cleared by PlotSetup
@@ -460,7 +593,7 @@ Players.PlayerRemoving:Connect(function(player)
 	end
 end)
 
-TenantNPC.template() -- ready before the first menu opens
+TenantNPC.prepare() -- everyone is dressed before the first menu opens
 
 ------------------------------------------------------------------------------------------
 -- Rent, once a minute into each mailbox
@@ -482,6 +615,9 @@ while true do
 			home.nextRent = if home.payments < TenantCatalog.MAILBOX_HOLDS then home.nextRent + TenantCatalog.RENT_TIME else nil
 			home.anchor:SetAttribute("Earned", home.earned)
 			showRent(home)
+		end
+		if home.state == "noMailbox" then
+			continue -- nowhere to put the rent
 		end
 		perMinute[home.player] = (perMinute[home.player] or 0) + home.tenant.rent * 60 / TenantCatalog.RENT_TIME
 	end

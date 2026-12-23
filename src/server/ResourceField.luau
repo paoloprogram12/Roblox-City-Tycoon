@@ -4,6 +4,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local ResourceCatalog = require(ReplicatedStorage.Shared.ResourceCatalog)
 local PlotGrid = require(ReplicatedStorage.Shared.PlotGrid)
+local Hitboxes = require(script.Parent.Hitboxes)
 
 local FIELD = ResourceCatalog.FIELD
 local BATCH = 60 -- models spawned per frame, so filling a plot never freezes the server
@@ -45,6 +46,7 @@ end
 
 -- Fills the whole plot. Returns how many resources were placed.
 function ResourceField.fill(plot: Model): number
+	Hitboxes.wait() -- a moment, only just after the server starts
 	local folder = folderOf(plot, "Resources")
 	folder:ClearAllChildren()
 	local ground = plot:FindFirstChild("Ground") :: BasePart

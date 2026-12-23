@@ -1,4 +1,4 @@
--- The tenant you see walking about: a classic noob for now.
+-- The tenant you see walking about. What each one wears is in shared/NPCLooks.
 -- Each one lives on its own: it strolls round its home, goes inside, stops for a while, or goes
 -- for a walk on its owner's plot. CHANCES says how often it picks each.
 local Players = game:GetService("Players")
@@ -6,6 +6,8 @@ local PathfindingService = game:GetService("PathfindingService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 
+local NPCLooks = require(ReplicatedStorage.Shared.NPCLooks)
+local TenantCatalog = require(ReplicatedStorage.Shared.TenantCatalog)
 local CollisionGroups = require(script.Parent.CollisionGroups)
 
 local TenantNPC = {}
@@ -22,51 +24,107 @@ local rng = Random.new()
 
 local YELLOW, BLUE, GREEN = Color3.fromRGB(245, 205, 48), Color3.fromRGB(13, 105, 172), Color3.fromRGB(75, 151, 75)
 
--- One noob is made when the server starts; tenants, the shop's vendor and the menu pictures are copies of it.
-local template: Model? = nil
-local making = false
-function TenantNPC.template(): Model
-	while making do
-		task.wait() -- someone else asked first
+-- Every NPC is dressed once, then copied: here for tenants and the shop's vendor, and on the client
+-- for the menu pictures.
+local folder = Instance.new("Folder")
+folder.Name = "NPCs"
+folder.Parent = ReplicatedStorage
+
+local function dress(look): Model
+	local wearing = Instance.new("HumanoidDescription")
+	local skin = look and look.skin
+	wearing.HeadColor, wearing.LeftArmColor, wearing.RightArmColor = skin or YELLOW, skin or YELLOW, skin or YELLOW
+	wearing.TorsoColor = skin or BLUE
+	wearing.LeftLegColor, wearing.RightLegColor = skin or GREEN, skin or GREEN
+	for what, id in look or {} do
+		if what == "shirt" then
+			wearing.Shirt = id
+		elseif what == "pants" then
+			wearing.Pants = id
+		elseif what ~= "skin" and what ~= "face" then
+			(wearing :: any)[what .. "Accessory"] = string.format("%d", id)
+		end
 	end
-	if template then
-		return template
+	local body = Players:CreateHumanoidModelFromDescriptionAsync(wearing, Enum.HumanoidRigType.R6)
+	local picture = look and NPCLooks.FACES[look.face]
+	local head = body:FindFirstChild("Head")
+	local face = head and head:FindFirstChildOfClass("Decal")
+	if picture and face then
+		face.Texture = "rbxassetid://" .. picture
 	end
-	making = true
-	local look = Instance.new("HumanoidDescription")
-	look.HeadColor, look.LeftArmColor, look.RightArmColor = YELLOW, YELLOW, YELLOW
-	look.TorsoColor, look.LeftLegColor, look.RightLegColor = BLUE, GREEN, GREEN
-	local noob = Players:CreateHumanoidModelFromDescriptionAsync(look, Enum.HumanoidRigType.R6)
-	noob.Name = "Noob"
+	return body
+end
+
+local function make(key: string, look): Model
+	local ok, body = pcall(dress, look)
+	if not ok then
+		warn(`Couldn't dress {key}, using a noob: {body}`)
+		body = dress(nil)
+	end
+	body.Name = key
 	-- Keep the walk and idle animations; the script itself only runs for players.
-	local animate = noob:FindFirstChild("Animate")
+	local animate = body:FindFirstChild("Animate")
 	if animate then
-		for name, folder in { Walk = "walk", Idle = "idle" } do
-			local source = animate:FindFirstChild(folder)
-			local animation = source and source:FindFirstChildOfClass("Animation")
+		for name, source in { Walk = "walk", Idle = "idle" } do
+			local value = animate:FindFirstChild(source)
+			local animation = value and value:FindFirstChildOfClass("Animation")
 			if animation then
 				local copy = Instance.new("Animation")
 				copy.Name, copy.AnimationId = name, animation.AnimationId
-				copy.Parent = noob
+				copy.Parent = body
 			end
 		end
 		animate:Destroy()
 	end
-	local humanoid = noob:FindFirstChildOfClass("Humanoid") :: Humanoid
+	local humanoid = body:FindFirstChildOfClass("Humanoid") :: Humanoid
 	humanoid.WalkSpeed = WALK_SPEED
 	humanoid.HealthDisplayType = Enum.HumanoidHealthDisplayType.AlwaysOff
 	humanoid.NameDisplayDistance = 45
 	humanoid.BreakJointsOnDeath = false
 	humanoid.UseJumpPower, humanoid.JumpHeight = false, 2.5 -- a hop, low enough for doorways
-	for _, part in noob:GetDescendants() do
+	for _, part in body:GetDescendants() do
 		if part:IsA("BasePart") then
 			part.CollisionGroup = CollisionGroups.TENANTS
+			if part.Parent and part.Parent:IsA("Accessory") then
+				part.CanCollide, part.CanTouch, part.CanQuery = false, false, false -- just for show
+			end
 		end
 	end
-	noob.Parent = ReplicatedStorage
-	template = noob
-	making = false
-	return noob
+	return body
+end
+
+-- The dressed model to copy. kind is "Vendor", or a tenant's kind with their name.
+local making: { [string]: boolean } = {}
+function TenantNPC.template(kind: string, name: string?): Model
+	local key = NPCLooks.key(kind, name)
+	while making[key] do
+		task.wait() -- someone else asked first
+	end
+	local ready = folder:FindFirstChild(key)
+	if not ready then
+		making[key] = true
+		local looks = NPCLooks[kind]
+		local ok, body = pcall(make, key, if name then looks and looks[name] else looks)
+		making[key] = nil
+		if not ok then
+			error(body)
+		end
+		body.Parent = folder
+		ready = body
+	end
+	return ready :: Model
+end
+
+-- Dresses everyone ahead of time, so nobody has to wait for clothes to load.
+function TenantNPC.prepare()
+	task.spawn(TenantNPC.template, "Vendor")
+	for _, kind in TenantCatalog.kinds do
+		task.spawn(function()
+			for _, name in kind.names do
+				TenantNPC.template(kind.id, name)
+			end
+		end)
+	end
 end
 
 local function flat(v: Vector3): Vector3
@@ -80,20 +138,20 @@ function TenantNPC.new(tenant, home)
 	local boxCFrame, boxSize = home.model:GetBoundingBox()
 	local half = boxSize / 2
 
-	local body = TenantNPC.template():Clone()
+	local body = TenantNPC.template(tenant.kind, tenant.name):Clone()
 	body.Name = tenant.name
 	local humanoid = body:FindFirstChildOfClass("Humanoid") :: Humanoid
 	local root = body:FindFirstChild("HumanoidRootPart") :: BasePart
 	humanoid.DisplayName = tenant.name
 	-- Steps out beside the mailbox.
 	body:PivotTo(CFrame.new(flat((home.spot * CFrame.new(0, 0, -3)).Position) + Vector3.new(0, top + 3, 0)) * home.spot.Rotation)
-	local folder = home.plot:FindFirstChild("Tenants")
-	if not folder then
-		folder = Instance.new("Folder")
-		folder.Name = "Tenants"
-		folder.Parent = home.plot
+	local tenants = home.plot:FindFirstChild("Tenants")
+	if not tenants then
+		tenants = Instance.new("Folder")
+		tenants.Name = "Tenants"
+		tenants.Parent = home.plot
 	end
-	body.Parent = folder
+	body.Parent = tenants
 	root:SetNetworkOwner(nil)
 
 	local animator = humanoid:FindFirstChildOfClass("Animator") :: Animator

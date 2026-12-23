@@ -52,7 +52,7 @@ local function open(model: Model, plot: Instance)
 	end
 	shops[model] = true
 	task.wait(SETTLE_TIME)
-	local body = TenantNPC.template():Clone()
+	local body = TenantNPC.template("Vendor"):Clone()
 	if not model.Parent or (model:GetAttribute("Demolished") or 0) > 0 then
 		shops[model] = nil
 		body:Destroy()
@@ -67,7 +67,7 @@ local function open(model: Model, plot: Instance)
 	humanoid.DisplayName = "Vendor"
 	local root = body:FindFirstChild("HumanoidRootPart") :: BasePart
 	root.Anchored = true
-	-- A noob's pivot is its head, so work out where that goes from where the body goes.
+	-- An NPC's pivot is its head, so work out where that goes from where the body goes.
 	body:PivotTo(stand * BEHIND_COUNTER * root.CFrame:ToObjectSpace(body:GetPivot()))
 	body.Parent = folder
 
