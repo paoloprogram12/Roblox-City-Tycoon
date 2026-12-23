@@ -392,6 +392,7 @@ function BuildMode.start(buildingId: string)
 	state.unfreeze = freezeCharacter(humanoid)
 
 	camera.CameraType = Enum.CameraType.Scriptable
+	UserInputService.MouseBehavior = Enum.MouseBehavior.Default -- first person locks it
 	setOtherUIVisible(false)
 	PlacementBar.show(building)
 	update(0)

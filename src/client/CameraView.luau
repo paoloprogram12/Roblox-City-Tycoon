@@ -1,0 +1,186 @@
+-- First person by default, third person on V (or by scrolling out).
+--
+-- Roblox's own camera does the work; this adds what first person is missing:
+--   * your body and whatever you're carrying stay visible (Roblox hides all of it)
+--   * your arms hold tools steady instead of swinging about as you walk
+--   * a dot in the middle of the screen to aim with
+--   * the mouse comes free while a menu is open
+-- Build mode has its own overhead camera.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+
+local UIStyle = require(ReplicatedStorage.Shared.UIStyle)
+local BuildMode = require(script.Parent.BuildMode)
+local HUD = require(script.Parent.HUD)
+local Panel = require(script.Parent.Panel)
+local ToolSwing = require(script.Parent.ToolSwing)
+
+local player = Players.LocalPlayer
+
+local START_FIRST_PERSON = true
+local THIRD_DISTANCE = 14 -- how far back V puts the camera
+local KEY = Enum.KeyCode.V
+
+-- Looking down, the camera moves forward so you see your front instead of into your chest.
+local FORWARD, FORWARD_DOWN = 0.5, 0.7
+local BOB = 0.3 -- how much of the walk's bounce is left while holding something
+local HOLD = CFrame.Angles(math.rad(90), 0, 0) -- arm straight out, like Roblox's tool pose
+
+-- Worn on the head or right by the camera: stays hidden in first person.
+local HIDDEN = {
+	[Enum.AccessoryType.Hat] = true,
+	[Enum.AccessoryType.Hair] = true,
+	[Enum.AccessoryType.Face] = true,
+	[Enum.AccessoryType.Neck] = true,
+	[Enum.AccessoryType.Shoulder] = true,
+	[Enum.AccessoryType.Front] = true,
+	[Enum.AccessoryType.Eyebrow] = true,
+	[Enum.AccessoryType.Eyelash] = true,
+	[Enum.AccessoryType.Unknown] = true,
+}
+
+local CameraView = {}
+
+function CameraView.isFirstPerson(): boolean
+	local camera = workspace.CurrentCamera
+	return camera.CameraType ~= Enum.CameraType.Scriptable
+		and (camera.CFrame.Position - camera.Focus.Position).Magnitude < 1
+end
+
+-- Roblox has no "set zoom", so squeeze the zoom limits for a moment and let them go again.
+local closest, farthest = player.CameraMinZoomDistance, player.CameraMaxZoomDistance
+local change = 0
+function CameraView.set(first: boolean)
+	change += 1
+	local thisChange = change
+	if first then
+		player.CameraMinZoomDistance = closest
+		player.CameraMaxZoomDistance = closest
+	else
+		player.CameraMaxZoomDistance = farthest
+		player.CameraMinZoomDistance = THIRD_DISTANCE
+	end
+	task.delay(0.3, function()
+		if change == thisChange then
+			player.CameraMinZoomDistance = closest
+			player.CameraMaxZoomDistance = farthest
+		end
+	end)
+end
+
+-- Shows everything but the head.
+local function showBody(character: Model)
+	for _, child in character:GetChildren() do
+		if child:IsA("BasePart") and child.Name ~= "Head" then
+			child.LocalTransparencyModifier = 0
+		elseif child:IsA("Accessory") and not HIDDEN[child.AccessoryType] then
+			for _, part in child:GetDescendants() do
+				if part:IsA("BasePart") then
+					part.LocalTransparencyModifier = 0
+				end
+			end
+		end
+	end
+end
+
+local function setJoint(character: Model, partName: string, jointName: string, pose: CFrame)
+	local part = character:FindFirstChild(partName)
+	local joint = part and part:FindFirstChild(jointName)
+	if joint and (joint:IsA("Motor6D") or joint:IsA("AnimationConstraint")) then
+		(joint :: any).Transform = pose
+	end
+end
+
+-- The walk animation is made to be seen from outside; up close it flings the tool around.
+-- So while you hold something, your chest and tool arm stay still and only your legs walk.
+-- (Only on your screen: other players see the normal animation.)
+local function steadyArms(character: Model)
+	local tool = character:FindFirstChildOfClass("Tool")
+	ToolSwing.steady = if tool and character:FindFirstChild("UpperTorso") then HOLD else nil
+	if not tool and not player:GetAttribute("Carrying") then
+		return
+	end
+	-- The hips sway the whole upper body: keep a little of the bob, none of the twist.
+	local hips = character:FindFirstChild("LowerTorso")
+	local rootJoint = hips and hips:FindFirstChild("Root")
+	if rootJoint then
+		setJoint(character, "LowerTorso", "Root", CFrame.new((rootJoint :: any).Transform.Position * BOB))
+	end
+	setJoint(character, "UpperTorso", "Waist", CFrame.identity)
+	if ToolSwing.steady then
+		if not ToolSwing.isSwinging(character) then
+			setJoint(character, "RightUpperArm", "RightShoulder", HOLD)
+		end
+		setJoint(character, "RightLowerArm", "RightElbow", CFrame.identity)
+		setJoint(character, "RightHand", "RightWrist", CFrame.identity)
+	end
+end
+
+function CameraView.start()
+	local screen = UIStyle.screen("Crosshair", 0)
+	local dot = UIStyle.create("Frame", {
+		Name = "Dot",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromOffset(6, 6),
+		BackgroundColor3 = UIStyle.Colors.White,
+		Visible = false,
+		Parent = screen,
+	}, { UIStyle.corner(3), UIStyle.outline(2) })
+	screen.IgnoreGuiInset = true -- the exact middle, where the mouse is locked
+
+	-- Runs just after Roblox's camera, which is what hides the body.
+	RunService:BindToRenderStep("CameraView", Enum.RenderPriority.Camera.Value + 5, function()
+		local first = CameraView.isFirstPerson()
+		local menu = Panel.isOpen()
+		dot.Visible = first and not menu
+		UserInputService.MouseIconEnabled = not dot.Visible -- the dot replaces the cursor
+		if first and menu then
+			UserInputService.MouseBehavior = Enum.MouseBehavior.Default -- Roblox locks it again every frame
+		end
+		local character = player.Character
+		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+		if not character or not humanoid then
+			return
+		end
+		if first then
+			showBody(character)
+			local down = math.max(-workspace.CurrentCamera.CFrame.LookVector.Y, 0)
+			humanoid.CameraOffset = Vector3.new(0, 0, -(FORWARD + FORWARD_DOWN * down))
+		else
+			humanoid.CameraOffset = Vector3.zero
+		end
+	end)
+
+	-- Right after Roblox's animator, so this wins over the walk animation.
+	RunService.PreSimulation:Connect(function()
+		local character = player.Character
+		if character and CameraView.isFirstPerson() then
+			steadyArms(character)
+		else
+			ToolSwing.steady = nil
+		end
+	end)
+
+	UserInputService.InputBegan:Connect(function(input, processed)
+		if not processed and input.KeyCode == KEY and not BuildMode.isActive() then
+			CameraView.set(not CameraView.isFirstPerson())
+		end
+	end)
+
+	if START_FIRST_PERSON then
+		if not player.Character then
+			player.CharacterAdded:Wait()
+		end
+		CameraView.set(true)
+	end
+	task.delay(4, function()
+		if UserInputService.PreferredInput == Enum.PreferredInput.KeyboardAndMouse then
+			HUD.toast("Press V to switch view")
+		end
+	end)
+end
+
+return CameraView

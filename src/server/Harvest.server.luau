@@ -38,7 +38,9 @@ local REMOVE_DELAY = 1 -- how long a broken resource / picked-up drop lingers fo
 
 -- Takes something out of play now and removes it a moment later (see REMOVE_DELAY).
 local function retire(instance: Instance)
-	local parts = if instance:IsA("BasePart") then { instance } else instance:GetDescendants()
+	-- Everything inside too: a drop's prompt has to go, or it keeps answering the E key.
+	local parts = instance:GetDescendants()
+	table.insert(parts, instance)
 	for _, part in parts do
 		if part:IsA("BasePart") then
 			part.Anchored = true

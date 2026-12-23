@@ -39,6 +39,12 @@ ToolSwing.PRY_IMPACT = 0.31
 
 local swinging: { [Model]: boolean } = {}
 
+-- In first person the arm rests here instead of following the walk animation (CameraView).
+ToolSwing.steady = nil :: CFrame?
+function ToolSwing.isSwinging(character: Model): boolean
+	return swinging[character] == true
+end
+
 local function shoulderOf(character: Model): Instance?
 	local upperArm = character:FindFirstChild("RightUpperArm") -- R15
 	if upperArm then
@@ -104,6 +110,9 @@ function ToolSwing.animate(character: Model?, style: string?): boolean
 			local current = joint.Transform
 			if not lastWritten or not current:FuzzyEq(lastWritten) then
 				animatorValue = current
+			end
+			if ToolSwing.steady and character == player.Character then
+				animatorValue = ToolSwing.steady
 			end
 			local angle = math.rad(angleAt(keys, t))
 			local extra = if isR6 then CFrame.Angles(0, 0, angle) else CFrame.Angles(angle, 0, 0)

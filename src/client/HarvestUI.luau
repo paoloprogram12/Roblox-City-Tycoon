@@ -4,6 +4,7 @@
 -- Clicking (or tapping) swings; the hit is sent to the server at the moment of impact.
 -- (E stays free for picking up drops and for the construction site.)
 local Players = game:GetService("Players")
+local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
@@ -231,6 +232,21 @@ local function watchCharacter(character: Model)
 end
 
 function HarvestUI.start()
+	-- Hide a prompt the moment it's used, so the next E press goes to the next item even
+	-- before the server has answered.
+	ProximityPromptService.PromptTriggered:Connect(function(prompt)
+		local item = prompt.Parent
+		if not item or not item:GetAttribute("Material") then
+			return
+		end
+		prompt.Enabled = false
+		task.delay(1.5, function()
+			if item.Parent and not item:GetAttribute("Taken") then
+				prompt.Enabled = true -- the server said no; let them try again
+			end
+		end)
+	end)
+
 	harvestRemote.OnClientEvent:Connect(function(text: string)
 		message, messageUntil = text, os.clock() + MESSAGE_TIME
 	end)

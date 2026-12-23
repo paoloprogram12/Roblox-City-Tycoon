@@ -2,6 +2,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
 
 local UIStyle = require(ReplicatedStorage.Shared.UIStyle)
 local Art = require(script.Parent.Artwork)
@@ -207,7 +208,24 @@ local function buildBuildButton(screen: ScreenGui, onBuild: () -> ())
 	Art.icon(face, "HammerAndNails", UDim2.fromOffset(56, 28), 88)
 	UIStyle.text({ Text = "BUILD", TextSize = 31, Stroke = 3, Position = UDim2.new(0, 0, 1, -40), Size = UDim2.new(1, 0, 0, 30), Parent = face })
 
+	-- F does the same, since the mouse can't reach the button in first person.
+	local tag = create("Frame", {
+		Name = "Key",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.new(1, -8, 0, 10),
+		Size = UDim2.fromOffset(32, 28),
+		Visible = UserInputService.KeyboardEnabled,
+		Parent = face,
+	}, { UIStyle.corner(8), UIStyle.outline(3) })
+	Art.fill(tag, "FAC170")
+	UIStyle.text({ Text = "F", TextSize = 21, TextColor3 = Colors.Outline, Stroke = 0, Size = UDim2.fromScale(1, 1), Parent = tag })
+
 	face.Activated:Connect(onBuild)
+	UserInputService.InputBegan:Connect(function(input, processed)
+		if not processed and input.KeyCode == Enum.KeyCode.F and holder.Visible then
+			onBuild()
+		end
+	end)
 end
 
 function HUD.start(onBuild: () -> ())

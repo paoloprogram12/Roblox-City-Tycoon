@@ -5,6 +5,17 @@ local Art = require(script.Parent.Artwork)
 local Colors = UIStyle.Colors
 local create = UIStyle.create
 local Panel = {}
+local panels: { GuiObject } = {}
+
+-- Is the toolbox or build menu open right now?
+function Panel.isOpen(): boolean
+	for _, panel in panels do
+		if panel.Visible then
+			return true
+		end
+	end
+	return false
+end
 
 local function bolt(parent: GuiObject, position: UDim2)
 	create("Frame", {
@@ -27,6 +38,7 @@ function Panel.create(name: string, title: string, onClose: () -> ())
 		Size = UDim2.fromOffset(640, 396),
 		Parent = screen,
 	})
+	table.insert(panels, outer)
 	UIStyle.autoScale(outer)
 	local inner = create("Frame", {
 		Name = "Box",
@@ -102,6 +114,7 @@ function Panel.create(name: string, title: string, onClose: () -> ())
 	local close = create("TextButton", {
 		Name = "Close",
 		Text = "",
+		Modal = true, -- frees the mouse in first person while the panel is open
 		AutoButtonColor = false,
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.new(1, -18, 0, 18),

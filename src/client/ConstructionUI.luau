@@ -83,7 +83,12 @@ function ConstructionUI.start()
 	local function click(pos)
 		if BuildMode.isActive() then return end
 		local camera = workspace.CurrentCamera
-		local ray = camera:ViewportPointToRay(pos.X,pos.Y)
+		-- First person aims with the dot in the middle. Otherwise use the click, whose position
+		-- leaves out the top bar, like ScreenPointToRay does.
+		local middle = camera.ViewportSize/2
+		local ray = if Input.MouseBehavior == Enum.MouseBehavior.LockCenter
+			then camera:ViewportPointToRay(middle.X,middle.Y)
+			else camera:ScreenPointToRay(pos.X,pos.Y)
 		local params = RaycastParams.new()
 		params.FilterDescendantsInstances = {player.Character}
 		local hit = workspace:Raycast(ray.Origin,ray.Direction*150,params)
