@@ -119,7 +119,7 @@ Restart Studio if it was open.
 | `F` | Build menu |
 | `E` | Take or place a piece |
 | Click | Swing, or place what you're carrying |
-| `V` | Switch between third and first person |
+| `V` | Cycle the camera: third person, shift lock, first person |
 | `R` / `Q` | Rotate / cancel while choosing where to build |
 
 With a tool or a plank in your hands, you can only hit or place what the dot is on.

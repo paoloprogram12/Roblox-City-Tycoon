@@ -1,7 +1,10 @@
--- Third person, or first person on V (or by scrolling in).
---
--- Third person with something in your hands (a tool or a construction piece) goes over the
--- shoulder: the mouse is locked, you turn with the camera, and you aim with the dot.
+-- The three camera views. V goes through them in this order:
+--   Third  regular third person. The mouse is free, and you aim by pointing it at things;
+--          with something in your hands you turn to face what you point at.
+--   Shift  shift lock: over the shoulder, the mouse is locked, you turn with the camera, and
+--          you aim with the dot.
+--   First  first person, also aiming with the dot. Scrolling all the way in gets here too, and
+--          scrolling out goes back to the view you were in before.
 --
 -- Roblox's own camera does the work. For first person this adds what's missing:
 --   * your body and whatever you're carrying stay visible (Roblox hides all of it)
@@ -24,8 +27,10 @@ local ToolSwing = require(script.Parent.ToolSwing)
 local player = Players.LocalPlayer
 local gameSettings = UserSettings():GetService("UserGameSettings")
 
-local START_FIRST_PERSON = false
-local SHOULDER = Vector3.new(2.2, 0.6, 0) -- camera offset with something in your hands
+local VIEWS = { "Third", "Shift", "First" } -- the order V goes through
+local START = "Third"
+local SHOULDER = Vector3.new(2.2, 0.6, 0) -- camera offset in shift lock
+local FACE_RANGE = 14 -- how close something has to be for you to turn to it (Third)
 local THIRD_DISTANCE = 11 -- how far back V puts the camera
 local KEY = Enum.KeyCode.V
 
@@ -58,9 +63,11 @@ end
 -- Roblox has no "set zoom", so squeeze the zoom limits for a moment and let them go again.
 local closest, farthest = player.CameraMinZoomDistance, player.CameraMaxZoomDistance
 local change = 0
-function CameraView.set(first: boolean)
+local changing = false
+local function zoom(first: boolean)
 	change += 1
 	local thisChange = change
+	changing = true
 	if first then
 		player.CameraMinZoomDistance = closest
 		player.CameraMaxZoomDistance = closest
@@ -72,8 +79,40 @@ function CameraView.set(first: boolean)
 		if change == thisChange then
 			player.CameraMinZoomDistance = closest
 			player.CameraMaxZoomDistance = farthest
+			changing = false
 		end
 	end)
+end
+
+local view = START
+local lastThird = if START == "First" then "Third" else START -- where scrolling out goes back to
+function CameraView.set(new: string)
+	view = new
+	if new ~= "First" then
+		lastThird = new
+	end
+	if (new == "First") ~= CameraView.isFirstPerson() or changing then
+		zoom(new == "First")
+	end
+end
+
+-- Regular third person: turn to what the mouse is on, so you can swing at it.
+local function faceCursor(character: Model, humanoid: Humanoid, deltaTime: number)
+	local root = humanoid.RootPart
+	if not root or humanoid.MoveDirection.Magnitude > 0.1 then
+		return -- walking already turns you
+	end
+	local part, distance = Aim.part()
+	if not part or part.Name == "Ground" then
+		return
+	end
+	local origin, look = Aim.line(character)
+	local offset = (origin + look * distance - root.Position) * Vector3.new(1, 0, 1)
+	if offset.Magnitude < 1 or offset.Magnitude > FACE_RANGE or root.CFrame.LookVector:Dot(offset.Unit) > 0.995 then
+		return
+	end
+	local goal = CFrame.lookAt(root.Position, root.Position + offset)
+	root.CFrame = root.CFrame:Lerp(goal, math.min(deltaTime * 14, 1))
 end
 
 -- Shows everything but the head.
@@ -149,10 +188,18 @@ function CameraView.start()
 		local first = CameraView.isFirstPerson()
 		local menu = Panel.isOpen()
 		local character = player.Character
-		local shoulder = not first and not menu and not BuildMode.isActive()
-			and character ~= nil and handsFull(character)
-		Aim.active = (first and not menu) or shoulder
-		dot.Visible = Aim.active
+		if not changing and not BuildMode.isActive() then
+			view = if first then "First" else lastThird -- scrolled in or out
+		end
+		local free = not first and not menu and not BuildMode.isActive() and character ~= nil
+		local holding = free and handsFull(character :: Model)
+		local input = UserInputService.PreferredInput
+		-- A gamepad has no cursor to point with, so it aims with the dot.
+		local shoulder = free and input ~= Enum.PreferredInput.Touch
+			and (lastThird == "Shift" or (holding and input == Enum.PreferredInput.Gamepad))
+		Aim.cursor = holding and not shoulder
+		Aim.active = (first and not menu) or shoulder or Aim.cursor
+		dot.Visible = Aim.active and not Aim.cursor
 		UserInputService.MouseIconEnabled = not dot.Visible -- the dot replaces the cursor
 		if first and menu then
 			UserInputService.MouseBehavior = Enum.MouseBehavior.Default -- Roblox locks it again every frame
@@ -175,6 +222,9 @@ function CameraView.start()
 			local down = math.max(-workspace.CurrentCamera.CFrame.LookVector.Y, 0)
 			humanoid.CameraOffset = Vector3.new(0, 0, -(FORWARD + FORWARD_DOWN * down))
 		else
+			if Aim.cursor then
+				faceCursor(character, humanoid, deltaTime)
+			end
 			local goal = if shoulder then SHOULDER else Vector3.zero
 			local offset = humanoid.CameraOffset:Lerp(goal, math.min(deltaTime * 12, 1))
 			humanoid.CameraOffset = if (offset - goal).Magnitude < 0.01 then goal else offset
@@ -193,17 +243,17 @@ function CameraView.start()
 
 	UserInputService.InputBegan:Connect(function(input, processed)
 		if not processed and input.KeyCode == KEY and not BuildMode.isActive() then
-			CameraView.set(not CameraView.isFirstPerson())
+			CameraView.set(VIEWS[(table.find(VIEWS, view) or 0) % #VIEWS + 1])
 		end
 	end)
 
 	if not player.Character then
 		player.CharacterAdded:Wait()
 	end
-	CameraView.set(START_FIRST_PERSON)
+	CameraView.set(START)
 	task.delay(4, function()
 		if UserInputService.PreferredInput == Enum.PreferredInput.KeyboardAndMouse then
-			HUD.toast("Press V to switch view")
+			HUD.toast("Press V to change the camera")
 		end
 	end)
 end

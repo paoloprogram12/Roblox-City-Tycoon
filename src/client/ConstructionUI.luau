@@ -190,7 +190,7 @@ function ConstructionUI.start()
 			for _,section in current.Pieces:GetChildren() do
 				if section:GetAttribute("Stage")==stage and section:GetAttribute("Ready") and not section:GetChildren()[1]:GetAttribute("Fastened") then anyReady = true end
 			end
-			caption.Text = if carry then "Look at a glowing slot" elseif anyReady then "Look at the loose boards" else "Look at the crate"
+			caption.Text = (if Aim.cursor then "Point at " else "Look at ") .. (if carry then "a glowing slot" elseif anyReady then "the loose boards" else "the crate")
 			details.Text = if carry then "Place your " .. supply .. " there" elseif anyReady then "Hammer them down" else "Grab a " .. supply
 			local names = if current.Pieces:FindFirstChild("Frame") then framedStageNames else stageNames
 			title.Text = names[stage] .. "   •   " .. current:GetAttribute("FinishedSections") .. "/" .. current:GetAttribute("TotalSections") .. " sections"
