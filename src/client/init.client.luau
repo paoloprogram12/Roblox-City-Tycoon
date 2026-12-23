@@ -54,6 +54,7 @@ ToolBelt.start({
 })
 
 task.spawn(require(script.CameraView).start) -- V cycles third person, shift lock, first person
+task.spawn(require(script.Sprint).start) -- hold Shift
 task.spawn(require(script.ConstructionUI).start)
 task.spawn(require(script.DemolitionUI).start) -- tearing down your own buildings
 task.spawn(require(script.HarvestUI).start) -- chopping and mining with the axe and pickaxe

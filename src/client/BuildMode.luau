@@ -362,7 +362,9 @@ function BuildMode.start(buildingId: string)
 		zoom = START_ZOOM,
 		connections = {},
 	}
-	state.focus = PlotGrid.corner(ground):PointToWorldSpace(Vector3.new(ground.Size.X / 2, 0, ground.Size.Z / 2))
+	-- Start above where you're standing: the plot is big.
+	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
+	state.focus = clampToPlot(if root then root.Position else ground.Position)
 	state.ghost, state.highlight = makeGhost(template)
 	state.plate = create("Part", {
 		Name = "BuildFootprint",

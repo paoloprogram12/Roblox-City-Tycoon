@@ -9,6 +9,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local BuildingCatalog = require(ReplicatedStorage.Shared.BuildingCatalog)
+local MapLayout = require(ReplicatedStorage.Shared.MapLayout)
 local PlotGrid = require(ReplicatedStorage.Shared.PlotGrid)
 local StepPad = require(script.Parent.StepPad)
 
@@ -17,7 +18,7 @@ if not RunService:IsStudio() then
 end
 
 local SIZE = 160
-local CENTER = Vector3.new(0, 0.5, -430) -- past the plots behind spawn
+local CENTER = Vector3.new(0, 0.5, -MapLayout.EDGE - 150) -- just off the edge of the map
 local PAD_AT_SPAWN = Vector3.new(7, 0, -13)
 local MATERIALS = 200 -- the green pad fills you up to this much of each
 -- What stands on it: building id and the grid cell of its corner. The fronts face the pads.
@@ -39,6 +40,10 @@ local function block(name: string, size: Vector3, position: Vector3, material: E
 	part.TopSurface, part.BottomSurface = Enum.SurfaceType.Smooth, Enum.SurfaceType.Smooth
 	return part
 end
+
+-- Somewhere to stand around it.
+local floor = block("TestFloor", Vector3.new(760, 20, 300), Vector3.new(CENTER.X, -10, CENTER.Z), Enum.Material.Concrete, Color3.fromRGB(110, 110, 112))
+floor.Parent = workspace
 
 local plot = Instance.new("Model")
 plot.Name = "TestPlot"

@@ -1,30 +1,28 @@
--- Gives each joining player their own 320x320 plot, and clears it when they leave.
+-- Gives each joining player their own 640x640 plot, and clears it when they leave.
 -- Plot 1 is built in src/workspace/Plots/Plot.model.json; the server copies it for other players.
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local MapLayout = require(ReplicatedStorage.Shared.MapLayout)
 local ResourceField = require(script.Parent.ResourceField)
 
 local plotsFolder = workspace:WaitForChild("Plots")
 local firstPlot = plotsFolder:WaitForChild("Plot")
 
--- Where each extra plot goes, relative to the first one (in studs). The four plots sit
--- around the spawn (at the origin) with a 20-stud road between them.
-local EXTRA_PLOT_OFFSETS = {
-	Vector3.new(340, 0, 0),
-	Vector3.new(0, 0, -340),
-	Vector3.new(340, 0, -340),
-}
-
-firstPlot.Name = "Plot1"
-for index, offset in EXTRA_PLOT_OFFSETS do
-	local copy = firstPlot:Clone()
-	copy.Name = "Plot" .. (index + 1)
-	copy:PivotTo(firstPlot:GetPivot() + offset)
-	copy.Parent = plotsFolder
+-- One plot per spot in MapLayout.
+for number, spot in MapLayout.plots do
+	local plot = if number == 1 then firstPlot else firstPlot:Clone()
+	plot.Name = "Plot" .. number
+	plot:SetAttribute("Number", number)
+	local ground = plot:FindFirstChild("Ground") :: BasePart
+	plot:PivotTo(plot:GetPivot() + (spot.center - ground.Position) * Vector3.new(1, 0, 1))
+	plot.Parent = plotsFolder
 end
 
 Players.PlayerAdded:Connect(function(player)
-	for _, plot in plotsFolder:GetChildren() do
+	-- In order, so players spread out round the city.
+	for number in MapLayout.plots do
+		local plot = plotsFolder["Plot" .. number]
 		if plot:GetAttribute("OwnerUserId") == 0 then
 			plot:SetAttribute("OwnerUserId", player.UserId)
 			task.spawn(ResourceField.fill, plot) -- cover it in trees, stone and ore to clear

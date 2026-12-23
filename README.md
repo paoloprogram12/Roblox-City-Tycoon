@@ -119,6 +119,7 @@ Restart Studio if it was open.
 | `F` | Build menu |
 | `E` | Take or place a piece |
 | Click | Swing, or place what you're carrying |
+| `Shift` | Hold to sprint |
 | `V` | Cycle the camera: third person, shift lock, first person |
 | `R` / `Q` | Rotate / cancel while choosing where to build |
 
