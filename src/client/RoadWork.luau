@@ -4,6 +4,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
 
 local PlotGrid = require(ReplicatedStorage.Shared.PlotGrid)
 local RoadCatalog = require(ReplicatedStorage.Shared.RoadCatalog)
@@ -27,6 +28,7 @@ local SIZE = RoadGrid.PATCH * RoadGrid.CELL
 local SOUNDS = {
 	dig = { id = "rbxassetid://9120950231", volume = 0.6, length = 0.35, speed = 0.55 },
 	pack = { id = "rbxassetid://9120957463", volume = 0.35, length = 0.3, speed = 1.5 },
+	pop = { id = "rbxassetid://106984966606682", volume = 0.35 },
 	done = { id = "rbxassetid://9120957463", volume = 0.6, length = 0.8, speed = 1.1 },
 }
 local SOIL = { Color3.fromRGB(104, 74, 50), Color3.fromRGB(126, 92, 62), Color3.fromRGB(84, 60, 42) }
@@ -232,12 +234,32 @@ local function effect(who: Player, middle: Vector3, verb: string, finished: bool
 	end
 end
 
+-- The tape and signs of a finished stretch sink into the ground. The server removes them after.
+local function clearAway(folder: Instance?)
+	if not folder then
+		return -- too far away to be loaded
+	end
+	local first = true
+	for _, part in folder:GetDescendants() do
+		if part:IsA("BasePart") then
+			if first and EffectKit.closeEnough(part.Position) then
+				first = false
+				EffectKit.play(SOUNDS.pop, part.Position)
+			end
+			local info = TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.In, 0, false, EffectKit.random(0, 0.2))
+			TweenService:Create(part, info, { CFrame = part.CFrame - Vector3.yAxis * 5 }):Play()
+		end
+	end
+end
+
 function RoadWork.start()
 	local remotes = ReplicatedStorage:WaitForChild("Remotes")
 	work = remotes:WaitForChild("WorkRoad") :: RemoteEvent
 	work.OnClientEvent:Connect(HUD.toast)
 	local fx = remotes:WaitForChild("RoadFX") :: RemoteEvent
 	fx.OnClientEvent:Connect(effect)
+	local cleared = remotes:WaitForChild("RoadSiteCleared") :: RemoteEvent
+	cleared.OnClientEvent:Connect(clearAway)
 	local refresh = makeHint()
 	local sinceScan = 0
 	RunService.Heartbeat:Connect(function(deltaTime)

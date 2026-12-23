@@ -6,9 +6,9 @@
 local RoadCatalog = {}
 
 local PLASTIC, GROUND = Enum.Material.SmoothPlastic, Enum.Material.Ground
--- Every road starts as this plan, like paint sprayed on the grass. (Not see-through: where the
+-- Every road starts as this plan, blueprint blue like a new building. (Not see-through: where the
 -- pieces of a round corner overlap, you would see them.)
-local PLAN = { color = Color3.fromRGB(206, 198, 128), edge = Color3.fromRGB(240, 232, 176), material = PLASTIC, height = 0.06 }
+local PLAN = { color = Color3.fromRGB(66, 138, 188), edge = Color3.fromRGB(176, 224, 246), material = PLASTIC, height = 0.06 }
 
 RoadCatalog.list = {
 	{

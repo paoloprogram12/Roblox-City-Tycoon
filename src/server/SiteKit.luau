@@ -50,6 +50,9 @@ local function tape(folder, frame, length)
 	ribbon.CastShadow = false
 end
 
+-- For the sites round new roads (RoadSite).
+SiteKit.prop, SiteKit.tape = prop, tape
+
 -- The crate and table fill a two-cell strip on whichever side is free.
 local function station(plot,x,z,w,d)
 	local ground = plot.Ground

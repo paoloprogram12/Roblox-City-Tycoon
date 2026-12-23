@@ -117,7 +117,6 @@ Restart Studio if it was open.
 | `1` to `5` | Pick a tool |
 | `B` | Toolbox: your tools and materials |
 | `F` | Build menu |
-| `M` | Menu: go to the hub or to your plot |
 | `E` | Take or place a piece |
 | Click | Swing, or place what you're carrying |
 | `Shift` | Hold to sprint |
@@ -148,6 +147,7 @@ Good files to start with:
 - `src/shared/BuildingCatalog.luau`: buildings, costs and income
 - `src/shared/ToolCatalog.luau`: tools, prices and power
 - `src/shared/RoadCatalog.luau`: the kinds of road and the steps to build them
+- `src/server/RoadSite.luau`: the tape, cones and signs round a road in progress
 - `src/shared/Reach.luau`: how close you have to stand to do things
 - `src/server/Construction.luau`: how building works
 - `src/server/Demolition.server.luau`: how demolishing works

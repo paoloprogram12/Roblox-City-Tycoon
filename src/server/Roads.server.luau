@@ -1,5 +1,6 @@
 -- Roads on players' plots. The client paints them (client/RoadMode) and swings at them
 -- (client/RoadWork); this checks everything, keeps the squares and draws them.
+-- The tape, cones and signs round a road in progress are RoadSite's.
 -- How the squares are stored is in shared/RoadGrid, the kinds and steps in shared/RoadCatalog.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Players = game:GetService("Players")
@@ -9,6 +10,7 @@ local RoadCatalog = require(ReplicatedStorage.Shared.RoadCatalog)
 local RoadGrid = require(ReplicatedStorage.Shared.RoadGrid)
 local RoadLook = require(ReplicatedStorage.Shared.RoadLook)
 local ToolCatalog = require(ReplicatedStorage.Shared.ToolCatalog)
+local RoadSite = require(script.Parent.RoadSite)
 
 local SWING_COOLDOWN = 0.35
 local REACH = 9 -- studs from you to the nearest part of the patch
@@ -168,6 +170,8 @@ paint.OnServerInvoke = function(player: Player, which: any, kindId: any, add: an
 		return if old or taken(x, z) then nil else RoadCatalog.letter(kind, 0)
 	end)
 	redrawAround(plot, changed)
+	local character = player.Character
+	RoadSite.update(plot, changed, (if character then character:GetPivot() else plot:GetPivot()).Position)
 	return true, if added > 0 then "Road planned! " .. kind.steps[1].need else "Roads updated"
 end
 
@@ -250,6 +254,7 @@ work.OnServerEvent:Connect(function(player: Player, which: any, patchX: any, pat
 		patch:SetAttribute("Hits", nil)
 		patch:SetAttribute("Cells", table.concat(letters))
 		redraw(plot, patchX, patchZ, RoadGrid.reader(plot))
+		task.spawn(RoadSite.update, plot, { { patchX, patchZ } })
 	else
 		patch:SetAttribute("Hits", hits)
 	end
@@ -259,3 +264,15 @@ end)
 Players.PlayerRemoving:Connect(function(player)
 	lastSwing[player] = nil
 end)
+
+-- A new building may stand right where there's tape round a road.
+local function watchBuildings(plot: Instance)
+	plot:WaitForChild("Buildings").ChildAdded:Connect(function(model)
+		RoadSite.updateAll(plot :: Model, (model :: Model):GetPivot().Position)
+	end)
+end
+local plots = workspace:WaitForChild("Plots")
+plots.ChildAdded:Connect(watchBuildings)
+for _, plot in plots:GetChildren() do
+	task.spawn(watchBuildings, plot)
+end
