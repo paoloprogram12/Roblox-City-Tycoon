@@ -2,35 +2,33 @@
 
 pip install lupa, then: python -m unittest tests.test_structure
 """
-import json
+import sys
 import unittest
 from pathlib import Path
 
 from lupa import LuaRuntime
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "blender"))
+import sync_shacks
 
 
 def load(level):
     lua = LuaRuntime(unpack_returned_tuples=True)
     structure = lua.execute((ROOT / "src/shared/Structure.luau").read_text())
-    data = json.loads((ROOT / f"src/buildings/ShackLevel{level}.model.json").read_text())
     pieces = {}
     table = lua.table()
-    for section in data["children"][0]["children"]:
-        for part in section["children"]:
-            p = part["properties"]
-            frame, half = p["CFrame"]["CFrame"], [s / 2 for s in p["Size"]]
-            pos, rot = frame["position"], frame["orientation"]
-            ext = [sum(abs(rot[r][c]) * half[c] for c in range(3)) for r in range(3)]
-            size = p["Size"]
-            piece = lua.table(
-                name=part["name"], section=section["name"], health=1,
-                mass=size[0] * size[1] * size[2],
-                min=lua.table(*[pos[i] - ext[i] for i in range(3)]),
-                max=lua.table(*[pos[i] + ext[i] for i in range(3)]))
-            pieces[part["name"]] = piece
-            table[len(pieces)] = piece
+    for item in sync_shacks.load():
+        if item["level"] != level:
+            continue
+        size, pos = item["size"], item["center"]
+        piece = lua.table(
+            name=item["name"], section=item["section"], health=1, skin=item["role"] == "Skin",
+            mass=size[0] * size[1] * size[2],
+            min=lua.table(*[pos[i] - size[i] / 2 for i in range(3)]),
+            max=lua.table(*[pos[i] + size[i] / 2 for i in range(3)]))
+        pieces[item["name"]] = piece
+        table[len(pieces)] = piece
     floating = [p["name"] for p in structure.prepare(table).values()]
     return structure, table, pieces, floating
 
@@ -77,17 +75,35 @@ class Collapse(unittest.TestCase):
                 (_, down), = collapse(structure, table, pieces, [name])
                 self.assertLessEqual(down, len(names) / 3, name)
 
-    def test_losing_a_wall_drops_the_roof(self):
-        structure, table, pieces, _ = load(1)
-        back = [n for n in pieces if "CornerB" in n and "_Board" in n]
-        history = collapse(structure, table, pieces, back)
-        self.assertGreater(sum(d for _, d in history), 3)
-        self.assertLess(len(standing(pieces, "RoofBoard")), 5)
+    def test_stripping_the_skin_leaves_the_frame(self):
+        for level in (1, 2, 3):
+            structure, table, pieces, _ = load(level)
+            frame = [n for n, p in pieces.items() if not p["skin"]]
+            collapse(structure, table, pieces, [n for n, p in pieces.items() if p["skin"]])
+            self.assertEqual(standing(pieces), frame, f"level {level}")
 
-    def test_all_walls_gone_leaves_only_floor(self):
-        structure, table, pieces, _ = load(1)
-        collapse(structure, table, pieces, [n for n in pieces if "Corner" in n])
-        self.assertTrue(all("Floor" in n for n in standing(pieces)))
+    def test_stripping_the_walls_leaves_the_roof(self):
+        for level in (1, 2, 3):
+            structure, table, pieces, _ = load(level)
+            roof = standing(pieces, "Roof")
+            walls = [n for n, p in pieces.items() if p["skin"] and "Roof" not in n]
+            collapse(structure, table, pieces, walls)
+            self.assertGreaterEqual(len(standing(pieces, "Roof")), len(roof) * 0.9, f"level {level}")
+
+    def test_losing_the_posts_drops_everything(self):
+        for level in (1, 2, 3):
+            structure, table, pieces, _ = load(level)
+            collapse(structure, table, pieces, [n for n in pieces if n.endswith("_Post")])
+            # A front step sits on the ground by itself, so it may stay with the floor.
+            left = [n for n in standing(pieces) if "Floor" not in n and "Step" not in n]
+            self.assertEqual(left, [], f"level {level}")
+
+    def test_half_the_posts_does_damage(self):
+        for level in (1, 2, 3):
+            structure, table, pieces, _ = load(level)
+            posts = [n for n in pieces if n.endswith("_Post")]
+            history = collapse(structure, table, pieces, posts[: len(posts) // 2])
+            self.assertGreater(sum(d for _, d in history), 5, f"level {level}")
 
 
 if __name__ == "__main__":

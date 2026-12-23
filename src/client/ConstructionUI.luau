@@ -12,7 +12,9 @@ local HUD = require(script.Parent.HUD)
 local BuildMode = require(script.Parent.BuildMode)
 local DemolitionUI = require(script.Parent.DemolitionUI)
 local player = Players.LocalPlayer
+-- Buildings with a frame section get an extra stage for it.
 local stageNames = {"Floor","Walls","Roof"}
+local framedStageNames = {"Floor","Frame","Walls","Roof"}
 local ConstructionUI = {}
 
 -- The build tool (hammer, nail gun...) in the player's hand, if any.
@@ -166,7 +168,8 @@ function ConstructionUI.start()
 		end
 		local touch = Input.PreferredInput == Enum.PreferredInput.Touch
 		caption.Text = (if touch then "" else "[E]  ") .. verb
-		title.Text = stageNames[stage] .. "   •   " .. current:GetAttribute("FinishedSections") .. "/" .. current:GetAttribute("TotalSections") .. " sections"
+		local names = if current.Pieces:FindFirstChild("Frame") then framedStageNames else stageNames
+		title.Text = names[stage] .. "   •   " .. current:GetAttribute("FinishedSections") .. "/" .. current:GetAttribute("TotalSections") .. " sections"
 		-- The hint matches what the server will say: move closer / face it, else what to do.
 		details.Text = if target==crate then (select(2, Reach.check(root, crate, Reach.CRATE)) or (if carry then "Press E to put it back" else "Press E to take"))
 			elseif ready and not buildTool() then "Equip a build tool"

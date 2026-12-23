@@ -1,5 +1,5 @@
--- Demolishing your own finished buildings: aim at a board with a hammer (or a demolition
--- tool) and click. What the collapse looks and sounds like is here too, driven by
+-- Demolishing your own finished buildings: aim at a board with a crowbar (or a stronger
+-- demolition tool) and click. What the collapse looks and sounds like is here too, driven by
 -- Remotes.DemolitionFX (see server/Demolition.server.luau).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -19,6 +19,8 @@ local CONFIRM_TIME = 4 -- the first swing at an undamaged building only warns yo
 
 -- ProSoundEffects, the same recordings the hammer and falling trees use.
 local SOUNDS = {
+	pry = { id = "rbxassetid://9120860099", volume = 0.7, length = 0.4, speed = 0.8 },
+	claw = { id = "rbxassetid://9114756156", volume = 0.35, length = 0.3, speed = 0.8 },
 	hit = { id = "rbxassetid://9120950231", volume = 0.7, length = 0.45 },
 	snap = { id = "rbxassetid://9120950231", volume = 0.9, length = 0.5, speed = 1.3 },
 	creak = { id = "rbxassetid://9120860099", volume = 0.6, length = 0.5, speed = 0.55 },
@@ -35,24 +37,41 @@ local COLORS = {
 local DemolitionUI = {}
 local warned: Model? = nil
 local warnedUntil = 0
+local hintedUntil = 0
 
-local function demolitionTool(): boolean
+local function heldEntry()
 	local tool = player.Character and player.Character:FindFirstChildOfClass("Tool")
-	local entry = tool and ToolCatalog.byId[tool:GetAttribute("ToolId")]
-	return entry ~= nil and entry.demolish ~= nil
+	return tool and ToolCatalog.byId[tool:GetAttribute("ToolId")]
 end
 
 -- Called for every click in the world (see ConstructionUI). Returns true if the click was a
 -- swing at one of your finished buildings.
 function DemolitionUI.click(part: BasePart?): boolean
+	local entry = heldEntry()
 	local model = part and part:FindFirstAncestorOfClass("Model")
+	local style = if entry and entry.pry then "Pry" else nil
 	if
 		not model
 		or not model:GetAttribute("Finished")
 		or model:GetAttribute("OwnerUserId") ~= player.UserId
 		or not part:FindFirstAncestor("Pieces")
-		or not demolitionTool()
+		or not entry
+		or not entry.demolish
 	then
+		-- A demolition tool still swings at nothing, like the hammer does.
+		if entry and entry.demolish then
+			ToolSwing.play(style)
+		elseif
+			entry
+			and entry.side == "Build"
+			and model
+			and model:GetAttribute("Finished")
+			and model:GetAttribute("OwnerUserId") == player.UserId
+			and os.clock() > hintedUntil
+		then
+			hintedUntil = os.clock() + 6
+			HUD.toast("Use the crowbar to demolish")
+		end
 		return false
 	end
 	if not model:GetAttribute("Demolished") and (warned ~= model or os.clock() > warnedUntil) then
@@ -61,8 +80,8 @@ function DemolitionUI.click(part: BasePart?): boolean
 		return true
 	end
 	warnedUntil = os.clock() + CONFIRM_TIME
-	if ToolSwing.play() then
-		task.delay(ToolSwing.IMPACT, function()
+	if ToolSwing.play(style) then
+		task.delay(if style then ToolSwing.PRY_IMPACT else ToolSwing.IMPACT, function()
 			if part.Parent then
 				remote:FireServer(part)
 			end
@@ -84,7 +103,7 @@ end
 
 local handlers = {}
 
-function handlers.hit(part: BasePart, who: Player, health: number, from: Vector3)
+function handlers.hit(part: BasePart, who: Player, health: number, from: Vector3, prying: boolean?)
 	if not part or not part.Parent or not EffectKit.closeEnough(part.Position) then
 		return
 	end
@@ -94,7 +113,12 @@ function handlers.hit(part: BasePart, who: Player, health: number, from: Vector3
 	local toward = (from - at) * Vector3.new(1, 0, 1)
 	toward = if toward.Magnitude > 0.01 then toward.Unit else Vector3.zAxis
 	-- Lower in pitch as the board weakens.
-	EffectKit.play(SOUNDS.hit, at, 0.8 + 0.3 * health)
+	if prying then
+		EffectKit.play(SOUNDS.claw, at, EffectKit.random(0.9, 1.1))
+		EffectKit.play(SOUNDS.pry, at, 0.8 + 0.3 * health)
+	else
+		EffectKit.play(SOUNDS.hit, at, 0.8 + 0.3 * health)
+	end
 	EffectKit.bits(at + toward * 0.2, CHIPS, 5, Vector3.new(0.35, 0.1, 0.2), 8, 9, 1, toward, Enum.Material.Wood)
 	EffectKit.emit(at, EffectKit.dust(DUST, 0.6), 4, toward)
 	if who == player then

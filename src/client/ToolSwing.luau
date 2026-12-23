@@ -1,4 +1,4 @@
--- Hammer swing animation, made by adding an extra rotation to the character's right
+-- Tool swing animations, made by adding an extra rotation to the character's right
 -- shoulder joint every frame (no uploaded animation asset needed).
 --
 -- Works with both kinds of Roblox joints: classic Motor6D and the newer
@@ -8,7 +8,8 @@
 --
 -- ToolSwing.play() swings for the local player and tells the server, which relays it
 -- so other players see the swing too. ToolSwing.IMPACT is when the hammer comes down,
--- which is when a hit should count.
+-- which is when a hit should count. ToolSwing.play("Pry") hooks in and yanks back instead
+-- (the crowbar), and counts at PRY_IMPACT.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -25,7 +26,16 @@ local KEYS = {
 	{ 0.42, 0 }, -- recover to the normal holding pose
 }
 ToolSwing.IMPACT = 0.22
-ToolSwing.DURATION = KEYS[#KEYS][1]
+
+local PRY_KEYS = {
+	{ 0, 0 },
+	{ 0.1, 45 }, -- short lift
+	{ 0.18, -30 }, -- claw goes in
+	{ 0.27, -38 }, -- strain against the nails
+	{ 0.36, 50 }, -- yank
+	{ 0.52, 0 },
+}
+ToolSwing.PRY_IMPACT = 0.31
 
 local swinging: { [Model]: boolean } = {}
 
@@ -42,9 +52,9 @@ local function smooth(alpha: number): number
 	return alpha * alpha * (3 - 2 * alpha)
 end
 
-local function angleAt(t: number): number
-	for i = 2, #KEYS do
-		local from, to = KEYS[i - 1], KEYS[i]
+local function angleAt(keys, t: number): number
+	for i = 2, #keys do
+		local from, to = keys[i - 1], keys[i]
 		if t <= to[1] then
 			local alpha = smooth((t - from[1]) / (to[1] - from[1]))
 			return from[2] + (to[2] - from[2]) * alpha
@@ -54,7 +64,7 @@ local function angleAt(t: number): number
 end
 
 -- Plays the swing on any character. Returns false if it's already mid-swing.
-function ToolSwing.animate(character: Model?): boolean
+function ToolSwing.animate(character: Model?, style: string?): boolean
 	if not character or swinging[character] then
 		return false
 	end
@@ -63,6 +73,8 @@ function ToolSwing.animate(character: Model?): boolean
 		return false
 	end
 	swinging[character] = true
+	local keys = if style == "Pry" then PRY_KEYS else KEYS
+	local duration = keys[#keys][1]
 	-- R15 shoulders lift the arm around X; R6 shoulders around Z.
 	local isR6 = joint.Name == "Right Shoulder"
 
@@ -82,7 +94,7 @@ function ToolSwing.animate(character: Model?): boolean
 	end
 	connection = RunService.PreSimulation:Connect(function()
 		local t = os.clock() - start
-		if t >= ToolSwing.DURATION or not joint.Parent then
+		if t >= duration or not joint.Parent then
 			finish()
 			return
 		end
@@ -93,7 +105,7 @@ function ToolSwing.animate(character: Model?): boolean
 			if not lastWritten or not current:FuzzyEq(lastWritten) then
 				animatorValue = current
 			end
-			local angle = math.rad(angleAt(t))
+			local angle = math.rad(angleAt(keys, t))
 			local extra = if isR6 then CFrame.Angles(0, 0, angle) else CFrame.Angles(angle, 0, 0)
 			lastWritten = (animatorValue :: CFrame) * extra
 			joint.Transform = lastWritten
@@ -108,18 +120,18 @@ end
 local remote = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("ToolSwing") :: RemoteEvent
 
 -- Swing for the local player. Returns false while a swing is still playing.
-function ToolSwing.play(): boolean
-	if not ToolSwing.animate(player.Character) then
+function ToolSwing.play(style: string?): boolean
+	if not ToolSwing.animate(player.Character, style) then
 		return false
 	end
-	remote:FireServer()
+	remote:FireServer(style)
 	return true
 end
 
 -- Show other players' swings.
-remote.OnClientEvent:Connect(function(swinger: Player)
+remote.OnClientEvent:Connect(function(swinger: Player, style: string?)
 	if swinger ~= player then
-		ToolSwing.animate(swinger.Character)
+		ToolSwing.animate(swinger.Character, style)
 	end
 end)
 

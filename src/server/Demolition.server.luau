@@ -41,8 +41,15 @@ local RUBBLE_TIME = 9 -- rubble lies this long, then fades
 local FADE_TIME = 1
 
 -- Hits with a power-1 tool to break each kind of board.
-local HEALTH = { Plank = 5, Board = 3, Siding = 3, Brace = 2, RoofBoard = 4, Batten = 2, Rafter = 3, Step = 2 }
+local HEALTH = {
+	-- Frame: worth going for, but tough.
+	Post = 6, Plate = 6, Ridge = 6, Beam = 4, Rail = 3,
+	-- Floor and skin.
+	Plank = 5, Board = 3, Siding = 3, Brace = 2, RoofBoard = 4, Batten = 2, Rafter = 4, Step = 2,
+}
 local DEFAULT_HEALTH = 3
+-- Which kinds hold the building up, for buildings whose pieces have no Role.
+local FRAME = { Plank = true, Post = true, Plate = true, Ridge = true, Beam = true, Rail = true, Rafter = true }
 
 local rng = Random.new()
 local buildings: { [Model]: any } = {}
@@ -69,10 +76,13 @@ local function setUp(model: Model, player: Player)
 			math.abs(right.Z) + math.abs(up.Z) + math.abs(back.Z)
 		)
 		local low, high = frame.Position - reach, frame.Position + reach
-		local hits = HEALTH[part:GetAttribute("Kind")] or DEFAULT_HEALTH
+		local kind, role = part:GetAttribute("Kind"), part:GetAttribute("Role")
+		local hits = HEALTH[kind] or DEFAULT_HEALTH
 		local piece = {
 			part = part,
 			section = part.Parent,
+			skin = role == "Skin", -- nailed on; holds nothing up
+			pryable = if role then role == "Skin" else not FRAME[kind],
 			min = { low.X, low.Y, low.Z },
 			max = { high.X, high.Y, high.Z },
 			mass = part.Size.X * part.Size.Y * part.Size.Z,
@@ -173,7 +183,7 @@ local function snap(data, piece, push: Vector3)
 	takeOut(data, piece)
 	fx:FireAllClients("snap", position, size, part:GetAttribute("Resource"))
 	local kind = part:GetAttribute("Kind")
-	if (kind == "Board" or kind == "Siding") and size.Y > 4 then
+	if (kind == "Board" or kind == "Siding" or kind == "Post") and size.Y > 4 then
 		local other = part:Clone()
 		local frame, cut = part.CFrame, rng:NextNumber(0.35, 0.65)
 		part.Size = Vector3.new(size.X, size.Y * cut * 0.97, size.Z)
@@ -337,13 +347,16 @@ demolish.OnServerEvent:Connect(function(player: Player, part: any)
 	if not piece or data.cleared then
 		return
 	end
-	piece.left -= entry.demolish
+	local prying = entry.pry ~= nil and piece.pryable
+	piece.left -= if prying then entry.pry else entry.demolish
 	piece.health = math.max(piece.left / piece.hits, 0)
 	local away = (part.Position - root.Position) * Vector3.new(1, 0, 1)
 	away = if away.Magnitude > 0.01 then away.Unit else root.CFrame.LookVector
-	fx:FireAllClients("hit", part, player, piece.health, root.Position)
+	fx:FireAllClients("hit", part, player, piece.health, root.Position, entry.pry ~= nil)
 	if piece.left <= 0 then
-		snap(data, piece, away * (7 + math.min(entry.demolish, 20)) + Vector3.new(0, 3, 0))
+		-- A pried board comes off toward you; a smashed one flies away.
+		local push = if prying then away * -5 else away * (7 + math.min(entry.demolish, 20))
+		snap(data, piece, push + Vector3.new(0, 3, 0))
 	end
 	-- A damaged board can take less weight, so even a hit that doesn't break it can matter.
 	settle(data)

@@ -334,11 +334,12 @@ local function topCarried(character: Model?): BasePart?
 	return top
 end
 
-local function onPlace(target: BasePart, from: CFrame, material: string, placer: Player?)
+local function onPlace(target: BasePart, from: CFrame, material: string, placer: Player?, quiet: boolean?)
 	if not target or not target.Parent or not closeEnough(target.Position) then
 		return
 	end
-	local held = placer and topCarried(placer.Character)
+	-- `quiet`: the other boards of a panel land along with the first, without their own thud.
+	local held = not quiet and placer and topCarried(placer.Character)
 	if held then
 		hideCarried(held) -- the server removes it a moment later
 	end
@@ -364,8 +365,10 @@ local function onPlace(target: BasePart, from: CFrame, material: string, placer:
 			local t = alpha * alpha -- speeds up as it drops into place
 			flying.CFrame = landing.Rotation + start:Lerp(landing.Position, t)
 		end, function()
-			play(if material == "Metal" then "placeMetal" else "placeWood", landing.Position)
-			emit(landing.Position - Vector3.new(0, target.Size.Y / 2, 0), DUST, 10)
+			if not quiet then
+				play(if material == "Metal" then "placeMetal" else "placeWood", landing.Position)
+				emit(landing.Position - Vector3.new(0, target.Size.Y / 2, 0), DUST, 10)
+			end
 			animate(0.14, function(alpha)
 				flying.CFrame = landing * CFrame.new(0, -0.1 * math.sin(alpha * math.pi), 0)
 			end, function()

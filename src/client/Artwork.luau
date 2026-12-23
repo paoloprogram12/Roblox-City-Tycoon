@@ -112,6 +112,33 @@ function Art.icon(parent, id, position, size)
 		draw(32,15,15,16,3,"554F61",2)
 		draw(32,13,15,12,3,"858093")
 		draw(32,10,13,5,2,"C4BDCC")
+	elseif id == "Crowbar" then
+		root.Rotation = 35
+		-- A straight bar with one hard bend, then a short neck into a flat claw.
+		draw(28,37,12,48,3,"554F61",3)
+		draw(28,58,14,11,2,"554F61",3)
+		draw(28,14,12,14,3,"554F61",3)
+		draw(36,11,23,12,3,"554F61",3,4)
+		draw(48,13,14,12,2,"554F61",3,18)
+
+		-- Bright red paint, worn back to bare steel at both ends.
+		draw(28,38,12,46,3,"8E2415")
+		draw(27,38,9,46,2,"D8412A")
+		draw(25,37,3,33,1,"FF8A66")
+		draw(28,58,14,11,2,"858093")
+		draw(27,59,12,8,1,"C4BDCC")
+		draw(27,62,12,3,1,"F5F1FA")
+		draw(28,14,12,14,3,"858093")
+		draw(28,22,12,4,1,"554F61")
+		draw(36,11,23,12,3,"858093",nil,4)
+		draw(48,13,14,12,2,"858093",nil,18)
+		draw(25,14,5,12,2,"C4BDCC")
+		draw(35,8,20,6,2,"D8D2DE",nil,4)
+		draw(48,10,13,6,1,"C4BDCC",nil,18)
+		draw(33,7,12,2,1,"F5F1FA",nil,4)
+		-- Sharpened edge, split by the nail slot.
+		draw(53,15,4,12,1,"F5F1FA",nil,18)
+		draw(50,14,9,2,1,"2E1B0E",nil,18)
 	elseif id == "Steel" or id == "Metal" then
 		root.Rotation = -18
 		draw(32,32,52,32,4,silver,2)

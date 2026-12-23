@@ -25,6 +25,17 @@ for level = 2, 3 do
 	table.insert(shacks, entry)
 end
 
+-- Shacks with a load-bearing frame inside. Not in the build menu yet: the originals stay in use
+-- until one version is picked.
+local framedShacks = {}
+for level = 1, 3 do
+	local entry = table.clone(list[1])
+	entry.id = "FramedShackLevel" .. level
+	entry.model = entry.id
+	byId[entry.id] = entry
+	table.insert(framedShacks, entry)
+end
+
 -- What's still missing to afford `building`, given the player's Materials folder.
 -- Returns a table like { Stone = 3 } (empty when they can afford it).
 local function missing(building, materials: Instance?): { [string]: number }
@@ -59,6 +70,7 @@ end
 return {
 	MATERIALS = MATERIALS,
 	shacks = shacks,
+	framedShacks = framedShacks,
 	list = list,
 	byId = byId,
 	missing = missing,

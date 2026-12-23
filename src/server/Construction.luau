@@ -68,11 +68,19 @@ end
 -- Empty slots of this material in the stage being built (so players never take
 -- more than the stage can use).
 local function openSlots(data, material)
-	local open = 0
+	local open, panels = 0, {}
 	for _, section in data.sections do
 		if section.stage == data.stage and not section.done then
 			for _, part in section.parts do
-				if not part:GetAttribute("Set") and part:GetAttribute("Resource") == material then open += 1 end
+				if not part:GetAttribute("Set") and part:GetAttribute("Resource") == material then
+					-- A panel of siding or roofing is one trip, however many boards it has.
+					local panel = part:GetAttribute("Panel")
+					local id = if panel then section.folder.Name .. panel else part
+					if not panels[id] then
+						panels[id] = true
+						open += 1
+					end
+				end
 			end
 		end
 	end
@@ -120,6 +128,21 @@ local function ghost(part, active, item)
 	edge.LineThickness = .03
 	edge.Transparency = .35
 	edge.Parent = part
+end
+
+-- Turns a blueprint piece into the real thing, sitting loose until it's hammered.
+local function setPiece(data, section, part)
+	local item = data.parts[part]
+	part:SetAttribute("Set",true)
+	local edge = part:FindFirstChild("BlueprintOutline")
+	if edge then edge:Destroy() end
+	part.TextureID = item.texture
+	if item.finish then item.finish.Parent = part end
+	part.Color, part.Material, part.Transparency = item.color,item.material,0
+	part.CastShadow = true
+	part.Size = item.size
+	part.CFrame = item.loose
+	section.count += 1
 end
 
 local function nextSupply(data)
@@ -243,19 +266,17 @@ function Construction.interact(player,site,target)
 	local top = carry.pieces[#carry.pieces]
 	local from = if top then top.CFrame else target.CFrame
 	-- Effects go out first so clients can hide the held piece and the ghost before they change.
-	fx("place", target, from, carry.material, player)
+	local panel = target:GetAttribute("Panel")
+	local group = {target}
+	for _, part in section.parts do
+		if panel and part ~= target and part:GetAttribute("Panel") == panel and not part:GetAttribute("Set") then
+			table.insert(group, part)
+		end
+	end
+	for i, part in group do fx("place", part, from, carry.material, player, i > 1) end
 	useOne(player)
-	target:SetAttribute("Set",true)
-	local edge = target:FindFirstChild("BlueprintOutline")
-	if edge then edge:Destroy() end
-	target.TextureID = item.texture
-	if item.finish then item.finish.Parent = target end
-	target.Color, target.Material, target.Transparency = item.color,item.material,0
-	target.CastShadow = true
-	target.Size = item.size
-	target.CFrame = item.loose
+	for _, part in group do setPiece(data, section, part) end
 	site:SetAttribute("NextSupply",nextSupply(data))
-	section.count += 1
 	section.folder:SetAttribute("Placed",section.count)
 	if section.count == #section.parts then
 		section.folder:SetAttribute("Ready",true)

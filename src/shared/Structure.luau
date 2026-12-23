@@ -6,6 +6,9 @@
 --            things it rests on, so a roof board needs a wall at both ends.
 --   Hanging  a piece nailed to the side of its neighbour stays up, but only MAX_HANG studs
 --            out from something that is properly supported.
+--   Skin     (skin=true) siding, roofing and trim. It is nailed to the frame and holds nothing
+--            but other skin of its own section, so walls can be stripped off a standing frame,
+--            and fall when the frame behind them goes. The floor doesn't hold skin up.
 --   Load     every piece passes its weight, and all it carries, down to its supports. Lose
 --            some supports and the rest carry more; past their limit they snap too.
 -- (Kept to plain Lua syntax on purpose, so the outside test can run this exact file.)
@@ -37,14 +40,23 @@ function Structure.connect(pieces)
 				local x0, x1 = overlap(a, b, 1)
 				local y0, y1 = overlap(a, b, 2)
 				local z0, z1 = overlap(a, b, 3)
-				if x1 - x0 > -TOUCH and y1 - y0 > -TOUCH and z1 - z0 > -TOUCH then
+				-- Skin can't hold up the frame, or other sections; the floor can't hold up skin.
+				local holds = not b.skin or (a.skin and a.section == b.section)
+				if a.skin and b.grounded and not b.skin then
+					holds = false
+				end
+				if holds and x1 - x0 > -TOUCH and y1 - y0 > -TOUCH and z1 - z0 > -TOUCH then
 					local above = x1 - x0 > 0.1 and z1 - z0 > 0.1 and b.min[2] < a.min[2] - 0.3
 					-- Sideways distance from middle to middle, by way of where they touch.
 					local cx, cz = (x0 + x1) / 2, (z0 + z1) / 2
 					local ax, az = (a.min[1] + a.max[1]) / 2, (a.min[3] + a.max[3]) / 2
 					local bx, bz = (b.min[1] + b.max[1]) / 2, (b.min[3] + b.max[3]) / 2
 					local reach = math.sqrt((ax - cx) ^ 2 + (az - cz) ^ 2) + math.sqrt((bx - cx) ^ 2 + (bz - cz) ^ 2)
-					table.insert(a.links, { other = b, bears = above, x0 = x0, x1 = x1, z0 = z0, z1 = z1, reach = reach })
+					-- Nailed to the frame: only its own overhang counts, wherever it is nailed.
+					if a.skin and not b.skin then
+						reach = math.sqrt((ax - cx) ^ 2 + (az - cz) ^ 2)
+					end
+					table.insert(a.links, { other = b, bears = above, frame = not b.skin, x0 = x0, x1 = x1, z0 = z0, z1 = z1, reach = reach })
 				end
 			end
 		end
@@ -58,11 +70,12 @@ local function support(piece, held)
 	local bearers, nearest = {}, math.huge
 	for _, link in ipairs(piece.links) do
 		local cost = held[link.other]
-		if link.bears and cost then
+		-- Anything fixed to the frame at both ends spans the gap, even without resting on it.
+		if (link.bears or link.frame) and cost then
 			table.insert(bearers, link.other)
 			nearest = math.min(nearest, cost)
-			x0, x1 = math.min(x0, link.x0), math.max(x1, link.x1)
-			z0, z1 = math.min(z0, link.z0), math.max(z1, link.z1)
+			x0, x1 = math.min(x0, link.x0, link.x1), math.max(x1, link.x0, link.x1)
+			z0, z1 = math.min(z0, link.z0, link.z1), math.max(z1, link.z0, link.z1)
 		end
 	end
 	local cx, cz = (piece.min[1] + piece.max[1]) / 2, (piece.min[3] + piece.max[3]) / 2

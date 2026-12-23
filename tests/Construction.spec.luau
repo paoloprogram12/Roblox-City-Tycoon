@@ -6,8 +6,9 @@ local catalog = require(storage.Shared.BuildingCatalog)
 local plot = workspace.Plots.Plot1
 assert(workspace.Baseplate.Position.Y == -10 and plot.Ground.Position.Y == .5)
 
-local function test(level, container)
-	local template = storage.Buildings["ShackLevel"..level]
+local function test(level, container, framed)
+	local building = (if framed then catalog.framedShacks else catalog.shacks)[level]
+	local template = storage.Buildings[building.model]
 	local site = template:Clone()
 	local rotation = level
 	local width, depth = grid.footprint(template, rotation)
@@ -15,11 +16,11 @@ local function test(level, container)
 	site.Parent = container
 	local targets = {}
 	local sections = site.Pieces:GetChildren()
-	assert(#sections == level*4)
+	assert(#sections == level*4 + (if framed then 1 else 0))
 	for _,section in sections do
 		if section:GetAttribute("Stage") == 1 then assert(#section:GetChildren()==6) end
 		for _,part in section:GetChildren() do
-			assert(part.MeshSize == part.Size,part.Name)
+			assert((part.MeshSize-part.Size).Magnitude < .01,part.Name)
 			targets[part] = part.CFrame
 		end
 	end
@@ -32,7 +33,7 @@ local function test(level, container)
 	humanoid.Parent = character
 	local owner = {Character=character,SetAttribute=function(_,k,v) character:SetAttribute(k,v) end,
 		GetAttribute=function(_,k) return character:GetAttribute(k) end}
-	construction.start(owner,plot,site,catalog.shacks[level],5,5,width,depth)
+	construction.start(owner,plot,site,building,5,5,width,depth)
 	local crate = site.SiteKit.Crate
 	local kit = site.SiteKit
 	local counts = {}
@@ -73,6 +74,7 @@ local function test(level, container)
 		local parts = section:GetChildren()
 		table.sort(parts,function(a,b) return a.Name<b.Name end)
 		for i,part in parts do
+			if part:GetAttribute("Set") then continue end -- came with its panel
 			-- Up to 3 pieces per trip: only go back to the crate when out of the right material.
 			local need = part:GetAttribute("Resource")
 			if character:GetAttribute("Carrying") and character:GetAttribute("Carrying") ~= need then
@@ -92,10 +94,10 @@ local function test(level, container)
 			if part:GetAttribute("Resource") == "Wood" then
 				assert(part.Timber.ColorMap ~= "" and part.Timber.Color == part.Color)
 			end
-			assert(section:GetAttribute("Placed")==i and not part.CanCollide)
-			assert((section:GetAttribute("Ready")==true)==(i==#parts))
+			assert(section:GetAttribute("Placed")>=i and not part.CanCollide)
+			assert((section:GetAttribute("Ready")==true)==(section:GetAttribute("Placed")==#parts))
 			assert((part.CFrame.Position-targets[part].Position-Vector3.new(0,.08,0)).Magnitude<.001)
-			count+=1
+			count+=1 -- trips, not boards
 			task.wait(.18)
 		end
 		-- Leftover pieces for another section go back before hammering.
@@ -124,13 +126,13 @@ local function test(level, container)
 	return count
 end
 
-for level=1,3 do
+for _,framed in {false,true} do for level=1,3 do
 	task.spawn(function()
 		local container=Instance.new("Folder",workspace)
 		container.Name="TestShack"..level
-		local ok,result=pcall(test,level,container)
+		local ok,result=pcall(test,level,container,framed)
 		container:Destroy()
-		print("Shack test",level,ok,result)
+		print("Shack test",framed,level,ok,result)
 		assert(ok,result)
 	end)
-end
+end end

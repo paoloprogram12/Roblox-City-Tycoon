@@ -68,7 +68,7 @@ local toolSwing = Instance.new("RemoteEvent")
 toolSwing.Name = "ToolSwing"
 toolSwing.Parent = remotes
 local lastSwing: { [Player]: number } = {}
-toolSwing.OnServerEvent:Connect(function(player)
+toolSwing.OnServerEvent:Connect(function(player, style)
 	local now = os.clock()
 	if now - (lastSwing[player] or 0) < 0.35 then
 		return
@@ -79,7 +79,7 @@ toolSwing.OnServerEvent:Connect(function(player)
 	end
 	for _, other in Players:GetPlayers() do
 		if other ~= player then
-			toolSwing:FireClient(other, player)
+			toolSwing:FireClient(other, player, if style == "Pry" then "Pry" else nil)
 		end
 	end
 end)
