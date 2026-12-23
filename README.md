@@ -117,6 +117,7 @@ Restart Studio if it was open.
 | `1` to `5` | Pick a tool |
 | `B` | Toolbox: your tools and materials |
 | `F` | Build menu |
+| `M` | Menu: go to the hub or to your plot |
 | `E` | Take or place a piece |
 | Click | Swing, or place what you're carrying |
 | `Shift` | Hold to sprint |

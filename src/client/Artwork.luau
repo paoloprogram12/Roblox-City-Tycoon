@@ -53,6 +53,18 @@ function Art.icon(parent, id, position, size)
 		draw(32,32,39,54,5,"DDD6C8",3)
 		draw(32,32,29,54,2,"525463")
 		for _, y in {14,32,50} do draw(32,y,4,11,1,"FFCF58") end
+	elseif id == "Menu" then
+		for _, y in {15,32,49} do draw(32,y,46,9,4,"FFF0CA",2.5) end
+	elseif id == "City" then
+		-- Three towers with lit windows.
+		draw(14,42,20,34,3,"C9B8F0",3)
+		draw(50,38,20,42,3,"C9B8F0",3)
+		draw(32,31,24,56,3,"F4ECFF",3)
+		for _, y in {14,27,40} do
+			for _, x in {27,37} do draw(x,y,5,7,1,"FFB83D") end
+		end
+		for _, spot in {{13,36},{13,48},{51,28},{51,40}} do draw(spot[1],spot[2],5,6,1,"7B5BC0") end
+		draw(32,60,56,5,2,"F8D594",2)
 	elseif id == "Brush" then
 		root.Rotation = 32
 		draw(32,43,12,34,5,"DA8539",3)

@@ -8,14 +8,12 @@ local MapLayout = require(ReplicatedStorage.Shared.MapLayout)
 local CollisionGroups = require(script.Parent.CollisionGroups)
 local Hitboxes = require(script.Parent.Hitboxes)
 local MapDecor = require(script.Parent.MapDecor)
-local StepPad = require(script.Parent.StepPad)
 
 local PAVING, SIDEWALK = Color3.fromRGB(196, 182, 160), Color3.fromRGB(169, 165, 156)
 local COUNTRYSIDE = Color3.fromRGB(84, 112, 72)
 local OLD_TOWN = { Color3.fromRGB(150, 104, 74), Color3.fromRGB(134, 92, 70), Color3.fromRGB(170, 128, 92), Color3.fromRGB(120, 100, 84) }
 local MIDTOWN = { Color3.fromRGB(168, 96, 78), Color3.fromRGB(186, 150, 116), Color3.fromRGB(150, 140, 128) }
 local DOWNTOWN = { Color3.fromRGB(120, 138, 158), Color3.fromRGB(146, 160, 172), Color3.fromRGB(100, 116, 138) }
-local PADS = Color3.fromRGB(127, 90, 200):ToHex()
 
 local ASPHALT, PAINT = Color3.fromRGB(55, 60, 68), Color3.fromRGB(252, 186, 65)
 local WALKWAY = 5 -- how wide the sidewalk beside a road is
@@ -204,6 +202,8 @@ end
 -- The bigger roads: round the city, between all the plots, and round the edge of the map
 ------------------------------------------------------------------------------------------
 
+local CROSSING = { WIDE = 7, GAP = 2.6 } -- how wide a crosswalk is, and from one stripe to the next
+
 -- A dashed line, and a sidewalk with lamps and bushes along the sides given in `walks`
 -- (1 is the right-hand side going from `from` to `to`, -1 the left).
 local function road(from: Vector3, to: Vector3, walks: { number }, gate: boolean?)
@@ -218,11 +218,10 @@ local function road(from: Vector3, to: Vector3, walks: { number }, gate: boolean
 		end
 	end
 	if gate then
-		-- Leave a clear island for the city travel pad in the middle of the crossing.
 		for _, side in { -1, 1 } do
 			local limit = MapLayout.ROAD / 2 - (if side == walks[1] then WALKWAY else 0)
-			for x = 4.5, limit - 1, 2.6 do
-				strip(frame, "Crosswalk", side * x, length / 2, 1.55, 7, IVORY)
+			for x = CROSSING.GAP / 2, limit - 1, CROSSING.GAP do
+				strip(frame, "Crosswalk", side * x, length / 2, 1.55, CROSSING.WIDE, IVORY)
 			end
 		end
 		-- Break the city-side edging at each side street.
@@ -236,7 +235,8 @@ local function road(from: Vector3, to: Vector3, walks: { number }, gate: boolean
 	for _, side in walks do
 		local border = side * (MapLayout.ROAD / 2 - WALKWAY)
 		curb(frame, border, length, 0.54)
-		local run = if gate then length / 2 - 5 else length
+		-- At a crossing, the line runs right up to the stripes.
+		local run = if gate then (length - CROSSING.WIDE) / 2 else length
 		strip(frame, "EdgeLine", border - side * 1.5, run / 2, 0.28, run, IVORY)
 		if gate then
 			strip(frame, "EdgeLine", border - side * 1.5, length - run / 2, 0.28, run, IVORY)
@@ -329,36 +329,6 @@ task.spawn(function()
 	end
 end)
 map.Parent = workspace
-
-------------------------------------------------------------------------------------------
--- Getting around, until there are proper buttons for it
-------------------------------------------------------------------------------------------
-
-local function send(player: Player, position: Vector3, lookAt: Vector3)
-	local character = player.Character
-	if character then
-		pcall(player.RequestStreamAroundAsync, player, position, 3)
-		character:PivotTo(CFrame.lookAt(position, Vector3.new(lookAt.X, position.Y, lookAt.Z)))
-	end
-end
-
-StepPad.new("ToMyPlot", Vector3.new(-7, 0.1, -13), "MY PLOT", PADS, function(player)
-	for _, model in workspace.Plots:GetChildren() do
-		local number = model:GetAttribute("Number")
-		if number and model:GetAttribute("OwnerUserId") == player.UserId then
-			local plot = MapLayout.plots[number]
-			-- Just beside the pad, not on it.
-			local along = if math.abs(plot.gate.X - plot.center.X) < 1 then Vector3.xAxis else Vector3.zAxis
-			send(player, plot.gate + along * 9 + Vector3.yAxis * 4, plot.center + along * 9)
-			return
-		end
-	end
-end)
-for number, plot in MapLayout.plots do
-	StepPad.new("ToCity" .. number, plot.gate, "TO THE CITY", PADS, function(player)
-		send(player, Vector3.new(0, 4, 8), Vector3.zero)
-	end)
-end
 
 ------------------------------------------------------------------------------------------
 -- The comparison shacks in the place file stand where the city is now, so while the game runs

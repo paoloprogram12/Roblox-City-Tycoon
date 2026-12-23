@@ -175,7 +175,7 @@ local function buildToast(parent: GuiObject)
 	toastFrame = frame
 end
 
-local function buildBuildButton(screen: ScreenGui, onBuild: () -> ())
+local function buildBuildButton(screen: ScreenGui, onBuild: () -> ()): Frame
 	local holder = create("Frame", {
 		Name = "BuildButton",
 		BackgroundTransparency = 1,
@@ -226,9 +226,11 @@ local function buildBuildButton(screen: ScreenGui, onBuild: () -> ())
 			onBuild()
 		end
 	end)
+	return holder
 end
 
-function HUD.start(onBuild: () -> ())
+-- Returns the frame around the BUILD button.
+function HUD.start(onBuild: () -> ()): Frame
 	local screen = UIStyle.screen("HUD", 1)
 
 	-- Cash and messages share one column at the top center.
@@ -242,8 +244,9 @@ function HUD.start(onBuild: () -> ())
 	})
 	UIStyle.autoScale(top)
 	buildToast(top)
-	buildBuildButton(screen, onBuild)
+	local buildButton = buildBuildButton(screen, onBuild)
 	task.spawn(buildCashPill, top) -- waits for leaderstats, so run it on its own
+	return buildButton
 end
 
 return HUD

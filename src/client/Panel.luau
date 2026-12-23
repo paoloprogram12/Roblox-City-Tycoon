@@ -7,7 +7,12 @@ local create = UIStyle.create
 local Panel = {}
 local panels: { GuiObject } = {}
 
--- Is the toolbox or build menu open right now?
+-- Counts another frame as an open menu while it's visible.
+function Panel.track(frame: GuiObject)
+	table.insert(panels, frame)
+end
+
+-- Is the toolbox or another menu open right now?
 function Panel.isOpen(): boolean
 	for _, panel in panels do
 		if panel.Visible then
@@ -27,7 +32,9 @@ local function bolt(parent: GuiObject, position: UDim2)
 	}, { UIStyle.corner(7), UIStyle.outline(2) })
 end
 
-function Panel.create(name: string, title: string, onClose: () -> (), emblem: string?, header: ((Frame) -> ())?)
+-- `size` is the case in pixels, if it should be something else than the usual.
+function Panel.create(name: string, title: string, onClose: () -> (), emblem: string?, header: ((Frame) -> ())?, size: Vector2?)
+	local case = size or Vector2.new(640, 396)
 	local screen = UIStyle.screen(name, 10)
 	local outer = create("Frame", {
 		Name = name,
@@ -35,7 +42,7 @@ function Panel.create(name: string, title: string, onClose: () -> (), emblem: st
 		BackgroundTransparency = 1,
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.new(0.5, 0, 0.5, 10),
-		Size = UDim2.fromOffset(640, 396),
+		Size = UDim2.fromOffset(case.X, case.Y),
 		Parent = screen,
 	})
 	table.insert(panels, outer)

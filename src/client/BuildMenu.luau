@@ -10,6 +10,10 @@ local Panel = require(script.Parent.Panel)
 local Art = require(script.Parent.Artwork)
 local create, colors = Style.create, Style.Colors
 
+-- The tray, and the red rim on its left, right and bottom: wide enough for the bolts to sit in the
+-- middle of it.
+local TRAY, TOP, RIM = Vector2.new(596,284), 90, 36
+
 local BuildMenu = {}
 local holder, box
 
@@ -57,8 +61,9 @@ end
 local function preview(parent, entry, road)
 	local view = create("ViewportFrame", {
 		Name = "Preview", BackgroundTransparency = 1, Size = UDim2.fromScale(1,1),
-		Ambient = Color3.fromRGB(195,187,180), LightColor = Color3.fromRGB(255,244,224),
-		LightDirection = Vector3.new(-1,-2,-1), Parent = parent,
+		-- Lit from the camera's side: from behind, the front of a building is all shadow.
+		Ambient = Color3.fromRGB(172,168,165), LightColor = Color3.fromRGB(255,250,240),
+		LightDirection = Vector3.new(.35,-.9,1), Parent = parent,
 	})
 	local camera = create("Camera", {FieldOfView = 38, Parent = view})
 	view.CurrentCamera = camera
@@ -93,10 +98,10 @@ end
 function BuildMenu.start(pickBuilding, pickRoad)
 	local body
 	holder, box, body = Panel.create("BuildMenu", "BUILD", BuildMenu.close, nil, function(header)
-		Art.icon(header, "HammerAndNails", UDim2.fromOffset(61,37), 55)
-		label(header,"BUILD",96,8,130,58,36,colors.Cream,true)
-	end)
-	local tray = tile(body,"Tray",22,90,596,284,"412A21")
+		Art.icon(header, "HammerAndNails", UDim2.fromOffset(75,37), 55)
+		label(header,"BUILD",110,8,130,58,36,colors.Cream,true)
+	end, Vector2.new(TRAY.X + RIM*2, TOP + TRAY.Y + RIM))
+	local tray = tile(body,"Tray",RIM,TOP,TRAY.X,TRAY.Y,"412A21")
 	local stage = tile(tray,"Stage",223,12,361,195,"89CDD5")
 	local sky = create("Frame", { Name = "Sky", BackgroundTransparency = 1, Size = UDim2.fromScale(1,1), Parent = stage })
 	for _, point in {Vector2.new(45,81),Vector2.new(298,23)} do
@@ -178,7 +183,7 @@ function BuildMenu.start(pickBuilding, pickRoad)
 	for _, category in {"Buildings","Roads"} do
 		local road = category == "Roads"
 		local entries = if road then RoadCatalog.list else Catalog.list
-		local tab = tile(body,category.."Tab",if road then 433 else 238,13,if road then 141 else 181,50,"704029",function()
+		local tab = tile(body,category.."Tab",if road then 447 else 252,13,if road then 141 else 181,50,"704029",function()
 			choose(category)
 		end)
 		tabs[category] = tab
