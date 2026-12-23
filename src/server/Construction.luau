@@ -68,18 +68,12 @@ end
 -- Empty slots of this material in the stage being built (so players never take
 -- more than the stage can use).
 local function openSlots(data, material)
-	local open, panels = 0, {}
+	local open = 0
 	for _, section in data.sections do
 		if section.stage == data.stage and not section.done then
 			for _, part in section.parts do
 				if not part:GetAttribute("Set") and part:GetAttribute("Resource") == material then
-					-- A panel of siding or roofing is one trip, however many boards it has.
-					local panel = part:GetAttribute("Panel")
-					local id = if panel then section.folder.Name .. panel else part
-					if not panels[id] then
-						panels[id] = true
-						open += 1
-					end
+					open += 1
 				end
 			end
 		end
@@ -266,16 +260,9 @@ function Construction.interact(player,site,target)
 	local top = carry.pieces[#carry.pieces]
 	local from = if top then top.CFrame else target.CFrame
 	-- Effects go out first so clients can hide the held piece and the ghost before they change.
-	local panel = target:GetAttribute("Panel")
-	local group = {target}
-	for _, part in section.parts do
-		if panel and part ~= target and part:GetAttribute("Panel") == panel and not part:GetAttribute("Set") then
-			table.insert(group, part)
-		end
-	end
-	for i, part in group do fx("place", part, from, carry.material, player, i > 1) end
+	fx("place", target, from, carry.material, player)
 	useOne(player)
-	for _, part in group do setPiece(data, section, part) end
+	setPiece(data, section, target)
 	site:SetAttribute("NextSupply",nextSupply(data))
 	section.folder:SetAttribute("Placed",section.count)
 	if section.count == #section.parts then

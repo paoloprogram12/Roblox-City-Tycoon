@@ -1869,8 +1869,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://75952587768298",
@@ -1926,8 +1925,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://99460136094290",
@@ -1983,8 +1981,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://76464799631581",
@@ -2040,8 +2037,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://128006172373905",
@@ -2097,8 +2093,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://75828561381504",
@@ -2154,8 +2149,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://111091195591546",
@@ -2211,8 +2205,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://122574678489958",
@@ -2268,8 +2261,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 2
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://132849548997750",
@@ -2325,8 +2317,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Jamb",
-                "Role": "Skin",
-                "Panel": 2
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://94354841991565",
@@ -2382,8 +2373,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Jamb",
-                "Role": "Skin",
-                "Panel": 2
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://91666995474148",
@@ -2439,8 +2429,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Trim",
-                "Role": "Skin",
-                "Panel": 2
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://83416254474400",
@@ -2496,8 +2485,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Trim",
-                "Role": "Skin",
-                "Panel": 2
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://139134759628575",
@@ -2553,8 +2541,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Brace",
-                "Role": "Skin",
-                "Panel": 3
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://97283865805426",
@@ -2610,8 +2597,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 3
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://99838961192852",
@@ -2667,8 +2653,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 3
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://137155891846297",
@@ -2724,8 +2709,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 3
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://80822475496569",
@@ -2781,8 +2765,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 3
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://117875190212170",
@@ -2838,8 +2821,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 4
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://75689555755142",
@@ -2895,8 +2877,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 4
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://88062697411456",
@@ -2952,8 +2933,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Jamb",
-                "Role": "Skin",
-                "Panel": 4
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://129621436774989",
@@ -3009,8 +2989,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Jamb",
-                "Role": "Skin",
-                "Panel": 4
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://76192219203513",
@@ -3066,8 +3045,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Trim",
-                "Role": "Skin",
-                "Panel": 4
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://88702473724621",
@@ -3123,8 +3101,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Trim",
-                "Role": "Skin",
-                "Panel": 5
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://139727064117300",
@@ -3190,8 +3167,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://92742895739735",
@@ -3247,8 +3223,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://92353036386013",
@@ -3304,8 +3279,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://88307124657015",
@@ -3361,8 +3335,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://109919545553775",
@@ -3418,8 +3391,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://128259942446650",
@@ -3475,8 +3447,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://123356373300321",
@@ -3532,8 +3503,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Jamb",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://134640557656829",
@@ -3589,8 +3559,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Jamb",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://91053520130235",
@@ -3646,8 +3615,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Header",
-                "Role": "Skin",
-                "Panel": 2
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://104617221759404",
@@ -3703,8 +3671,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Step",
-                "Role": "Skin",
-                "Panel": 2
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://99746795038347",
@@ -3760,8 +3727,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Step",
-                "Role": "Skin",
-                "Panel": 2
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://136312376627922",
@@ -3827,8 +3793,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://137118136398150",
@@ -3884,8 +3849,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://89598344458577",
@@ -3941,8 +3905,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://134093295702847",
@@ -3998,8 +3961,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://127035760486198",
@@ -4055,8 +4017,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://111770947318572",
@@ -4112,8 +4073,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 2
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://105115700807278",
@@ -4169,8 +4129,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 2
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://87320811294430",
@@ -4236,8 +4195,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://131872246065096",
@@ -4293,8 +4251,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://99873725594524",
@@ -4350,8 +4307,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://86959746489695",
@@ -4407,8 +4363,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://88132006962030",
@@ -4464,8 +4419,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://72040695773792",
@@ -4521,8 +4475,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 2
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://133775241265334",
@@ -4578,8 +4531,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 2
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://79989595022208",
@@ -4645,8 +4597,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://73477971474136",
@@ -4702,8 +4653,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://116398118126262",
@@ -4759,8 +4709,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://107323111090375",
@@ -4816,8 +4765,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://114810430107394",
@@ -4873,8 +4821,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://79830821655534",
@@ -4930,8 +4877,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 2
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://80401969408861",
@@ -4987,8 +4933,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 2
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://101487509929304",
@@ -5044,8 +4989,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 2
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://102243536424579",
@@ -5101,8 +5045,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 2
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://70513923117056",
@@ -5158,8 +5101,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 2
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://92267797428071",
@@ -5215,8 +5157,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Trim",
-                "Role": "Skin",
-                "Panel": 3
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://88257847569457",
@@ -5282,8 +5223,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://109257589872899",
@@ -5339,8 +5279,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://81856398680807",
@@ -5396,8 +5335,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://136602555258813",
@@ -5453,8 +5391,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://75475674424238",
@@ -5510,8 +5447,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://135329879520261",
@@ -5567,8 +5503,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 2
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://117965278857338",
@@ -5624,8 +5559,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 2
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://140653324097876",
@@ -5681,8 +5615,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 2
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://103685169601639",
@@ -5738,8 +5671,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 2
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://82023422457450",
@@ -5795,8 +5727,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Siding",
-                "Role": "Skin",
-                "Panel": 2
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://140154091361294",
@@ -5852,8 +5783,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Trim",
-                "Role": "Skin",
-                "Panel": 3
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://90459469117203",
@@ -6087,8 +6017,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Batten",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://125542805157780",
@@ -6144,8 +6073,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Batten",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://92743496064307",
@@ -6201,8 +6129,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Batten",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://128930914934321",
@@ -6258,8 +6185,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Batten",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://88119930058299",
@@ -6315,8 +6241,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Fascia",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://119489090397195",
@@ -6372,8 +6297,7 @@
               "attributes": {
                 "Resource": "Metal",
                 "Kind": "Sheet",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://130725012938226",
@@ -6429,8 +6353,7 @@
               "attributes": {
                 "Resource": "Metal",
                 "Kind": "Sheet",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://127446246686161",
@@ -6486,8 +6409,7 @@
               "attributes": {
                 "Resource": "Metal",
                 "Kind": "Sheet",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://84427166476171",
@@ -6543,8 +6465,7 @@
               "attributes": {
                 "Resource": "Metal",
                 "Kind": "Sheet",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://113718669649296",
@@ -6600,8 +6521,7 @@
               "attributes": {
                 "Resource": "Metal",
                 "Kind": "Sheet",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://98470108611193",
@@ -6657,8 +6577,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Cap",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://128121639800522",
@@ -6714,8 +6633,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Cap",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://107581538362035",
@@ -6949,8 +6867,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Batten",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://94440652694006",
@@ -7006,8 +6923,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Batten",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://113468277295492",
@@ -7063,8 +6979,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Batten",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://127390561601141",
@@ -7120,8 +7035,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Batten",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://81328794356728",
@@ -7177,8 +7091,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Fascia",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://113124955824235",
@@ -7234,8 +7147,7 @@
               "attributes": {
                 "Resource": "Metal",
                 "Kind": "Sheet",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://126837297461229",
@@ -7291,8 +7203,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Cap",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://109917205127138",
@@ -7348,8 +7259,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Cap",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://87855468297991",
@@ -7583,8 +7493,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Batten",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://114973635570190",
@@ -7640,8 +7549,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Batten",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://118952871426666",
@@ -7697,8 +7605,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Batten",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://135976153697122",
@@ -7754,8 +7661,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Batten",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://78156582448377",
@@ -7811,8 +7717,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Fascia",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://123591542113718",
@@ -7868,8 +7773,7 @@
               "attributes": {
                 "Resource": "Metal",
                 "Kind": "Sheet",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://71645212552050",
@@ -7925,8 +7829,7 @@
               "attributes": {
                 "Resource": "Metal",
                 "Kind": "Sheet",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://115855860973901",
@@ -8160,8 +8063,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Batten",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://111949466225047",
@@ -8217,8 +8119,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Batten",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://95439887357254",
@@ -8274,8 +8175,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Batten",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://88306871086380",
@@ -8331,8 +8231,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Batten",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://73699572897501",
@@ -8388,8 +8287,7 @@
               "attributes": {
                 "Resource": "Wood",
                 "Kind": "Fascia",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://111110973053198",
@@ -8445,8 +8343,7 @@
               "attributes": {
                 "Resource": "Metal",
                 "Kind": "Sheet",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://140401273804439",
@@ -8502,8 +8399,7 @@
               "attributes": {
                 "Resource": "Metal",
                 "Kind": "Sheet",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://81811286894168",
@@ -8559,8 +8455,7 @@
               "attributes": {
                 "Resource": "Metal",
                 "Kind": "Sheet",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://118867722213173",
@@ -8616,8 +8511,7 @@
               "attributes": {
                 "Resource": "Metal",
                 "Kind": "Sheet",
-                "Role": "Skin",
-                "Panel": 1
+                "Role": "Skin"
               },
               "properties": {
                 "MeshId": "rbxassetid://114684869931561",

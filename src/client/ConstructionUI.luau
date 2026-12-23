@@ -16,9 +16,9 @@ local player = Players.LocalPlayer
 -- Buildings with a frame section get an extra stage for it.
 local stageNames = {"Floor","Walls","Roof"}
 local framedStageNames = {"Floor","Frame","Walls","Roof"}
--- Some slots are tucked behind boards that are already up (roof battens), so the dot can't
--- touch them. Looking at the board this close to one counts as looking at the slot.
-local TUCKED = 1
+-- Some slots are hidden behind other pieces (roof battens, the ridge from the ground). The dot
+-- reaches an open slot this far behind whatever is in the way.
+local BEHIND = 12
 local ConstructionUI = {}
 
 -- The build tool (hammer, nail gun...) in the player's hand, if any.
@@ -150,11 +150,20 @@ function ConstructionUI.start()
 		local best = math.huge
 		local ready = false
 		local remaining
-		local aimed, spot
-		if Aim.active then aimed,spot = Aim.part() end
+		local aimed, far
+		if Aim.active then aimed,far = Aim.part() end
 		local onCrate = aimed ~= nil and (aimed == crate or aimed.Name == "CrateCollider")
-		-- Something else in the way of a slot? Then a slot right against that spot will do.
-		local tucked = carry and aimed and aimed:GetAttribute("Set") and aimed:IsDescendantOf(current.Pieces)
+		if Aim.active and carry and not onCrate then
+			local slots = {}
+			for _,section in current.Pieces:GetChildren() do
+				if section:GetAttribute("Stage") ~= stage then continue end
+				for _,part in section:GetChildren() do
+					if not part:GetAttribute("Set") and part:GetAttribute("Resource")==carry then table.insert(slots,part) end
+				end
+			end
+			local slot, slotFar = Aim.among(slots)
+			if slot and (slot == aimed or (slotFar-far <= BEHIND and Reach.check(root, slot, Reach.PLACE))) then aimed = slot end
+		end
 		for _,section in current.Pieces:GetChildren() do
 			if section:GetAttribute("Stage") ~= stage then continue end
 			for _,part in section:GetChildren() do
@@ -162,14 +171,12 @@ function ConstructionUI.start()
 				if not part:GetAttribute("Set") then remaining = true end
 				local canSet = carry and not part:GetAttribute("Set") and part:GetAttribute("Resource")==carry
 				local canHit = not carry and section:GetAttribute("Ready")
-				-- Only what you're looking at.
-				local behind = if tucked and canSet then distance({Position=spot},part) else math.huge
-				if Aim.active and part ~= aimed and behind > TUCKED then continue end
+				if Aim.active and part ~= aimed then continue end -- only what you're looking at
 				if canSet or canHit then
 					-- Prefer the slot or section you're facing and can reach; otherwise the nearest.
 					local reachable = if canSet then Reach.check(root, part, Reach.PLACE)
 						else Reach.check(root, section:GetChildren(), Reach.HAMMER)
-					local dist = (if tucked then behind else distance(root,part)) + (if reachable then 0 else 1000)
+					local dist = distance(root,part) + (if reachable then 0 else 1000)
 					if dist < best then best,target,ready = dist,part,canHit end
 				end
 			end

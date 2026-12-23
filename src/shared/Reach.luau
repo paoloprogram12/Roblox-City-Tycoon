@@ -16,7 +16,7 @@ Reach.HAMMER = {
 	far = "Move closer to hammer", turn = "Face the section to hammer it",
 } :: Rule
 Reach.PLACE = {
-	reach = 7.5, height = 16, angle = 70,
+	reach = 10, height = 16, angle = 70, -- far enough to reach the ridge from beside the walls
 	far = "Move closer to place it", turn = "Face the slot to place it",
 } :: Rule
 Reach.HARVEST = {

@@ -9,23 +9,13 @@ import json
 ROOT = Path(__file__).resolve().parent
 # Frame pieces carry weight (shared/Structure.luau). Everything else is skin nailed to them.
 FRAME = {'Plank', 'Post', 'Plate', 'Ridge', 'Beam', 'Rail', 'Rafter'}
-PANEL = 5  # most skin pieces that go up in one trip
 
 
 def load():
-    """Every piece, with its Role, and the Panel it goes up with if it's skin."""
+    """Every piece, with its Role. Each one is its own slot and its own trip."""
     items = json.loads((ROOT / 'export/Shacks.json').read_text())
-    section, panel, run = None, 0, []
     for item in items:
         item['role'] = 'Frame' if item['kind'] in FRAME else 'Skin'
-        if (item['level'], item['section']) != section:
-            section, panel, run = (item['level'], item['section']), 0, []
-        if item['role'] == 'Frame':
-            continue
-        if not run or len(run) == PANEL or run[-1] != item['material']:
-            panel, run = panel + 1, []
-        run.append(item['material'])
-        item['panel'] = panel
     return items
 
 
@@ -38,8 +28,6 @@ def template(items, level, assets):
             name=item['section'], className='Folder', attributes=dict(Stage=item['stage'], Work=3), children=[]))
         x, y, z = item['center']
         info = dict(Resource=item['material'], Kind=item['kind'], Role=item['role'])
-        if 'panel' in item:
-            info['Panel'] = item['panel']
         folder['children'].append(dict(name=item['name'], className='MeshPart', attributes=info, properties=dict(
             MeshId=assets['meshes'][item['name']], TextureID=assets['texture'],
             InitialSize=item['size'], Size=item['size'], DoubleSided=True, Anchored=True,

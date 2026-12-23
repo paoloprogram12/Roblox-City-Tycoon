@@ -74,7 +74,6 @@ local function test(level, container, framed)
 		local parts = section:GetChildren()
 		table.sort(parts,function(a,b) return a.Name<b.Name end)
 		for i,part in parts do
-			if part:GetAttribute("Set") then continue end -- came with its panel
 			-- Up to 3 pieces per trip: only go back to the crate when out of the right material.
 			local need = part:GetAttribute("Resource")
 			if character:GetAttribute("Carrying") and character:GetAttribute("Carrying") ~= need then
