@@ -198,7 +198,7 @@ function ConstructionUI.start()
 			for _,section in current.Pieces:GetChildren() do
 				if section:GetAttribute("Stage")==stage and section:GetAttribute("Ready") and not section:GetChildren()[1]:GetAttribute("Fastened") then anyReady = true end
 			end
-			caption.Text = (if Aim.cursor then "Point at " else "Look at ") .. (if carry then "a glowing slot" elseif anyReady then "the loose boards" else "the crate")
+			caption.Text = "Look at " .. (if carry then "a glowing slot" elseif anyReady then "the loose boards" else "the crate")
 			details.Text = if carry then "Place your " .. supply .. " there" elseif anyReady then "Hammer them down" else "Grab a " .. supply
 			title.Text = stageName(current,stage) .. "   •   " .. current:GetAttribute("FinishedSections") .. "/" .. current:GetAttribute("TotalSections") .. " sections"
 			bar.Position = UDim2.new(.5,0,1,-18-108*scale.Scale)
