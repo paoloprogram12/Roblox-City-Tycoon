@@ -3,6 +3,10 @@
 -- Income comes from the design doc's "Buildings" table.
 local MATERIALS = { "Wood", "Stone", "Metal" }
 
+-- Which shacks the build menu offers: true = the new ones with a load-bearing frame,
+-- false = the originals.
+local USE_FRAMED_SHACKS = true
+
 local list = {
 	{ id = "Shack", name = "Shack", model = "ShackLevel1", cost = { Wood = 10, Stone = 4, Metal = 2 }, income = 1, unlocked = true },
 	{ id = "House", name = "House", model = "House", cost = { Wood = 40, Stone = 25, Metal = 10 }, income = 8, unlocked = false },
@@ -25,8 +29,7 @@ for level = 2, 3 do
 	table.insert(shacks, entry)
 end
 
--- Shacks with a load-bearing frame inside. Not in the build menu yet: the originals stay in use
--- until one version is picked.
+-- Shacks with a load-bearing frame inside.
 local framedShacks = {}
 for level = 1, 3 do
 	local entry = table.clone(list[1])
@@ -71,6 +74,7 @@ return {
 	MATERIALS = MATERIALS,
 	shacks = shacks,
 	framedShacks = framedShacks,
+	menuShacks = if USE_FRAMED_SHACKS then framedShacks else shacks,
 	list = list,
 	byId = byId,
 	missing = missing,

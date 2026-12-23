@@ -41,7 +41,7 @@ local function preview(card, name)
 	view.CurrentCamera = camera
 	if name == "Shack" then
 		local function showLevel(index)
-			local entry = Catalog.shacks[index]
+			local entry = Catalog.menuShacks[index]
 			local previous = view:FindFirstChildOfClass("Model")
 			if previous then previous:Destroy() end
 			local model = ReplicatedStorage.Buildings[entry.model]:Clone()
@@ -61,7 +61,7 @@ local function preview(card, name)
 				tab.BackgroundColor3 = if i == index then colors.Orange else colors.Outline
 			end
 		end
-		for i in Catalog.shacks do
+		for i in Catalog.menuShacks do
 			local tab = create("TextButton", {
 				Name = "Level" .. i, Text = "Lv " .. i, Font = Style.Font, TextSize = 17,
 				TextColor3 = colors.White, Size = UDim2.fromOffset(48, 28),
