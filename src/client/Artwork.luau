@@ -43,8 +43,12 @@ function Art.icon(parent, id, position, size)
 	if id == "Buildings" then
 		draw(32,39,42,36,4,"ECA355",3)
 		draw(32,28,36,17,3,"ECA355")
-		draw(21,20,37,10,3,"C54B32",3,-38)
-		draw(44,20,36,10,3,"C54B32",3,38)
+		-- Both outlines first, then both fills, so no line crosses the top of the roof.
+		for _, stroke in {3, false} do
+			for _, side in {-1, 1} do
+				draw(32+side*11.5,20,37,10,3,"C54B32",stroke or nil,side*38)
+			end
+		end
 		draw(25,45,13,23,2,"894528",3)
 		draw(43,40,12,13,2,"ABE1EA",3)
 		draw(32,58,52,6,2,"F8D594",2)
