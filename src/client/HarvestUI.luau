@@ -1,5 +1,6 @@
 -- Chopping and mining controls.
--- With an axe or pickaxe out, the closest tree / rock / ore it can clear is outlined, with a
+-- With an axe or pickaxe out, the tree / rock / ore you're looking at is outlined (on touch
+-- screens: the closest one), if the tool can clear it, with a
 -- hint above it ("Click to chop", "Move closer"...) and a health bar once it's been hit.
 -- Clicking (or tapping) swings; the hit is sent to the server at the moment of impact.
 -- (E stays free for picking up drops and for the construction site.)
@@ -12,6 +13,7 @@ local ResourceCatalog = require(ReplicatedStorage.Shared.ResourceCatalog)
 local ToolCatalog = require(ReplicatedStorage.Shared.ToolCatalog)
 local Reach = require(ReplicatedStorage.Shared.Reach)
 local UIStyle = require(ReplicatedStorage.Shared.UIStyle)
+local Aim = require(script.Parent.Aim)
 local ToolSwing = require(script.Parent.ToolSwing)
 
 local player = Players.LocalPlayer
@@ -118,6 +120,23 @@ local function scan()
 	local folder = myResources()
 	if not entry or not root or not folder then
 		target, targetReady = nil, false
+		return
+	end
+	if Aim.active then
+		-- Exactly what the dot is on, or nothing.
+		target, targetReady = nil, false
+		local model: Instance? = Aim.part()
+		while model and model.Parent ~= folder do
+			model = model.Parent
+		end
+		if not model or model:GetAttribute("Broken") or not entry.gathers[model:GetAttribute("Kind")] then
+			return
+		end
+		local offset = ((model :: Model):GetPivot().Position - root.Position) * Vector3.new(1, 0, 1)
+		if offset.Magnitude <= LOOK_RANGE + 6 then
+			target = model :: Model
+			targetReady = Reach.check(root, solidParts(model :: Model), Reach.HARVEST)
+		end
 		return
 	end
 	local best, bestScore, bestReady = nil, math.huge, false

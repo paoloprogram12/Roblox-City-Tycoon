@@ -1,9 +1,12 @@
--- First person by default, third person on V (or by scrolling out).
+-- Third person, or first person on V (or by scrolling in).
 --
--- Roblox's own camera does the work; this adds what first person is missing:
+-- Third person with something in your hands (a tool or a construction piece) goes over the
+-- shoulder: the mouse is locked, you turn with the camera, and you aim with the dot.
+--
+-- Roblox's own camera does the work. For first person this adds what's missing:
 --   * your body and whatever you're carrying stay visible (Roblox hides all of it)
 --   * your arms hold tools steady instead of swinging about as you walk
---   * a dot in the middle of the screen to aim with
+--   * the dot to aim with (see Aim)
 --   * the mouse comes free while a menu is open
 -- Build mode has its own overhead camera.
 local Players = game:GetService("Players")
@@ -12,15 +15,18 @@ local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 
 local UIStyle = require(ReplicatedStorage.Shared.UIStyle)
+local Aim = require(script.Parent.Aim)
 local BuildMode = require(script.Parent.BuildMode)
 local HUD = require(script.Parent.HUD)
 local Panel = require(script.Parent.Panel)
 local ToolSwing = require(script.Parent.ToolSwing)
 
 local player = Players.LocalPlayer
+local gameSettings = UserSettings():GetService("UserGameSettings")
 
-local START_FIRST_PERSON = true
-local THIRD_DISTANCE = 14 -- how far back V puts the camera
+local START_FIRST_PERSON = false
+local SHOULDER = Vector3.new(2.2, 0.6, 0) -- camera offset with something in your hands
+local THIRD_DISTANCE = 11 -- how far back V puts the camera
 local KEY = Enum.KeyCode.V
 
 -- Looking down, the camera moves forward so you see your front instead of into your chest.
@@ -118,6 +124,12 @@ local function steadyArms(character: Model)
 	end
 end
 
+-- Something in your hands that you aim with. Touch screens tap things directly instead.
+local function handsFull(character: Model): boolean
+	return UserInputService.PreferredInput ~= Enum.PreferredInput.Touch
+		and (character:FindFirstChildOfClass("Tool") ~= nil or player:GetAttribute("Carrying") ~= nil)
+end
+
 function CameraView.start()
 	local screen = UIStyle.screen("Crosshair", 0)
 	local dot = UIStyle.create("Frame", {
@@ -132,15 +144,28 @@ function CameraView.start()
 	screen.IgnoreGuiInset = true -- the exact middle, where the mouse is locked
 
 	-- Runs just after Roblox's camera, which is what hides the body.
-	RunService:BindToRenderStep("CameraView", Enum.RenderPriority.Camera.Value + 5, function()
+	local wasShoulder = false
+	RunService:BindToRenderStep("CameraView", Enum.RenderPriority.Camera.Value + 5, function(deltaTime)
 		local first = CameraView.isFirstPerson()
 		local menu = Panel.isOpen()
-		dot.Visible = first and not menu
+		local character = player.Character
+		local shoulder = not first and not menu and not BuildMode.isActive()
+			and character ~= nil and handsFull(character)
+		Aim.active = (first and not menu) or shoulder
+		dot.Visible = Aim.active
 		UserInputService.MouseIconEnabled = not dot.Visible -- the dot replaces the cursor
 		if first and menu then
 			UserInputService.MouseBehavior = Enum.MouseBehavior.Default -- Roblox locks it again every frame
 		end
-		local character = player.Character
+		if shoulder then
+			-- Shift lock. Set after Roblox's camera, which undoes both every frame.
+			UserInputService.MouseBehavior = Enum.MouseBehavior.LockCenter
+			gameSettings.RotationType = Enum.RotationType.CameraRelative
+		elseif wasShoulder then
+			UserInputService.MouseBehavior = Enum.MouseBehavior.Default
+			gameSettings.RotationType = Enum.RotationType.MovementRelative
+		end
+		wasShoulder = shoulder
 		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 		if not character or not humanoid then
 			return
@@ -150,7 +175,9 @@ function CameraView.start()
 			local down = math.max(-workspace.CurrentCamera.CFrame.LookVector.Y, 0)
 			humanoid.CameraOffset = Vector3.new(0, 0, -(FORWARD + FORWARD_DOWN * down))
 		else
-			humanoid.CameraOffset = Vector3.zero
+			local goal = if shoulder then SHOULDER else Vector3.zero
+			local offset = humanoid.CameraOffset:Lerp(goal, math.min(deltaTime * 12, 1))
+			humanoid.CameraOffset = if (offset - goal).Magnitude < 0.01 then goal else offset
 		end
 	end)
 
@@ -170,12 +197,10 @@ function CameraView.start()
 		end
 	end)
 
-	if START_FIRST_PERSON then
-		if not player.Character then
-			player.CharacterAdded:Wait()
-		end
-		CameraView.set(true)
+	if not player.Character then
+		player.CharacterAdded:Wait()
 	end
+	CameraView.set(START_FIRST_PERSON)
 	task.delay(4, function()
 		if UserInputService.PreferredInput == Enum.PreferredInput.KeyboardAndMouse then
 			HUD.toast("Press V to switch view")

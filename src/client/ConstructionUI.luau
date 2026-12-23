@@ -1,5 +1,5 @@
--- Click a specific outline or use the nearest-action button when a target is
--- hard to reach (upper walls, overlapping rafters, touch screens).
+-- Look at a slot, a section or the crate and click (or press E). On touch screens: tap it, or
+-- use the button, which picks the nearest one.
 local Players = game:GetService("Players")
 local Storage = game:GetService("ReplicatedStorage")
 local Input = game:GetService("UserInputService")
@@ -7,6 +7,7 @@ local RunService = game:GetService("RunService")
 local Style = require(Storage.Shared.UIStyle)
 local Tools = require(Storage.Shared.ToolCatalog)
 local Reach = require(Storage.Shared.Reach)
+local Aim = require(script.Parent.Aim)
 local ToolSwing = require(script.Parent.ToolSwing)
 local HUD = require(script.Parent.HUD)
 local BuildMode = require(script.Parent.BuildMode)
@@ -15,6 +16,9 @@ local player = Players.LocalPlayer
 -- Buildings with a frame section get an extra stage for it.
 local stageNames = {"Floor","Walls","Roof"}
 local framedStageNames = {"Floor","Frame","Walls","Roof"}
+-- Some slots are tucked behind boards that are already up (roof battens), so the dot can't
+-- touch them. Looking at the board this close to one counts as looking at the slot.
+local TUCKED = 1
 local ConstructionUI = {}
 
 -- The build tool (hammer, nail gun...) in the player's hand, if any.
@@ -82,17 +86,17 @@ function ConstructionUI.start()
 	end)
 	local function click(pos)
 		if BuildMode.isActive() then return end
-		local camera = workspace.CurrentCamera
-		-- First person aims with the dot in the middle. Otherwise use the click, whose position
-		-- leaves out the top bar, like ScreenPointToRay does.
-		local middle = camera.ViewportSize/2
-		local ray = if Input.MouseBehavior == Enum.MouseBehavior.LockCenter
-			then camera:ViewportPointToRay(middle.X,middle.Y)
-			else camera:ScreenPointToRay(pos.X,pos.Y)
-		local params = RaycastParams.new()
-		params.FilterDescendantsInstances = {player.Character}
-		local hit = workspace:Raycast(ray.Origin,ray.Direction*150,params)
-		local part = hit and hit.Instance
+		local part
+		if Aim.active then
+			part = Aim.part()
+		else
+			-- Click positions leave out the top bar, like ScreenPointToRay does.
+			local ray = workspace.CurrentCamera:ScreenPointToRay(pos.X,pos.Y)
+			local params = RaycastParams.new()
+			params.FilterDescendantsInstances = {player.Character}
+			local hit = workspace:Raycast(ray.Origin,ray.Direction*150,params)
+			part = hit and hit.Instance
+		end
 		local model = part and part:FindFirstAncestorOfClass("Model")
 		-- Swinging at a finished building demolishes it, unless there's a section to hammer.
 		if not targetReady and DemolitionUI.click(part) then return end
@@ -109,7 +113,11 @@ function ConstructionUI.start()
 			end
 			return
 		end
-		if onSite then remote:FireServer(model,part) end
+		if Aim.active then
+			send()
+		elseif onSite then
+			remote:FireServer(model,part)
+		end
 	end
 	Input.InputBegan:Connect(function(input,processed)
 		if not processed and input.UserInputType == Enum.UserInputType.MouseButton1 then click(input.Position) end
@@ -142,6 +150,11 @@ function ConstructionUI.start()
 		local best = math.huge
 		local ready = false
 		local remaining
+		local aimed, spot
+		if Aim.active then aimed,spot = Aim.part() end
+		local onCrate = aimed ~= nil and (aimed == crate or aimed.Name == "CrateCollider")
+		-- Something else in the way of a slot? Then a slot right against that spot will do.
+		local tucked = carry and aimed and aimed:GetAttribute("Set") and aimed:IsDescendantOf(current.Pieces)
 		for _,section in current.Pieces:GetChildren() do
 			if section:GetAttribute("Stage") ~= stage then continue end
 			for _,part in section:GetChildren() do
@@ -149,11 +162,14 @@ function ConstructionUI.start()
 				if not part:GetAttribute("Set") then remaining = true end
 				local canSet = carry and not part:GetAttribute("Set") and part:GetAttribute("Resource")==carry
 				local canHit = not carry and section:GetAttribute("Ready")
+				-- Only what you're looking at.
+				local behind = if tucked and canSet then distance({Position=spot},part) else math.huge
+				if Aim.active and part ~= aimed and behind > TUCKED then continue end
 				if canSet or canHit then
 					-- Prefer the slot or section you're facing and can reach; otherwise the nearest.
 					local reachable = if canSet then Reach.check(root, part, Reach.PLACE)
 						else Reach.check(root, section:GetChildren(), Reach.HAMMER)
-					local dist = distance(root,part) + (if reachable then 0 else 1000)
+					local dist = (if tucked then behind else distance(root,part)) + (if reachable then 0 else 1000)
 					if dist < best then best,target,ready = dist,part,canHit end
 				end
 			end
@@ -161,7 +177,20 @@ function ConstructionUI.start()
 		local material = carry or current:GetAttribute("NextSupply")
 		local supply = if material == "Metal" then "metal sheet" else "plank"
 		local verb
-		if not target or (ready and remaining and distance(root,crate)<distance(root,target) and not player.Character:FindFirstChildOfClass("Tool")) then
+		if Aim.active and not onCrate and not target then
+			-- Not looking at anything useful: say what to look for.
+			local anyReady = false
+			for _,section in current.Pieces:GetChildren() do
+				if section:GetAttribute("Stage")==stage and section:GetAttribute("Ready") and not section:GetChildren()[1]:GetAttribute("Fastened") then anyReady = true end
+			end
+			caption.Text = if carry then "Look at a glowing slot" elseif anyReady then "Look at the loose boards" else "Look at the crate"
+			details.Text = if carry then "Place your " .. supply .. " there" elseif anyReady then "Hammer them down" else "Grab a " .. supply
+			local names = if current.Pieces:FindFirstChild("Frame") then framedStageNames else stageNames
+			title.Text = names[stage] .. "   •   " .. current:GetAttribute("FinishedSections") .. "/" .. current:GetAttribute("TotalSections") .. " sections"
+			bar.Position = UDim2.new(.5,0,1,-18-108*scale.Scale)
+			return
+		end
+		if onCrate or not target or (not Aim.active and ready and remaining and distance(root,crate)<distance(root,target) and not player.Character:FindFirstChildOfClass("Tool")) then
 			target = crate
 			verb = (if carry then "Return " else "Take ") .. supply
 		elseif ready then
@@ -187,7 +216,8 @@ function ConstructionUI.start()
 	local elapsed = 0
 	RunService.Heartbeat:Connect(function(dt)
 		elapsed += dt
-		if elapsed >= .1 then elapsed=0 update() end
+		-- Aiming has to feel instant; picking the nearest one is slower and can wait.
+		if elapsed >= (if Aim.active then .03 else .1) then elapsed=0 update() end
 	end)
 end
 

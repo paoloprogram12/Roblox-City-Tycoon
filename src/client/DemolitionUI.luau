@@ -3,9 +3,13 @@
 -- Remotes.DemolitionFX (see server/Demolition.server.luau).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 
 local BuildingCatalog = require(ReplicatedStorage.Shared.BuildingCatalog)
 local ToolCatalog = require(ReplicatedStorage.Shared.ToolCatalog)
+local Reach = require(ReplicatedStorage.Shared.Reach)
+local Aim = require(script.Parent.Aim)
+local BuildMode = require(script.Parent.BuildMode)
 local EffectKit = require(script.Parent.EffectKit)
 local HUD = require(script.Parent.HUD)
 local ToolSwing = require(script.Parent.ToolSwing)
@@ -191,7 +195,44 @@ function handlers.cleared(center: Vector3, owner: Player, name: string)
 	end
 end
 
+-- Outline the board a demolition tool would hit: warm white in reach, orange when too far.
+local function outlineAimed()
+	local outline = Instance.new("Highlight")
+	outline.Name = "DemolitionTarget"
+	outline.FillTransparency = 0.85
+	outline.OutlineTransparency = 0.1
+	outline.DepthMode = Enum.HighlightDepthMode.Occluded
+	outline.Enabled = false
+	outline.Parent = player:WaitForChild("PlayerGui")
+	RunService.Heartbeat:Connect(function()
+		local part = nil
+		local entry = heldEntry()
+		if Aim.active and entry and entry.demolish and not BuildMode.isActive() then
+			local aimed = Aim.part()
+			local model = aimed and aimed:FindFirstAncestorOfClass("Model")
+			if
+				model
+				and model:GetAttribute("Finished")
+				and model:GetAttribute("OwnerUserId") == player.UserId
+				and aimed:FindFirstAncestor("Pieces")
+			then
+				part = aimed
+			end
+		end
+		outline.Adornee = part
+		outline.Enabled = part ~= nil
+		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
+		if part and root then
+			local color = if Reach.check(root, part, Reach.DEMOLISH)
+				then Color3.fromRGB(255, 244, 214)
+				else Color3.fromRGB(255, 150, 100)
+			outline.OutlineColor, outline.FillColor = color, color
+		end
+	end)
+end
+
 function DemolitionUI.start()
+	task.spawn(outlineAimed)
 	remote.OnClientEvent:Connect(function(message: string)
 		HUD.toast(message)
 	end)
