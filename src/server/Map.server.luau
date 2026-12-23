@@ -10,14 +10,14 @@ local Hitboxes = require(script.Parent.Hitboxes)
 local MapDecor = require(script.Parent.MapDecor)
 local StepPad = require(script.Parent.StepPad)
 
-local PAVING, SIDEWALK = Color3.fromRGB(196, 182, 160), Color3.fromRGB(150, 150, 152)
+local PAVING, SIDEWALK = Color3.fromRGB(196, 182, 160), Color3.fromRGB(169, 165, 156)
 local COUNTRYSIDE = Color3.fromRGB(84, 112, 72)
 local OLD_TOWN = { Color3.fromRGB(150, 104, 74), Color3.fromRGB(134, 92, 70), Color3.fromRGB(170, 128, 92), Color3.fromRGB(120, 100, 84) }
 local MIDTOWN = { Color3.fromRGB(168, 96, 78), Color3.fromRGB(186, 150, 116), Color3.fromRGB(150, 140, 128) }
 local DOWNTOWN = { Color3.fromRGB(120, 138, 158), Color3.fromRGB(146, 160, 172), Color3.fromRGB(100, 116, 138) }
 local PADS = Color3.fromRGB(127, 90, 200):ToHex()
 
-local ASPHALT, PAINT = Color3.fromRGB(74, 74, 80), Color3.fromRGB(236, 200, 96)
+local ASPHALT, PAINT = Color3.fromRGB(55, 60, 68), Color3.fromRGB(252, 186, 65)
 local WALKWAY = 5 -- how wide the sidewalk beside a road is
 local PARK_CHANCE = 0.12 -- city blocks that are a park instead
 
@@ -134,12 +134,57 @@ for _, x in spans do
 	end
 end
 
--- A yellow line down the middle of every street, one piece per block.
-local function paint(from: Vector3, to: Vector3)
-	local line = block("Line", Vector3.new(0.4, 0.04, (to - from).Magnitude), Vector3.zero, PAINT, Enum.Material.SmoothPlastic)
-	line.CFrame = CFrame.lookAt((from + to) / 2 + Vector3.yAxis * 0.02, to + Vector3.yAxis * 0.02)
-	line.CanCollide, line.CastShadow = false, false
+local IVORY = Color3.fromRGB(239, 233, 211)
+local CURB = Color3.fromRGB(205, 201, 187)
+local GUTTER = Color3.fromRGB(77, 81, 85)
+
+-- Local X runs across the street, negative Z runs along it. All trim is visual only.
+local function strip(frame: CFrame, name: string, x: number, distance: number, width: number, length: number, color: Color3, height: number?)
+	local h = height or 0.045
+	local part = block(name, Vector3.new(width, h, length), Vector3.zero, color, if height then Enum.Material.Concrete else Enum.Material.SmoothPlastic)
+	part.CFrame = frame * CFrame.new(x, h / 2, -distance)
+	part.CanCollide, part.CanTouch, part.CanQuery, part.CastShadow = false, false, false, false
 end
+
+-- Place the curb beside the pavement. Overlapping their street-facing walls causes flicker.
+local function curb(frame: CFrame, edge: number, length: number, height: number)
+	local side = math.sign(edge)
+	local width, gutter = 0.72, 0.48
+	-- Only the north-south runs fill the corner square where two curbs meet.
+	local cap = if math.abs(frame.LookVector.Z) > 0.5 then width else 0
+	strip(frame, "Curb", edge - side * width / 2, length / 2, width, length + 2 * cap, CURB, height)
+	strip(frame, "Gutter", edge - side * (width + gutter / 2), length / 2, gutter, length, GUTTER, 0.055)
+end
+
+local function crossing(frame: CFrame, width: number)
+	local pitch = (width - 3) / 8
+	for i = 0, 7 do
+		strip(frame, "Crosswalk", (i - 3.5) * pitch, 4.5, pitch * 0.59, 6, IVORY)
+	end
+	-- Stop bar on the approaching lane only.
+	local lane = width / 2 - 2
+	strip(frame, "StopBar", -lane / 2 - 0.65, 9.5, lane, 0.8, IVORY)
+end
+
+local function cityStreet(from: Vector3, to: Vector3, at: number, span)
+	local frame, length = CFrame.lookAt(from, to), (to - from).Magnitude
+	-- Crossings at the plaza and along the main avenues, leaving smaller streets quieter.
+	local function setback(point: Vector3, other: Vector3, coordinate: number): number
+		if at == 0 or math.abs(coordinate) == street / 2 or (math.abs(at) == hub + street / 2 and math.abs(coordinate) <= hub + street) then
+			crossing(CFrame.lookAt(point, other), street)
+			return 11
+		end
+		return 2
+	end
+	local first = setback(from, to, span.from)
+	local last = length - setback(to, from, span.to)
+	for _, side in { -1, 1 } do
+		strip(frame, "Line", side * 0.38, (first + last) / 2, 0.32, last - first, PAINT)
+		local plaza = span.ring == 1 and math.abs(at) == hub + street / 2 and side * frame.RightVector:Dot(from) < 0
+		curb(frame, side * street / 2, length, if plaza then 0.14 else 0.64)
+	end
+end
+
 local streets = { 0 }
 for ring = 1, rings do
 	local at = hub + (ring - 1) * (street + wide) + street / 2
@@ -149,8 +194,8 @@ end
 for _, at in streets do
 	for _, span in spans do
 		if at ~= 0 or span.ring > 1 then -- not across the hub
-			paint(Vector3.new(at, 0, span.from), Vector3.new(at, 0, span.to))
-			paint(Vector3.new(span.from, 0, at), Vector3.new(span.to, 0, at))
+			cityStreet(Vector3.new(at, 0, span.from), Vector3.new(at, 0, span.to), at, span)
+			cityStreet(Vector3.new(span.from, 0, at), Vector3.new(span.to, 0, at), at, span)
 		end
 	end
 end
@@ -161,13 +206,41 @@ end
 
 -- A dashed line, and a sidewalk with lamps and bushes along the sides given in `walks`
 -- (1 is the right-hand side going from `from` to `to`, -1 the left).
-local function road(from: Vector3, to: Vector3, walks: { number })
+local function road(from: Vector3, to: Vector3, walks: { number }, gate: boolean?)
 	local along, length = (to - from).Unit, (to - from).Magnitude
 	local right = along:Cross(Vector3.yAxis)
-	for at = 15, length - 10, 30 do
-		paint(from + along * (at - 6), from + along * (at + 6))
+	local frame = CFrame.lookAt(from, to)
+	local count = math.max(1, math.round(length / 24))
+	for i = 1, count do
+		local distance = (i - 0.5) * length / count
+		if not gate or math.abs(distance - length / 2) > 10 then
+			strip(frame, "Dash", 0, distance, 0.52, 11, PAINT)
+		end
+	end
+	if gate then
+		-- Leave a clear island for the city travel pad in the middle of the crossing.
+		for _, side in { -1, 1 } do
+			local limit = MapLayout.ROAD / 2 - (if side == walks[1] then WALKWAY else 0)
+			for x = 4.5, limit - 1, 2.6 do
+				strip(frame, "Crosswalk", side * x, length / 2, 1.55, 7, IVORY)
+			end
+		end
+		-- Break the city-side edging at each side street.
+		for _, span in spans do
+			if span.from > 0 then
+				local start = span.from - MapLayout.ROAD / 2
+				curb(frame * CFrame.new(0, 0, -start), -walks[1] * MapLayout.ROAD / 2, span.to - span.from, 0.64)
+			end
+		end
 	end
 	for _, side in walks do
+		local border = side * (MapLayout.ROAD / 2 - WALKWAY)
+		curb(frame, border, length, 0.54)
+		local run = if gate then length / 2 - 5 else length
+		strip(frame, "EdgeLine", border - side * 1.5, run / 2, 0.28, run, IVORY)
+		if gate then
+			strip(frame, "EdgeLine", border - side * 1.5, length - run / 2, 0.28, run, IVORY)
+		end
 		local edge = right * side * (MapLayout.ROAD - WALKWAY) / 2
 		local walk = block("Walkway", Vector3.new(WALKWAY, 0.5, length), Vector3.zero, SIDEWALK, Enum.Material.Concrete)
 		walk.CFrame = CFrame.lookAt((from + to) / 2 + edge + Vector3.yAxis * 0.25, to + edge + Vector3.yAxis * 0.25)
@@ -175,7 +248,7 @@ local function road(from: Vector3, to: Vector3, walks: { number })
 			local top = edge + Vector3.yAxis * 0.5
 			for at = 40, length - 20, 80 do
 				MapDecor.lamp(from + along * at + top)
-				if at + 40 < length - 10 then
+				if at + 40 < length - 10 and not (gate and math.abs(at + 40 - length / 2) < 10) then
 					MapDecor.bush(from + along * (at + 36) + top)
 					MapDecor.flowers(from + along * (at + 41) + top)
 				end
@@ -194,7 +267,7 @@ do
 		end
 		for _, side in { -1, 1 } do
 			-- Between the city and each plot; the sidewalk is on the plot's side.
-			road(at(ringRoad, side * ROAD / 2), at(ringRoad, side * half), { -side })
+			road(at(ringRoad, side * ROAD / 2), at(ringRoad, side * half), { -side }, true)
 			-- Behind each plot, and behind the countryside in the corner.
 			road(at(outerRoad, side * ROAD / 2), at(outerRoad, side * half), { side })
 			road(at(outerRoad, side * (half + ROAD)), at(outerRoad, side * (half + ROAD + PLOT)), { side })
