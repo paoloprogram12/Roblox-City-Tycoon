@@ -20,6 +20,7 @@ local BuildingCatalog = require(ReplicatedStorage.Shared.BuildingCatalog)
 local ToolCatalog = require(ReplicatedStorage.Shared.ToolCatalog)
 local Reach = require(ReplicatedStorage.Shared.Reach)
 local Structure = require(ReplicatedStorage.Shared.Structure)
+local CityState = require(script.Parent.CityState)
 local CollisionGroups = require(script.Parent.CollisionGroups)
 
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
@@ -330,6 +331,44 @@ local function settle(data)
 		end
 	end
 	data.busy = false
+end
+
+------------------------------------------------------------------------------------------
+-- Saving (see Cities): which boards are gone ("0110", in the model's own order)
+------------------------------------------------------------------------------------------
+
+CityState.damageOf = function(model: Model)
+	local data = buildings[model]
+	if not data or data.down == 0 then
+		return nil
+	elseif data.cleared then
+		return "gone"
+	end
+	local gone = {}
+	for i, piece in data.pieces do
+		gone[i] = if piece.gone then "1" else "0"
+	end
+	return { gone = table.concat(gone), paid = data.paid }
+end
+
+CityState.damage = function(model: Model, player: Player, saved)
+	local data = setUp(model, player)
+	if #saved.gone ~= data.total then
+		return -- the building was redesigned since: it's whole again
+	end
+	for i, piece in data.pieces do
+		if string.sub(saved.gone, i, i) == "1" then
+			piece.gone = true
+			data.byPart[piece.part] = nil
+			data.down += 1
+			for _, part in piece.decor or {} do
+				part:Destroy()
+			end
+			piece.part:Destroy()
+		end
+	end
+	data.paid = saved.paid
+	task.spawn(settle, data)
 end
 
 ------------------------------------------------------------------------------------------

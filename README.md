@@ -129,6 +129,17 @@ With a tool or a plank in your hands, you can only hit or place what the dot is 
 **Free materials for testing:** step on the button in the middle of the spawn. Every step gives you 25
 of each. It only exists in Studio, so players never see it.
 
+**Saving:** every player's city is saved every 90 seconds and when they leave. Studio has its own saves,
+so testing never touches a real player's. For those to stay after you press Stop, turn on
+**Game Settings > Security > Enable Studio Access to API Services** once.
+
+On the sidewalk in front of your plot are two pads for developers:
+
+- **DEV: RESET SAVE** (step on it twice) erases your save and starts you over.
+- **DEV: SAVE + RELOAD** does what leaving and coming back does.
+
+In the real game only the game's owner and the ids in `DEVELOPERS` (`Cities.server.luau`) get them.
+
 ## Where things are
 
 | Folder | What's in it |
@@ -147,6 +158,7 @@ Good files to start with:
 - `src/shared/BuildingCatalog.luau`: buildings, costs and income
 - `src/shared/ToolCatalog.luau`: tools, prices and power
 - `src/shared/RoadCatalog.luau`: the kinds of road and the steps to build them
+- `src/server/Cities.server.luau`: giving out plots, saving and loading
 - `src/server/CitySmash.server.luau`: smashing the city's towers, and putting them back up
 - `src/server/CityParts.luau`: the towers' doors and stairs, and the bits they break into
 - `src/shared/CityBuildings`: the tower models, one file each

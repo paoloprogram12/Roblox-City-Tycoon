@@ -281,6 +281,7 @@ function Construction.start(player,plot,model,building,x,z,w,d)
 			parts=folder:GetChildren(),work=0,count=0}
 		folder:SetAttribute("Placed",0)
 		folder:SetAttribute("Progress",0)
+		section.saved = table.clone(section.parts) -- the order a save counts them in
 		table.sort(section.parts,function(a,b) return a.Name < b.Name end)
 		table.insert(data.sections,section)
 		for _,part in section.parts do
@@ -305,6 +306,57 @@ function Construction.start(player,plot,model,building,x,z,w,d)
 		sites[model]=nil
 		if carrying[player] and carrying[player].site == model then returnPiece(player) end
 	end)
+end
+
+-- How far an unfinished building is, for a save: for each section which pieces are set ("0110"),
+-- and how much it's been hammered.
+function Construction.progress(model)
+	local data, saved = sites[model], {}
+	for _,section in if data then data.sections else {} do
+		if section.count > 0 then
+			local set = {}
+			for i,part in section.saved do set[i] = if part:GetAttribute("Set") then "1" else "0" end
+			saved[section.folder.Name] = {set=table.concat(set),work=section.work}
+		end
+	end
+	return saved
+end
+
+-- Puts the pieces from a save back on a site that was just started.
+function Construction.resume(model, saved)
+	local data = sites[model]
+	while data and sites[model] do
+		local stage, moved = data.stage, false
+		for _,section in data.sections do
+			local was = saved[section.folder.Name]
+			if section.stage ~= stage or section.done or not was or #was.set ~= #section.parts then continue end
+			for i,part in section.saved do
+				if string.sub(was.set,i,i) == "1" and not part:GetAttribute("Set") then setPiece(data,section,part) end
+			end
+			section.folder:SetAttribute("Placed",section.count)
+			if section.count < #section.parts then continue end
+			section.folder:SetAttribute("Ready",true)
+			section.work = math.min(section.goal,was.work or 0)
+			section.folder:SetAttribute("Progress",section.work)
+			local alpha = section.work/section.goal
+			for _,part in section.parts do
+				local item = data.parts[part]
+				part.CFrame = item.loose:Lerp(item.target,alpha)
+				if alpha == 1 then
+					part.CanCollide, part.CanTouch = true,true
+					part:SetAttribute("Fastened",true)
+				end
+			end
+			if alpha == 1 then
+				section.done, moved = true, true
+				data.finished += 1
+			end
+		end
+		model:SetAttribute("FinishedSections",data.finished)
+		model:SetAttribute("NextSupply",nextSupply(data))
+		-- The next stage only opens when this one is done.
+		if not moved or advance(data) or data.stage == stage then return end
+	end
 end
 
 Players.PlayerRemoving:Connect(function(player)

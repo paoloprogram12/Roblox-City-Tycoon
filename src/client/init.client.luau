@@ -70,6 +70,11 @@ ToolBelt.start({
 	end,
 })
 
+-- Messages from the server, like the rent you got while you were away.
+task.spawn(function()
+	local notice = game:GetService("ReplicatedStorage"):WaitForChild("Remotes"):WaitForChild("Notice") :: RemoteEvent
+	notice.OnClientEvent:Connect(HUD.toast)
+end)
 task.spawn(require(script.CameraView).start) -- V cycles third person, shift lock, first person
 task.spawn(require(script.Sprint).start) -- hold Shift
 task.spawn(require(script.Mountains).start) -- round the edge of the map

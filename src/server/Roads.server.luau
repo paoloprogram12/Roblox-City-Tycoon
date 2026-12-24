@@ -10,6 +10,7 @@ local RoadCatalog = require(ReplicatedStorage.Shared.RoadCatalog)
 local RoadGrid = require(ReplicatedStorage.Shared.RoadGrid)
 local RoadLook = require(ReplicatedStorage.Shared.RoadLook)
 local ToolCatalog = require(ReplicatedStorage.Shared.ToolCatalog)
+local CityState = require(script.Parent.CityState)
 local RoadSite = require(script.Parent.RoadSite)
 
 local SWING_COOLDOWN = 0.35
@@ -159,6 +160,8 @@ paint.OnServerInvoke = function(player: Player, which: any, kindId: any, add: an
 	local kind = typeof(kindId) == "string" and RoadCatalog.byId[kindId]
 	if not plot or not kind or not kind.unlocked then
 		return false, "Something went wrong"
+	elseif plot:GetAttribute("Loading") then
+		return false, "Your city is still loading"
 	end
 	local wide, deep = squareCount(plot)
 	local taken = RoadGrid.buildings(plot)
@@ -173,6 +176,24 @@ paint.OnServerInvoke = function(player: Player, which: any, kindId: any, add: an
 	local character = player.Character
 	RoadSite.update(plot, changed, (if character then character:GetPivot() else plot:GetPivot()).Position)
 	return true, if added > 0 then "Road planned! " .. kind.steps[1].need else "Roads updated"
+end
+
+-- Puts saved roads back (see Cities): { name, cells, hits } per patch.
+CityState.loadRoads = function(plot: Model, saved)
+	local changed = {}
+	for _, patch in saved do
+		local x, z = string.match(patch.name, "^(%d+)_(%d+)$")
+		if x and z then
+			local folder = Instance.new("Folder")
+			folder.Name = patch.name
+			folder:SetAttribute("Cells", patch.cells)
+			folder:SetAttribute("Hits", patch.hits)
+			folder.Parent = roadsOf(plot)
+			table.insert(changed, { tonumber(x) :: number, tonumber(z) :: number })
+		end
+	end
+	redrawAround(plot, changed)
+	RoadSite.updateAll(plot, plot:GetPivot().Position)
 end
 
 ------------------------------------------------------------------------------------------

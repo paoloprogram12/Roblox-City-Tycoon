@@ -8,6 +8,7 @@ local PlotGrid = require(ReplicatedStorage.Shared.PlotGrid)
 
 local AssetService = game:GetService("AssetService")
 
+local Buildings = require(script.Parent.Buildings)
 local Construction = require(script.Parent.Construction)
 local templates = ReplicatedStorage:WaitForChild("Buildings")
 
@@ -44,6 +45,7 @@ local function repairMeshes()
 	end
 end
 repairMeshes()
+templates:SetAttribute("Ready", true) -- Cities waits for this before it puts saved buildings back
 
 local remotes = ReplicatedStorage:FindFirstChild("Remotes") or Instance.new("Folder")
 remotes.Name = "Remotes"
@@ -130,6 +132,8 @@ placeBuilding.OnServerInvoke = function(player: Player, buildingId: any, cellX: 
 	local plot = PlotGrid.plotOf(player)
 	if not plot then
 		return false, "You don't have a plot yet"
+	elseif plot:GetAttribute("Loading") then
+		return false, "Your city is still loading"
 	end
 	local materials = player:FindFirstChild("Materials")
 	if not BuildingCatalog.canAfford(building, materials) then
@@ -146,15 +150,7 @@ placeBuilding.OnServerInvoke = function(player: Player, buildingId: any, cellX: 
 	end
 
 
-	local model = template:Clone()
-	model:PivotTo(PlotGrid.pivotFor(ground, template, cellX, cellZ, rotation))
-	model:SetAttribute("BuildingId", building.id)
-	model:SetAttribute("OwnerUserId", player.UserId)
-	model:SetAttribute("CellX", cellX)
-	model:SetAttribute("CellZ", cellZ)
-	model:SetAttribute("Rotation", rotation)
-	model:SetAttribute("CellsWide",width)
-	model:SetAttribute("CellsDeep",depth)
+	local model = Buildings.make(plot, player, building, template, cellX, cellZ, rotation)
 	model.Parent = plot.Buildings
 	local ok, message = pcall(Construction.start,player,plot,model,building,cellX,cellZ,width,depth)
 	if not ok then

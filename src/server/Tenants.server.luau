@@ -20,6 +20,7 @@ local BuildingCatalog = require(ReplicatedStorage.Shared.BuildingCatalog)
 local TenantCatalog = require(ReplicatedStorage.Shared.TenantCatalog)
 local ToolCatalog = require(ReplicatedStorage.Shared.ToolCatalog)
 local Reach = require(ReplicatedStorage.Shared.Reach)
+local CityState = require(script.Parent.CityState)
 local CollisionGroups = require(script.Parent.CollisionGroups)
 local TenantNPC = require(script.Parent.TenantNPC)
 
@@ -376,11 +377,21 @@ local function setUp(model: Model, plot: Model)
 	if homes[model] or not entry or not entry.home or not player then
 		return
 	end
-	task.wait(SETTLE_TIME)
+	local saved = CityState.tenancy[model] -- it was here before, see Cities
+	if not saved then
+		task.wait(SETTLE_TIME)
+	end
+	CityState.tenancy[model] = nil
 	if not model.Parent or homes[model] or (model:GetAttribute("Demolished") or 0) > 0 then
 		return
 	end
-	local spot = findSpot(model, plot)
+	local spot
+	if saved and saved.spot then
+		local ground = plot:FindFirstChild("Ground") :: BasePart
+		spot = ground.CFrame * CFrame.new(saved.spot[1], ground.Size.Y / 2, saved.spot[2]) * CFrame.Angles(0, saved.spot[3], 0)
+	else
+		spot = findSpot(model, plot)
+	end
 	local anchor = Instance.new("Part")
 	anchor.Name = "TenantSpot"
 	anchor.Anchored, anchor.CanCollide, anchor.CanTouch, anchor.CanQuery = true, false, false, false
@@ -403,7 +414,15 @@ local function setUp(model: Model, plot: Model)
 		earned = 0, mail = 0, payments = 0,
 	}
 	homes[model] = home
+	if saved then
+		home.state, home.tenant = saved.state, saved.tenant
+		home.earned, home.mail, home.payments, home.nextRent = saved.earned, saved.mail, saved.payments, saved.next
+		anchor:SetAttribute("Earned", home.earned)
+	end
 	dress(home)
+	if home.tenant then
+		home.npc = TenantNPC.new(home.tenant, home)
+	end
 
 	prompt.Triggered:Connect(function(who)
 		if who ~= player then
@@ -558,6 +577,21 @@ demolish.OnServerEvent:Connect(function(player: Player, part: any)
 	end
 end)
 
+-- What Cities saves about a building's tenant. setUp puts it back.
+CityState.tenancyOf = function(model: Model)
+	local home = homes[model]
+	if not home then
+		return CityState.tenancy[model]
+	end
+	local ground = home.plot:FindFirstChild("Ground") :: BasePart
+	local at = ground.CFrame:ToObjectSpace(home.spot)
+	local _, turn = at:ToOrientation()
+	return {
+		state = home.state, tenant = home.tenant, spot = { at.X, at.Z, turn },
+		earned = home.earned, mail = home.mail, payments = home.payments, next = home.nextRent,
+	}
+end
+
 local function watchPlot(plot: Instance)
 	local buildings = plot:WaitForChild("Buildings")
 	local function watch(model: Instance)
@@ -587,7 +621,7 @@ Players.PlayerRemoving:Connect(function(player)
 	lastHit[player] = nil
 	for _, home in homes do
 		if home.player == player and home.npc then
-			home.npc.remove() -- their buildings are cleared by PlotSetup
+			home.npc.remove() -- their buildings are cleared by Cities
 			home.npc = nil
 		end
 	end
