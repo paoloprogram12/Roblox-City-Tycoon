@@ -121,7 +121,7 @@ local function takeOut(data, piece)
 	if data.byPart[piece.part] then
 		data.byPart[piece.part] = nil
 		for _, helper in piece.part:GetChildren() do
-			if helper:GetAttribute("Helper") then
+			if helper:GetAttribute("Helper") and helper.Name ~= "Pane" then
 				data.byPart[helper] = nil
 				helper:Destroy()
 			end
@@ -144,7 +144,14 @@ end
 
 local function fade(part: BasePart)
 	local wait = RUBBLE_TIME + rng:NextNumber(0, 2)
-	TweenService:Create(part, TweenInfo.new(FADE_TIME, Enum.EasingStyle.Quad, Enum.EasingDirection.In, 0, false, wait), { Transparency = 1 }):Play()
+	local info = TweenInfo.new(FADE_TIME, Enum.EasingStyle.Quad, Enum.EasingDirection.In, 0, false, wait)
+	TweenService:Create(part, info, { Transparency = 1 }):Play()
+	local pane = part:FindFirstChild("Pane")
+	for _, texture in if pane then pane:GetChildren() else {} do
+		if texture:IsA("Texture") then
+			TweenService:Create(texture, info, { Transparency = 1 }):Play()
+		end
+	end
 	Debris:AddItem(part, wait + FADE_TIME + 0.2)
 end
 
@@ -503,6 +510,16 @@ local function topple(data, number: number, way: Vector3, reach: number)
 	joint.Attachment0, joint.Attachment1 = fixed, moving
 	joint.Parent = hinge
 	for _, piece in block do
+		-- The glass stays in its frame.
+		local pane = piece.part:FindFirstChild("Pane")
+		if pane then
+			local weld = Instance.new("WeldConstraint")
+			weld.Name = "PaneWeld"
+			weld.Part0, weld.Part1 = piece.part, pane
+			weld.Parent = pane
+			pane.Massless = true
+			pane.Anchored = false
+		end
 		piece.part.Anchored = false
 	end
 	root:SetNetworkOwner(nil)
@@ -547,7 +564,7 @@ local function topple(data, number: number, way: Vector3, reach: number)
 	end
 	local spin = root.AssemblyAngularVelocity
 	for _, item in model:GetDescendants() do
-		if item:IsA("WeldConstraint") or item:IsA("HingeConstraint") then
+		if (item:IsA("WeldConstraint") and item.Name ~= "PaneWeld") or item:IsA("HingeConstraint") then
 			item:Destroy()
 		end
 	end

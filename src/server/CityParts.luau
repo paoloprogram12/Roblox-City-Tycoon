@@ -1,5 +1,7 @@
 -- What gets added to the city's towers so you can go inside, and the bits they break into.
 --
+--   Walls    Rebuilt as a solid frame with a separate glass pane. In the model the whole wall is
+--            see-through, frame and all, so its back showed through its front.
 --   Doors    The two front door walls get a real opening, and a glass door each that slides into
 --            the wall. The doors move on each player's side (client/CityDoors).
 --   Stairs   Up through a hole in every floor, all the way to the roof.
@@ -15,6 +17,7 @@ local ServerStorage = game:GetService("ServerStorage")
 local CityParts = {}
 
 local FLOOR = 12
+local DOOR_COLUMN = 9.6 -- how far the columns by the doors are from the middle
 local Fidelity = Enum.CollisionFidelity
 
 -- Paint, by its number in office_towers.py.
@@ -43,6 +46,12 @@ local function box(size: Vector3, frame: CFrame, color: Color3): Part
 	part.Material = Enum.Material.SmoothPlastic
 	part.Size, part.CFrame, part.Color = size, frame, color
 	return part
+end
+
+local function helper(part: BasePart, parent: BasePart)
+	part:SetAttribute("Helper", true)
+	part:SetAttribute("Floor", parent:GetAttribute("Floor"))
+	part.Parent = parent
 end
 
 -- Boxes joined into one part that keeps their colours, with its middle in the middle.
@@ -135,10 +144,34 @@ local function wall(look, kind: string, open: boolean?): { BasePart }
 	return parts
 end
 
-local function helper(part: BasePart, parent: BasePart)
-	part:SetAttribute("Helper", true)
-	part:SetAttribute("Floor", parent:GetAttribute("Floor"))
-	part.Parent = parent
+-- Glass with the painted reflection of the model's windows, straight from the texture sheet.
+local function glassPane(left, right, low, high, front, back, sheet: string): Part
+	local pane = slice(left, right, low, high, front, back, Color3.new(1, 1, 1))
+	pane.Transparency, pane.CastShadow = 1, false
+	local width, height = pane.Size.X / 0.988, pane.Size.Y / 0.738
+	for _, face in { Enum.NormalId.Front, Enum.NormalId.Back } do
+		local texture = Instance.new("Texture")
+		texture.Face = face
+		texture.Texture = sheet
+		texture.StudsPerTileU, texture.StudsPerTileV = width, height
+		texture.OffsetStudsU, texture.OffsetStudsV = 0.006 * width, 0.006 * height
+		texture.Parent = pane
+	end
+	return pane
+end
+
+-- The same wall as in the model, with a solid frame. Made once per kind and width, then copied.
+local function windowWall(look, kind: string, width: number, sheet: string): BasePart
+	local new = join(wall(look, kind), Fidelity.Box)
+	local narrow = Vector3.new(width / 14, 1, 1)
+	new.Size *= narrow
+	local left, right, low, high = opening(look, kind)
+	left, right = 7 + (left - 7) * narrow.X, 7 + (right - 7) * narrow.X
+	local pane = glassPane(left, right, low, high, 0.42, 0.5, sheet)
+	pane.Name = "Pane" -- falls with its wall (see CitySmash)
+	pane.CanCollide, pane.CanQuery = false, false
+	helper(pane, new)
+	return new
 end
 
 -- A door wall you can walk through, in place of the model's own.
@@ -157,18 +190,8 @@ local function doorWall(look, kind: string, old: BasePart, sheet: string): BaseP
 	local frame = join(bars, Fidelity.Box)
 	frame.Name = "DoorFrame"
 	frame.CanCollide, frame.CanQuery = false, false
-	local pane = slice(left, right, 0, 9.25, 0.42, 0.5, look.glass)
-	pane.Name, pane.Transparency = "DoorGlass", 1
-	-- The same painted reflection as in the windows, straight from the texture sheet.
-	local width, height = pane.Size.X / 0.988, pane.Size.Y / 0.738
-	for _, face in { Enum.NormalId.Front, Enum.NormalId.Back } do
-		local texture = Instance.new("Texture")
-		texture.Face = face
-		texture.Texture = sheet
-		texture.StudsPerTileU, texture.StudsPerTileV = width, height
-		texture.OffsetStudsU, texture.OffsetStudsV = 0.006 * width, 0.006 * height
-		texture.Parent = pane
-	end
+	local pane = glassPane(left, right, 0, 9.25, 0.42, 0.5, sheet)
+	pane.Name = "DoorGlass"
 	for _, part in { frame, pane } do
 		part.CFrame = old.CFrame * part.CFrame
 		part:SetAttribute("Slide", if leftHand then 6 else -6) -- along the wall's X when it opens
@@ -231,7 +254,7 @@ local function stairs(look): BasePart
 	end
 	add(x1, x2, FLOOR - 1.02, FLOOR + 0.12, HOLE.back - 0.2, HOLE.back, concrete)
 	add(x1, x2, FLOOR + 2.6, FLOOR + 2.82, HOLE.back - 0.21, HOLE.back, metal)
-	add(x1, x2, FLOOR - 1.02, FLOOR, HOLE.front, HOLE.front + 0.1, concrete)
+	add(x1, x2, FLOOR - 1.02, FLOOR, HOLE.front, HOLE.front + 0.5, concrete)
 
 	local whole = join(parts, Fidelity.Box)
 	whole.Name = "Stairs"
@@ -257,8 +280,16 @@ local function walkways(): { Part }
 	add(Vector3.new(WIDE * 2 + 0.5, 0.6, HOLE.back - LANDING + 1), CFrame.new(HOLE.x, half - 0.3, (HOLE.back + LANDING - 1) / 2))
 	add(Vector3.new(WIDE, 0.6, 1.6), CFrame.new(HOLE.x - 0.25 - WIDE / 2, FLOOR - 0.3, HOLE.front + 0.75))
 	for _, side in { -1, 1 } do
-		add(Vector3.new(0.3, 2.8, HOLE.back - HOLE.front), CFrame.new(HOLE.x + side * (HOLE.width / 2 - 0.1), FLOOR + 1.4, (HOLE.front + HOLE.back) / 2))
+		add(Vector3.new(0.5, 3, HOLE.back - HOLE.front), CFrame.new(HOLE.x + side * (HOLE.width / 2 - 0.1), FLOOR + 1.5, (HOLE.front + HOLE.back) / 2))
 	end
+	add(Vector3.new(HOLE.width, 3, 0.4), CFrame.new(HOLE.x, FLOOR + 1.5, HOLE.back - 0.1))
+	-- The handrails up the middle, one along each flight.
+	local function fence(x: number, from: Vector2, to: Vector2)
+		local a, b = Vector3.new(x, from.Y, from.X), Vector3.new(x, to.Y, to.X)
+		add(Vector3.new(0.4, 2.8, (b - a).Magnitude), CFrame.lookAt((a + b) / 2, b) * CFrame.new(0, 1.1, 0))
+	end
+	fence(HOLE.x + 0.4, Vector2.new(HOLE.front + 0.5, 0.75), Vector2.new(LANDING + 0.3, half + 0.4))
+	fence(HOLE.x - 0.4, Vector2.new(LANDING + 0.3, half + 0.4), Vector2.new(HOLE.front + 0.5, FLOOR + 0.2))
 	return parts
 end
 
@@ -387,8 +418,9 @@ function CityParts.addTo(model: Model, floors: number)
 			break
 		end
 	end
+	local walls: { [string]: BasePart } = {}
 	for _, part in model:GetDescendants() do
-		if not part:IsA("BasePart") then
+		if not part:IsA("BasePart") or part:GetAttribute("Helper") then
 			continue
 		end
 		local kind = part.Name:match("^(%a+)_") or ""
@@ -412,6 +444,35 @@ function CityParts.addTo(model: Model, floors: number)
 			else
 				warn(`{model.Name} keeps its closed door: {new}`)
 			end
+		elseif kind == "Window" or kind == "Lobby" then
+			local key = kind .. part.Size.X
+			local ok, problem = pcall(function()
+				walls[key] = walls[key] or windowWall(look, kind, part.Size.X, sheet)
+			end)
+			if not ok then
+				warn(`{model.Name} keeps a see-through {kind}: {problem}`)
+				continue
+			end
+			local new = walls[key]:Clone()
+			new.Name = part.Name
+			new.CFrame = part.CFrame
+			for name, value in part:GetAttributes() do
+				new:SetAttribute(name, value)
+			end
+			for _, pane in new:GetChildren() do
+				pane.CFrame = part.CFrame * pane.CFrame
+				pane:SetAttribute("Floor", part:GetAttribute("Floor"))
+			end
+			new.Parent = part.Parent
+			part:Destroy()
+		elseif kind == "Column" and part:GetAttribute("Floor") == 1 and math.abs(part.Position.X) < 1 and part.Position.Z < -20 then
+			-- This one stood right behind the front doors: one on each side of them instead.
+			for _, x in { -DOOR_COLUMN, DOOR_COLUMN } do
+				local new = part:Clone()
+				new.Position = Vector3.new(x, part.Position.Y, part.Position.Z)
+				new.Parent = part.Parent
+			end
+			part:Destroy()
 		elseif part:GetAttribute("Kind") == "Slab" and part.Position.X > 0 and part.Position.Z > 0 then
 			table.insert(slabs, part)
 		end
