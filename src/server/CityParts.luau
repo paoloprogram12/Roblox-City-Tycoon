@@ -52,7 +52,21 @@ for name, list in LOOKS do
 		end
 	end
 end
-CityParts.LOOKS = LOOKS
+
+-- The buildings from blender/city_blocks.py. Their walls, glass and doors are ready to use, so they
+-- only need stairs at most. `stairs` is where those go, compared to HOLE below, and `last` the highest floor
+-- that has them. The colours are for broken glass, and for the crumbs that fly off.
+local KITS = {
+	BrickTower = { stairs = Vector3.new(-7, 0, -11), last = 14, glass = Color3.fromRGB(60, 79, 101), shine = Color3.fromRGB(84, 106, 135), chips = { "9E4834", "F2D3A5" } },
+	-- The gold crown covers its roof.
+	SteppedTower = { stairs = Vector3.new(-7, 0, -11), last = 11, glass = Color3.fromRGB(11, 154, 161), shine = Color3.fromRGB(18, 203, 207), chips = { "DDC9A9", "F8E7CA" } },
+	-- No stairs: you use the ramps.
+	ParkingGarage = { chips = { "C2B4A5", "A09387" } },
+}
+
+function CityParts.looks(name: string): { any }
+	return LOOKS[name] or { KITS[name] }
+end
 local SHARED_LOOK = LOOKS.OfficeTowerGlass[1] -- concrete and metal are the same in every look
 -- Which paint the loose trim outside gets.
 local TRIM = { Coping = 0, Canopy = 0, Steps = 2 }
@@ -360,14 +374,10 @@ local function shatter(list: { Bit }, whole: BasePart, points: { Vector3 }, tran
 	return frame
 end
 
-local function breakWall(look, kind: string): { Bit }
-	local list = {}
-	local frame = join(wall(look, kind), Fidelity.Box)
-	shatter(list, frame, sites(Vector3.new(14, 12, 1), 4, 3, 1))
-	local left, right, low, high = opening(look, kind)
-	local pane = slice(left, right, low, high, 0.45, 0.53, look.glass)
+-- Breaks a pane of glass with its painted reflection.
+local function breakGlass(list: { Bit }, look, pane: Part)
 	-- The bright stripe runs from the bottom left to the top right.
-	local width, height = right - left, high - low
+	local width, height = pane.Size.X, pane.Size.Y
 	local along = Vector2.new(0.71 * width, height)
 	local stripe = box(Vector3.new(0.23 * width * height / along.Magnitude, 40, 0.1), pane.CFrame * CFrame.new(-0.03 * width + 0.1, 0, 0) * CFrame.Angles(0, 0, math.atan2(along.X, along.Y)), look.shine)
 	local keep = box(Vector3.new(width, height, 1), pane.CFrame, look.shine)
@@ -377,6 +387,15 @@ local function breakWall(look, kind: string): { Bit }
 		glass = GeometryService:UnionAsync(pane, inside, { SplitApart = false })[1]
 	end
 	shatter(list, glass, sites(Vector3.new(width, height, 0), 3, 2, 1), 0.35)
+end
+
+local function breakWall(look, kind: string): { Bit }
+	local list = {}
+	local frame = join(wall(look, kind), Fidelity.Box)
+	shatter(list, frame, sites(Vector3.new(14, 12, 1), 4, 3, 1))
+	local left, right, low, high = opening(look, kind)
+	local pane = slice(left, right, low, high, 0.45, 0.53, look.glass)
+	breakGlass(list, look, pane)
 	return list
 end
 
@@ -437,10 +456,110 @@ end
 local flightOfStairs: BasePart? = nil -- made once, then copied
 local cutSlabs: { [string]: BasePart } = {}
 
+-- Puts stairs on every floor up to `last`, and cuts the holes for them. `shift` moves them from HOLE.
+local function addStairs(model: Model, shift: Vector3, last: number)
+	local middle = Vector3.new(HOLE.x, 0, (HOLE.front + HOLE.back) / 2) + shift
+	local ok, problem = pcall(function()
+		if not flightOfStairs then
+			flightOfStairs = stairs(SHARED_LOOK)
+			task.spawn(prepareShared, flightOfStairs)
+		end
+		for _, slab in model.Pieces:GetDescendants() do
+			if not slab:IsA("BasePart") or slab:GetAttribute("Kind") ~= "Slab" or slab:GetAttribute("Helper") then
+				continue
+			end
+			local floor = slab:GetAttribute("Floor")
+			local at = middle - slab.Position
+			if floor > last or math.abs(at.X) > slab.Size.X / 2 or math.abs(at.Z) > slab.Size.Z / 2 then
+				continue
+			end
+			local key = `{model.Name} {slab.Size} {slab.Position.X} {slab.Position.Z}`
+			if not cutSlabs[key] then
+				local hole = box(Vector3.new(HOLE.width, 4, HOLE.back - HOLE.front), CFrame.new(middle.X, slab.Position.Y, middle.Z), Color3.new())
+				cutSlabs[key] = GeometryService:SubtractAsync(slab, { hole }, { SplitApart = false, CollisionFidelity = Fidelity.PreciseConvexDecomposition })[1]
+			end
+			local lift = Vector3.yAxis * (floor - 1) * FLOOR + shift
+			local new = cutSlabs[key]:Clone()
+			new.Name, new.CFrame = slab.Name, slab.CFrame
+			new.Anchored, new.CanTouch = true, false
+			for name, value in slab:GetAttributes() do
+				new:SetAttribute(name, value)
+			end
+			new.Parent = slab.Parent
+			local flight = (flightOfStairs :: BasePart):Clone()
+			flight.CFrame += lift
+			flight:SetAttribute("Floor", floor)
+			flight:SetAttribute("Kind", "Stairs")
+			flight:SetAttribute("Material", "Concrete")
+			flight:SetAttribute("Breaks", "Shared/Stairs")
+			for _, part in walkways() do
+				part.CFrame += lift
+				helper(part, flight)
+			end
+			flight.Parent = slab.Parent
+			slab:Destroy()
+		end
+	end)
+	if not ok then
+		warn(`{model.Name} has no stairs: {problem}`)
+	end
+end
+
+-- For the buildings in KITS. Their rubble is cut from their own meshes, so the bricks stay bricks.
+function CityParts.addToKit(model: Model)
+	local kit = KITS[model.Name]
+	local jobs = {}
+	for _, part in model:GetDescendants() do
+		if not part:IsA("BasePart") then
+			continue
+		end
+		if part:FindFirstAncestor("Decor") then
+			if not part.Name:find("^Marking") then
+				part.CanCollide = true
+			end
+			continue
+		end
+		if part:GetAttribute("Helper") then
+			if part:GetAttribute("Slide") then
+				CollectionService:AddTag(part, "CityDoor")
+			end
+			continue
+		end
+		local size = part.Size
+		local kind = `{part.Name:match("^%a+")} {math.round(size.X * 10)} {math.round(size.Z * 10)}`
+		part:SetAttribute("Breaks", model.Name .. "/" .. kind)
+		if jobs[kind] then
+			continue
+		end
+		local whole = part:Clone()
+		jobs[kind] = function()
+			local list, panes = {}, {}
+			local home = whole.CFrame
+			for _, child in whole:GetChildren() do
+				if child.Name == "Pane" and child:IsA("BasePart") then
+					local pane = box(child.Size, home:ToObjectSpace(child.CFrame), kit.glass)
+					table.insert(panes, pane)
+				end
+			end
+			whole:ClearAllChildren()
+			whole.CFrame = CFrame.identity
+			shatter(list, whole, sites(size, math.clamp(math.round(size.X / 4), 1, 4), math.clamp(math.round(size.Y / 4), 1, 4), math.clamp(math.round(size.Z / 9), 1, 4)))
+			for _, pane in panes do
+				breakGlass(list, kit, pane)
+			end
+			return list
+		end
+	end
+	if kit.stairs then
+		addStairs(model, kit.stairs, kit.last)
+	end
+	task.spawn(run, model.Name, jobs)
+end
+
 -- Adds the doors, stairs and holes to a building's model, which stands at the origin.
 -- `sheets` has every building's texture sheet by name.
 function CityParts.addTo(model: Model, floors: number, look: Look, sheets: { [string]: string })
-	local sheet, slabs = sheets[look.sheet or model.Name] or "", {}
+	local sheet = sheets[look.sheet or model.Name] or ""
 	local name = model.Name .. "/" .. look.name
 	local walls: { [string]: BasePart } = {}
 	for _, part in model:GetDescendants() do
@@ -503,53 +622,19 @@ function CityParts.addTo(model: Model, floors: number, look: Look, sheets: { [st
 				new.Parent = part.Parent
 			end
 			part:Destroy()
-		elseif part:GetAttribute("Kind") == "Slab" and part.Position.X > 0 and part.Position.Z > 0 then
-			table.insert(slabs, part)
 		end
 	end
 
-	local ok, problem = pcall(function()
-		if not flightOfStairs then
-			flightOfStairs = stairs(SHARED_LOOK)
-			task.spawn(prepareShared, flightOfStairs)
-		end
-		local whole = flightOfStairs :: BasePart
-		local sample = slabs[1]
-		local hole = box(Vector3.new(HOLE.width, 4, HOLE.back - HOLE.front), CFrame.new(HOLE.x, sample.Position.Y, (HOLE.front + HOLE.back) / 2), Color3.new())
-		cutSlabs[model.Name] = cutSlabs[model.Name] or GeometryService:SubtractAsync(sample, { hole }, { SplitApart = false, CollisionFidelity = Fidelity.PreciseConvexDecomposition })[1]
-		local cut = cutSlabs[model.Name]
-		for _, slab in slabs do
-			local floor = slab:GetAttribute("Floor")
-			local lift = Vector3.yAxis * (floor - 1) * FLOOR
-			local new = cut:Clone()
-			new.Name, new.CFrame = slab.Name, slab.CFrame
-			new.Anchored, new.CanTouch = true, false
-			for name, value in slab:GetAttributes() do
-				new:SetAttribute(name, value)
-			end
-			new.Parent = slab.Parent
-			local flight = whole:Clone()
-			flight.CFrame += lift
-			flight:SetAttribute("Floor", floor)
-			flight:SetAttribute("Kind", "Stairs")
-			flight:SetAttribute("Material", "Concrete")
-			flight:SetAttribute("Breaks", "Shared/Stairs")
-			for _, part in walkways() do
-				part.CFrame += lift
-				helper(part, flight)
-			end
-			flight.Parent = slab.Parent
-			slab:Destroy()
-		end
-	end)
-	if not ok then
-		warn(`{model.Name} has no stairs: {problem}`)
-	end
+	addStairs(model, Vector3.zero, floors)
 	task.spawn(prepareWalls, name, look)
 end
 
 -- Colours for the crumbs that fly off a wall.
 function CityParts.chips(name: string, number: number): { Color3 }?
+	local kit = KITS[name]
+	if kit then
+		return { Color3.fromHex(kit.chips[1]), Color3.fromHex(kit.chips[2]), kit.glass, kit.shine }
+	end
 	local look = LOOKS[name] and LOOKS[name][number]
 	return look and { paint(look, 0), paint(look, 1), look.glass, look.shine }
 end

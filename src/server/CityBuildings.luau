@@ -19,11 +19,18 @@ local FLOOR = CityBuildings.FLOOR
 local LOAD_TIME = 15 -- seconds to wait for the meshes at most
 
 -- `tallest` is how high they can go: floors 3 and 4 are repeated. `every` is how many floors apart
--- the ledges are.
+-- the ledges are. `kit` ones come with everything but stairs, and `least` is the lowest they can be.
 CityBuildings.TYPES = {
 	{ name = "OfficeTowerGlass", floors = 11, tallest = 15, every = 2, material = "Glass", colors = { Color3.fromRGB(86, 152, 172), Color3.fromRGB(104, 172, 188) } },
 	{ name = "OfficeTowerConcrete", floors = 8, tallest = 14, every = 1, material = "Concrete", colors = { Color3.fromRGB(196, 172, 138), Color3.fromRGB(182, 158, 126) } },
+	{ name = "BrickTower", kit = true, floors = 14, least = 10, every = 2, material = "Concrete", colors = { Color3.fromRGB(158, 72, 52), Color3.fromRGB(140, 64, 46) } },
+	{ name = "SteppedTower", kit = true, floors = 12, least = 12, every = 1, material = "Glass", colors = { Color3.fromRGB(221, 201, 169), Color3.fromRGB(200, 180, 150) } },
+	{ name = "ParkingGarage", kit = true, floors = 4, least = 4, every = 1, material = "Concrete", pancake = true, colors = { Color3.fromRGB(194, 180, 165), Color3.fromRGB(160, 147, 135) } },
 }
+CityBuildings.byName = {}
+for _, kind in CityBuildings.TYPES do
+	CityBuildings.byName[kind.name] = kind
+end
 local STAND_IN = 56 -- how wide a stand-in is
 
 -- A plain version with the same pieces as the real models will have.
@@ -181,7 +188,6 @@ local function lightUp(template: Model)
 	end
 end
 
-local every: { [string]: number } = {}
 local bases: { [string]: Model } = {}
 local sheets: { [string]: string } = {}
 for _, kind in CityBuildings.TYPES do
@@ -190,6 +196,10 @@ for _, kind in CityBuildings.TYPES do
 	if real and not usable(real) then
 		warn(kind.name .. " is missing pieces or attributes, so a stand-in is used")
 		real = nil
+	end
+	if kind.kit and not real then
+		CityBuildings.byName[kind.name] = nil -- there's no stand-in for these: see CityBuildings.make
+		continue
 	end
 	local base = if real then real:Clone() :: Model else standIn(kind)
 	if real then
@@ -204,17 +214,24 @@ for _, kind in CityBuildings.TYPES do
 			break
 		end
 	end
-	CityRoofs.collect(base, kind.floors)
-	stretch(base, kind.tallest - kind.floors)
-	every[kind.name] = kind.every
+	if not kind.kit then
+		CityRoofs.collect(base, kind.floors)
+		stretch(base, kind.tallest - kind.floors)
+	end
 	bases[kind.name] = base
 end
 
 -- One of every building in every look.
 local templates: { [string]: { Model } } = {}
-for _, kind in CityBuildings.TYPES do
+for _, kind in CityBuildings.byName do
+	if kind.kit then
+		CityParts.addToKit(bases[kind.name])
+		lightUp(bases[kind.name])
+		templates[kind.name] = { bases[kind.name] }
+		continue
+	end
 	templates[kind.name] = {}
-	for number, look in CityParts.LOOKS[kind.name] do
+	for number, look in CityParts.looks(kind.name) do
 		local template = bases[kind.name]:Clone()
 		CityParts.addTo(template, kind.tallest, look, sheets)
 		lightUp(template)
@@ -224,9 +241,12 @@ end
 
 -- A new building, not in the world yet. With fewer floors than the model has, some from the middle
 -- are left out, so the lobby and the roof stay. `look` and `roof` are { front, back } numbers from
--- CityParts.LOOKS and CityRoofs.
+-- CityParts.looks and CityRoofs.
 function CityBuildings.make(name: string, floors: number, place: CFrame, look: number, roof: { number }): Model
+	local kind = CityBuildings.byName[name] or CityBuildings.byName.OfficeTowerConcrete
+	name = kind.name
 	local model = (templates[name][look] or templates[name][1]):Clone()
+	floors = math.max(floors, kind.least or 0)
 	local most = 0
 	for _, part in model.Pieces:GetDescendants() do
 		if part:IsA("BasePart") then
@@ -234,7 +254,7 @@ function CityBuildings.make(name: string, floors: number, place: CFrame, look: n
 		end
 	end
 	local out = math.clamp(most - floors, 0, most - 3)
-	out -= out % every[name] -- keeps the ledges evenly spaced
+	out -= out % kind.every -- keeps the ledges evenly spaced
 	for _, part in model:GetDescendants() do
 		if not part:IsA("BasePart") then
 			continue
@@ -250,7 +270,9 @@ function CityBuildings.make(name: string, floors: number, place: CFrame, look: n
 			part:Destroy()
 		end
 	end
-	CityRoofs.add(model, most - out, roof[1], roof[2])
+	if not kind.kit then
+		CityRoofs.add(model, most - out, roof[1], roof[2])
+	end
 	model:SetAttribute("City", true)
 	model:SetAttribute("Floors", most - out)
 	model:PivotTo(place)

@@ -23,7 +23,7 @@ local function add(part: Instance)
 	doors[part] = {
 		closed = part.CFrame, open = false, slide = slide,
 		-- The two doors meet at the edge of the wall.
-		middle = wall.CFrame * Vector3.new(-math.sign(slide) * 7, -4, 0),
+		middle = wall.CFrame * Vector3.new(-math.sign(slide) * wall.Size.X / 2, -4, 0),
 	}
 end
 

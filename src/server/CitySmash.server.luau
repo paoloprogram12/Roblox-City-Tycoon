@@ -35,7 +35,7 @@ local CollisionGroups = require(script.Parent.CollisionGroups)
 
 local FLOOR = CityBuildings.FLOOR
 local SWING_COOLDOWN = 0.35
-local HITS = { Panel = 5, Column = 30, Slab = 14, Stairs = 16 } -- damage each kind can take
+local HITS = { Panel = 5, Column = 30, Slab = 14, Stairs = 16, Ramp = 16, Railing = 4 } -- damage each kind can take
 local CRUSH_COLUMN = 10 -- damage a falling floor does to a column
 local ENOUGH = 0.45 -- share of a floor's columns that can just hold up what's above
 local BALANCE = 10 -- studs the columns have to reach past the middle on every side (the ones by the doors, at 9.6, don't)
@@ -43,7 +43,7 @@ local STEP_TIME = 0.15
 local FALL_ANGLE = 60 -- degrees it tips before breaking up
 local FALL_PUSH = 0.38 -- how fast it starts to tip
 local FALL_LONGEST = 6 -- seconds
-local KEEP = { Panel = 0.45, Column = 0.6, Slab = 1, Stairs = 0.7 } -- share of the pieces that become rubble; the rest turns to dust
+local KEEP = { Panel = 0.45, Column = 0.6, Slab = 1, Stairs = 0.7, Ramp = 1, Railing = 0.6 } -- share of the pieces that become rubble; the rest turns to dust
 local RUBBLE_TIME = 9
 local FADE_TIME = 1.2
 local GONE = 0.5 -- share of pieces down that makes the rest crumble
@@ -73,6 +73,17 @@ local fallingNow = 0
 -- A building's pieces, worked out the first time it's damaged
 ------------------------------------------------------------------------------------------
 
+-- How many columns are left under this slab.
+local function columnsUnder(floor, slab): number
+	local count = 0
+	for _, column in floor.Column do
+		if not column.gone and math.abs(column.x - slab.x) <= slab.halfX + 1.5 and math.abs(column.z - slab.z) <= slab.halfZ + 1.5 then
+			count += 1
+		end
+	end
+	return count
+end
+
 local function setUp(model: Model)
 	local known = records[model]
 	if known and known.pieces then
@@ -82,7 +93,7 @@ local function setUp(model: Model)
 	local data = known
 	data.pieces, data.byPart, data.floors, data.down = {}, {}, {}, 0
 	for floor = 1, model:GetAttribute("Floors") do
-		data.floors[floor] = { Column = {}, Slab = {}, Panel = {}, Stairs = {}, Decor = {} }
+		data.floors[floor] = { Column = {}, Slab = {}, Panel = {}, Stairs = {}, Ramp = {}, Railing = {}, Decor = {} }
 	end
 	for _, part in model:GetDescendants() do
 		if not part:IsA("BasePart") or part:GetAttribute("Helper") then
@@ -115,6 +126,12 @@ local function setUp(model: Model)
 		end
 	end
 	data.total = #data.pieces
+	-- How many columns every slab normally rests on.
+	for _, floor in data.floors do
+		for _, slab in floor.Slab do
+			slab.rests = columnsUnder(floor, slab)
+		end
+	end
 	return data
 end
 
@@ -149,6 +166,9 @@ local function fade(part: BasePart)
 	local info = TweenInfo.new(FADE_TIME, Enum.EasingStyle.Quad, Enum.EasingDirection.In, 0, false, wait)
 	TweenService:Create(part, info, { Transparency = 1 }):Play()
 	local pane = part:FindFirstChild("Pane")
+	if pane then
+		TweenService:Create(pane, info, { Transparency = 1 }):Play()
+	end
 	for _, texture in if pane then pane:GetChildren() else {} do
 		if texture:IsA("Texture") then
 			TweenService:Create(texture, info, { Transparency = 1 }):Play()
@@ -290,19 +310,15 @@ local function hanging(data)
 			if slab.gone then
 				continue
 			end
-			local held = 0
-			for _, column in floor.Column do
-				if not column.gone and math.abs(column.x - slab.x) <= slab.halfX + 1.5 and math.abs(column.z - slab.z) <= slab.halfZ + 1.5 then
-					held += 1
-				end
-			end
-			if held < 2 then
+			if columnsUnder(floor, slab) < math.min(2, slab.rests / 2) then
 				table.insert(loose, slab)
 			end
 		end
-		for _, flight in floor.Stairs do
-			if not flight.gone and not slabAt(data, number - 1, flight.x, flight.z) then
-				table.insert(loose, flight)
+		for _, kind in { "Stairs", "Ramp", "Railing" } do
+			for _, piece in floor[kind] do
+				if not piece.gone and not slabAt(data, number - 1, piece.x, piece.z) then
+					table.insert(loose, piece)
+				end
 			end
 		end
 		for _, panel in floor.Panel do
@@ -345,7 +361,8 @@ local function weakFloor(data): (number?, Vector3?, number)
 				worst, way = reach, direction
 			end
 		end
-		if worst < BALANCE or strength < #floor.Column * ENOUGH then
+		-- With only four columns, three can still balance it.
+		if worst < (if #floor.Column <= 4 then -1 else BALANCE) or strength < #floor.Column * ENOUGH then
 			return number, way, math.clamp(worst, -12, 12)
 		end
 	end
@@ -489,7 +506,7 @@ local function topple(data, number: number, way: Vector3, reach: number)
 		takeOut(data, piece)
 		local part = piece.part
 		part.CanCollide, part.CanQuery = false, false
-		if part ~= root then
+		if part ~= root and not data.pancake then
 			local weld = Instance.new("WeldConstraint")
 			weld.Part0, weld.Part1 = root, part
 			weld.Parent = root
@@ -497,6 +514,27 @@ local function topple(data, number: number, way: Vector3, reach: number)
 		part.Parent = model
 	end
 	model.Parent = rubble
+	if data.pancake then
+		-- The floors drop flat on top of each other.
+		for _, piece in block do
+			piece.part.Anchored = false
+		end
+		for _, kind in { "Column", "Panel", "Stairs", "Ramp", "Railing" } do
+			for _, piece in standing(data.floors[number][kind]) do
+				shatter(data, piece, Vector3.zero, 0.5)
+			end
+		end
+		fx:FireAllClients("topple", root, middle, height)
+		local hit = {}
+		breakUp(data, block, function()
+			return Vector3.new(0, -3, 0)
+		end, Vector3.zero, hit)
+		fallingNow -= 1
+		for other in hit do
+			task.spawn(settle, records[other])
+		end
+		return
+	end
 	-- It swings round the edge of the columns that are left.
 	local edge = pivot * Vector3.new(0, number * FLOOR - 1, 0) + direction * reach
 	local axis = Vector3.yAxis:Cross(direction)
@@ -529,7 +567,7 @@ local function topple(data, number: number, way: Vector3, reach: number)
 	root.AssemblyLinearVelocity = (axis * FALL_PUSH):Cross(root.AssemblyCenterOfMass - edge)
 
 	-- What's left of that floor gives way.
-	for _, kind in { "Column", "Panel", "Stairs" } do
+	for _, kind in { "Column", "Panel", "Stairs", "Ramp", "Railing" } do
 		for _, piece in standing(data.floors[number][kind]) do
 			shatter(data, piece, direction * 4, 0.5)
 		end
@@ -590,7 +628,7 @@ local function occupied(place: CFrame): boolean
 		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
 		if root then
 			local at = place:PointToObjectSpace(root.Position)
-			if math.abs(at.X) < 32 and math.abs(at.Z) < 32 then
+			if math.abs(at.X) < 32 and math.abs(at.Z) < 43 then
 				return true
 			end
 		end
@@ -600,7 +638,8 @@ end
 
 local function putUp(spot, slowly: boolean)
 	local model = CityBuildings.make(spot.name, spot.floors, spot.place, spot.look, spot.roof)
-	records[model] = { model = model, spot = spot, chips = CityParts.chips(spot.name, spot.look), material = if spot.name == "OfficeTowerGlass" then "Glass" else "Concrete" }
+	local kind = CityBuildings.byName[model.Name]
+	records[model] = { model = model, spot = spot, chips = CityParts.chips(spot.name, spot.look), material = kind.material, pancake = kind.pancake }
 	model.Destroying:Connect(function()
 		records[model] = nil
 	end)
@@ -778,7 +817,7 @@ for _, at in city:WaitForChild("Places"):GetChildren() do
 	local name, place = at:GetAttribute("Building"), at:GetAttribute("Place")
 	table.insert(spots, {
 		name = name, floors = at:GetAttribute("Floors"), place = place,
-		look = leastUsed(spots, place, #CityParts.LOOKS[name], function(spot)
+		look = leastUsed(spots, place, #CityParts.looks(name), function(spot)
 			return if spot.name == name then spot.look else nil
 		end),
 		roof = {

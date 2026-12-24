@@ -80,10 +80,10 @@ for i = 1, #spans do
 end
 
 -- How the buildings change on the way out. `across` is how many stand side by side on a block.
--- With `floors` (the heights to pick from) it's a real office tower you can smash: CitySmash puts it on the spot marked here.
+-- With `floors` (the heights to pick from) and `towers` (which kinds) it's a real building you can smash: CitySmash puts it on the spot marked here.
 local STYLES = {
-	{ upTo = 0.25, across = 1, floors = { 7, 10, 14, 8, 11, 6 }, height = { 95, 160 }, colors = DOWNTOWN, material = Enum.Material.Concrete },
-	{ upTo = 0.5, across = 1, floors = { 5, 8, 4, 6, 7 }, height = { 50, 90 }, colors = DOWNTOWN, material = Enum.Material.Concrete },
+	{ upTo = 0.25, across = 1, floors = { 7, 10, 14, 8, 11, 6 }, towers = { "OfficeTowerGlass", "SteppedTower", "OfficeTowerConcrete", "BrickTower", "OfficeTowerConcrete", "OfficeTowerGlass", "BrickTower" }, height = { 95, 160 }, colors = DOWNTOWN, material = Enum.Material.Concrete },
+	{ upTo = 0.5, across = 1, floors = { 5, 8, 4, 6, 7 }, towers = { "OfficeTowerConcrete", "ParkingGarage", "OfficeTowerGlass", "BrickTower", "OfficeTowerConcrete", "OfficeTowerGlass" }, height = { 50, 90 }, colors = DOWNTOWN, material = Enum.Material.Concrete },
 	{ upTo = 0.7, across = 2, height = { 24, 46 }, colors = MIDTOWN, material = Enum.Material.Brick },
 	{ upTo = 1, across = 2, height = { 12, 24 }, colors = OLD_TOWN, material = Enum.Material.Brick },
 }
@@ -95,14 +95,17 @@ local city, places = Instance.new("Folder"), Instance.new("Folder")
 city.Name, places.Name = "City", "Places"
 places.Parent = city
 local towerRng = Random.new(31)
-local TOWERS = { "OfficeTowerGlass", "OfficeTowerConcrete" }
-local heights: { [any]: number } = {} -- goes through each list in turn, so they're all used
-local function tower(at: Vector3, floors: { number })
-	heights[floors] = (heights[floors] or 0) % #floors + 1
+local turns: { [any]: number } = {}
+-- Goes through a list in turn, so everything on it gets used.
+local function nextOf(list: { any }): any
+	turns[list] = (turns[list] or 0) % #list + 1
+	return list[turns[list]]
+end
+local function tower(at: Vector3, floors: { number }, towers: { string })
 	local place = Instance.new("Configuration")
 	place.Name = "Place"
-	place:SetAttribute("Building", TOWERS[towerRng:NextInteger(1, #TOWERS)])
-	place:SetAttribute("Floors", floors[heights[floors]])
+	place:SetAttribute("Building", nextOf(towers))
+	place:SetAttribute("Floors", nextOf(floors))
 	place:SetAttribute("Place", CFrame.new(at) * CFrame.Angles(0, towerRng:NextInteger(0, 3) * math.pi / 2, 0))
 	place.Parent = places
 end
@@ -145,7 +148,7 @@ for _, x in spans do
 				local building = Vector3.new(lot.X * rng:NextNumber(0.55, 0.72), rng:NextNumber(style.height[1], style.height[2]), lot.Z * rng:NextNumber(0.55, 0.72))
 				local color = style.colors[rng:NextInteger(1, #style.colors)]
 				if style.floors then
-					tower(at, style.floors)
+					tower(at, style.floors, style.towers)
 				else
 					block("Building", building, at, color, style.material)
 				end
