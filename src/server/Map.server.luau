@@ -80,10 +80,10 @@ for i = 1, #spans do
 end
 
 -- How the buildings change on the way out. `across` is how many stand side by side on a block.
--- With `floors` it's a real office tower you can smash: CitySmash puts it on the spot marked here.
+-- With `floors` (the heights to pick from) it's a real office tower you can smash: CitySmash puts it on the spot marked here.
 local STYLES = {
-	{ upTo = 0.25, across = 1, floors = { 8, 11 }, height = { 95, 160 }, colors = DOWNTOWN, material = Enum.Material.Concrete },
-	{ upTo = 0.5, across = 1, floors = { 5, 8 }, height = { 50, 90 }, colors = DOWNTOWN, material = Enum.Material.Concrete },
+	{ upTo = 0.25, across = 1, floors = { 7, 10, 14, 8, 11, 6 }, height = { 95, 160 }, colors = DOWNTOWN, material = Enum.Material.Concrete },
+	{ upTo = 0.5, across = 1, floors = { 5, 8, 4, 6, 7 }, height = { 50, 90 }, colors = DOWNTOWN, material = Enum.Material.Concrete },
 	{ upTo = 0.7, across = 2, height = { 24, 46 }, colors = MIDTOWN, material = Enum.Material.Brick },
 	{ upTo = 1, across = 2, height = { 12, 24 }, colors = OLD_TOWN, material = Enum.Material.Brick },
 }
@@ -96,11 +96,13 @@ city.Name, places.Name = "City", "Places"
 places.Parent = city
 local towerRng = Random.new(31)
 local TOWERS = { "OfficeTowerGlass", "OfficeTowerConcrete" }
+local heights: { [any]: number } = {} -- goes through each list in turn, so they're all used
 local function tower(at: Vector3, floors: { number })
+	heights[floors] = (heights[floors] or 0) % #floors + 1
 	local place = Instance.new("Configuration")
 	place.Name = "Place"
 	place:SetAttribute("Building", TOWERS[towerRng:NextInteger(1, #TOWERS)])
-	place:SetAttribute("Floors", towerRng:NextInteger(floors[1], floors[2]))
+	place:SetAttribute("Floors", floors[heights[floors]])
 	place:SetAttribute("Place", CFrame.new(at) * CFrame.Angles(0, towerRng:NextInteger(0, 3) * math.pi / 2, 0))
 	place.Parent = places
 end

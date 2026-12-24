@@ -22,18 +22,40 @@ local Fidelity = Enum.CollisionFidelity
 
 -- Paint, by its number in office_towers.py.
 local SHARED = { [4] = "6D747B", [6] = "C0AE9B", [7] = "EDF0E8", [8] = "FFCA62", [10] = "958A81" }
-local LOOKS = {
+-- Every tower comes in a few looks. The first is the model's own. `paint` is 0 the walls, 1 the
+-- light trim, 2 the base, 3 the window frames. `tint` colours the painted glass, and `sheet` says
+-- whose glass it is; `glass` and `shine` are the same colours for the broken bits.
+type Look = { name: string, paint: { [number]: string }, glass: Color3, shine: Color3, tint: Color3?, sheet: string?, own: boolean?, sill: number, top: number, jamb: number }
+local LOOKS: { [string]: { Look } } = {
 	OfficeTowerGlass = {
-		paint = { [0] = "E5D7C5", [1] = "FCF1E1", [2] = "AA9584", [3] = "356064" },
-		sill = 0.54, top = 11.46, jamb = 0.61,
-		glass = Color3.fromRGB(11, 154, 161), shine = Color3.fromRGB(18, 203, 207),
+		{ name = "Teal", own = true, paint = { [0] = "E5D7C5", [1] = "FCF1E1", [2] = "AA9584", [3] = "356064" }, glass = Color3.fromRGB(11, 154, 161), shine = Color3.fromRGB(18, 203, 207) },
+		{ name = "Graphite", paint = { [0] = "4F565F", [1] = "77808A", [2] = "33383E", [3] = "23272C" }, glass = Color3.fromRGB(11, 112, 177), shine = Color3.fromRGB(18, 148, 228), tint = Color3.new(1, 0.73, 1.1) },
+		{ name = "Bronze", paint = { [0] = "8E5F41", [1] = "B98459", [2] = "5C3D2A", [3] = "3B2A20" }, glass = Color3.fromRGB(150, 118, 76), shine = Color3.fromRGB(210, 159, 101), tint = Color3.new(2.5, 1.5, 0.75), sheet = "OfficeTowerConcrete" },
+		{ name = "Emerald", paint = { [0] = "F2F0E6", [1] = "FFFFFF", [2] = "B9BDB4", [3] = "2F5A45" }, glass = Color3.fromRGB(16, 146, 89), shine = Color3.fromRGB(27, 193, 114), tint = Color3.new(1.5, 0.95, 0.55) },
 	},
 	OfficeTowerConcrete = {
-		paint = { [0] = "DCAB70", [1] = "F4C98E", [2] = "AE7245", [3] = "394553" },
-		sill = 1.55, top = 10.45, jamb = 1.05,
-		glass = Color3.fromRGB(60, 79, 101), shine = Color3.fromRGB(84, 106, 135),
+		{ name = "Tan", own = true, paint = { [0] = "DCAB70", [1] = "F4C98E", [2] = "AE7245", [3] = "394553" }, glass = Color3.fromRGB(60, 79, 101), shine = Color3.fromRGB(84, 106, 135) },
+		{ name = "Slate", paint = { [0] = "7F8C9B", [1] = "A9B5C2", [2] = "56606C", [3] = "2B323A" }, glass = Color3.fromRGB(60, 79, 101), shine = Color3.fromRGB(84, 106, 135) },
+		{ name = "Cream", paint = { [0] = "F1E7D3", [1] = "FFFFFF", [2] = "5D8A86", [3] = "3F6E6A" }, glass = Color3.fromRGB(54, 103, 121), shine = Color3.fromRGB(76, 138, 162), tint = Color3.new(0.9, 1.3, 1.2) },
+		{ name = "Terracotta", paint = { [0] = "CB7154", [1] = "E59A78", [2] = "83432F", [3] = "3A2A28" }, glass = Color3.fromRGB(60, 79, 101), shine = Color3.fromRGB(84, 106, 135) },
+		{ name = "Sage", paint = { [0] = "93A47F", [1] = "BAC8A6", [2] = "61704F", [3] = "2F3A2C" }, glass = Color3.fromRGB(60, 79, 101), shine = Color3.fromRGB(84, 106, 135) },
 	},
 }
+local SHAPES = {
+	OfficeTowerGlass = { sill = 0.54, top = 11.46, jamb = 0.61 },
+	OfficeTowerConcrete = { sill = 1.55, top = 10.45, jamb = 1.05 },
+}
+for name, list in LOOKS do
+	for _, look in list do
+		for key, value in SHAPES[name] do
+			(look :: any)[key] = value
+		end
+	end
+end
+CityParts.LOOKS = LOOKS
+local SHARED_LOOK = LOOKS.OfficeTowerGlass[1] -- concrete and metal are the same in every look
+-- Which paint the loose trim outside gets.
+local TRIM = { Coping = 0, Canopy = 0, Steps = 2 }
 
 local function paint(look, number: number): Color3
 	return Color3.fromHex(look.paint[number] or SHARED[number])
@@ -145,7 +167,7 @@ local function wall(look, kind: string, open: boolean?): { BasePart }
 end
 
 -- Glass with the painted reflection of the model's windows, straight from the texture sheet.
-local function glassPane(left, right, low, high, front, back, sheet: string): Part
+local function glassPane(left, right, low, high, front, back, sheet: string, tint: Color3?): Part
 	local pane = slice(left, right, low, high, front, back, Color3.new(1, 1, 1))
 	pane.Transparency, pane.CastShadow = 1, false
 	local width, height = pane.Size.X / 0.988, pane.Size.Y / 0.738
@@ -153,6 +175,7 @@ local function glassPane(left, right, low, high, front, back, sheet: string): Pa
 		local texture = Instance.new("Texture")
 		texture.Face = face
 		texture.Texture = sheet
+		texture.Color3 = tint or Color3.new(1, 1, 1)
 		texture.StudsPerTileU, texture.StudsPerTileV = width, height
 		texture.OffsetStudsU, texture.OffsetStudsV = 0.006 * width, 0.006 * height
 		texture.Parent = pane
@@ -167,7 +190,7 @@ local function windowWall(look, kind: string, width: number, sheet: string): Bas
 	new.Size *= narrow
 	local left, right, low, high = opening(look, kind)
 	left, right = 7 + (left - 7) * narrow.X, 7 + (right - 7) * narrow.X
-	local pane = glassPane(left, right, low, high, 0.42, 0.5, sheet)
+	local pane = glassPane(left, right, low, high, 0.42, 0.5, sheet, look.tint)
 	pane.Name = "Pane" -- falls with its wall (see CitySmash)
 	pane.CanCollide, pane.CanQuery = false, false
 	helper(pane, new)
@@ -190,7 +213,7 @@ local function doorWall(look, kind: string, old: BasePart, sheet: string): BaseP
 	local frame = join(bars, Fidelity.Box)
 	frame.Name = "DoorFrame"
 	frame.CanCollide, frame.CanQuery = false, false
-	local pane = glassPane(left, right, 0, 9.25, 0.42, 0.5, sheet)
+	local pane = glassPane(left, right, 0, 9.25, 0.42, 0.5, sheet, look.tint)
 	pane.Name = "DoorGlass"
 	for _, part in { frame, pane } do
 		part.CFrame = old.CFrame * part.CFrame
@@ -363,34 +386,7 @@ function CityParts.bits(piece: BasePart): { Bit }?
 	return key and broken[key]
 end
 
-local function prepare(name: string, stair: BasePart?)
-	local look = LOOKS[name]
-	local jobs: { [string]: () -> { Bit } } = {
-		Column = function()
-			local list = {}
-			shatter(list, box(Vector3.new(2.4, 11, 2.4), CFrame.identity, paint(look, 6)), sites(Vector3.new(2.4, 11, 2.4), 1, 4, 1))
-			return list
-		end,
-		Slab = function()
-			local list = {}
-			shatter(list, box(Vector3.new(27, 1, 27), CFrame.identity, paint(look, 10)), sites(Vector3.new(27, 1, 27), 3, 1, 2))
-			return list
-		end,
-	}
-	for _, kind in { "Window", "Lobby", "DoorL", "DoorR" } do
-		jobs[kind] = function()
-			return breakWall(look, kind)
-		end
-	end
-	if stair then
-		jobs.Stairs = function()
-			local list, copy = {}, stair:Clone()
-			copy:ClearAllChildren()
-			copy.CFrame = CFrame.identity
-			shatter(list, copy, sites(copy.Size, 2, 2, 2))
-			return list
-		end
-	end
+local function run(name: string, jobs: { [string]: () -> { Bit } })
 	for kind, job in jobs do
 		local ok, result = pcall(job)
 		if ok then
@@ -402,22 +398,50 @@ local function prepare(name: string, stair: BasePart?)
 	end
 end
 
-------------------------------------------------------------------------------------------
-
--- Adds the doors, stairs and holes to a building's model, which stands at the origin.
-function CityParts.addTo(model: Model, floors: number)
-	local look = LOOKS[model.Name]
-	if not look then
-		return
-	end
-	-- The walls' own texture can't be read from here, but every part uses the same sheet.
-	local sheet, slabs = "", {}
-	for _, part in model:GetDescendants() do
-		if part:IsA("MeshPart") and part.TextureID ~= "" then
-			sheet = part.TextureID
-			break
+-- The walls of one look.
+local function prepareWalls(name: string, look: Look)
+	local jobs = {}
+	for _, kind in { "Window", "Lobby", "DoorL", "DoorR" } do
+		jobs[kind] = function()
+			return breakWall(look, kind)
 		end
 	end
+	run(name, jobs)
+end
+
+-- What every tower has.
+local function prepareShared(stair: BasePart)
+	run("Shared", {
+		Column = function()
+			local list = {}
+			shatter(list, box(Vector3.new(2.4, 11, 2.4), CFrame.identity, paint(SHARED_LOOK, 6)), sites(Vector3.new(2.4, 11, 2.4), 1, 4, 1))
+			return list
+		end,
+		Slab = function()
+			local list = {}
+			shatter(list, box(Vector3.new(27, 1, 27), CFrame.identity, paint(SHARED_LOOK, 10)), sites(Vector3.new(27, 1, 27), 3, 1, 2))
+			return list
+		end,
+		Stairs = function()
+			local list, copy = {}, stair:Clone()
+			copy:ClearAllChildren()
+			copy.CFrame = CFrame.identity
+			shatter(list, copy, sites(copy.Size, 2, 2, 2))
+			return list
+		end,
+	})
+end
+
+------------------------------------------------------------------------------------------
+
+local flightOfStairs: BasePart? = nil -- made once, then copied
+local cutSlabs: { [string]: BasePart } = {}
+
+-- Adds the doors, stairs and holes to a building's model, which stands at the origin.
+-- `sheets` has every building's texture sheet by name.
+function CityParts.addTo(model: Model, floors: number, look: Look, sheets: { [string]: string })
+	local sheet, slabs = sheets[look.sheet or model.Name] or "", {}
+	local name = model.Name .. "/" .. look.name
 	local walls: { [string]: BasePart } = {}
 	for _, part in model:GetDescendants() do
 		if not part:IsA("BasePart") or part:GetAttribute("Helper") then
@@ -425,6 +449,11 @@ function CityParts.addTo(model: Model, floors: number)
 		end
 		local kind = part.Name:match("^(%a+)_") or ""
 		if part:FindFirstAncestor("Decor") then
+			if TRIM[kind] and not look.own then
+				part.TextureID = ""
+				part.Material = Enum.Material.SmoothPlastic
+				part.Color = paint(look, TRIM[kind])
+			end
 			if kind == "Steps" then
 				-- One low step, so you don't climb over it into the lobby.
 				part.Size *= Vector3.new(1, 0.25, 1)
@@ -435,7 +464,8 @@ function CityParts.addTo(model: Model, floors: number)
 			end
 			continue
 		end
-		part:SetAttribute("Breaks", model.Name .. "/" .. if kind == "" then part:GetAttribute("Kind") else kind)
+		local what = if kind == "" then part:GetAttribute("Kind") else kind
+		part:SetAttribute("Breaks", (if what == "Column" or what == "Slab" then "Shared/" else name .. "/") .. what)
 		if kind == "DoorL" or kind == "DoorR" then
 			local ok, new = pcall(doorWall, look, kind, part, sheet)
 			if ok then
@@ -478,12 +508,16 @@ function CityParts.addTo(model: Model, floors: number)
 		end
 	end
 
-	local stair = nil
 	local ok, problem = pcall(function()
-		local whole = stairs(look)
-		local sample = slabs[1]:Clone()
+		if not flightOfStairs then
+			flightOfStairs = stairs(SHARED_LOOK)
+			task.spawn(prepareShared, flightOfStairs)
+		end
+		local whole = flightOfStairs :: BasePart
+		local sample = slabs[1]
 		local hole = box(Vector3.new(HOLE.width, 4, HOLE.back - HOLE.front), CFrame.new(HOLE.x, sample.Position.Y, (HOLE.front + HOLE.back) / 2), Color3.new())
-		local cut = GeometryService:SubtractAsync(sample, { hole }, { SplitApart = false, CollisionFidelity = Fidelity.PreciseConvexDecomposition })[1]
+		cutSlabs[model.Name] = cutSlabs[model.Name] or GeometryService:SubtractAsync(sample, { hole }, { SplitApart = false, CollisionFidelity = Fidelity.PreciseConvexDecomposition })[1]
+		local cut = cutSlabs[model.Name]
 		for _, slab in slabs do
 			local floor = slab:GetAttribute("Floor")
 			local lift = Vector3.yAxis * (floor - 1) * FLOOR
@@ -499,7 +533,7 @@ function CityParts.addTo(model: Model, floors: number)
 			flight:SetAttribute("Floor", floor)
 			flight:SetAttribute("Kind", "Stairs")
 			flight:SetAttribute("Material", "Concrete")
-			flight:SetAttribute("Breaks", model.Name .. "/Stairs")
+			flight:SetAttribute("Breaks", "Shared/Stairs")
 			for _, part in walkways() do
 				part.CFrame += lift
 				helper(part, flight)
@@ -507,12 +541,17 @@ function CityParts.addTo(model: Model, floors: number)
 			flight.Parent = slab.Parent
 			slab:Destroy()
 		end
-		stair = whole
 	end)
 	if not ok then
 		warn(`{model.Name} has no stairs: {problem}`)
 	end
-	task.spawn(prepare, model.Name, stair)
+	task.spawn(prepareWalls, name, look)
+end
+
+-- Colours for the crumbs that fly off a wall.
+function CityParts.chips(name: string, number: number): { Color3 }?
+	local look = LOOKS[name] and LOOKS[name][number]
+	return look and { paint(look, 0), paint(look, 1), look.glass, look.shine }
 end
 
 return CityParts

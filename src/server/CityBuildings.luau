@@ -4,12 +4,13 @@
 --   Model > Pieces > Floor01, Floor02... > parts    and    Model > Decor > parts
 --   Every part in Pieces has the attributes Floor (1 = ground), Kind (Column, Slab or Panel) and
 --   Material (Glass, Concrete or Metal). The pivot is on the ground in the middle, the front is -Z.
--- CityParts adds the doors and stairs.
+-- CityParts adds the doors, the stairs and the colours, CityRoofs what stands on top.
 -- If a model isn't there yet, a plain stand-in with the same pieces is used.
 local AssetService = game:GetService("AssetService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local CityParts = require(script.Parent.CityParts)
+local CityRoofs = require(script.Parent.CityRoofs)
 
 local CityBuildings = {}
 
@@ -17,9 +18,11 @@ CityBuildings.FLOOR = 12 -- studs from one floor to the next
 local FLOOR = CityBuildings.FLOOR
 local LOAD_TIME = 15 -- seconds to wait for the meshes at most
 
+-- `tallest` is how high they can go: floors 3 and 4 are repeated. `every` is how many floors apart
+-- the ledges are.
 CityBuildings.TYPES = {
-	{ name = "OfficeTowerGlass", floors = 11, material = "Glass", colors = { Color3.fromRGB(86, 152, 172), Color3.fromRGB(104, 172, 188) } },
-	{ name = "OfficeTowerConcrete", floors = 8, material = "Concrete", colors = { Color3.fromRGB(196, 172, 138), Color3.fromRGB(182, 158, 126) } },
+	{ name = "OfficeTowerGlass", floors = 11, tallest = 15, every = 2, material = "Glass", colors = { Color3.fromRGB(86, 152, 172), Color3.fromRGB(104, 172, 188) } },
+	{ name = "OfficeTowerConcrete", floors = 8, tallest = 14, every = 1, material = "Concrete", colors = { Color3.fromRGB(196, 172, 138), Color3.fromRGB(182, 158, 126) } },
 }
 local STAND_IN = 56 -- how wide a stand-in is
 
@@ -116,22 +119,52 @@ local function usable(model: Instance): boolean
 	return (seen.Column and seen.Slab and seen.Panel) == true
 end
 
-local templates: { [string]: Model } = {}
-for _, kind in CityBuildings.TYPES do
-	local folder = ReplicatedStorage.Shared:FindFirstChild("CityBuildings")
-	local real = folder and folder:FindFirstChild(kind.name)
-	if real and not usable(real) then
-		warn(kind.name .. " is missing pieces or attributes, so a stand-in is used")
-		real = nil
+-- Makes the model taller by repeating floors 3 and 4.
+local function stretch(model: Model, extra: number)
+	local function lift(part: BasePart, floors: number)
+		part.CFrame += Vector3.yAxis * floors * FLOOR
+		if part:GetAttribute("Floor") then
+			part:SetAttribute("Floor", part:GetAttribute("Floor") + floors)
+		end
 	end
-	local template = if real then real:Clone() :: Model else standIn(kind)
-	if real then
-		loadMeshes(template)
+	local copies = {}
+	for _, folder in model.Pieces:GetChildren() do
+		local number = tonumber(folder.Name:match("%d+")) :: number
+		if number == 3 or number == 4 then
+			table.insert(copies, { from = folder, number = number })
+		elseif number > 4 then
+			folder.Name = string.format("Floor%02d", number + extra)
+			for _, part in folder:GetChildren() do
+				lift(part, extra)
+			end
+		end
 	end
-	template.Name = kind.name
-	template:PivotTo(CFrame.identity)
-	CityParts.addTo(template, kind.floors)
-	-- It would be pitch dark inside. The light hangs from one of the lobby's ceiling slabs.
+	for _, part in model.Decor:GetChildren() do
+		local number = math.floor(part.Position.Y / FLOOR) + 1
+		if number == 3 or number == 4 then
+			table.insert(copies, { from = part, number = number })
+		elseif number > 4 then
+			lift(part, extra)
+		end
+	end
+	for _, copy in copies do
+		for more = 2, extra, 2 do
+			local new = copy.from:Clone()
+			if new:IsA("Folder") then
+				new.Name = string.format("Floor%02d", copy.number + more)
+				for _, part in new:GetChildren() do
+					lift(part, more)
+				end
+			else
+				lift(new, more)
+			end
+			new.Parent = copy.from.Parent
+		end
+	end
+end
+
+-- It would be pitch dark inside. The light hangs from one of the lobby's ceiling slabs.
+local function lightUp(template: Model)
 	for _, part in template.Pieces:GetDescendants() do
 		if part:IsA("BasePart") and part:GetAttribute("Floor") == 1 and part:GetAttribute("Kind") == "Slab" then
 			local lamp = Instance.new("Attachment")
@@ -146,13 +179,54 @@ for _, kind in CityBuildings.TYPES do
 			break
 		end
 	end
-	templates[kind.name] = template
+end
+
+local every: { [string]: number } = {}
+local bases: { [string]: Model } = {}
+local sheets: { [string]: string } = {}
+for _, kind in CityBuildings.TYPES do
+	local folder = ReplicatedStorage.Shared:FindFirstChild("CityBuildings")
+	local real = folder and folder:FindFirstChild(kind.name)
+	if real and not usable(real) then
+		warn(kind.name .. " is missing pieces or attributes, so a stand-in is used")
+		real = nil
+	end
+	local base = if real then real:Clone() :: Model else standIn(kind)
+	if real then
+		loadMeshes(base)
+	end
+	base.Name = kind.name
+	base:PivotTo(CFrame.identity)
+	-- The walls' own texture can't be read from here, but every part uses the same sheet.
+	for _, part in base:GetDescendants() do
+		if part:IsA("MeshPart") and part.TextureID ~= "" then
+			sheets[kind.name] = part.TextureID
+			break
+		end
+	end
+	CityRoofs.collect(base, kind.floors)
+	stretch(base, kind.tallest - kind.floors)
+	every[kind.name] = kind.every
+	bases[kind.name] = base
+end
+
+-- One of every building in every look.
+local templates: { [string]: { Model } } = {}
+for _, kind in CityBuildings.TYPES do
+	templates[kind.name] = {}
+	for number, look in CityParts.LOOKS[kind.name] do
+		local template = bases[kind.name]:Clone()
+		CityParts.addTo(template, kind.tallest, look, sheets)
+		lightUp(template)
+		templates[kind.name][number] = template
+	end
 end
 
 -- A new building, not in the world yet. With fewer floors than the model has, some from the middle
--- are left out, so the lobby and the roof stay.
-function CityBuildings.make(name: string, floors: number, place: CFrame): Model
-	local model = templates[name]:Clone()
+-- are left out, so the lobby and the roof stay. `look` and `roof` are { front, back } numbers from
+-- CityParts.LOOKS and CityRoofs.
+function CityBuildings.make(name: string, floors: number, place: CFrame, look: number, roof: { number }): Model
+	local model = (templates[name][look] or templates[name][1]):Clone()
 	local most = 0
 	for _, part in model.Pieces:GetDescendants() do
 		if part:IsA("BasePart") then
@@ -160,6 +234,7 @@ function CityBuildings.make(name: string, floors: number, place: CFrame): Model
 		end
 	end
 	local out = math.clamp(most - floors, 0, most - 3)
+	out -= out % every[name] -- keeps the ledges evenly spaced
 	for _, part in model:GetDescendants() do
 		if not part:IsA("BasePart") then
 			continue
@@ -175,6 +250,7 @@ function CityBuildings.make(name: string, floors: number, place: CFrame): Model
 			part:Destroy()
 		end
 	end
+	CityRoofs.add(model, most - out, roof[1], roof[2])
 	model:SetAttribute("City", true)
 	model:SetAttribute("Floors", most - out)
 	model:PivotTo(place)

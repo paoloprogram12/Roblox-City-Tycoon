@@ -17,10 +17,20 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
+-- First, because players look for these while the towers are still being made below.
+local remotes = ReplicatedStorage:WaitForChild("Remotes")
+local smash = Instance.new("RemoteEvent")
+smash.Name = "SmashCity"
+smash.Parent = remotes
+local fx = Instance.new("RemoteEvent")
+fx.Name = "CityFX"
+fx.Parent = remotes
+
 local Reach = require(ReplicatedStorage.Shared.Reach)
 local ToolCatalog = require(ReplicatedStorage.Shared.ToolCatalog)
 local CityBuildings = require(script.Parent.CityBuildings)
 local CityParts = require(script.Parent.CityParts)
+local CityRoofs = require(script.Parent.CityRoofs)
 local CollisionGroups = require(script.Parent.CollisionGroups)
 
 local FLOOR = CityBuildings.FLOOR
@@ -28,7 +38,7 @@ local SWING_COOLDOWN = 0.35
 local HITS = { Panel = 5, Column = 30, Slab = 14, Stairs = 16 } -- damage each kind can take
 local CRUSH_COLUMN = 10 -- damage a falling floor does to a column
 local ENOUGH = 0.45 -- share of a floor's columns that can just hold up what's above
-local BALANCE = 4 -- studs the columns have to reach past the middle on every side
+local BALANCE = 10 -- studs the columns have to reach past the middle on every side (the ones by the doors, at 9.6, don't)
 local STEP_TIME = 0.15
 local FALL_ANGLE = 60 -- degrees it tips before breaking up
 local FALL_PUSH = 0.38 -- how fast it starts to tip
@@ -48,14 +58,6 @@ local COLORS = {
 	Concrete = { Color3.fromRGB(176, 166, 150), Color3.fromRGB(156, 148, 136), Color3.fromRGB(192, 176, 150) },
 	Metal = { Color3.fromRGB(150, 156, 164), Color3.fromRGB(120, 126, 136) },
 }
-
-local remotes = ReplicatedStorage:WaitForChild("Remotes")
-local smash = Instance.new("RemoteEvent")
-smash.Name = "SmashCity"
-smash.Parent = remotes
-local fx = Instance.new("RemoteEvent")
-fx.Name = "CityFX"
-fx.Parent = remotes
 
 local city = workspace:WaitForChild("City")
 local rubble = Instance.new("Folder")
@@ -179,7 +181,7 @@ local function shatter(data, piece, push: Vector3, share: number?)
 	local part = piece.part
 	local material = part:GetAttribute("Material") or "Concrete"
 	local size, frame = part.Size, part.CFrame
-	fx:FireAllClients("break", part.Position, material, piece.kind)
+	fx:FireAllClients("break", part.Position, material, piece.kind, if piece.kind == "Panel" then data.chips else nil)
 	local bits = CityParts.bits(part)
 	if bits then
 		scatter(bits, frame, push, share or 1)
@@ -424,7 +426,7 @@ local function breakUp(data, pieces, velocityAt: (Vector3) -> Vector3, spin: Vec
 		local velocity = velocityAt(middle)
 		kept[1].AssemblyLinearVelocity = velocity
 		kept[1].AssemblyAngularVelocity = spin + Vector3.new(rng:NextNumber(-0.4, 0.4), rng:NextNumber(-0.3, 0.3), rng:NextNumber(-0.4, 0.4))
-		fx:FireAllClients("burst", middle, dust, data.material)
+		fx:FireAllClients("burst", middle, dust, data.material, data.chips)
 		crush(middle, data.model, hit)
 		-- When it reaches the ground, it comes apart.
 		local drop = math.max(middle.Y - ground - 5, 0)
@@ -597,8 +599,8 @@ local function occupied(place: CFrame): boolean
 end
 
 local function putUp(spot, slowly: boolean)
-	local model = CityBuildings.make(spot.name, spot.floors, spot.place)
-	records[model] = { model = model, spot = spot, material = if spot.name == "OfficeTowerGlass" then "Glass" else "Concrete" }
+	local model = CityBuildings.make(spot.name, spot.floors, spot.place, spot.look, spot.roof)
+	records[model] = { model = model, spot = spot, chips = CityParts.chips(spot.name, spot.look), material = if spot.name == "OfficeTowerGlass" then "Glass" else "Concrete" }
 	model.Destroying:Connect(function()
 		records[model] = nil
 	end)
@@ -737,7 +739,7 @@ smash.OnServerEvent:Connect(function(player: Player, part: any)
 	piece.left -= if piece.kind == "Panel" and entry.pry then entry.pry else entry.demolish
 	local health = math.max(piece.left / piece.hits, 0)
 	piece.part:SetAttribute("Health", health)
-	fx:FireAllClients("hit", part, player, health, root.Position)
+	fx:FireAllClients("hit", part, player, health, root.Position, if piece.kind == "Panel" then data.chips else nil)
 	if piece.left <= 0 then
 		local away = (part.Position - root.Position) * Vector3.new(1, 0, 1)
 		shatter(data, piece, if away.Magnitude > 0.1 then away.Unit * 9 else Vector3.zero)
@@ -751,8 +753,46 @@ end)
 
 ------------------------------------------------------------------------------------------
 
-for _, spot in city:WaitForChild("Places"):GetChildren() do
-	putUp({ name = spot:GetAttribute("Building"), floors = spot:GetAttribute("Floors"), place = spot:GetAttribute("Place") }, false)
+-- Picks the number (1 to `count`) that's used least, first close by and then in the whole city, so
+-- neighbours don't look the same. It's the same city every time.
+local NEIGHBOR = 160 -- studs
+local styleRng = Random.new(12)
+local function leastUsed(done, place: CFrame, count: number, get: (any) -> number?): number
+	local best, least = 1, math.huge
+	for number = 1, count do
+		local score = styleRng:NextNumber() * 0.5
+		for _, spot in done do
+			if get(spot) == number then
+				score += if (spot.place.Position - place.Position).Magnitude < NEIGHBOR then 10 else 1
+			end
+		end
+		if score < least then
+			best, least = number, score
+		end
+	end
+	return best
+end
+
+local spots = {}
+for _, at in city:WaitForChild("Places"):GetChildren() do
+	local name, place = at:GetAttribute("Building"), at:GetAttribute("Place")
+	table.insert(spots, {
+		name = name, floors = at:GetAttribute("Floors"), place = place,
+		look = leastUsed(spots, place, #CityParts.LOOKS[name], function(spot)
+			return if spot.name == name then spot.look else nil
+		end),
+		roof = {
+			leastUsed(spots, place, #CityRoofs.FRONT, function(spot)
+				return spot.roof[1]
+			end),
+			leastUsed(spots, place, #CityRoofs.BACK, function(spot)
+				return spot.roof[2]
+			end),
+		},
+	})
+end
+for _, spot in spots do
+	putUp(spot, false)
 	task.wait()
 end
 

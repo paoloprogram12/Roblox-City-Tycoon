@@ -117,7 +117,7 @@ end
 
 local handlers = {}
 
-function handlers.hit(part: BasePart, who: Player, health: number, from: Vector3)
+function handlers.hit(part: BasePart, who: Player, health: number, from: Vector3, chips: { Color3 }?)
 	if not part or not part.Parent or not EffectKit.closeEnough(part.Position) then
 		return
 	end
@@ -127,14 +127,14 @@ function handlers.hit(part: BasePart, who: Player, health: number, from: Vector3
 	toward = if toward.Magnitude > 0.01 then toward.Unit else Vector3.zAxis
 	local material = part:GetAttribute("Material") or "Concrete"
 	EffectKit.play(if material == "Glass" then SOUNDS.glassHit else SOUNDS.concrete, at, 0.75 + 0.35 * health)
-	EffectKit.bits(at + toward * 0.3, CHIPS[material] or CHIPS.Concrete, 6, Vector3.new(0.35, 0.3, 0.3), 9, 9, 1, toward)
+	EffectKit.bits(at + toward * 0.3, chips or CHIPS[material] or CHIPS.Concrete, 6, Vector3.new(0.35, 0.3, 0.3), 9, 9, 1, toward)
 	EffectKit.emit(at, EffectKit.dust(DUST, 0.8), 5, toward)
 	if who == player then
 		EffectKit.shake(0.7)
 	end
 end
 
-handlers["break"] = function(position: Vector3, material: string, kind: string)
+handlers["break"] = function(position: Vector3, material: string, kind: string, chips: { Color3 }?)
 	if not EffectKit.closeEnough(position) then
 		return
 	end
@@ -143,7 +143,7 @@ handlers["break"] = function(position: Vector3, material: string, kind: string)
 	else
 		EffectKit.play(SOUNDS.rock, position, EffectKit.random(0.85, 1.1))
 	end
-	EffectKit.bits(position, CHIPS[material] or CHIPS.Concrete, if material == "Glass" then 14 else 8, Vector3.new(0.6, 0.5, 0.2), 14, 12, 1.4)
+	EffectKit.bits(position, chips or CHIPS[material] or CHIPS.Concrete, if material == "Glass" then 14 else 8, Vector3.new(0.6, 0.5, 0.2), 14, 12, 1.4)
 	cloud(position, 2, 6)
 	shake(position, if kind == "Column" then 1.6 else 0.8, 0.25, 90)
 end
@@ -167,14 +167,14 @@ function handlers.topple(root: BasePart?, position: Vector3, height: number)
 	shake(position, 0.9, 2.5, 220)
 end
 
-function handlers.burst(middle: Vector3, spots: { Vector3 }, material: string)
+function handlers.burst(middle: Vector3, spots: { Vector3 }, material: string, chips: { Color3 }?)
 	if distanceTo(middle) > FAR then
 		return
 	end
 	cloud(middle, 7, 8)
 	if EffectKit.closeEnough(middle) then
 		for _, spot in spots do
-			EffectKit.bits(spot, CHIPS[material] or CHIPS.Concrete, 5, Vector3.new(1, 0.8, 0.25), 18, 10, 1.6)
+			EffectKit.bits(spot, chips or CHIPS[material] or CHIPS.Concrete, 5, Vector3.new(1, 0.8, 0.25), 18, 10, 1.6)
 		end
 	end
 end
