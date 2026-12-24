@@ -1,5 +1,4 @@
--- Little things to dress the map with, made of plain shapes: trees, bushes, flowers, benches and
--- street lamps. Map.server decides where they go. Swap in proper models here later.
+-- Reusable city props. Map.server supplies ground positions.
 local ResourceField = require(script.Parent.ResourceField)
 
 local LEAVES = { Color3.fromRGB(78, 128, 58), Color3.fromRGB(92, 142, 66), Color3.fromRGB(66, 112, 54) }
@@ -36,28 +35,126 @@ function MapDecor.tree(at: Vector3)
 	end
 end
 
+-- Each template has its pivot at ground level, facing local -Z.
+local library = Instance.new("Folder")
+library.Name = "CityDecor"
+library.Parent = game:GetService("ServerStorage")
+
+local function asset(name: string): Model
+	local model = Instance.new("Model")
+	model.Name = name
+	model.WorldPivot = CFrame.identity
+	model.Parent = library
+	return model
+end
+
+local function place(template: Model, pivot: CFrame, scale: number?)
+	local copy = template:Clone()
+	if scale then copy:ScaleTo(scale) end
+	copy:PivotTo(pivot)
+	copy.Parent = folder
+end
+
+local function detail(model, name, size, frame, color, material, kind)
+	-- A Ball part forces equal axes. Scale a sphere mesh to keep broad leaves and flat petals.
+	local part = shape(name, size, frame, color, material, nil, model)
+	if kind == Enum.PartType.Ball then
+		local mesh = Instance.new("SpecialMesh")
+		mesh.MeshType = Enum.MeshType.Sphere
+		mesh.Parent = part
+	end
+	part.CanCollide, part.CanQuery, part.CastShadow = false, false, false
+	return part
+end
+
+local V, CF = Vector3.new, CFrame.new
+local grass, metal, wood = Enum.Material.Grass, Enum.Material.Metal, Enum.Material.Wood
+local ball = Enum.PartType.Ball
+local shrubs, beds = {}, {}
+local foliage = Random.new(97)
+
+for i, green in LEAVES do
+	local shrub = asset("Shrub" .. i)
+	local function crown(x, y, z, w, h, d, tint)
+		detail(shrub, "Foliage", V(w,h,d), CF(x,y,z), tint, grass, ball)
+	end
+	crown(0, .67, 0, 3.1, 1.34, 2.35, green:Lerp(IRON,.35))
+	crown(-.85, 1, .22, 1.95, 1.52, 1.85, green)
+	crown(.82, .88, -.19, 1.92, 1.45, 1.88, green)
+	local height = 1.15 + .22*i
+	crown(.12, height, 0, 2.14, 1.66, 1.95, green:Lerp(Color3.fromRGB(170,195,75),.22))
+	crown(.46, .74, .81, 1.39, 1.1, 1.16, green:Lerp(Color3.fromRGB(170,195,75),.12))
+	table.insert(shrubs, shrub)
+end
+
+for i, color in PETALS do
+	local bed = asset("Wildflowers" .. i)
+	detail(bed,"Leaves",V(2.65,.54,1.32),CF(0,.27,0),LEAVES[3],grass,ball)
+	for j, position in {V(-.86,.81,.17), V(0,1.08,-.22), V(.85,.7,.18)} do
+		local h = position.Y
+		detail(bed,"Stem",V(.1,h,.1),CF(position.X,h/2,position.Z),LEAVES[1],grass)
+		local head = CF(position) * CFrame.Angles(-.42,j*1.7,.28)
+		local tint = if j == 2 then PETALS[i % #PETALS + 1] else color
+		for k = 0, 1 do
+			detail(bed,"Petals",V(.83,.24,.36),head*CFrame.Angles(0,k*math.pi/2,0),tint,Enum.Material.SmoothPlastic,ball)
+		end
+		detail(bed,"Pollen",V(.29,.21,.29),head*CF(0,.12,0),Color3.fromRGB(255,171,40),Enum.Material.SmoothPlastic,ball)
+	end
+	table.insert(beds,bed)
+end
+
 function MapDecor.bush(at: Vector3)
-	local size = rng:NextNumber(2.6, 4.4)
-	local bush = shape("Bush", Vector3.one * size, CFrame.new(at + Vector3.yAxis * size * 0.25), LEAVES[rng:NextInteger(1, #LEAVES)], Enum.Material.Grass, Enum.PartType.Ball)
-	bush.CastShadow = false
+	place(shrubs[rng:NextInteger(1,#shrubs)], CF(at)*CFrame.Angles(0,foliage:NextNumber(0,6.28),0), rng:NextNumber(.8,1.11))
 end
 
 function MapDecor.flowers(at: Vector3)
-	for _ = 1, 5 do
-		local spot = at + Vector3.new(rng:NextNumber(-2, 2), 0.4, rng:NextNumber(-2, 2))
-		local flower = shape("Flower", Vector3.one * 0.7, CFrame.new(spot), PETALS[rng:NextInteger(1, #PETALS)], Enum.Material.SmoothPlastic, Enum.PartType.Ball)
-		flower.CanCollide, flower.CastShadow = false, false
-	end
+	place(beds[foliage:NextInteger(1,#beds)], CF(at)*CFrame.Angles(0,foliage:NextNumber(0,6.28),0))
 end
 
--- You sit facing `toward`.
-function MapDecor.bench(at: Vector3, toward: Vector3)
-	local base = CFrame.lookAt(at, Vector3.new(toward.X, at.Y, toward.Z))
-	shape("BenchSeat", Vector3.new(6, 0.3, 1.6), base * CFrame.new(0, 1.5, 0), WOOD, Enum.Material.WoodPlanks)
-	shape("BenchBack", Vector3.new(6, 1.4, 0.3), base * CFrame.new(0, 2.4, 0.75), WOOD, Enum.Material.WoodPlanks)
-	for _, side in { -1, 1 } do
-		shape("BenchLeg", Vector3.new(0.4, 1.4, 1.4), base * CFrame.new(side * 2.4, 0.7, 0), IRON, Enum.Material.Metal)
+local bench = asset("ParkBench")
+local cedar = Color3.fromRGB(181,116,65)
+for i = -1,1 do
+	shape("Slat",V(6.6,.2,.61),CF(0,1.49,i*.66),if i == 0 then WOOD else cedar,wood,nil,bench)
+end
+for i = 0,2 do
+	shape("Back",V(6.6,.44,.17),CF(0,2.06+i*.51,.93+i*.06)*CFrame.Angles(.12,0,0),if i == 1 then WOOD else cedar,wood,nil,bench)
+end
+for _, side in {-1,1} do
+	local x = side*2.76
+	for _, z in {-.72,.72} do
+		shape("Leg",V(.24,1.39,.24),CF(x,.695,z),IRON,metal,nil,bench)
+		shape("Foot",V(.46,.14,.45),CF(x,.07,z),IRON,metal,nil,bench)
 	end
+	shape("Rail",V(.32,.2,2),CF(x,1.29,0),IRON,metal,nil,bench)
+	shape("Upright",V(.22,2.1,.2),CF(x,2.29,1.17)*CFrame.Angles(.12,0,0),IRON,metal,nil,bench)
+	shape("ArmSupport",V(.18,.7,.18),CF(x,1.94,-.66),IRON,metal,nil,bench)
+	shape("Armrest",V(.35,.17,1.87),CF(x,2.3,.12),IRON,metal,nil,bench)
+	detail(bench,"BrassCap",V(.36,.18,.16),CF(x,2.3,-.84),BRASS,metal)
+	for _, y in {2.06,3.08} do
+		detail(bench,"Bolt",V(.14,.14,.14),CF(x,y,.84+(y-2.06)*.12),BRASS,metal,ball)
+	end
+	local seat = Instance.new("Seat")
+	seat.Name = "Seat"
+	seat.Anchored, seat.Transparency = true, 1
+	seat.Size, seat.CFrame = V(2.35,.2,1.65), CF(side*1.32,1.51,-.1)
+	seat.Parent = bench
+end
+
+function MapDecor.bench(at: Vector3, toward: Vector3)
+	place(bench,CFrame.lookAt(at,V(toward.X,at.Y,toward.Z)))
+end
+
+local bin = asset("ParkBin")
+local function drum(name, y, width, height, tint, material)
+	shape(name,V(height,width,width),CF(0,y,0)*CFrame.Angles(0,0,math.pi/2),tint,material,Enum.PartType.Cylinder,bin)
+end
+drum("Base",.14,1.95,.28,IRON,metal)
+drum("Barrel",1.24,1.8,1.92,WOOD,wood)
+drum("Trim",2.24,1.9,.08,BRASS,metal)
+drum("Rim",2.41,2,.26,IRON,metal)
+drum("Opening",2.55,1.46,.02,Color3.fromRGB(24,23,24),Enum.Material.SmoothPlastic)
+for i = 1,8 do
+	detail(bin,"Rib",V(.1,1.92,.12),CFrame.Angles(0,i*math.pi/4,0)*CF(0,1.24,.89),IRON,metal)
 end
 
 -- Build once with the pivot at pavement level. Only the central post blocks movement.
@@ -97,16 +194,16 @@ local function streetLamp(): Model
 end
 
 local lampTemplate = streetLamp()
+lampTemplate.Parent = library
 function MapDecor.lamp(at: Vector3)
-	local lamp = lampTemplate:Clone()
-	lamp:PivotTo(CFrame.new(at))
-	lamp.Parent = folder
+	place(lampTemplate, CFrame.new(at))
 end
 
 -- Grass with trees round the edge, bushes, flowers and two benches. `size` is how wide and deep.
 function MapDecor.park(middle: Vector3, size: Vector3, trees: number)
 	local lawn = shape("Lawn", Vector3.new(size.X, 0.5, size.Z), CFrame.new(middle + Vector3.yAxis * 0.25), Color3.fromRGB(106, 156, 82), Enum.Material.Grass)
 	local top = lawn.Position.Y + 0.25
+	place(bin, CF(middle.X+4.9, top, middle.Z+size.Z*.12))
 	local function spot(least: number, most: number): Vector3
 		local angle, out = rng:NextNumber(0, 2 * math.pi), rng:NextNumber(least, most)
 		return Vector3.new(middle.X + math.cos(angle) * size.X / 2 * out, top, middle.Z + math.sin(angle) * size.Z / 2 * out)
