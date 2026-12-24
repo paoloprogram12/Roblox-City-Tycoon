@@ -1,0 +1,6281 @@
+{
+  "triangles": {
+    "Column": 12,
+    "Slab": 12,
+    "Window": 180,
+    "Lobby": 180,
+    "DoorL": 168,
+    "DoorR": 168,
+    "Coping": 12,
+    "Canopy": 24,
+    "Steps": 24,
+    "AC": 300,
+    "Mast": 180
+  },
+  "items": [
+    {
+      "name": "Column_000",
+      "mesh": "Column",
+      "center": [
+        -25,
+        -25,
+        5.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 1,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_001",
+      "mesh": "Column",
+      "center": [
+        -25,
+        0,
+        5.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 1,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_002",
+      "mesh": "Column",
+      "center": [
+        -25,
+        25,
+        5.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 1,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_003",
+      "mesh": "Column",
+      "center": [
+        0,
+        -25,
+        5.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 1,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_004",
+      "mesh": "Column",
+      "center": [
+        0,
+        0,
+        5.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 1,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_005",
+      "mesh": "Column",
+      "center": [
+        0,
+        25,
+        5.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 1,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_006",
+      "mesh": "Column",
+      "center": [
+        25,
+        -25,
+        5.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 1,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_007",
+      "mesh": "Column",
+      "center": [
+        25,
+        0,
+        5.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 1,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_008",
+      "mesh": "Column",
+      "center": [
+        25,
+        25,
+        5.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 1,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_009",
+      "mesh": "Slab",
+      "center": [
+        -13.5,
+        -13.5,
+        11.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 1,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_010",
+      "mesh": "Slab",
+      "center": [
+        -13.5,
+        13.5,
+        11.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 1,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_011",
+      "mesh": "Slab",
+      "center": [
+        13.5,
+        -13.5,
+        11.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 1,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_012",
+      "mesh": "Slab",
+      "center": [
+        13.5,
+        13.5,
+        11.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 1,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Lobby_013",
+      "mesh": "Lobby",
+      "center": [
+        -21.0,
+        -27.5,
+        6
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 1,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "DoorL_014",
+      "mesh": "DoorL",
+      "center": [
+        -7.0,
+        -27.5,
+        6
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 1,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "DoorR_015",
+      "mesh": "DoorR",
+      "center": [
+        7.0,
+        -27.5,
+        6
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 1,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Lobby_016",
+      "mesh": "Lobby",
+      "center": [
+        21.0,
+        -27.5,
+        6
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 1,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Lobby_017",
+      "mesh": "Lobby",
+      "center": [
+        27.5,
+        -20.25,
+        6
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 1,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Lobby_018",
+      "mesh": "Lobby",
+      "center": [
+        27.5,
+        -6.75,
+        6
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 1,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Lobby_019",
+      "mesh": "Lobby",
+      "center": [
+        27.5,
+        6.75,
+        6
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 1,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Lobby_020",
+      "mesh": "Lobby",
+      "center": [
+        27.5,
+        20.25,
+        6
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 1,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Lobby_021",
+      "mesh": "Lobby",
+      "center": [
+        21.0,
+        27.5,
+        6
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 1,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Lobby_022",
+      "mesh": "Lobby",
+      "center": [
+        7.0,
+        27.5,
+        6
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 1,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Lobby_023",
+      "mesh": "Lobby",
+      "center": [
+        -7.0,
+        27.5,
+        6
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 1,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Lobby_024",
+      "mesh": "Lobby",
+      "center": [
+        -21.0,
+        27.5,
+        6
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 1,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Lobby_025",
+      "mesh": "Lobby",
+      "center": [
+        -27.5,
+        20.25,
+        6
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 1,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Lobby_026",
+      "mesh": "Lobby",
+      "center": [
+        -27.5,
+        6.75,
+        6
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 1,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Lobby_027",
+      "mesh": "Lobby",
+      "center": [
+        -27.5,
+        -6.75,
+        6
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 1,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Lobby_028",
+      "mesh": "Lobby",
+      "center": [
+        -27.5,
+        -20.25,
+        6
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 1,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Column_029",
+      "mesh": "Column",
+      "center": [
+        -25,
+        -25,
+        17.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 2,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_030",
+      "mesh": "Column",
+      "center": [
+        -25,
+        0,
+        17.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 2,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_031",
+      "mesh": "Column",
+      "center": [
+        -25,
+        25,
+        17.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 2,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_032",
+      "mesh": "Column",
+      "center": [
+        0,
+        -25,
+        17.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 2,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_033",
+      "mesh": "Column",
+      "center": [
+        0,
+        0,
+        17.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 2,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_034",
+      "mesh": "Column",
+      "center": [
+        0,
+        25,
+        17.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 2,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_035",
+      "mesh": "Column",
+      "center": [
+        25,
+        -25,
+        17.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 2,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_036",
+      "mesh": "Column",
+      "center": [
+        25,
+        0,
+        17.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 2,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_037",
+      "mesh": "Column",
+      "center": [
+        25,
+        25,
+        17.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 2,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_038",
+      "mesh": "Slab",
+      "center": [
+        -13.5,
+        -13.5,
+        23.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 2,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_039",
+      "mesh": "Slab",
+      "center": [
+        -13.5,
+        13.5,
+        23.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 2,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_040",
+      "mesh": "Slab",
+      "center": [
+        13.5,
+        -13.5,
+        23.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 2,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_041",
+      "mesh": "Slab",
+      "center": [
+        13.5,
+        13.5,
+        23.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 2,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Window_042",
+      "mesh": "Window",
+      "center": [
+        -21.0,
+        -27.5,
+        18
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 2,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_043",
+      "mesh": "Window",
+      "center": [
+        -7.0,
+        -27.5,
+        18
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 2,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_044",
+      "mesh": "Window",
+      "center": [
+        7.0,
+        -27.5,
+        18
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 2,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_045",
+      "mesh": "Window",
+      "center": [
+        21.0,
+        -27.5,
+        18
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 2,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_046",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        -20.25,
+        18
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 2,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_047",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        -6.75,
+        18
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 2,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_048",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        6.75,
+        18
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 2,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_049",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        20.25,
+        18
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 2,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_050",
+      "mesh": "Window",
+      "center": [
+        21.0,
+        27.5,
+        18
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 2,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_051",
+      "mesh": "Window",
+      "center": [
+        7.0,
+        27.5,
+        18
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 2,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_052",
+      "mesh": "Window",
+      "center": [
+        -7.0,
+        27.5,
+        18
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 2,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_053",
+      "mesh": "Window",
+      "center": [
+        -21.0,
+        27.5,
+        18
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 2,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_054",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        20.25,
+        18
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 2,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_055",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        6.75,
+        18
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 2,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_056",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        -6.75,
+        18
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 2,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_057",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        -20.25,
+        18
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 2,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Column_058",
+      "mesh": "Column",
+      "center": [
+        -25,
+        -25,
+        29.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 3,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_059",
+      "mesh": "Column",
+      "center": [
+        -25,
+        0,
+        29.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 3,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_060",
+      "mesh": "Column",
+      "center": [
+        -25,
+        25,
+        29.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 3,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_061",
+      "mesh": "Column",
+      "center": [
+        0,
+        -25,
+        29.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 3,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_062",
+      "mesh": "Column",
+      "center": [
+        0,
+        0,
+        29.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 3,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_063",
+      "mesh": "Column",
+      "center": [
+        0,
+        25,
+        29.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 3,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_064",
+      "mesh": "Column",
+      "center": [
+        25,
+        -25,
+        29.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 3,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_065",
+      "mesh": "Column",
+      "center": [
+        25,
+        0,
+        29.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 3,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_066",
+      "mesh": "Column",
+      "center": [
+        25,
+        25,
+        29.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 3,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_067",
+      "mesh": "Slab",
+      "center": [
+        -13.5,
+        -13.5,
+        35.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 3,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_068",
+      "mesh": "Slab",
+      "center": [
+        -13.5,
+        13.5,
+        35.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 3,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_069",
+      "mesh": "Slab",
+      "center": [
+        13.5,
+        -13.5,
+        35.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 3,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_070",
+      "mesh": "Slab",
+      "center": [
+        13.5,
+        13.5,
+        35.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 3,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Window_071",
+      "mesh": "Window",
+      "center": [
+        -21.0,
+        -27.5,
+        30
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 3,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_072",
+      "mesh": "Window",
+      "center": [
+        -7.0,
+        -27.5,
+        30
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 3,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_073",
+      "mesh": "Window",
+      "center": [
+        7.0,
+        -27.5,
+        30
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 3,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_074",
+      "mesh": "Window",
+      "center": [
+        21.0,
+        -27.5,
+        30
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 3,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_075",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        -20.25,
+        30
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 3,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_076",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        -6.75,
+        30
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 3,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_077",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        6.75,
+        30
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 3,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_078",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        20.25,
+        30
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 3,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_079",
+      "mesh": "Window",
+      "center": [
+        21.0,
+        27.5,
+        30
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 3,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_080",
+      "mesh": "Window",
+      "center": [
+        7.0,
+        27.5,
+        30
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 3,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_081",
+      "mesh": "Window",
+      "center": [
+        -7.0,
+        27.5,
+        30
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 3,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_082",
+      "mesh": "Window",
+      "center": [
+        -21.0,
+        27.5,
+        30
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 3,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_083",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        20.25,
+        30
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 3,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_084",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        6.75,
+        30
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 3,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_085",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        -6.75,
+        30
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 3,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_086",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        -20.25,
+        30
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 3,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Column_087",
+      "mesh": "Column",
+      "center": [
+        -25,
+        -25,
+        41.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 4,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_088",
+      "mesh": "Column",
+      "center": [
+        -25,
+        0,
+        41.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 4,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_089",
+      "mesh": "Column",
+      "center": [
+        -25,
+        25,
+        41.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 4,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_090",
+      "mesh": "Column",
+      "center": [
+        0,
+        -25,
+        41.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 4,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_091",
+      "mesh": "Column",
+      "center": [
+        0,
+        0,
+        41.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 4,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_092",
+      "mesh": "Column",
+      "center": [
+        0,
+        25,
+        41.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 4,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_093",
+      "mesh": "Column",
+      "center": [
+        25,
+        -25,
+        41.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 4,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_094",
+      "mesh": "Column",
+      "center": [
+        25,
+        0,
+        41.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 4,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_095",
+      "mesh": "Column",
+      "center": [
+        25,
+        25,
+        41.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 4,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_096",
+      "mesh": "Slab",
+      "center": [
+        -13.5,
+        -13.5,
+        47.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 4,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_097",
+      "mesh": "Slab",
+      "center": [
+        -13.5,
+        13.5,
+        47.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 4,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_098",
+      "mesh": "Slab",
+      "center": [
+        13.5,
+        -13.5,
+        47.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 4,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_099",
+      "mesh": "Slab",
+      "center": [
+        13.5,
+        13.5,
+        47.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 4,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Window_100",
+      "mesh": "Window",
+      "center": [
+        -21.0,
+        -27.5,
+        42
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 4,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_101",
+      "mesh": "Window",
+      "center": [
+        -7.0,
+        -27.5,
+        42
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 4,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_102",
+      "mesh": "Window",
+      "center": [
+        7.0,
+        -27.5,
+        42
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 4,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_103",
+      "mesh": "Window",
+      "center": [
+        21.0,
+        -27.5,
+        42
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 4,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_104",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        -20.25,
+        42
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 4,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_105",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        -6.75,
+        42
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 4,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_106",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        6.75,
+        42
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 4,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_107",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        20.25,
+        42
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 4,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_108",
+      "mesh": "Window",
+      "center": [
+        21.0,
+        27.5,
+        42
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 4,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_109",
+      "mesh": "Window",
+      "center": [
+        7.0,
+        27.5,
+        42
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 4,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_110",
+      "mesh": "Window",
+      "center": [
+        -7.0,
+        27.5,
+        42
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 4,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_111",
+      "mesh": "Window",
+      "center": [
+        -21.0,
+        27.5,
+        42
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 4,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_112",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        20.25,
+        42
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 4,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_113",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        6.75,
+        42
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 4,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_114",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        -6.75,
+        42
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 4,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_115",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        -20.25,
+        42
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 4,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Column_116",
+      "mesh": "Column",
+      "center": [
+        -25,
+        -25,
+        53.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 5,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_117",
+      "mesh": "Column",
+      "center": [
+        -25,
+        0,
+        53.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 5,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_118",
+      "mesh": "Column",
+      "center": [
+        -25,
+        25,
+        53.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 5,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_119",
+      "mesh": "Column",
+      "center": [
+        0,
+        -25,
+        53.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 5,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_120",
+      "mesh": "Column",
+      "center": [
+        0,
+        0,
+        53.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 5,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_121",
+      "mesh": "Column",
+      "center": [
+        0,
+        25,
+        53.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 5,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_122",
+      "mesh": "Column",
+      "center": [
+        25,
+        -25,
+        53.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 5,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_123",
+      "mesh": "Column",
+      "center": [
+        25,
+        0,
+        53.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 5,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_124",
+      "mesh": "Column",
+      "center": [
+        25,
+        25,
+        53.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 5,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_125",
+      "mesh": "Slab",
+      "center": [
+        -13.5,
+        -13.5,
+        59.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 5,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_126",
+      "mesh": "Slab",
+      "center": [
+        -13.5,
+        13.5,
+        59.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 5,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_127",
+      "mesh": "Slab",
+      "center": [
+        13.5,
+        -13.5,
+        59.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 5,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_128",
+      "mesh": "Slab",
+      "center": [
+        13.5,
+        13.5,
+        59.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 5,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Window_129",
+      "mesh": "Window",
+      "center": [
+        -21.0,
+        -27.5,
+        54
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 5,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_130",
+      "mesh": "Window",
+      "center": [
+        -7.0,
+        -27.5,
+        54
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 5,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_131",
+      "mesh": "Window",
+      "center": [
+        7.0,
+        -27.5,
+        54
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 5,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_132",
+      "mesh": "Window",
+      "center": [
+        21.0,
+        -27.5,
+        54
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 5,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_133",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        -20.25,
+        54
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 5,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_134",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        -6.75,
+        54
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 5,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_135",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        6.75,
+        54
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 5,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_136",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        20.25,
+        54
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 5,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_137",
+      "mesh": "Window",
+      "center": [
+        21.0,
+        27.5,
+        54
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 5,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_138",
+      "mesh": "Window",
+      "center": [
+        7.0,
+        27.5,
+        54
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 5,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_139",
+      "mesh": "Window",
+      "center": [
+        -7.0,
+        27.5,
+        54
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 5,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_140",
+      "mesh": "Window",
+      "center": [
+        -21.0,
+        27.5,
+        54
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 5,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_141",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        20.25,
+        54
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 5,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_142",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        6.75,
+        54
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 5,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_143",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        -6.75,
+        54
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 5,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_144",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        -20.25,
+        54
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 5,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Column_145",
+      "mesh": "Column",
+      "center": [
+        -25,
+        -25,
+        65.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 6,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_146",
+      "mesh": "Column",
+      "center": [
+        -25,
+        0,
+        65.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 6,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_147",
+      "mesh": "Column",
+      "center": [
+        -25,
+        25,
+        65.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 6,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_148",
+      "mesh": "Column",
+      "center": [
+        0,
+        -25,
+        65.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 6,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_149",
+      "mesh": "Column",
+      "center": [
+        0,
+        0,
+        65.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 6,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_150",
+      "mesh": "Column",
+      "center": [
+        0,
+        25,
+        65.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 6,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_151",
+      "mesh": "Column",
+      "center": [
+        25,
+        -25,
+        65.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 6,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_152",
+      "mesh": "Column",
+      "center": [
+        25,
+        0,
+        65.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 6,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_153",
+      "mesh": "Column",
+      "center": [
+        25,
+        25,
+        65.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 6,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_154",
+      "mesh": "Slab",
+      "center": [
+        -13.5,
+        -13.5,
+        71.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 6,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_155",
+      "mesh": "Slab",
+      "center": [
+        -13.5,
+        13.5,
+        71.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 6,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_156",
+      "mesh": "Slab",
+      "center": [
+        13.5,
+        -13.5,
+        71.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 6,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_157",
+      "mesh": "Slab",
+      "center": [
+        13.5,
+        13.5,
+        71.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 6,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Window_158",
+      "mesh": "Window",
+      "center": [
+        -21.0,
+        -27.5,
+        66
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 6,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_159",
+      "mesh": "Window",
+      "center": [
+        -7.0,
+        -27.5,
+        66
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 6,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_160",
+      "mesh": "Window",
+      "center": [
+        7.0,
+        -27.5,
+        66
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 6,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_161",
+      "mesh": "Window",
+      "center": [
+        21.0,
+        -27.5,
+        66
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 6,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_162",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        -20.25,
+        66
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 6,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_163",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        -6.75,
+        66
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 6,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_164",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        6.75,
+        66
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 6,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_165",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        20.25,
+        66
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 6,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_166",
+      "mesh": "Window",
+      "center": [
+        21.0,
+        27.5,
+        66
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 6,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_167",
+      "mesh": "Window",
+      "center": [
+        7.0,
+        27.5,
+        66
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 6,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_168",
+      "mesh": "Window",
+      "center": [
+        -7.0,
+        27.5,
+        66
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 6,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_169",
+      "mesh": "Window",
+      "center": [
+        -21.0,
+        27.5,
+        66
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 6,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_170",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        20.25,
+        66
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 6,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_171",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        6.75,
+        66
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 6,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_172",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        -6.75,
+        66
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 6,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_173",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        -20.25,
+        66
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 6,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Column_174",
+      "mesh": "Column",
+      "center": [
+        -25,
+        -25,
+        77.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 7,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_175",
+      "mesh": "Column",
+      "center": [
+        -25,
+        0,
+        77.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 7,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_176",
+      "mesh": "Column",
+      "center": [
+        -25,
+        25,
+        77.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 7,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_177",
+      "mesh": "Column",
+      "center": [
+        0,
+        -25,
+        77.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 7,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_178",
+      "mesh": "Column",
+      "center": [
+        0,
+        0,
+        77.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 7,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_179",
+      "mesh": "Column",
+      "center": [
+        0,
+        25,
+        77.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 7,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_180",
+      "mesh": "Column",
+      "center": [
+        25,
+        -25,
+        77.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 7,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_181",
+      "mesh": "Column",
+      "center": [
+        25,
+        0,
+        77.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 7,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_182",
+      "mesh": "Column",
+      "center": [
+        25,
+        25,
+        77.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 7,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_183",
+      "mesh": "Slab",
+      "center": [
+        -13.5,
+        -13.5,
+        83.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 7,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_184",
+      "mesh": "Slab",
+      "center": [
+        -13.5,
+        13.5,
+        83.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 7,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_185",
+      "mesh": "Slab",
+      "center": [
+        13.5,
+        -13.5,
+        83.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 7,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_186",
+      "mesh": "Slab",
+      "center": [
+        13.5,
+        13.5,
+        83.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 7,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Window_187",
+      "mesh": "Window",
+      "center": [
+        -21.0,
+        -27.5,
+        78
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 7,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_188",
+      "mesh": "Window",
+      "center": [
+        -7.0,
+        -27.5,
+        78
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 7,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_189",
+      "mesh": "Window",
+      "center": [
+        7.0,
+        -27.5,
+        78
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 7,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_190",
+      "mesh": "Window",
+      "center": [
+        21.0,
+        -27.5,
+        78
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 7,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_191",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        -20.25,
+        78
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 7,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_192",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        -6.75,
+        78
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 7,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_193",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        6.75,
+        78
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 7,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_194",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        20.25,
+        78
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 7,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_195",
+      "mesh": "Window",
+      "center": [
+        21.0,
+        27.5,
+        78
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 7,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_196",
+      "mesh": "Window",
+      "center": [
+        7.0,
+        27.5,
+        78
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 7,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_197",
+      "mesh": "Window",
+      "center": [
+        -7.0,
+        27.5,
+        78
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 7,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_198",
+      "mesh": "Window",
+      "center": [
+        -21.0,
+        27.5,
+        78
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 7,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_199",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        20.25,
+        78
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 7,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_200",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        6.75,
+        78
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 7,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_201",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        -6.75,
+        78
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 7,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_202",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        -20.25,
+        78
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 7,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Column_203",
+      "mesh": "Column",
+      "center": [
+        -25,
+        -25,
+        89.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 8,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_204",
+      "mesh": "Column",
+      "center": [
+        -25,
+        0,
+        89.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 8,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_205",
+      "mesh": "Column",
+      "center": [
+        -25,
+        25,
+        89.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 8,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_206",
+      "mesh": "Column",
+      "center": [
+        0,
+        -25,
+        89.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 8,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_207",
+      "mesh": "Column",
+      "center": [
+        0,
+        0,
+        89.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 8,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_208",
+      "mesh": "Column",
+      "center": [
+        0,
+        25,
+        89.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 8,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_209",
+      "mesh": "Column",
+      "center": [
+        25,
+        -25,
+        89.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 8,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_210",
+      "mesh": "Column",
+      "center": [
+        25,
+        0,
+        89.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 8,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_211",
+      "mesh": "Column",
+      "center": [
+        25,
+        25,
+        89.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 8,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_212",
+      "mesh": "Slab",
+      "center": [
+        -13.5,
+        -13.5,
+        95.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 8,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_213",
+      "mesh": "Slab",
+      "center": [
+        -13.5,
+        13.5,
+        95.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 8,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_214",
+      "mesh": "Slab",
+      "center": [
+        13.5,
+        -13.5,
+        95.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 8,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_215",
+      "mesh": "Slab",
+      "center": [
+        13.5,
+        13.5,
+        95.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 8,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Window_216",
+      "mesh": "Window",
+      "center": [
+        -21.0,
+        -27.5,
+        90
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 8,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_217",
+      "mesh": "Window",
+      "center": [
+        -7.0,
+        -27.5,
+        90
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 8,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_218",
+      "mesh": "Window",
+      "center": [
+        7.0,
+        -27.5,
+        90
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 8,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_219",
+      "mesh": "Window",
+      "center": [
+        21.0,
+        -27.5,
+        90
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 8,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_220",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        -20.25,
+        90
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 8,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_221",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        -6.75,
+        90
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 8,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_222",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        6.75,
+        90
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 8,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_223",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        20.25,
+        90
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 8,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_224",
+      "mesh": "Window",
+      "center": [
+        21.0,
+        27.5,
+        90
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 8,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_225",
+      "mesh": "Window",
+      "center": [
+        7.0,
+        27.5,
+        90
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 8,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_226",
+      "mesh": "Window",
+      "center": [
+        -7.0,
+        27.5,
+        90
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 8,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_227",
+      "mesh": "Window",
+      "center": [
+        -21.0,
+        27.5,
+        90
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 8,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_228",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        20.25,
+        90
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 8,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_229",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        6.75,
+        90
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 8,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_230",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        -6.75,
+        90
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 8,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_231",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        -20.25,
+        90
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 8,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Column_232",
+      "mesh": "Column",
+      "center": [
+        -25,
+        -25,
+        101.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 9,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_233",
+      "mesh": "Column",
+      "center": [
+        -25,
+        0,
+        101.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 9,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_234",
+      "mesh": "Column",
+      "center": [
+        -25,
+        25,
+        101.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 9,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_235",
+      "mesh": "Column",
+      "center": [
+        0,
+        -25,
+        101.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 9,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_236",
+      "mesh": "Column",
+      "center": [
+        0,
+        0,
+        101.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 9,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_237",
+      "mesh": "Column",
+      "center": [
+        0,
+        25,
+        101.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 9,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_238",
+      "mesh": "Column",
+      "center": [
+        25,
+        -25,
+        101.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 9,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_239",
+      "mesh": "Column",
+      "center": [
+        25,
+        0,
+        101.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 9,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_240",
+      "mesh": "Column",
+      "center": [
+        25,
+        25,
+        101.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 9,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_241",
+      "mesh": "Slab",
+      "center": [
+        -13.5,
+        -13.5,
+        107.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 9,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_242",
+      "mesh": "Slab",
+      "center": [
+        -13.5,
+        13.5,
+        107.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 9,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_243",
+      "mesh": "Slab",
+      "center": [
+        13.5,
+        -13.5,
+        107.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 9,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_244",
+      "mesh": "Slab",
+      "center": [
+        13.5,
+        13.5,
+        107.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 9,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Window_245",
+      "mesh": "Window",
+      "center": [
+        -21.0,
+        -27.5,
+        102
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 9,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_246",
+      "mesh": "Window",
+      "center": [
+        -7.0,
+        -27.5,
+        102
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 9,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_247",
+      "mesh": "Window",
+      "center": [
+        7.0,
+        -27.5,
+        102
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 9,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_248",
+      "mesh": "Window",
+      "center": [
+        21.0,
+        -27.5,
+        102
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 9,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_249",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        -20.25,
+        102
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 9,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_250",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        -6.75,
+        102
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 9,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_251",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        6.75,
+        102
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 9,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_252",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        20.25,
+        102
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 9,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_253",
+      "mesh": "Window",
+      "center": [
+        21.0,
+        27.5,
+        102
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 9,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_254",
+      "mesh": "Window",
+      "center": [
+        7.0,
+        27.5,
+        102
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 9,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_255",
+      "mesh": "Window",
+      "center": [
+        -7.0,
+        27.5,
+        102
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 9,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_256",
+      "mesh": "Window",
+      "center": [
+        -21.0,
+        27.5,
+        102
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 9,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_257",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        20.25,
+        102
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 9,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_258",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        6.75,
+        102
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 9,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_259",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        -6.75,
+        102
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 9,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_260",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        -20.25,
+        102
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 9,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Column_261",
+      "mesh": "Column",
+      "center": [
+        -25,
+        -25,
+        113.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 10,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_262",
+      "mesh": "Column",
+      "center": [
+        -25,
+        0,
+        113.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 10,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_263",
+      "mesh": "Column",
+      "center": [
+        -25,
+        25,
+        113.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 10,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_264",
+      "mesh": "Column",
+      "center": [
+        0,
+        -25,
+        113.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 10,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_265",
+      "mesh": "Column",
+      "center": [
+        0,
+        0,
+        113.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 10,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_266",
+      "mesh": "Column",
+      "center": [
+        0,
+        25,
+        113.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 10,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_267",
+      "mesh": "Column",
+      "center": [
+        25,
+        -25,
+        113.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 10,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_268",
+      "mesh": "Column",
+      "center": [
+        25,
+        0,
+        113.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 10,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_269",
+      "mesh": "Column",
+      "center": [
+        25,
+        25,
+        113.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 10,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_270",
+      "mesh": "Slab",
+      "center": [
+        -13.5,
+        -13.5,
+        119.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 10,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_271",
+      "mesh": "Slab",
+      "center": [
+        -13.5,
+        13.5,
+        119.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 10,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_272",
+      "mesh": "Slab",
+      "center": [
+        13.5,
+        -13.5,
+        119.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 10,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_273",
+      "mesh": "Slab",
+      "center": [
+        13.5,
+        13.5,
+        119.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 10,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Window_274",
+      "mesh": "Window",
+      "center": [
+        -21.0,
+        -27.5,
+        114
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 10,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_275",
+      "mesh": "Window",
+      "center": [
+        -7.0,
+        -27.5,
+        114
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 10,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_276",
+      "mesh": "Window",
+      "center": [
+        7.0,
+        -27.5,
+        114
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 10,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_277",
+      "mesh": "Window",
+      "center": [
+        21.0,
+        -27.5,
+        114
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 10,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_278",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        -20.25,
+        114
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 10,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_279",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        -6.75,
+        114
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 10,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_280",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        6.75,
+        114
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 10,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_281",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        20.25,
+        114
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 10,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_282",
+      "mesh": "Window",
+      "center": [
+        21.0,
+        27.5,
+        114
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 10,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_283",
+      "mesh": "Window",
+      "center": [
+        7.0,
+        27.5,
+        114
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 10,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_284",
+      "mesh": "Window",
+      "center": [
+        -7.0,
+        27.5,
+        114
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 10,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_285",
+      "mesh": "Window",
+      "center": [
+        -21.0,
+        27.5,
+        114
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 10,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_286",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        20.25,
+        114
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 10,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_287",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        6.75,
+        114
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 10,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_288",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        -6.75,
+        114
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 10,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_289",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        -20.25,
+        114
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 10,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Column_290",
+      "mesh": "Column",
+      "center": [
+        -25,
+        -25,
+        125.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 11,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_291",
+      "mesh": "Column",
+      "center": [
+        -25,
+        0,
+        125.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 11,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_292",
+      "mesh": "Column",
+      "center": [
+        -25,
+        25,
+        125.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 11,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_293",
+      "mesh": "Column",
+      "center": [
+        0,
+        -25,
+        125.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 11,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_294",
+      "mesh": "Column",
+      "center": [
+        0,
+        0,
+        125.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 11,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_295",
+      "mesh": "Column",
+      "center": [
+        0,
+        25,
+        125.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 11,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_296",
+      "mesh": "Column",
+      "center": [
+        25,
+        -25,
+        125.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 11,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_297",
+      "mesh": "Column",
+      "center": [
+        25,
+        0,
+        125.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 11,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Column_298",
+      "mesh": "Column",
+      "center": [
+        25,
+        25,
+        125.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11.0
+      ],
+      "turn": 0,
+      "floor": 11,
+      "kind": "Column",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_299",
+      "mesh": "Slab",
+      "center": [
+        -13.5,
+        -13.5,
+        131.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 11,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_300",
+      "mesh": "Slab",
+      "center": [
+        -13.5,
+        13.5,
+        131.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 11,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_301",
+      "mesh": "Slab",
+      "center": [
+        13.5,
+        -13.5,
+        131.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 11,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Slab_302",
+      "mesh": "Slab",
+      "center": [
+        13.5,
+        13.5,
+        131.5
+      ],
+      "size": [
+        27.0,
+        27.0,
+        1.0
+      ],
+      "turn": 0,
+      "floor": 11,
+      "kind": "Slab",
+      "material": "Concrete"
+    },
+    {
+      "name": "Window_303",
+      "mesh": "Window",
+      "center": [
+        -21.0,
+        -27.5,
+        126
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 11,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_304",
+      "mesh": "Window",
+      "center": [
+        -7.0,
+        -27.5,
+        126
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 11,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_305",
+      "mesh": "Window",
+      "center": [
+        7.0,
+        -27.5,
+        126
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 11,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_306",
+      "mesh": "Window",
+      "center": [
+        21.0,
+        -27.5,
+        126
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 0,
+      "floor": 11,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_307",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        -20.25,
+        126
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 11,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_308",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        -6.75,
+        126
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 11,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_309",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        6.75,
+        126
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 11,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_310",
+      "mesh": "Window",
+      "center": [
+        27.5,
+        20.25,
+        126
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 1,
+      "floor": 11,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_311",
+      "mesh": "Window",
+      "center": [
+        21.0,
+        27.5,
+        126
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 11,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_312",
+      "mesh": "Window",
+      "center": [
+        7.0,
+        27.5,
+        126
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 11,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_313",
+      "mesh": "Window",
+      "center": [
+        -7.0,
+        27.5,
+        126
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 11,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_314",
+      "mesh": "Window",
+      "center": [
+        -21.0,
+        27.5,
+        126
+      ],
+      "size": [
+        14.0,
+        1.0,
+        12.0
+      ],
+      "turn": 2,
+      "floor": 11,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_315",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        20.25,
+        126
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 11,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_316",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        6.75,
+        126
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 11,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_317",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        -6.75,
+        126
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 11,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Window_318",
+      "mesh": "Window",
+      "center": [
+        -27.5,
+        -20.25,
+        126
+      ],
+      "size": [
+        13.5,
+        1.0,
+        12.0
+      ],
+      "turn": 3,
+      "floor": 11,
+      "kind": "Panel",
+      "material": "Glass"
+    },
+    {
+      "name": "Coping_319",
+      "mesh": "Coping",
+      "center": [
+        0,
+        -27.975,
+        133.65
+      ],
+      "size": [
+        58.7,
+        2.75,
+        3.3
+      ],
+      "turn": 0,
+      "floor": 0,
+      "kind": "Decor",
+      "material": "Metal"
+    },
+    {
+      "name": "Coping_320",
+      "mesh": "Coping",
+      "center": [
+        -27.975,
+        0,
+        133.65
+      ],
+      "size": [
+        53.2,
+        2.75,
+        3.3
+      ],
+      "turn": 1,
+      "floor": 0,
+      "kind": "Decor",
+      "material": "Metal"
+    },
+    {
+      "name": "Coping_321",
+      "mesh": "Coping",
+      "center": [
+        0,
+        27.975,
+        133.65
+      ],
+      "size": [
+        58.7,
+        2.75,
+        3.3
+      ],
+      "turn": 0,
+      "floor": 0,
+      "kind": "Decor",
+      "material": "Metal"
+    },
+    {
+      "name": "Coping_322",
+      "mesh": "Coping",
+      "center": [
+        27.975,
+        0,
+        133.65
+      ],
+      "size": [
+        53.2,
+        2.75,
+        3.3
+      ],
+      "turn": 1,
+      "floor": 0,
+      "kind": "Decor",
+      "material": "Metal"
+    },
+    {
+      "name": "Coping_323",
+      "mesh": "Coping",
+      "center": [
+        0,
+        -28.575,
+        11.85
+      ],
+      "size": [
+        58.3,
+        1.15,
+        2.4
+      ],
+      "turn": 0,
+      "floor": 0,
+      "kind": "Decor",
+      "material": "Metal"
+    },
+    {
+      "name": "Coping_324",
+      "mesh": "Coping",
+      "center": [
+        -28.575,
+        0,
+        11.85
+      ],
+      "size": [
+        56.0,
+        1.15,
+        2.4
+      ],
+      "turn": 1,
+      "floor": 0,
+      "kind": "Decor",
+      "material": "Metal"
+    },
+    {
+      "name": "Coping_325",
+      "mesh": "Coping",
+      "center": [
+        0,
+        28.575,
+        11.85
+      ],
+      "size": [
+        58.3,
+        1.15,
+        2.4
+      ],
+      "turn": 0,
+      "floor": 0,
+      "kind": "Decor",
+      "material": "Metal"
+    },
+    {
+      "name": "Coping_326",
+      "mesh": "Coping",
+      "center": [
+        28.575,
+        0,
+        11.85
+      ],
+      "size": [
+        56.0,
+        1.15,
+        2.4
+      ],
+      "turn": 1,
+      "floor": 0,
+      "kind": "Decor",
+      "material": "Metal"
+    },
+    {
+      "name": "Coping_327",
+      "mesh": "Coping",
+      "center": [
+        0,
+        -28.575,
+        35.85
+      ],
+      "size": [
+        58.3,
+        1.15,
+        2.4
+      ],
+      "turn": 0,
+      "floor": 0,
+      "kind": "Decor",
+      "material": "Metal"
+    },
+    {
+      "name": "Coping_328",
+      "mesh": "Coping",
+      "center": [
+        -28.575,
+        0,
+        35.85
+      ],
+      "size": [
+        56.0,
+        1.15,
+        2.4
+      ],
+      "turn": 1,
+      "floor": 0,
+      "kind": "Decor",
+      "material": "Metal"
+    },
+    {
+      "name": "Coping_329",
+      "mesh": "Coping",
+      "center": [
+        0,
+        28.575,
+        35.85
+      ],
+      "size": [
+        58.3,
+        1.15,
+        2.4
+      ],
+      "turn": 0,
+      "floor": 0,
+      "kind": "Decor",
+      "material": "Metal"
+    },
+    {
+      "name": "Coping_330",
+      "mesh": "Coping",
+      "center": [
+        28.575,
+        0,
+        35.85
+      ],
+      "size": [
+        56.0,
+        1.15,
+        2.4
+      ],
+      "turn": 1,
+      "floor": 0,
+      "kind": "Decor",
+      "material": "Metal"
+    },
+    {
+      "name": "Coping_331",
+      "mesh": "Coping",
+      "center": [
+        0,
+        -28.575,
+        59.85
+      ],
+      "size": [
+        58.3,
+        1.15,
+        2.4
+      ],
+      "turn": 0,
+      "floor": 0,
+      "kind": "Decor",
+      "material": "Metal"
+    },
+    {
+      "name": "Coping_332",
+      "mesh": "Coping",
+      "center": [
+        -28.575,
+        0,
+        59.85
+      ],
+      "size": [
+        56.0,
+        1.15,
+        2.4
+      ],
+      "turn": 1,
+      "floor": 0,
+      "kind": "Decor",
+      "material": "Metal"
+    },
+    {
+      "name": "Coping_333",
+      "mesh": "Coping",
+      "center": [
+        0,
+        28.575,
+        59.85
+      ],
+      "size": [
+        58.3,
+        1.15,
+        2.4
+      ],
+      "turn": 0,
+      "floor": 0,
+      "kind": "Decor",
+      "material": "Metal"
+    },
+    {
+      "name": "Coping_334",
+      "mesh": "Coping",
+      "center": [
+        28.575,
+        0,
+        59.85
+      ],
+      "size": [
+        56.0,
+        1.15,
+        2.4
+      ],
+      "turn": 1,
+      "floor": 0,
+      "kind": "Decor",
+      "material": "Metal"
+    },
+    {
+      "name": "Coping_335",
+      "mesh": "Coping",
+      "center": [
+        0,
+        -28.575,
+        83.85
+      ],
+      "size": [
+        58.3,
+        1.15,
+        2.4
+      ],
+      "turn": 0,
+      "floor": 0,
+      "kind": "Decor",
+      "material": "Metal"
+    },
+    {
+      "name": "Coping_336",
+      "mesh": "Coping",
+      "center": [
+        -28.575,
+        0,
+        83.85
+      ],
+      "size": [
+        56.0,
+        1.15,
+        2.4
+      ],
+      "turn": 1,
+      "floor": 0,
+      "kind": "Decor",
+      "material": "Metal"
+    },
+    {
+      "name": "Coping_337",
+      "mesh": "Coping",
+      "center": [
+        0,
+        28.575,
+        83.85
+      ],
+      "size": [
+        58.3,
+        1.15,
+        2.4
+      ],
+      "turn": 0,
+      "floor": 0,
+      "kind": "Decor",
+      "material": "Metal"
+    },
+    {
+      "name": "Coping_338",
+      "mesh": "Coping",
+      "center": [
+        28.575,
+        0,
+        83.85
+      ],
+      "size": [
+        56.0,
+        1.15,
+        2.4
+      ],
+      "turn": 1,
+      "floor": 0,
+      "kind": "Decor",
+      "material": "Metal"
+    },
+    {
+      "name": "Coping_339",
+      "mesh": "Coping",
+      "center": [
+        0,
+        -28.575,
+        107.85
+      ],
+      "size": [
+        58.3,
+        1.15,
+        2.4
+      ],
+      "turn": 0,
+      "floor": 0,
+      "kind": "Decor",
+      "material": "Metal"
+    },
+    {
+      "name": "Coping_340",
+      "mesh": "Coping",
+      "center": [
+        -28.575,
+        0,
+        107.85
+      ],
+      "size": [
+        56.0,
+        1.15,
+        2.4
+      ],
+      "turn": 1,
+      "floor": 0,
+      "kind": "Decor",
+      "material": "Metal"
+    },
+    {
+      "name": "Coping_341",
+      "mesh": "Coping",
+      "center": [
+        0,
+        28.575,
+        107.85
+      ],
+      "size": [
+        58.3,
+        1.15,
+        2.4
+      ],
+      "turn": 0,
+      "floor": 0,
+      "kind": "Decor",
+      "material": "Metal"
+    },
+    {
+      "name": "Coping_342",
+      "mesh": "Coping",
+      "center": [
+        28.575,
+        0,
+        107.85
+      ],
+      "size": [
+        56.0,
+        1.15,
+        2.4
+      ],
+      "turn": 1,
+      "floor": 0,
+      "kind": "Decor",
+      "material": "Metal"
+    },
+    {
+      "name": "Canopy_343",
+      "mesh": "Canopy",
+      "center": [
+        0,
+        -31.65,
+        11.1
+      ],
+      "size": [
+        26.0,
+        5.0,
+        1.8
+      ],
+      "turn": 0,
+      "floor": 0,
+      "kind": "Decor",
+      "material": "Metal"
+    },
+    {
+      "name": "Steps_344",
+      "mesh": "Steps",
+      "center": [
+        0,
+        -30.5,
+        0.64
+      ],
+      "size": [
+        26.0,
+        5.0,
+        1.28
+      ],
+      "turn": 0,
+      "floor": 0,
+      "kind": "Decor",
+      "material": "Concrete"
+    },
+    {
+      "name": "AC_345",
+      "mesh": "AC",
+      "center": [
+        -16,
+        -10,
+        136.65
+      ],
+      "size": [
+        11.0,
+        10.64,
+        9.3
+      ],
+      "turn": 0,
+      "floor": 0,
+      "kind": "Decor",
+      "material": "Metal"
+    },
+    {
+      "name": "AC_346",
+      "mesh": "AC",
+      "center": [
+        -2,
+        -10,
+        136.65
+      ],
+      "size": [
+        11.0,
+        10.64,
+        9.3
+      ],
+      "turn": 0,
+      "floor": 0,
+      "kind": "Decor",
+      "material": "Metal"
+    },
+    {
+      "name": "Mast_347",
+      "mesh": "Mast",
+      "center": [
+        15,
+        -7,
+        140.2
+      ],
+      "size": [
+        11.82,
+        5.0,
+        16.4
+      ],
+      "turn": 0,
+      "floor": 0,
+      "kind": "Decor",
+      "material": "Metal"
+    }
+  ]
+}

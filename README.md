@@ -147,6 +147,9 @@ Good files to start with:
 - `src/shared/BuildingCatalog.luau`: buildings, costs and income
 - `src/shared/ToolCatalog.luau`: tools, prices and power
 - `src/shared/RoadCatalog.luau`: the kinds of road and the steps to build them
+- `src/server/CitySmash.server.luau`: smashing the city's towers, and putting them back up
+- `src/server/CityParts.luau`: the towers' doors and stairs, and the bits they break into
+- `src/shared/CityBuildings`: the tower models, one file each
 - `src/client/Mountains.luau`: the mountains and tunnels round the map
 - `src/server/RoadSite.luau`: the tape, cones and signs round a road in progress
 - `src/shared/Reach.luau`: how close you have to stand to do things

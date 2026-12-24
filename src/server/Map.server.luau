@@ -80,15 +80,30 @@ for i = 1, #spans do
 end
 
 -- How the buildings change on the way out. `across` is how many stand side by side on a block.
+-- With `floors` it's a real office tower you can smash: CitySmash puts it on the spot marked here.
 local STYLES = {
-	{ upTo = 0.25, across = 1, height = { 95, 160 }, colors = DOWNTOWN, material = Enum.Material.Concrete },
-	{ upTo = 0.5, across = 1, height = { 50, 90 }, colors = DOWNTOWN, material = Enum.Material.Concrete },
+	{ upTo = 0.25, across = 1, floors = { 8, 11 }, height = { 95, 160 }, colors = DOWNTOWN, material = Enum.Material.Concrete },
+	{ upTo = 0.5, across = 1, floors = { 5, 8 }, height = { 50, 90 }, colors = DOWNTOWN, material = Enum.Material.Concrete },
 	{ upTo = 0.7, across = 2, height = { 24, 46 }, colors = MIDTOWN, material = Enum.Material.Brick },
 	{ upTo = 1, across = 2, height = { 12, 24 }, colors = OLD_TOWN, material = Enum.Material.Brick },
 }
 
 -- Greenery and street furniture wait until the trees are ready (see the end).
 local decorate: { () -> () } = {}
+
+local city, places = Instance.new("Folder"), Instance.new("Folder")
+city.Name, places.Name = "City", "Places"
+places.Parent = city
+local towerRng = Random.new(31)
+local TOWERS = { "OfficeTowerGlass", "OfficeTowerConcrete" }
+local function tower(at: Vector3, floors: { number })
+	local place = Instance.new("Configuration")
+	place.Name = "Place"
+	place:SetAttribute("Building", TOWERS[towerRng:NextInteger(1, #TOWERS)])
+	place:SetAttribute("Floors", towerRng:NextInteger(floors[1], floors[2]))
+	place:SetAttribute("Place", CFrame.new(at) * CFrame.Angles(0, towerRng:NextInteger(0, 3) * math.pi / 2, 0))
+	place.Parent = places
+end
 
 for _, x in spans do
 	for _, z in spans do
@@ -126,7 +141,12 @@ for _, x in spans do
 			for iz = 1, style.across do
 				local at = middle + Vector3.new((ix - (style.across + 1) / 2) * lot.X, size.Y, (iz - (style.across + 1) / 2) * lot.Z)
 				local building = Vector3.new(lot.X * rng:NextNumber(0.55, 0.72), rng:NextNumber(style.height[1], style.height[2]), lot.Z * rng:NextNumber(0.55, 0.72))
-				block("Building", building, at, style.colors[rng:NextInteger(1, #style.colors)], style.material)
+				local color = style.colors[rng:NextInteger(1, #style.colors)]
+				if style.floors then
+					tower(at, style.floors)
+				else
+					block("Building", building, at, color, style.material)
+				end
 			end
 		end
 	end
@@ -249,7 +269,7 @@ local function road(from: Vector3, to: Vector3, walks: { number }, gate: boolean
 			for at = 40, length - 20, 80 do
 				MapDecor.lamp(from + along * at + top)
 				if at + 40 < length - 10 and not (gate and math.abs(at + 40 - length / 2) < 10) then
-					MapDecor.bush(from + along * (at + 36) + top)
+					MapDecor.bush(from + along * (at + 36) + top, along)
 					MapDecor.flowers(from + along * (at + 41) + top)
 				end
 			end
@@ -369,6 +389,7 @@ task.spawn(function()
 	end
 end)
 map.Parent = workspace
+city.Parent = workspace
 
 ------------------------------------------------------------------------------------------
 -- The comparison shacks in the place file stand where the city is now, so while the game runs

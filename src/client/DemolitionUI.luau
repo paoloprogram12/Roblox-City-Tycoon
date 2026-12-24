@@ -10,6 +10,7 @@ local ToolCatalog = require(ReplicatedStorage.Shared.ToolCatalog)
 local Reach = require(ReplicatedStorage.Shared.Reach)
 local Aim = require(script.Parent.Aim)
 local BuildMode = require(script.Parent.BuildMode)
+local CitySmashUI = require(script.Parent.CitySmashUI)
 local EffectKit = require(script.Parent.EffectKit)
 local HUD = require(script.Parent.HUD)
 local ToolSwing = require(script.Parent.ToolSwing)
@@ -49,11 +50,14 @@ local function heldEntry()
 end
 
 -- Called for every click in the world (see ConstructionUI). Returns true if the click was a
--- swing at one of your finished buildings.
+-- swing at one of your finished buildings, or at one in the city.
 function DemolitionUI.click(part: BasePart?): boolean
 	local entry = heldEntry()
 	local model = part and part:FindFirstAncestorOfClass("Model")
 	local style = if entry and entry.pry then "Pry" else nil
+	if entry and entry.demolish and CitySmashUI.click(part, style) then
+		return true
+	end
 	if
 		not model
 		or not model:GetAttribute("Finished")
@@ -215,8 +219,9 @@ local function outlineAimed()
 				and model:GetAttribute("Finished")
 				and model:GetAttribute("OwnerUserId") == player.UserId
 				and aimed:FindFirstAncestor("Pieces")
+				or CitySmashUI.building(aimed)
 			then
-				part = aimed
+				part = CitySmashUI.piece(aimed)
 			end
 		end
 		outline.Adornee = part

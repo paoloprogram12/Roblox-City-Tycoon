@@ -75,6 +75,8 @@ task.spawn(require(script.Sprint).start) -- hold Shift
 task.spawn(require(script.Mountains).start) -- round the edge of the map
 task.spawn(require(script.ConstructionUI).start)
 task.spawn(require(script.DemolitionUI).start) -- tearing down your own buildings
+task.spawn(require(script.CitySmashUI).start) -- smashing the city's buildings
+task.spawn(require(script.CityDoors).start) -- the towers' sliding doors
 task.spawn(require(script.RoadWork).start) -- digging and packing the roads you painted
 task.spawn(require(script.HarvestUI).start) -- chopping and mining with the axe and pickaxe
 -- choosing who lives in your buildings

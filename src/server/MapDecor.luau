@@ -73,18 +73,48 @@ local ball = Enum.PartType.Ball
 local shrubs, beds = {}, {}
 local foliage = Random.new(97)
 
-for i, green in LEAVES do
+-- The long axis follows the sidewalk. Each crown is {x, y, z, width, height, depth}.
+local varieties = {
+	-- Low spreading juniper
+	{"426F50", {-1.65,1,.1,3.2,1.9,2.7}, {1.58,1.1,-.2,3.3,2,2.5}, {-.25,1.55,.2,3.8,2,2.9}, {.97,1,1,2.55,1.6,1.6}},
+	-- Upright evergreen
+	{"326347", {-.95,1.5,.2,2.3,2.9,2}, {1.03,1.65,-.1,2,3.2,2.2}, {-.15,2.45,-.3,2.15,4.7,2.1}, {.46,1.45,.9,1.75,2.6,1.6}},
+	-- Dense boxwood
+	{"588538", {-1.13,1.44,0,2.98,2.8,2.94}, {1.12,1.42,0,3,2.8,3}, {0,1.94,0,3.4,3.2,3.35}},
+	-- Twin peaks
+	{"778B3B", {-1.18,1.94,-.12,2.6,3.8,2.58}, {1.18,1.64,.19,2.72,3.18,2.47}, {0,1.06,.88,2.42,2,1.9}, {.45,1.21,-.8,2.68,2.25,1.82}},
+	-- Sloping bank
+	{"497F41", {-1.68,1.66,0,2.67,3.25,2.7}, {.12,1.37,-.35,3.25,2.56,2.63}, {2,1,.25,2.37,1.93,2.27}, {-.62,1,.95,2.81,1.89,1.7}},
+	-- Broad sage
+	{"638861", {-1.55,1.12,-.3,2.93,2.17,2.56}, {1.41,1.27,-.45,3,2.44,2.4}, {0,1.86,.1,2.9,2.65,2.71}, {-1.14,.93,1,2.17,1.81,1.6}, {1.22,.92,1,2.28,1.8,1.57}},
+}
+-- Reuse the oak atlas and irregular leaf sprays without inheriting harvest behavior.
+local oaks = game:GetService("ReplicatedStorage").Shared.Oaks
+local sprays = {oaks.SpreadingOak.Crown2, oaks.ForkedOak.Crown4, oaks.YoungOak.Crown1, oaks.TallOak.Crown3}
+for i, variety in varieties do
 	local shrub = asset("Shrub" .. i)
-	local function crown(x, y, z, w, h, d, tint)
-		detail(shrub, "Foliage", V(w,h,d), CF(x,y,z), tint, grass, ball)
+	local green = Color3.fromHex(variety[1])
+	local function branch(index, size, frame, shade)
+		local leaves = sprays[(i + index) % #sprays + 1]:Clone()
+		leaves.Name = "Foliage"
+		leaves:SetAttribute("TreePart", nil)
+		leaves.Anchored = true
+		leaves.CanCollide, leaves.CanQuery, leaves.CanTouch = false, false, false
+		leaves.CastShadow = false
+		leaves.Size, leaves.CFrame = size, frame
+		leaves.Color = green:Lerp(Color3.new(1,1,1),shade)
+		leaves.Parent = shrub
 	end
-	crown(0, .67, 0, 3.1, 1.34, 2.35, green:Lerp(IRON,.35))
-	crown(-.85, 1, .22, 1.95, 1.52, 1.85, green)
-	crown(.82, .88, -.19, 1.92, 1.45, 1.88, green)
-	local height = 1.15 + .22*i
-	crown(.12, height, 0, 2.14, 1.66, 1.95, green:Lerp(Color3.fromRGB(170,195,75),.22))
-	crown(.46, .74, .81, 1.39, 1.1, 1.16, green:Lerp(Color3.fromRGB(170,195,75),.12))
-	table.insert(shrubs, shrub)
+	branch(1,V(4.2,1.75,2.65),CF(0,.32,0),.48)
+	for j = 2, #variety do
+		local x,y,z,w,h,d = table.unpack(variety[j])
+		-- Fan the branches away from the root while keeping the narrow axis across the path.
+		local tilt = math.clamp(-x*.2,-.32,.32)
+		local yaw = if (i+j)%2 == 0 then math.pi else 0
+		local frame = CF(x,y-.34,z)*CFrame.Angles(0,0,tilt)*CFrame.Angles(0,yaw,0)
+		branch(j,V(w*1.06,h*.88,d),frame,math.min(.96,.61+y*.14))
+	end
+	table.insert(shrubs,shrub)
 end
 
 for i, color in PETALS do
@@ -103,8 +133,16 @@ for i, color in PETALS do
 	table.insert(beds,bed)
 end
 
-function MapDecor.bush(at: Vector3)
-	place(shrubs[rng:NextInteger(1,#shrubs)], CF(at)*CFrame.Angles(0,foliage:NextNumber(0,6.28),0), rng:NextNumber(.8,1.11))
+function MapDecor.bush(at: Vector3, along: Vector3?)
+	local shrub = shrubs[rng:NextInteger(1,#shrubs)]
+	local angle = foliage:NextNumber(0,2*math.pi)
+	local scale = rng:NextNumber(1,1.25)
+	if along then
+		-- Keep the widest crowns inside the five-stud sidewalk.
+		angle = math.atan2(-along.Z,along.X) + (if angle < math.pi then 0 else math.pi)
+		scale *= .86
+	end
+	place(shrub, CF(at)*CFrame.Angles(0,angle,0), scale)
 end
 
 function MapDecor.flowers(at: Vector3)
