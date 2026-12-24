@@ -15,7 +15,7 @@ local shack = {
 local list = {
 	{ id = "VendorStand", name = "Vendor Stand", model = "VendorStand", cost = { Wood = 6, Stone = 0, Metal = 0 }, shop = 1, unlocked = true },
 	shack,
-	{ id = "House", name = "House", model = "House", cost = { Wood = 40, Stone = 25, Metal = 10 }, income = 8, unlocked = false },
+	{ id = "House", name = "House", model = "House", cost = { Wood = 40, Stone = 25, Metal = 10 }, income = 8, home = "House", level = 1, unlocked = true },
 	{ id = "Apartment", name = "Apartment", model = "Apartment", cost = { Wood = 120, Stone = 150, Metal = 80 }, income = 60, unlocked = false },
 }
 

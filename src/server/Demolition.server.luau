@@ -47,6 +47,8 @@ local HEALTH = {
 	-- Frame: worth going for, but tough.
 	Post = 6, Plate = 6, Ridge = 6, Beam = 4, Rail = 3,
 	-- Floor and skin.
+	-- A house: whole wall sections, so they take a bit more.
+	Slab = 12, Stud = 3, Truss = 6, RoofDeck = 6, Shingle = 1, RoofTrim = 1, FloorPlank = 1, Window = 2, Glass = 1, Door = 3, DoorFrame = 2, Drywall = 2, Corner = 2,
 	Plank = 5, Board = 3, Siding = 3, Brace = 2, RoofBoard = 4, Batten = 2, Rafter = 4, Step = 2,
 }
 local DEFAULT_HEALTH = 3
@@ -85,12 +87,19 @@ end
 local function setUp(model: Model, player: Player)
 	local pivot = model:GetPivot()
 	local pieces, byPart = {}, {}
-	for _, part in model.Pieces:GetDescendants() do
+	local parts = model.Pieces:GetDescendants()
+	if model:GetAttribute("BuildingId") == "House" then
+		-- Building one by hand changes the order. A save needs the same order every time.
+		table.sort(parts, function(a, b)
+			return a.Name < b.Name
+		end)
+	end
+	for _, part in parts do
 		if not part:IsA("BasePart") then
 			continue
 		end
 		-- The board's box, measured along the building's own axes so rotated buildings work.
-		local frame = pivot:ToObjectSpace(part.CFrame)
+		local frame = pivot:ToObjectSpace(part:GetAttribute("ClosedFrame") or part.CFrame)
 		local half = part.Size / 2
 		local right, up, back = frame.RightVector * half.X, frame.UpVector * half.Y, frame.LookVector * half.Z
 		local reach = Vector3.new(
@@ -104,6 +113,8 @@ local function setUp(model: Model, player: Player)
 		local piece = {
 			part = part,
 			section = part.Parent,
+			kind = kind,
+			supportKind = part:GetAttribute("SupportKind"),
 			skin = role == "Skin", -- nailed on; holds nothing up
 			span = part:GetAttribute("Span") == true, -- falls unless both ends are held
 			pryable = if role then role == "Skin" else not FRAME[kind],
@@ -212,7 +223,7 @@ local function snap(data, piece, push: Vector3)
 	takeOut(data, piece)
 	fx:FireAllClients("snap", position, size, part:GetAttribute("Resource"))
 	local kind = part:GetAttribute("Kind")
-	if (kind == "Board" or kind == "Siding" or kind == "Post") and size.Y > 4 then
+	if (kind == "Board" or kind == "Siding" or kind == "Post") and size.Y > 4 and math.max(size.X, size.Z) < 4 then
 		local other = part:Clone()
 		local frame, cut = part.CFrame, rng:NextNumber(0.35, 0.65)
 		part.Size = Vector3.new(size.X, size.Y * cut * 0.97, size.Z)

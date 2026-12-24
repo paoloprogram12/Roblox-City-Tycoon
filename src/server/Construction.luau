@@ -4,6 +4,8 @@ local Storage = game:GetService("ReplicatedStorage")
 local Tools = require(Storage.Shared.ToolCatalog)
 local Reach = require(Storage.Shared.Reach)
 local Kit = require(script.Parent.SiteKit)
+local Grid = require(Storage.Shared.PlotGrid)
+local HouseBuild = require(script.Parent.HouseBuild)
 local Construction = {}
 local sites, carrying, lastAction = {}, {}, {}
 
@@ -274,7 +276,33 @@ function Construction.interact(player,site,target)
 	return string.format("%s  %d / %d",section.folder.Name,section.count,#section.parts)
 end
 
+-- Houses are built in real steps (HouseBuild) instead of from a crate. The tape round the site is the
+-- same, and the materials for each step stand where the crate would be.
+local function startHouse(player,plot,model,building,x,z,w,d)
+	local crate = Kit.create(model,plot,x,z,w,d)
+	local pile = crate.CFrame*CFrame.new(-2,-crate.Size.Y/2,0)
+	-- At a corner if there's room, so it isn't in the way of the door.
+	if Grid.inside(plot.Ground,x,z-1,2,1) and not Grid.blocked(plot,x,z-1,2,1) then
+		pile = Grid.center(plot.Ground,x,z-1,2,1)
+	end
+	local kit = model.SiteKit
+	for _,prop in kit:GetChildren() do
+		if prop.Name ~= "Post" and prop.Name ~= "PostCollider" and prop.Name ~= "Tape" then prop:Destroy() end
+	end
+	HouseBuild.start(model,{owner=player,pile=pile,finished=function()
+		fx("finish",model,kit,building.name,nil)
+		task.delay(KIT_POP_TIME,function()
+			if kit.Parent then kit:Destroy() end
+		end)
+		model:SetAttribute("Finished",true)
+	end})
+end
+
 function Construction.start(player,plot,model,building,x,z,w,d)
+	if building.id == "House" then
+		startHouse(player,plot,model,building,x,z,w,d)
+		return
+	end
 	local data = {player=player,model=model,name=building.name,income=if building.home then nil else building.income,parts={},sections={},finished=0}
 	for _,folder in model.Pieces:GetChildren() do
 		local section = {folder=folder,stage=folder:GetAttribute("Stage"),goal=folder:GetAttribute("Work") or 6,
@@ -311,6 +339,8 @@ end
 -- How far an unfinished building is, for a save: for each section which pieces are set ("0110"),
 -- and how much it's been hammered.
 function Construction.progress(model)
+	local house = HouseBuild.progress(model)
+	if house then return house end
 	local data, saved = sites[model], {}
 	for _,section in if data then data.sections else {} do
 		if section.count > 0 then
@@ -324,6 +354,7 @@ end
 
 -- Puts the pieces from a save back on a site that was just started.
 function Construction.resume(model, saved)
+	if HouseBuild.resume(model, saved) then return end
 	local data = sites[model]
 	while data and sites[model] do
 		local stage, moved = data.stage, false

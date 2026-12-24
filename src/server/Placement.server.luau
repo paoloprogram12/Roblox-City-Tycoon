@@ -10,6 +10,7 @@ local AssetService = game:GetService("AssetService")
 
 local Buildings = require(script.Parent.Buildings)
 local Construction = require(script.Parent.Construction)
+local makeWindows = require(script.Parent.HouseWindows)
 local templates = ReplicatedStorage:WaitForChild("Buildings")
 
 -- Built places serialize InitialSize. Live sync can still skip this hidden property.
@@ -19,7 +20,7 @@ local function repairMeshes()
 		local library = game.ServerStorage:FindFirstChild(name)
 		if library then
 			for _, source in library:GetDescendants() do
-				if source:IsA("MeshPart") then sources[source.MeshId] = source end
+				if source:IsA("MeshPart") then sources[source.MeshId .. source.CollisionFidelity.Name] = source end
 			end
 		end
 	end
@@ -28,10 +29,13 @@ local function repairMeshes()
 		if meshPart:IsA("MeshPart") and meshPart.MeshSize == Vector3.zero and meshPart.MeshId ~= "" then
 			local size, texture = meshPart.Size, meshPart.TextureID
 			local ok, err = pcall(function()
-				local fresh = sources[meshPart.MeshId]
+				-- With holes you can walk through, for pieces that ask for it.
+				local shape = meshPart.CollisionFidelity
+				local key = meshPart.MeshId .. shape.Name
+				local fresh = sources[key]
 				if not fresh then
-					fresh = AssetService:CreateMeshPartAsync(Content.fromUri(meshPart.MeshId))
-					sources[meshPart.MeshId] = fresh
+					fresh = AssetService:CreateMeshPartAsync(Content.fromUri(meshPart.MeshId), { CollisionFidelity = shape })
+					sources[key] = fresh
 				end
 				meshPart:ApplyMesh(fresh)
 			end)
@@ -45,6 +49,9 @@ local function repairMeshes()
 	end
 end
 repairMeshes()
+if templates:FindFirstChild("House") then
+	makeWindows(templates.House)
+end
 templates:SetAttribute("Ready", true) -- Cities waits for this before it puts saved buildings back
 
 local remotes = ReplicatedStorage:FindFirstChild("Remotes") or Instance.new("Folder")
@@ -165,7 +172,7 @@ placeBuilding.OnServerInvoke = function(player: Player, buildingId: any, cellX: 
 		end
 	end
 
-	return true, "Site ready! Pick up wood at the crate"
+	return true, if building.id == "House" then "Site ready! Fill a bucket at the mixer" else "Site ready! Pick up wood at the crate"
 end
 
 Players.PlayerRemoving:Connect(function(player)

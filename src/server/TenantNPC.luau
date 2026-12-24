@@ -177,7 +177,7 @@ function TenantNPC.new(tenant, home)
 	-- The way in, if this building has a door: a point outside it and one inside.
 	local outside: Vector3?, inside: Vector3? = nil, nil
 	for _, part in home.model:GetDescendants() do
-		if part:GetAttribute("Kind") == "Header" then
+		if part:GetAttribute("Kind") == "Header" or part:GetAttribute("Kind") == "DoorFrame" then
 			local door = boxCFrame:PointToObjectSpace(part.Position)
 			outside = boxCFrame:PointToWorldSpace(Vector3.new(door.X, -half.Y, -half.Z - 3))
 			inside = boxCFrame:PointToWorldSpace(Vector3.new(door.X, -half.Y, door.Z + 4.5))

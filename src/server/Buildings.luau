@@ -2,6 +2,8 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local PlotGrid = require(ReplicatedStorage.Shared.PlotGrid)
+local HouseBuild = require(script.Parent.HouseBuild)
+local HouseDoor = require(script.Parent.HouseDoor)
 
 local Buildings = {}
 
@@ -15,6 +17,12 @@ function Buildings.make(plot: Model, player: Player, building, template: Model, 
 		CellX = cellX, CellZ = cellZ, CellsWide = width, CellsDeep = depth,
 	} do
 		model:SetAttribute(name, value)
+	end
+	if building.id == "House" then
+		HouseDoor.attach(model)
+		model:GetAttributeChangedSignal("Finished"):Once(function()
+			HouseBuild.light(model)
+		end)
 	end
 	return model
 end

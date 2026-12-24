@@ -14,6 +14,9 @@ local HUD = require(script.Parent.HUD)
 local BuildMode = require(script.Parent.BuildMode)
 local DemolitionUI = require(script.Parent.DemolitionUI)
 local RoadWork = require(script.Parent.RoadWork)
+local WallWork = require(script.Parent.WallWork)
+local HouseWork = require(script.Parent.HouseWork)
+local StoneWork = require(script.Parent.StoneWork)
 local player = Players.LocalPlayer
 -- Buildings with a frame section get an extra stage for it.
 local stageNames = {"Floor","Walls","Roof"}
@@ -118,7 +121,7 @@ function ConstructionUI.start()
 		end
 		local model = part and part:FindFirstAncestorOfClass("Model")
 		-- Swinging at a finished building demolishes it, unless there's a section to hammer.
-		if not targetReady and buildTool() and RoadWork.swing() then return end
+		if not targetReady and buildTool() and (WallWork.swing() or HouseWork.swing() or StoneWork.swing() or RoadWork.swing()) then return end
 		if not targetReady and DemolitionUI.click(part) then return end
 		local onSite = model and model:GetAttribute("Stage") and model:GetAttribute("OwnerUserId")==player.UserId
 		-- With a hammer in hand every click is a swing. It hits the clicked section,
@@ -205,7 +208,7 @@ function ConstructionUI.start()
 			end
 		end
 		local material = carry or current:GetAttribute("NextSupply")
-		local supply = if material == "Metal" then "metal sheet" else "plank"
+		local supply = if material == "Metal" then "metal sheet" elseif material == "Stone" then "stone block" else "plank"
 		local verb
 		if Aim.active and not onCrate and not target then
 			-- Not looking at anything useful: say what to look for.

@@ -83,6 +83,10 @@ task.spawn(require(script.DemolitionUI).start) -- tearing down your own building
 task.spawn(require(script.CitySmashUI).start) -- smashing the city's buildings
 task.spawn(require(script.CityDoors).start) -- the towers' sliding doors
 task.spawn(require(script.RoadWork).start) -- digging and packing the roads you painted
+task.spawn(require(script.WallWork).start) -- raising walls (only on the test plot for now)
+task.spawn(require(script.HouseWork).start) -- the other steps of building a house
+task.spawn(require(script.StoneWork).start) -- laying stone blocks (test plot)
+task.spawn(require(script.SteelWork).start) -- the crane and steel frames (test plot)
 task.spawn(require(script.HarvestUI).start) -- chopping and mining with the axe and pickaxe
 -- choosing who lives in your buildings
 task.spawn(TenantUI.start, function()

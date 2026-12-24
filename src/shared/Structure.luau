@@ -48,6 +48,8 @@ function Structure.connect(pieces)
 				if a.skin and b.grounded and not b.skin and b.max[2] - b.min[2] < FLOOR_HEIGHT then
 					holds = false
 				end
+				-- Sloped house pieces have tall boxes that also touch the walls.
+				if a.supportKind and b.kind ~= a.supportKind then holds = false end
 				if holds and x1 - x0 > -TOUCH and y1 - y0 > -TOUCH and z1 - z0 > -TOUCH then
 					local above = x1 - x0 > 0.1 and z1 - z0 > 0.1 and b.min[2] < a.min[2] - 0.3
 					-- Sideways distance from middle to middle, by way of where they touch.

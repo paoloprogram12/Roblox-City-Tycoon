@@ -40,7 +40,8 @@ action.Parent = remotes
 local SETTLE_TIME = 1.5 -- wait for the construction props to pop away before the sign goes up
 local REACH = 22 -- how close you have to be to use the menus
 -- Which sign and mailbox each kind of home gets.
-local PROPS = { Shack = { vacant = "ShackSign", taken = "ShackMailbox" } }
+local signs = { vacant = "ShackSign", taken = "ShackMailbox" }
+local PROPS = { Shack = signs, House = signs }
 local NOT_SOLID = { Grass = true, Flyer = true, Flag = true } -- the flag swings up and down
 local BODY = { Floor = true, Side = true, Back = true, Tin = true, Board = true, Scrap = true } -- the wide part
 local CORE_GAP = 0.45 -- how far below the top the smooth core stops, so you stand on the real thing
