@@ -147,6 +147,7 @@ Good files to start with:
 - `src/shared/BuildingCatalog.luau`: buildings, costs and income
 - `src/shared/ToolCatalog.luau`: tools, prices and power
 - `src/shared/RoadCatalog.luau`: the kinds of road and the steps to build them
+- `src/client/Mountains.luau`: the mountains and tunnels round the map
 - `src/server/RoadSite.luau`: the tape, cones and signs round a road in progress
 - `src/shared/Reach.luau`: how close you have to stand to do things
 - `src/server/Construction.luau`: how building works

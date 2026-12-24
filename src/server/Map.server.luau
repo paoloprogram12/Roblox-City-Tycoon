@@ -276,8 +276,48 @@ do
 		end
 		-- Between the two plots on this side.
 		road(at(half + ROAD, 0), at(half + ROAD + PLOT, 0), { -1, 1 })
-		-- A hedge round the edge, so nobody walks off the map.
-		MapDecor.hedge(at(EDGE - 1.5, -EDGE), at(EDGE - 1.5, EDGE))
+	end
+end
+
+------------------------------------------------------------------------------------------
+-- The edge of the map: a strip of grass up to the foot of the mountains, the last bit of road into
+-- each tunnel, and an invisible wall so nobody walks off. client/Mountains makes the rest.
+------------------------------------------------------------------------------------------
+
+do
+	local ROAD, VERGE = MapLayout.ROAD, MapLayout.VERGE
+	local foot = EDGE + VERGE
+	for _, mouth in MapLayout.tunnels do
+		-- From the outer road to just inside the tunnel.
+		local frame = mouth * CFrame.new(0, 0, 4)
+		local length = VERGE + 2
+		local asphalt = block("TunnelRoad", Vector3.new(ROAD, 1, length), Vector3.zero, ASPHALT, Enum.Material.Asphalt)
+		asphalt.CFrame = frame * CFrame.new(0, -0.5, -length / 2)
+		asphalt.CollisionGroup = CollisionGroups.GROUND
+		strip(frame, "Dash", 0, length / 2 + 1, 0.52, 9, PAINT)
+		for _, side in { -1, 1 } do
+			strip(frame, "EdgeLine", side * 13, length / 2, 0.28, length, IVORY)
+		end
+	end
+	-- Where the tunnels are along each side, from the middle.
+	local gaps = { -half - ROAD / 2, 0, half + ROAD / 2 }
+	for _, out in { Vector3.xAxis, -Vector3.xAxis, Vector3.zAxis, -Vector3.zAxis } do
+		local across = out:Cross(Vector3.yAxis)
+		local function piece(name: string, from: number, to: number, near: number, far: number, bottom: number, top: number, color: Color3, material: Enum.Material): Part
+			local part = block(name, Vector3.new(to - from, top - bottom, far - near), Vector3.zero, color, material)
+			local at = out * (near + far) / 2 + across * (from + to) / 2 + Vector3.yAxis * (bottom + top) / 2
+			part.CFrame = CFrame.lookAt(at, at + out)
+			return part
+		end
+		-- Two of the sides fill the corners.
+		local from = if out.Z ~= 0 then -foot else -EDGE
+		for i = 1, #gaps + 1 do
+			local to = if gaps[i] then gaps[i] - ROAD / 2 else -(if out.Z ~= 0 then -foot else -EDGE)
+			piece("Verge", from, to, EDGE, foot + 6, -1, 0.5, COUNTRYSIDE, Enum.Material.Grass).CollisionGroup = CollisionGroups.GROUND
+			from = to + ROAD
+		end
+		local wall = piece("EdgeWall", -foot - 4, foot + 4, foot, foot + 4, -1, 400, COUNTRYSIDE, Enum.Material.SmoothPlastic)
+		wall.Transparency, wall.CanQuery, wall.CanTouch, wall.CastShadow = 1, false, false, false
 	end
 end
 
@@ -335,7 +375,7 @@ map.Parent = workspace
 -- they move next to the test plot. Delete this along with them.
 ------------------------------------------------------------------------------------------
 
-local testPlot = -MapLayout.EDGE - 150 -- the same as in TestPlot
+local testPlot = MapLayout.TEST_PLOT.Z
 for name, offset in {
 	NewShacks = Vector3.new(90, 0, testPlot + 40), ShackComparison = Vector3.new(98, 0, testPlot - 425), StarterShack = Vector3.new(-160, 0, testPlot - 30),
 } do

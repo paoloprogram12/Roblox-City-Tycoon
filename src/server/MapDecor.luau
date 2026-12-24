@@ -127,9 +127,4 @@ function MapDecor.park(middle: Vector3, size: Vector3, trees: number)
 	end
 end
 
-function MapDecor.hedge(from: Vector3, to: Vector3)
-	local middle = (from + to) / 2 + Vector3.yAxis * 3
-	shape("Hedge", Vector3.new(3, 6, (to - from).Magnitude), CFrame.lookAt(middle, middle + (to - from)), LEAVES[1], Enum.Material.Grass)
-end
-
 return MapDecor

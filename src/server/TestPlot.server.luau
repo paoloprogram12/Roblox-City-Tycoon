@@ -18,7 +18,7 @@ if not RunService:IsStudio() then
 end
 
 local SIZE = 160
-local CENTER = Vector3.new(0, 0.5, -MapLayout.EDGE - 150) -- just off the edge of the map
+local CENTER = MapLayout.TEST_PLOT + Vector3.yAxis * 0.5
 local PAD_AT_SPAWN = Vector3.new(7, 0, -13)
 local MATERIALS = 200 -- the green pad fills you up to this much of each
 -- What stands on it: building id and the grid cell of its corner. The fronts face the pads.

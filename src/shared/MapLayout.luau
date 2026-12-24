@@ -16,6 +16,21 @@ MapLayout.CITY = MapLayout.PLOT * 2 + MapLayout.ROAD
 -- From the centre to the edge of the map.
 MapLayout.EDGE = MapLayout.CITY / 2 + MapLayout.ROAD + MapLayout.PLOT + MapLayout.ROAD
 
+MapLayout.VERGE = 14 -- the strip of grass between the outer road and the mountains
+-- The middle of the Studio test plot, hidden behind the mountains (client/Mountains).
+MapLayout.TEST_PLOT = Vector3.new(0, 0, -MapLayout.EDGE - 560)
+
+-- Where a road runs into the mountains: on the road at the tunnel's mouth, looking at the city.
+MapLayout.tunnels = {}
+for _, out in { Vector3.zAxis, -Vector3.zAxis, Vector3.xAxis, -Vector3.xAxis } do
+	-- The road between the two plots on this side, and the ones that run past the city.
+	for _, sideways in { -1, 0, 1 } do
+		local along = Vector3.new(out.Z, 0, -out.X) * sideways * (MapLayout.CITY + MapLayout.ROAD) / 2
+		local mouth = out * (MapLayout.EDGE + MapLayout.VERGE - 2) + along
+		table.insert(MapLayout.tunnels, CFrame.lookAt(mouth, mouth - out))
+	end
+end
+
 -- For each plot: `center`, `gate`, a point on the road between it and the city, and `cframe`, its
 -- center turned so the plot's front (-Z) faces the city. That way everything on a plot is in the
 -- same place compared to the city, whichever plot a player gets.
