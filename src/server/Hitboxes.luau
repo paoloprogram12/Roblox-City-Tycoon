@@ -8,6 +8,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local GIVE_UP = 15 -- seconds; anything not ready by then keeps its box
 local RESOURCES = { "Oaks", "Stones", "IronOre" } -- folders in ReplicatedStorage.Shared
 
+local HOLLOW = { DoorFrame = true, WindowFrame = true } -- these keep the hole in the middle
+
 local Hitboxes = {}
 
 local ready = false
@@ -42,10 +44,13 @@ local function run()
 			end
 			local id = part.MeshId
 			asked[id] = true
+			local shape = if HOLLOW[part:GetAttribute("Kind")]
+				then Enum.CollisionFidelity.PreciseConvexDecomposition
+				else Enum.CollisionFidelity.Hull
 			waiting += 1
 			task.spawn(function()
 				local ok, made = pcall(AssetService.CreateMeshPartAsync, AssetService, Content.fromUri(id), {
-					CollisionFidelity = Enum.CollisionFidelity.Hull,
+					CollisionFidelity = shape,
 				})
 				if ok then
 					snug[id] = made

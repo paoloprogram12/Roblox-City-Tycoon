@@ -18,8 +18,8 @@ function Buildings.make(plot: Model, player: Player, building, template: Model, 
 	} do
 		model:SetAttribute(name, value)
 	end
+	HouseDoor.attach(model) -- if it has one
 	if building.id == "House" then
-		HouseDoor.attach(model)
 		model:GetAttributeChangedSignal("Finished"):Once(function()
 			HouseBuild.light(model)
 		end)

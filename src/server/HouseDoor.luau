@@ -1,9 +1,12 @@
--- Installed on placed Houses only. The template and menu preview stay closed.
+-- Installed on placed houses and cabins only. The template and menu preview stay closed.
 local HouseDoor = {}
 
 function HouseDoor.attach(model: Model)
-	local door = model:FindFirstChild("House_Front_Door_01", true)
-	if not door or not door:IsA("MeshPart") then return end
+	local door
+	for _, part in model:GetDescendants() do
+		if part:IsA("MeshPart") and part:GetAttribute("Kind") == "Door" then door = part end
+	end
+	if not door then return end
 	local closed = door.CFrame
 	local hinge = door:GetPivot()
 	local offset = hinge:ToObjectSpace(closed)

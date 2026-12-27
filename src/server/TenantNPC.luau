@@ -1,6 +1,7 @@
 -- The tenant you see walking about. What each one wears is in shared/NPCLooks.
 -- Each one lives on its own: it strolls round its home, goes inside, stops for a while, or goes
 -- for a walk on its owner's plot. CHANCES says how often it picks each.
+-- Couples and families are several people, each going their own way (see `people` in TenantCatalog).
 local Players = game:GetService("Players")
 local PathfindingService = game:GetService("PathfindingService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -41,7 +42,7 @@ local function dress(look): Model
 			wearing.Shirt = id
 		elseif what == "pants" then
 			wearing.Pants = id
-		elseif what ~= "skin" and what ~= "face" then
+		elseif what ~= "skin" and what ~= "face" and what ~= "size" then
 			(wearing :: any)[what .. "Accessory"] = string.format("%d", id)
 		end
 	end
@@ -90,6 +91,9 @@ local function make(key: string, look): Model
 			end
 		end
 	end
+	if look and look.size then
+		body:ScaleTo(look.size)
+	end
 	return body
 end
 
@@ -121,7 +125,9 @@ function TenantNPC.prepare()
 	for _, kind in TenantCatalog.kinds do
 		task.spawn(function()
 			for _, name in kind.names do
-				TenantNPC.template(kind.id, name)
+				for _, person in TenantCatalog.peopleOf(kind.id, name) do
+					TenantNPC.template(kind.id, person)
+				end
 			end
 		end)
 	end
@@ -131,20 +137,24 @@ local function flat(v: Vector3): Vector3
 	return Vector3.new(v.X, 0, v.Z)
 end
 
--- home: { model, plot, spot (CFrame at the sign or mailbox) }. Returns the NPC.
-function TenantNPC.new(tenant, home)
+-- Where each person in a household stands indoors, so they aren't all in one place.
+local INDOORS = { Vector3.new(-2.5, 0, 1), Vector3.new(2.5, 0, 1), Vector3.new(-2.5, 0, 4), Vector3.new(2.5, 0, 4) }
+
+-- One person. `index` is which of the household's `count` people this is.
+local function newPerson(kind: string, name: string, home, index: number, count: number)
 	local ground = home.plot.Ground :: BasePart
 	local top = ground.Position.Y + ground.Size.Y / 2
 	local boxCFrame, boxSize = home.model:GetBoundingBox()
 	local half = boxSize / 2
 
-	local body = TenantNPC.template(tenant.kind, tenant.name):Clone()
-	body.Name = tenant.name
+	local body = TenantNPC.template(kind, name):Clone()
+	body.Name = name
 	local humanoid = body:FindFirstChildOfClass("Humanoid") :: Humanoid
 	local root = body:FindFirstChild("HumanoidRootPart") :: BasePart
-	humanoid.DisplayName = tenant.name
-	-- Steps out beside the mailbox.
-	body:PivotTo(CFrame.new(flat((home.spot * CFrame.new(0, 0, -3)).Position) + Vector3.new(0, top + 3, 0)) * home.spot.Rotation)
+	humanoid.DisplayName = name
+	-- Steps out beside the mailbox. A household lines up.
+	local place = (index - (count + 1) / 2) * 2.8
+	body:PivotTo(CFrame.new(flat((home.spot * CFrame.new(place, 0, -3)).Position) + Vector3.new(0, top + 3, 0)) * home.spot.Rotation)
 	local tenants = home.plot:FindFirstChild("Tenants")
 	if not tenants then
 		tenants = Instance.new("Folder")
@@ -212,7 +222,15 @@ function TenantNPC.new(tenant, home)
 		if not ok or path.Status ~= Enum.PathStatus.Success then
 			return false
 		end
-		for i, waypoint in path:GetWaypoints() do
+		local waypoints = path:GetWaypoints()
+		-- Paths don't notice a house's thin walls and cut through it. Somewhere else, then.
+		for _, waypoint in waypoints do
+			local at = boxCFrame:PointToObjectSpace(waypoint.Position)
+			if math.abs(at.X) < half.X - 2.5 and math.abs(at.Z) < half.Z - 2.5 then
+				return false
+			end
+		end
+		for i, waypoint in waypoints do
 			if i == 1 then
 				continue
 			end
@@ -276,7 +294,13 @@ function TenantNPC.new(tenant, home)
 			return
 		end
 		if straightTo(inside) then
+			if count > 1 then
+				straightTo(inside + boxCFrame:VectorToWorldSpace(INDOORS[(index - 1) % #INDOORS + 1]))
+			end
 			stop()
+			if count > 1 and living then
+				straightTo(inside) -- back to the door
+			end
 		end
 		if living and body.Parent and not straightTo(outside) and living then
 			body:PivotTo(CFrame.new(outside.X, top + 3, outside.Z)) -- never trapped in there
@@ -349,6 +373,28 @@ function TenantNPC.new(tenant, home)
 	end
 
 	return npc
+end
+
+-- home: { model, plot, spot (CFrame at the sign or mailbox) }.
+-- Returns everyone in the household, who come and go together.
+function TenantNPC.new(tenant, home)
+	local names = TenantCatalog.peopleOf(tenant.kind, tenant.name)
+	local people = {}
+	for i, name in names do
+		people[i] = newPerson(tenant.kind, name, home, i, #names)
+	end
+	return {
+		leave = function()
+			for _, person in people do
+				person.leave()
+			end
+		end,
+		remove = function()
+			for _, person in people do
+				person.remove()
+			end
+		end,
+	}
 end
 
 return TenantNPC

@@ -1,6 +1,8 @@
 -- Every kind of NPC who can rent a building. Rents are starting values.
 --   homes     which buildings they'd live in: the building's `home` and the lowest `level` they accept
 --   rent      { least, most } dollars per minute; each NPC rolls their own
+--   rents     what they pay somewhere else than usual, by the building's `home`
+--   people    for kinds who move in together: who lives under each name, and pays one rent
 -- Better buildings pay more: LEVEL_BONUS is added for every level above 1.
 local TenantCatalog = {}
 
@@ -25,9 +27,27 @@ TenantCatalog.kinds = {
 		lines = { "Some days the hat fills up.", "Hope you like banjo.", "Great echo in here." },
 	},
 	{
-		id = "Handyman", title = "Handyman", homes = { Shack = 2, House = 1 }, rent = { 15, 20 },
+		id = "Handyman", title = "Handyman", homes = { Shack = 2, Cabin = 1 }, rent = { 15, 20 }, rents = { Cabin = { 25, 30 } },
 		names = { "Hank", "Bob", "Dale", "Rick", "Tony" },
 		lines = { "I can fix that roof.", "Seen worse. Built worse.", "Got room for my tools?" },
+	},
+	{
+		id = "Couple", title = "Young couple", homes = { Cabin = 1, House = 1 }, rent = { 35, 45 }, rents = { Cabin = { 28, 35 } },
+		names = { "Maya & Leo", "Priya & Sam", "Grace & Theo", "Nina & Zoe" },
+		people = {
+			["Maya & Leo"] = { "Maya", "Leo" }, ["Priya & Sam"] = { "Priya", "Sam" },
+			["Grace & Theo"] = { "Grace", "Theo" }, ["Nina & Zoe"] = { "Nina", "Zoe" },
+		},
+		lines = { "Our first real place!", "We'll put plants everywhere.", "It feels like home already." },
+	},
+	{
+		id = "Family", title = "Family", homes = { House = 1 }, rent = { 50, 65 },
+		names = { "The Parkers", "The Okafors", "The Garcias" },
+		people = {
+			["The Parkers"] = { "Dana", "Chris", "Lily" }, ["The Okafors"] = { "Ada", "Femi", "Tobi" },
+			["The Garcias"] = { "Elena", "Marco", "Sofia", "Mateo" },
+		},
+		lines = { "The kids picked their rooms.", "Is there a school nearby?", "Sorry about the noise." },
 	},
 }
 
@@ -43,7 +63,17 @@ function TenantCatalog.kindsFor(home: string, level: number)
 	return list
 end
 
--- One random NPC. `taken` holds names already in use, so no two in the list are the same.
+-- Everyone who moves in under this name: the people in the household, or just the one tenant.
+function TenantCatalog.peopleOf(kindId: string, name: string): { string }
+	for _, kind in TenantCatalog.kinds do
+		if kind.id == kindId and kind.people and kind.people[name] then
+			return kind.people[name]
+		end
+	end
+	return { name }
+end
+
+-- One random NPC or household. `taken` holds names already in use, so no two in the list are the same.
 function TenantCatalog.roll(home: string, level: number, taken: { [string]: boolean }, rng: Random)
 	local kinds = TenantCatalog.kindsFor(home, level)
 	if #kinds == 0 then
@@ -57,12 +87,13 @@ function TenantCatalog.roll(home: string, level: number, taken: { [string]: bool
 			break
 		end
 	end
+	local rent = kind.rents and kind.rents[home] or kind.rent
 	return {
 		kind = kind.id,
 		title = kind.title,
 		name = name,
 		line = kind.lines[rng:NextInteger(1, #kind.lines)],
-		rent = rng:NextInteger(kind.rent[1], kind.rent[2]) + (level - 1) * TenantCatalog.LEVEL_BONUS,
+		rent = rng:NextInteger(rent[1], rent[2]) + (level - 1) * TenantCatalog.LEVEL_BONUS,
 	}
 end
 

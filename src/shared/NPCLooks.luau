@@ -3,8 +3,9 @@
 --   skin           color of the head, arms and legs
 --   shirt, pants   classic clothing
 --   face           their expression, a name from FACES below
+--   size           1 is a grown-up; kids are smaller
 --   the rest       Hat, Hair, Face (beards, glasses), Neck, Shoulders, Front, Back, Waist accessories
--- Tenants are listed by kind, then by name: every name in TenantCatalog has its own look.
+-- Tenants are listed by kind, then by name: every person in TenantCatalog has their own look.
 -- Anyone missing here (or whose items are gone from the catalog) shows up as a yellow noob.
 local LIGHT, TAN = Color3.fromRGB(234, 184, 146), Color3.fromRGB(204, 142, 105)
 local BROWN, DARK = Color3.fromRGB(175, 127, 92), Color3.fromRGB(105, 64, 40)
@@ -50,6 +51,32 @@ NPCLooks.Handyman = {
 	Dale = { skin = BROWN, face = "Skeptical", shirt = 16280998807, pants = 101019795625995, Hat = 90482090587085, Waist = 130338349198580, Face = 103395143072346 },
 	Rick = { skin = DARK, face = "Bandaid", shirt = 10822764215, pants = 10822790139, Hat = 138871126861460, Waist = 14986285452 },
 	Tony = { skin = LIGHT, face = "SquintGrin", shirt = 16280993552, pants = 101019795625995, Hair = 5163619571, Waist = 14449406347, Face = 13597777419 },
+}
+
+-- Clean, everyday clothes. Couples and families move in together (see `people` in TenantCatalog).
+NPCLooks.Couple = {
+	Maya = { skin = TAN, face = "Friendly", shirt = 14003485661, pants = 9311905500, Hair = 120836523862952 },
+	Leo = { skin = BROWN, face = "BigGrin", shirt = 398633584, pants = 17003354950, Hair = 76461613235817 },
+	Priya = { skin = BROWN, face = "Cheerful", shirt = 5857164175, pants = 10790136648, Hair = 11417074302 },
+	Sam = { skin = LIGHT, face = "Chill", shirt = 5082361423, pants = 17163877412, Hair = 5461547469 },
+	Grace = { skin = DARK, face = "Laughing", shirt = 8830144841, pants = 16082844372, Hair = 13324683117 },
+	Theo = { skin = DARK, face = "Friendly", shirt = 119059450257640, pants = 6397554249, Hair = 15442653160 },
+	Nina = { skin = LIGHT, face = "Wink", shirt = 5768490156, pants = 82270379965093, Hair = 16289700027 },
+	Zoe = { skin = TAN, face = "Smirk", shirt = 261804219, pants = 3478281621, Hair = 16409592170 },
+}
+
+local KID = 0.72
+NPCLooks.Family = {
+	Dana = { skin = LIGHT, face = "Cheerful", shirt = 7444471847, pants = 10292115504, Hair = 90847158093148 },
+	Chris = { skin = LIGHT, face = "Tired", shirt = 398635081, pants = 17163877412, Hair = 124963695222729 },
+	Lily = { skin = LIGHT, face = "BigGrin", shirt = 13267347651, pants = 6352189047, Hair = 9031689041, size = KID },
+	Ada = { skin = DARK, face = "Friendly", shirt = 5269378961, pants = 9311905500, Hair = 6983883787 },
+	Femi = { skin = DARK, face = "Cheerful", shirt = 5411389417, pants = 5346881935, Hair = 123196820777060 },
+	Tobi = { skin = DARK, face = "Laughing", shirt = 1119101778, pants = 106615630948107, Hair = 108135886388668, size = KID },
+	Elena = { skin = TAN, face = "Friendly", shirt = 132475235303168, pants = 10292115504, Hair = 122117226947549 },
+	Marco = { skin = TAN, face = "Chill", shirt = 135967737114109, pants = 16082844372, Hair = 105034447346251 },
+	Sofia = { skin = TAN, face = "Cheerful", shirt = 14746688170, pants = 3414987035, Hair = 12270980095, size = KID },
+	Mateo = { skin = TAN, face = "Bandaid", shirt = 3168332699, pants = 134270320877477, Hair = 103313504240584, size = KID },
 }
 
 -- What the finished model is called in ReplicatedStorage.NPCs.

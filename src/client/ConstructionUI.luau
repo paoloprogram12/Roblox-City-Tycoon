@@ -22,9 +22,11 @@ local player = Players.LocalPlayer
 local stageNames = {"Floor","Walls","Roof"}
 local framedStageNames = {"Floor","Frame","Walls","Roof"}
 local standStageNames = {"Frame","Counter","Roof"}
+local cabinStageNames = {"Floor","Low logs","Middle logs","Top logs","Roof","Door & windows"}
 local function stageName(site, stage)
 	local pieces = site.Pieces
-	local names = if pieces:FindFirstChild("Counter") then standStageNames
+	local names = if pieces:FindFirstChild("WallsLow") then cabinStageNames
+		elseif pieces:FindFirstChild("Counter") then standStageNames
 		elseif pieces:FindFirstChild("Frame") then framedStageNames
 		else stageNames
 	return names[stage]
@@ -184,7 +186,7 @@ function ConstructionUI.start()
 			for _,section in current.Pieces:GetChildren() do
 				if section:GetAttribute("Stage") ~= stage then continue end
 				for _,part in section:GetChildren() do
-					if not part:GetAttribute("Set") and part:GetAttribute("Resource")==carry then table.insert(slots,part) end
+					if not part:GetAttribute("Set") and not part:GetAttribute("Waiting") and part:GetAttribute("Resource")==carry then table.insert(slots,part) end
 				end
 			end
 			local slot, slotFar = Aim.among(slots)
@@ -195,7 +197,7 @@ function ConstructionUI.start()
 			for _,part in section:GetChildren() do
 				if part:GetAttribute("Fastened") then continue end
 				if not part:GetAttribute("Set") then remaining = true end
-				local canSet = carry and not part:GetAttribute("Set") and part:GetAttribute("Resource")==carry
+				local canSet = carry and not part:GetAttribute("Set") and not part:GetAttribute("Waiting") and part:GetAttribute("Resource")==carry
 				local canHit = not carry and section:GetAttribute("Ready")
 				if Aim.active and part ~= aimed then continue end -- only what you're looking at
 				if canSet or canHit then
@@ -208,7 +210,7 @@ function ConstructionUI.start()
 			end
 		end
 		local material = carry or current:GetAttribute("NextSupply")
-		local supply = if material == "Metal" then "metal sheet" elseif material == "Stone" then "stone block" else "plank"
+		local supply = current:GetAttribute("SupplyName") or if material == "Metal" then "metal sheet" elseif material == "Stone" then "stone block" else "plank"
 		local verb
 		if Aim.active and not onCrate and not target then
 			-- Not looking at anything useful: say what to look for.
@@ -216,7 +218,7 @@ function ConstructionUI.start()
 			for _,section in current.Pieces:GetChildren() do
 				if section:GetAttribute("Stage")==stage and section:GetAttribute("Ready") and not section:GetChildren()[1]:GetAttribute("Fastened") then anyReady = true end
 			end
-			caption.Text = "Look at " .. (if carry then "a glowing slot" elseif anyReady then "the loose boards" else "the crate")
+			caption.Text = "Look at " .. (if carry then "a glowing slot" elseif anyReady then "the loose " .. (if supply == "log" then "logs" else "boards") else "the crate")
 			details.Text = if carry then "Place your " .. supply .. " there" elseif anyReady then "Hammer them down" else "Grab a " .. supply
 			bar.Position = UDim2.new(.5,0,1,-18-108*scale.Scale)
 			return

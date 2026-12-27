@@ -56,6 +56,33 @@ local function portrait(parent, w, h, kind, name)
 		LightDirection = Vector3.new(-1, -1.5, 1.2), Parent = parent,
 	})
 	local people = ReplicatedStorage:FindFirstChild("NPCs") -- made by server/TenantNPC
+	local names = TenantCatalog.peopleOf(kind, name)
+	if people and #names > 1 then
+		-- A household: grown-ups side by side, kids in front of them.
+		local world = create("WorldModel", { Parent = view })
+		local adults, kids = {}, {}
+		for _, each in names do
+			local found = people:FindFirstChild(NPCLooks.key(kind, each))
+			if found then
+				table.insert(if found:GetScale() < 1 then kids else adults, found:Clone())
+			end
+		end
+		for row, bodies in { adults, kids } do
+			for i, body in bodies do
+				local across = (i - (#bodies + 1) / 2) * (if row == 1 then 3 else 2.4)
+				-- Everyone's feet on the same floor.
+				body:PivotTo(CFrame.new(across, 3 * body:GetScale(), if row == 1 then 0 else -1.8))
+				body.Parent = world
+			end
+		end
+		-- Aimed low enough that the rent badge doesn't cover the kids.
+		local at = Vector3.new(0, if #kids > 0 then 2.6 else 3.3, 0)
+		view.CurrentCamera = create("Camera", {
+			FieldOfView = 30, Parent = view,
+			CFrame = CFrame.lookAt(at + Vector3.new(0, 0.9, -(if #kids > 0 then 9.4 else 8)), at),
+		})
+		return view
+	end
 	local source = people and people:FindFirstChild(NPCLooks.key(kind, name))
 	if source then
 		local body = source:Clone()
@@ -168,7 +195,7 @@ end
 
 -- Same tenant portrait on the rental offer and the signed lease.
 local function profile(card, tenant, height)
-	local skies = { Drifter = "73BDD2", Musician = "AD99D7", Handyman = "6BBCAB" }
+	local skies = { Drifter = "73BDD2", Musician = "AD99D7", Handyman = "6BBCAB", Couple = "E8A49A", Family = "8CC27A" }
 	local photo = inset(card, "Portrait", 8, 8, 162, height, 9, skies[tenant.kind] or "73BDD2", 2)
 	inset(photo, "Cloud", 8, 22, 37, 8, 4, "FFF2DA")
 	inset(photo, "Cloud", 17, 16, 18, 12, 6, "FFF2DA")

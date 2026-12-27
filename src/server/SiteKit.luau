@@ -92,9 +92,10 @@ end
 
 -- Builds the stack of pieces a player is carrying and rests it on their hands
 -- (CarryPose.luau on the client raises the arms into the carrying pose).
+-- `name` is what the piece is called, when it isn't a plain plank: a "log" looks like one.
 -- Returns the pieces, bottom first, so one can be removed from the top as it's used.
 local CHEST = CFrame.new(0,-.55,-1.45) -- fallback for rigs we can't measure (R6)
-function SiteKit.carry(character, material, count)
+function SiteKit.carry(character, material, count, name)
 	local body = character:FindFirstChild("UpperTorso") or character:FindFirstChild("Torso")
 	local anchor = body or character:FindFirstChild("HumanoidRootPart")
 	local base
@@ -111,7 +112,10 @@ function SiteKit.carry(character, material, count)
 	local height = 0
 	for i = 1, count do
 		local part
-		if material == "Wood" then
+		if name == "log" then
+			part = storage.Buildings.Cabin.Pieces.WallsLow.Cabin_WallsLow_01_Log:Clone()
+			part.Size = Vector3.new(4.4,.9,.9)
+		elseif material == "Wood" then
 			-- Carry the same textured lumber as the floor, scaled to the hand prop.
 			part = storage.Buildings.ShackLevel1.Pieces.Floor.L1_Floor_01_Plank:Clone()
 			local size = kit.Wood.Size
@@ -126,7 +130,7 @@ function SiteKit.carry(character, material, count)
 		-- Stack them, each a little crooked so it looks like a real armful.
 		local wobble = CFrame.Angles(0, math.rad(({0,6,-5})[(i-1)%3+1]), 0)
 		part.CFrame = base*CFrame.new(0,height+part.Size.Y/2,0)*wobble
-		if material == "Wood" then part.CFrame *= CFrame.Angles(0,math.pi/2,0) end
+		if material == "Wood" and name ~= "log" then part.CFrame *= CFrame.Angles(0,math.pi/2,0) end
 		height += part.Size.Y
 		local weld = Instance.new("WeldConstraint")
 		weld.Part0,weld.Part1 = anchor,part

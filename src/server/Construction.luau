@@ -83,11 +83,45 @@ local function openSlots(data, material)
 	return open
 end
 
+-- What the pieces of the stage being built are called: "log" for a cabin's walls. nil = the usual
+-- name for the material.
+local function supplyName(data)
+	for _, section in data.sections do
+		if section.stage == data.stage then return section.folder:GetAttribute("Supply") end
+	end
+	return nil
+end
+
+-- Logs are stacked: one can only go on when the logs right under it are there.
+local function findUnder(section, parts, origin)
+	for _, part in section.parts do
+		if part:GetAttribute("Kind") ~= "Log" then continue end
+		local under = {}
+		local at, half = origin:PointToObjectSpace(parts[part].target.Position), parts[part].size/2
+		for _, other in section.parts do
+			local there, size = origin:PointToObjectSpace(parts[other].target.Position), parts[other].size/2
+			local gap = at-there
+			if other ~= part and gap.Y > .3 and gap.Y < half.Y+size.Y+.1
+				and math.abs(gap.X) < half.X+size.X-.1 and math.abs(gap.Z) < half.Z+size.Z-.1 then
+				table.insert(under,other)
+			end
+		end
+		parts[part].under = under
+	end
+end
+
+local function waiting(item)
+	for _, part in item.under or {} do
+		if not part:GetAttribute("Set") then return true end
+	end
+	return false
+end
+
 local function take(player, data, material, humanoid, root)
 	humanoid:UnequipTools()
 	local capacity = player:GetAttribute("CarryCapacity") or DEFAULT_CARRY
 	local count = math.clamp(openSlots(data,material),1,math.max(capacity,1))
-	local carry = {site=data.model, material=material, pieces=Kit.carry(root.Parent,material,count)}
+	local carry = {site=data.model, material=material, pieces=Kit.carry(root.Parent,material,count,supplyName(data))}
 	carrying[player] = carry
 	data.model:SetAttribute("Supplying",true)
 	player:SetAttribute("Carrying",material)
@@ -134,8 +168,8 @@ local function setPiece(data, section, part)
 	if edge then edge:Destroy() end
 	part.TextureID = item.texture
 	if item.finish then item.finish.Parent = part end
-	part.Color, part.Material, part.Transparency = item.color,item.material,0
-	part.CastShadow = true
+	part.Color, part.Material, part.Transparency = item.color,item.material,item.transparency
+	part.CastShadow = item.shadow
 	part.Size = item.size
 	part.CFrame = item.loose
 	section.count += 1
@@ -150,6 +184,22 @@ local function nextSupply(data)
 		end
 	end
 	return nil
+end
+
+-- Shows which slots of this stage can be filled now. The logs higher up stay faint until then.
+local function showStage(data)
+	for _, section in data.sections do
+		if section.stage ~= data.stage or section.done then continue end
+		for _, part in section.parts do
+			local item = data.parts[part]
+			if part:GetAttribute("Set") or not item.under then continue end
+			local wait = waiting(item)
+			if part:GetAttribute("Waiting") ~= wait then
+				part:SetAttribute("Waiting",wait)
+				ghost(part,not wait,item)
+			end
+		end
+	end
 end
 
 local function advance(data)
@@ -173,6 +223,7 @@ local function advance(data)
 	site:SetAttribute("Stage",stage)
 	data.stage = stage
 	site:SetAttribute("NextSupply",nextSupply(data))
+	site:SetAttribute("SupplyName",supplyName(data))
 	for _, section in data.sections do
 		if not section.done and section.ghostStage ~= stage then
 			section.ghostStage = stage
@@ -181,6 +232,7 @@ local function advance(data)
 			end
 		end
 	end
+	showStage(data)
 	return false
 end
 
@@ -237,7 +289,7 @@ function Construction.interact(player,site,target)
 		fx("take", target, player, material)
 		take(player,data,material,humanoid,root)
 		local count = #carrying[player].pieces
-		local name = if material == "Metal" then "metal sheet" elseif material == "Stone" then "stone block" else "plank"
+		local name = supplyName(data) or if material == "Metal" then "metal sheet" elseif material == "Stone" then "stone block" else "plank"
 		return if count == 1 then "Carrying a " .. name else string.format("Carrying %d %ss",count,name)
 	end
 	local section = item.section
@@ -256,6 +308,7 @@ function Construction.interact(player,site,target)
 	if target:GetAttribute("Set") then return "Fill the remaining slots" end
 	if not carry then return "Pick up supplies at the crate" end
 	if target:GetAttribute("Resource") ~= carry.material then return "Choose a matching slot" end
+	if waiting(item) then return "Stack the logs under it first" end
 	-- Like hammering: you have to be right next to the slot and facing it.
 	local ok, why = Reach.check(root, target, Reach.PLACE)
 	if not ok then return why end
@@ -266,6 +319,7 @@ function Construction.interact(player,site,target)
 	fx("place", target, from, carry.material, player)
 	useOne(player)
 	setPiece(data, section, target)
+	showStage(data)
 	site:SetAttribute("NextSupply",nextSupply(data))
 	section.folder:SetAttribute("Placed",section.count)
 	if section.count == #section.parts then
@@ -317,9 +371,10 @@ function Construction.start(player,plot,model,building,x,z,w,d)
 			local finish = part:FindFirstChildOfClass("SurfaceAppearance")
 			if finish then finish.Parent = nil end
 			data.parts[part] = {section=section,target=part.CFrame,size=part.Size,texture=part.TextureID,finish=finish,
-				color=part.Color,material=part.Material,
+				color=part.Color,material=part.Material,transparency=part.Transparency,shadow=part.CastShadow,
 				loose=part.CFrame + Vector3.new(0,.08,0)}
 		end
+		findUnder(section,data.parts,model:GetPivot())
 	end
 	-- Decorations aren't built: they appear when the building is finished.
 	data.decor = model:FindFirstChild("Decor")
@@ -385,6 +440,7 @@ function Construction.resume(model, saved)
 		end
 		model:SetAttribute("FinishedSections",data.finished)
 		model:SetAttribute("NextSupply",nextSupply(data))
+		showStage(data)
 		-- The next stage only opens when this one is done.
 		if not moved or advance(data) or data.stage == stage then return end
 	end

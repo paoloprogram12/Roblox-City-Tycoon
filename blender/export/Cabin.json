@@ -1,0 +1,1482 @@
+[
+ {
+  "name": "Cabin_Floor_01_Plank",
+  "level": 1,
+  "kind": "Plank",
+  "section": "Floor",
+  "stage": 1,
+  "row": 0,
+  "material": "Wood",
+  "color": "BE7C40",
+  "center": [
+   0.0,
+   0.6,
+   6.475
+  ],
+  "size": [
+   18.6,
+   1.2,
+   1.85
+  ]
+ },
+ {
+  "name": "Cabin_Floor_02_Plank",
+  "level": 1,
+  "kind": "Plank",
+  "section": "Floor",
+  "stage": 1,
+  "row": 0,
+  "material": "Wood",
+  "color": "B77538",
+  "center": [
+   0.0,
+   0.6,
+   4.625
+  ],
+  "size": [
+   18.6,
+   1.2,
+   1.85
+  ]
+ },
+ {
+  "name": "Cabin_Floor_03_Plank",
+  "level": 1,
+  "kind": "Plank",
+  "section": "Floor",
+  "stage": 1,
+  "row": 0,
+  "material": "Wood",
+  "color": "BE7C40",
+  "center": [
+   0.0,
+   0.6,
+   2.775
+  ],
+  "size": [
+   18.6,
+   1.2,
+   1.85
+  ]
+ },
+ {
+  "name": "Cabin_Floor_04_Plank",
+  "level": 1,
+  "kind": "Plank",
+  "section": "Floor",
+  "stage": 1,
+  "row": 0,
+  "material": "Wood",
+  "color": "B77538",
+  "center": [
+   0.0,
+   0.6,
+   0.925
+  ],
+  "size": [
+   18.6,
+   1.2,
+   1.85
+  ]
+ },
+ {
+  "name": "Cabin_Floor_05_Plank",
+  "level": 1,
+  "kind": "Plank",
+  "section": "Floor",
+  "stage": 1,
+  "row": 0,
+  "material": "Wood",
+  "color": "BE7C40",
+  "center": [
+   0.0,
+   0.6,
+   -0.925
+  ],
+  "size": [
+   18.6,
+   1.2,
+   1.85
+  ]
+ },
+ {
+  "name": "Cabin_Floor_06_Plank",
+  "level": 1,
+  "kind": "Plank",
+  "section": "Floor",
+  "stage": 1,
+  "row": 0,
+  "material": "Wood",
+  "color": "B77538",
+  "center": [
+   0.0,
+   0.6,
+   -2.775
+  ],
+  "size": [
+   18.6,
+   1.2,
+   1.85
+  ]
+ },
+ {
+  "name": "Cabin_Floor_07_Plank",
+  "level": 1,
+  "kind": "Plank",
+  "section": "Floor",
+  "stage": 1,
+  "row": 0,
+  "material": "Wood",
+  "color": "BE7C40",
+  "center": [
+   0.0,
+   0.6,
+   -4.625
+  ],
+  "size": [
+   18.6,
+   1.2,
+   1.85
+  ]
+ },
+ {
+  "name": "Cabin_Floor_08_Plank",
+  "level": 1,
+  "kind": "Plank",
+  "section": "Floor",
+  "stage": 1,
+  "row": 0,
+  "material": "Wood",
+  "color": "B77538",
+  "center": [
+   0.0,
+   0.6,
+   -6.475
+  ],
+  "size": [
+   18.6,
+   1.2,
+   1.85
+  ]
+ },
+ {
+  "name": "Cabin_WallsLow_01_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsLow",
+  "stage": 2,
+  "row": 1,
+  "material": "Wood",
+  "color": "D99648",
+  "center": [
+   -7.5,
+   1.8,
+   6.8
+  ],
+  "size": [
+   5.0,
+   1.2,
+   1.2
+  ]
+ },
+ {
+  "name": "Cabin_WallsLow_02_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsLow",
+  "stage": 2,
+  "row": 1,
+  "material": "Wood",
+  "color": "D99648",
+  "center": [
+   4.8,
+   1.8,
+   6.8
+  ],
+  "size": [
+   10.4,
+   1.2,
+   1.2
+  ]
+ },
+ {
+  "name": "Cabin_WallsLow_03_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsLow",
+  "stage": 2,
+  "row": 1,
+  "material": "Wood",
+  "color": "E2A158",
+  "center": [
+   0.0,
+   1.8,
+   -6.8
+  ],
+  "size": [
+   20.0,
+   1.2,
+   1.2
+  ]
+ },
+ {
+  "name": "Cabin_WallsLow_04_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsLow",
+  "stage": 2,
+  "row": 2,
+  "material": "Wood",
+  "color": "D9984D",
+  "center": [
+   -7.5,
+   3.0,
+   6.8
+  ],
+  "size": [
+   5.0,
+   1.2,
+   1.2
+  ]
+ },
+ {
+  "name": "Cabin_WallsLow_05_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsLow",
+  "stage": 2,
+  "row": 2,
+  "material": "Wood",
+  "color": "D9984D",
+  "center": [
+   4.8,
+   3.0,
+   6.8
+  ],
+  "size": [
+   10.4,
+   1.2,
+   1.2
+  ]
+ },
+ {
+  "name": "Cabin_WallsLow_06_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsLow",
+  "stage": 2,
+  "row": 2,
+  "material": "Wood",
+  "color": "DF9F52",
+  "center": [
+   0.0,
+   3.0,
+   -6.8
+  ],
+  "size": [
+   20.0,
+   1.2,
+   1.2
+  ]
+ },
+ {
+  "name": "Cabin_WallsLow_07_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsLow",
+  "stage": 2,
+  "row": 3,
+  "material": "Wood",
+  "color": "E2A158",
+  "center": [
+   -7.5,
+   4.2,
+   6.8
+  ],
+  "size": [
+   5.0,
+   1.2,
+   1.2
+  ]
+ },
+ {
+  "name": "Cabin_WallsLow_08_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsLow",
+  "stage": 2,
+  "row": 3,
+  "material": "Wood",
+  "color": "E2A158",
+  "center": [
+   4.8,
+   4.2,
+   6.8
+  ],
+  "size": [
+   10.4,
+   1.2,
+   1.2
+  ]
+ },
+ {
+  "name": "Cabin_WallsLow_09_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsLow",
+  "stage": 2,
+  "row": 3,
+  "material": "Wood",
+  "color": "D58F44",
+  "center": [
+   0.0,
+   4.2,
+   -6.8
+  ],
+  "size": [
+   20.0,
+   1.2,
+   1.2
+  ]
+ },
+ {
+  "name": "Cabin_WallsMid_01_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsMid",
+  "stage": 3,
+  "row": 4,
+  "material": "Wood",
+  "color": "DF9F52",
+  "center": [
+   -7.5,
+   5.4,
+   6.8
+  ],
+  "size": [
+   5.0,
+   1.2,
+   1.2
+  ]
+ },
+ {
+  "name": "Cabin_WallsMid_02_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsMid",
+  "stage": 3,
+  "row": 4,
+  "material": "Wood",
+  "color": "DF9F52",
+  "center": [
+   0.9,
+   5.4,
+   6.8
+  ],
+  "size": [
+   2.6,
+   1.2,
+   1.2
+  ]
+ },
+ {
+  "name": "Cabin_WallsMid_03_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsMid",
+  "stage": 3,
+  "row": 4,
+  "material": "Wood",
+  "color": "DF9F52",
+  "center": [
+   8.0,
+   5.4,
+   6.8
+  ],
+  "size": [
+   4.0,
+   1.2,
+   1.2
+  ]
+ },
+ {
+  "name": "Cabin_WallsMid_04_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsMid",
+  "stage": 3,
+  "row": 4,
+  "material": "Wood",
+  "color": "D99648",
+  "center": [
+   0.0,
+   5.4,
+   -6.8
+  ],
+  "size": [
+   20.0,
+   1.2,
+   1.2
+  ]
+ },
+ {
+  "name": "Cabin_WallsMid_05_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsMid",
+  "stage": 3,
+  "row": 5,
+  "material": "Wood",
+  "color": "D58F44",
+  "center": [
+   -7.5,
+   6.6,
+   6.8
+  ],
+  "size": [
+   5.0,
+   1.2,
+   1.2
+  ]
+ },
+ {
+  "name": "Cabin_WallsMid_06_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsMid",
+  "stage": 3,
+  "row": 5,
+  "material": "Wood",
+  "color": "D58F44",
+  "center": [
+   0.9,
+   6.6,
+   6.8
+  ],
+  "size": [
+   2.6,
+   1.2,
+   1.2
+  ]
+ },
+ {
+  "name": "Cabin_WallsMid_07_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsMid",
+  "stage": 3,
+  "row": 5,
+  "material": "Wood",
+  "color": "D58F44",
+  "center": [
+   8.0,
+   6.6,
+   6.8
+  ],
+  "size": [
+   4.0,
+   1.2,
+   1.2
+  ]
+ },
+ {
+  "name": "Cabin_WallsMid_08_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsMid",
+  "stage": 3,
+  "row": 5,
+  "material": "Wood",
+  "color": "D9984D",
+  "center": [
+   0.0,
+   6.6,
+   -6.8
+  ],
+  "size": [
+   20.0,
+   1.2,
+   1.2
+  ]
+ },
+ {
+  "name": "Cabin_WallsMid_09_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsMid",
+  "stage": 3,
+  "row": 6,
+  "material": "Wood",
+  "color": "D99648",
+  "center": [
+   -7.5,
+   7.8,
+   6.8
+  ],
+  "size": [
+   5.0,
+   1.2,
+   1.2
+  ]
+ },
+ {
+  "name": "Cabin_WallsMid_10_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsMid",
+  "stage": 3,
+  "row": 6,
+  "material": "Wood",
+  "color": "D99648",
+  "center": [
+   0.9,
+   7.8,
+   6.8
+  ],
+  "size": [
+   2.6,
+   1.2,
+   1.2
+  ]
+ },
+ {
+  "name": "Cabin_WallsMid_11_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsMid",
+  "stage": 3,
+  "row": 6,
+  "material": "Wood",
+  "color": "D99648",
+  "center": [
+   8.0,
+   7.8,
+   6.8
+  ],
+  "size": [
+   4.0,
+   1.2,
+   1.2
+  ]
+ },
+ {
+  "name": "Cabin_WallsMid_12_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsMid",
+  "stage": 3,
+  "row": 6,
+  "material": "Wood",
+  "color": "E2A158",
+  "center": [
+   0.0,
+   7.8,
+   -6.8
+  ],
+  "size": [
+   20.0,
+   1.2,
+   1.2
+  ]
+ },
+ {
+  "name": "Cabin_WallsTop_01_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsTop",
+  "stage": 4,
+  "row": 7,
+  "material": "Wood",
+  "color": "D9984D",
+  "center": [
+   -7.5,
+   9.0,
+   6.8
+  ],
+  "size": [
+   5.0,
+   1.2,
+   1.2
+  ]
+ },
+ {
+  "name": "Cabin_WallsTop_02_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsTop",
+  "stage": 4,
+  "row": 7,
+  "material": "Wood",
+  "color": "D9984D",
+  "center": [
+   4.8,
+   9.0,
+   6.8
+  ],
+  "size": [
+   10.4,
+   1.2,
+   1.2
+  ]
+ },
+ {
+  "name": "Cabin_WallsTop_03_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsTop",
+  "stage": 4,
+  "row": 7,
+  "material": "Wood",
+  "color": "DF9F52",
+  "center": [
+   0.0,
+   9.0,
+   -6.8
+  ],
+  "size": [
+   20.0,
+   1.2,
+   1.2
+  ]
+ },
+ {
+  "name": "Cabin_WallsTop_04_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsTop",
+  "stage": 4,
+  "row": 8,
+  "material": "Wood",
+  "color": "E2A158",
+  "center": [
+   0.0,
+   10.2,
+   6.8
+  ],
+  "size": [
+   20.0,
+   1.2,
+   1.2
+  ]
+ },
+ {
+  "name": "Cabin_WallsTop_05_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsTop",
+  "stage": 4,
+  "row": 8,
+  "material": "Wood",
+  "color": "D58F44",
+  "center": [
+   0.0,
+   10.2,
+   -6.8
+  ],
+  "size": [
+   20.0,
+   1.2,
+   1.2
+  ]
+ },
+ {
+  "name": "Cabin_WallsLow_10_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsLow",
+  "stage": 2,
+  "row": 1,
+  "material": "Wood",
+  "color": "E2A158",
+  "center": [
+   -8.7,
+   2.1,
+   -0.0
+  ],
+  "size": [
+   1.2,
+   1.8,
+   16.0
+  ]
+ },
+ {
+  "name": "Cabin_WallsLow_11_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsLow",
+  "stage": 2,
+  "row": 2,
+  "material": "Wood",
+  "color": "DF9F52",
+  "center": [
+   -8.7,
+   3.6,
+   -0.0
+  ],
+  "size": [
+   1.2,
+   1.2,
+   16.0
+  ]
+ },
+ {
+  "name": "Cabin_WallsLow_12_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsLow",
+  "stage": 2,
+  "row": 3,
+  "material": "Wood",
+  "color": "D58F44",
+  "center": [
+   -8.7,
+   4.8,
+   -0.0
+  ],
+  "size": [
+   1.2,
+   1.2,
+   16.0
+  ]
+ },
+ {
+  "name": "Cabin_WallsMid_13_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsMid",
+  "stage": 3,
+  "row": 4,
+  "material": "Wood",
+  "color": "D99648",
+  "center": [
+   -8.7,
+   6.0,
+   -0.0
+  ],
+  "size": [
+   1.2,
+   1.2,
+   16.0
+  ]
+ },
+ {
+  "name": "Cabin_WallsMid_14_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsMid",
+  "stage": 3,
+  "row": 5,
+  "material": "Wood",
+  "color": "D9984D",
+  "center": [
+   -8.7,
+   7.2,
+   -0.0
+  ],
+  "size": [
+   1.2,
+   1.2,
+   16.0
+  ]
+ },
+ {
+  "name": "Cabin_WallsMid_15_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsMid",
+  "stage": 3,
+  "row": 6,
+  "material": "Wood",
+  "color": "E2A158",
+  "center": [
+   -8.7,
+   8.4,
+   -0.0
+  ],
+  "size": [
+   1.2,
+   1.2,
+   16.0
+  ]
+ },
+ {
+  "name": "Cabin_WallsTop_06_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsTop",
+  "stage": 4,
+  "row": 7,
+  "material": "Wood",
+  "color": "DF9F52",
+  "center": [
+   -8.7,
+   9.6,
+   -0.0
+  ],
+  "size": [
+   1.2,
+   1.2,
+   16.0
+  ]
+ },
+ {
+  "name": "Cabin_WallsTop_07_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsTop",
+  "stage": 4,
+  "row": 8,
+  "material": "Wood",
+  "color": "D58F44",
+  "center": [
+   -8.7,
+   10.87187,
+   -0.0
+  ],
+  "size": [
+   1.2,
+   1.34374,
+   16.0
+  ]
+ },
+ {
+  "name": "Cabin_WallsLow_13_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsLow",
+  "stage": 2,
+  "row": 1,
+  "material": "Wood",
+  "color": "D58F44",
+  "center": [
+   8.7,
+   2.1,
+   -0.0
+  ],
+  "size": [
+   1.2,
+   1.8,
+   16.0
+  ]
+ },
+ {
+  "name": "Cabin_WallsLow_14_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsLow",
+  "stage": 2,
+  "row": 2,
+  "material": "Wood",
+  "color": "D99648",
+  "center": [
+   8.7,
+   3.6,
+   -0.0
+  ],
+  "size": [
+   1.2,
+   1.2,
+   16.0
+  ]
+ },
+ {
+  "name": "Cabin_WallsLow_15_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsLow",
+  "stage": 2,
+  "row": 3,
+  "material": "Wood",
+  "color": "D9984D",
+  "center": [
+   8.7,
+   4.8,
+   5.25
+  ],
+  "size": [
+   1.2,
+   1.2,
+   5.5
+  ]
+ },
+ {
+  "name": "Cabin_WallsLow_16_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsLow",
+  "stage": 2,
+  "row": 3,
+  "material": "Wood",
+  "color": "D9984D",
+  "center": [
+   8.7,
+   4.8,
+   -4.65
+  ],
+  "size": [
+   1.2,
+   1.2,
+   6.7
+  ]
+ },
+ {
+  "name": "Cabin_WallsMid_16_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsMid",
+  "stage": 3,
+  "row": 4,
+  "material": "Wood",
+  "color": "E2A158",
+  "center": [
+   8.7,
+   6.0,
+   5.25
+  ],
+  "size": [
+   1.2,
+   1.2,
+   5.5
+  ]
+ },
+ {
+  "name": "Cabin_WallsMid_17_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsMid",
+  "stage": 3,
+  "row": 4,
+  "material": "Wood",
+  "color": "E2A158",
+  "center": [
+   8.7,
+   6.0,
+   -4.65
+  ],
+  "size": [
+   1.2,
+   1.2,
+   6.7
+  ]
+ },
+ {
+  "name": "Cabin_WallsMid_18_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsMid",
+  "stage": 3,
+  "row": 5,
+  "material": "Wood",
+  "color": "DF9F52",
+  "center": [
+   8.7,
+   7.2,
+   5.25
+  ],
+  "size": [
+   1.2,
+   1.2,
+   5.5
+  ]
+ },
+ {
+  "name": "Cabin_WallsMid_19_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsMid",
+  "stage": 3,
+  "row": 5,
+  "material": "Wood",
+  "color": "DF9F52",
+  "center": [
+   8.7,
+   7.2,
+   -4.65
+  ],
+  "size": [
+   1.2,
+   1.2,
+   6.7
+  ]
+ },
+ {
+  "name": "Cabin_WallsMid_20_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsMid",
+  "stage": 3,
+  "row": 6,
+  "material": "Wood",
+  "color": "D58F44",
+  "center": [
+   8.7,
+   8.4,
+   -0.0
+  ],
+  "size": [
+   1.2,
+   1.2,
+   16.0
+  ]
+ },
+ {
+  "name": "Cabin_WallsTop_08_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsTop",
+  "stage": 4,
+  "row": 7,
+  "material": "Wood",
+  "color": "D99648",
+  "center": [
+   8.7,
+   9.6,
+   -0.0
+  ],
+  "size": [
+   1.2,
+   1.2,
+   16.0
+  ]
+ },
+ {
+  "name": "Cabin_WallsTop_09_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsTop",
+  "stage": 4,
+  "row": 8,
+  "material": "Wood",
+  "color": "D9984D",
+  "center": [
+   8.7,
+   10.87187,
+   -0.0
+  ],
+  "size": [
+   1.2,
+   1.34374,
+   16.0
+  ]
+ },
+ {
+  "name": "Cabin_WallsTop_10_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsTop",
+  "stage": 4,
+  "row": 9,
+  "material": "Wood",
+  "color": "DF9F52",
+  "center": [
+   0.0,
+   11.5,
+   6.8
+  ],
+  "size": [
+   16.2,
+   1.4,
+   1.2
+  ]
+ },
+ {
+  "name": "Cabin_WallsTop_11_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsTop",
+  "stage": 4,
+  "row": 10,
+  "material": "Wood",
+  "color": "D9984D",
+  "center": [
+   0.0,
+   12.9,
+   6.8
+  ],
+  "size": [
+   13.6,
+   1.4,
+   1.2
+  ]
+ },
+ {
+  "name": "Cabin_WallsTop_12_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsTop",
+  "stage": 4,
+  "row": 11,
+  "material": "Wood",
+  "color": "E2A158",
+  "center": [
+   0.0,
+   14.3,
+   6.8
+  ],
+  "size": [
+   8.0,
+   1.4,
+   1.2
+  ]
+ },
+ {
+  "name": "Cabin_WallsTop_13_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsTop",
+  "stage": 4,
+  "row": 9,
+  "material": "Wood",
+  "color": "DF9F52",
+  "center": [
+   0.0,
+   11.5,
+   -6.8
+  ],
+  "size": [
+   16.2,
+   1.4,
+   1.2
+  ]
+ },
+ {
+  "name": "Cabin_WallsTop_14_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsTop",
+  "stage": 4,
+  "row": 10,
+  "material": "Wood",
+  "color": "D9984D",
+  "center": [
+   0.0,
+   12.9,
+   -6.8
+  ],
+  "size": [
+   13.6,
+   1.4,
+   1.2
+  ]
+ },
+ {
+  "name": "Cabin_WallsTop_15_Log",
+  "level": 1,
+  "kind": "Log",
+  "section": "WallsTop",
+  "stage": 4,
+  "row": 11,
+  "material": "Wood",
+  "color": "E2A158",
+  "center": [
+   0.0,
+   14.3,
+   -6.8
+  ],
+  "size": [
+   8.0,
+   1.4,
+   1.2
+  ]
+ },
+ {
+  "name": "Cabin_Roof_01_Ridge",
+  "level": 1,
+  "kind": "Ridge",
+  "section": "Roof",
+  "stage": 5,
+  "row": 0,
+  "material": "Wood",
+  "color": "744129",
+  "center": [
+   0.0,
+   15.29508,
+   -0.0
+  ],
+  "size": [
+   2.36065,
+   0.59016,
+   16.9
+  ]
+ },
+ {
+  "name": "Cabin_Roof_02_RoofBoard",
+  "level": 1,
+  "kind": "RoofBoard",
+  "section": "Roof",
+  "stage": 5,
+  "row": 0,
+  "material": "Wood",
+  "color": "744129",
+  "center": [
+   -5.3,
+   13.275,
+   6.45
+  ],
+  "size": [
+   10.6,
+   5.89097,
+   4.3
+  ]
+ },
+ {
+  "name": "Cabin_Roof_03_RoofBoard",
+  "level": 1,
+  "kind": "RoofBoard",
+  "section": "Roof",
+  "stage": 5,
+  "row": 0,
+  "material": "Wood",
+  "color": "6E3D27",
+  "center": [
+   -5.3,
+   13.275,
+   2.15
+  ],
+  "size": [
+   10.6,
+   5.89097,
+   4.3
+  ]
+ },
+ {
+  "name": "Cabin_Roof_04_RoofBoard",
+  "level": 1,
+  "kind": "RoofBoard",
+  "section": "Roof",
+  "stage": 5,
+  "row": 0,
+  "material": "Wood",
+  "color": "744129",
+  "center": [
+   -5.3,
+   13.275,
+   -2.15
+  ],
+  "size": [
+   10.6,
+   5.89097,
+   4.3
+  ]
+ },
+ {
+  "name": "Cabin_Roof_05_RoofBoard",
+  "level": 1,
+  "kind": "RoofBoard",
+  "section": "Roof",
+  "stage": 5,
+  "row": 0,
+  "material": "Wood",
+  "color": "7B462B",
+  "center": [
+   -5.3,
+   13.275,
+   -6.45
+  ],
+  "size": [
+   10.6,
+   5.89097,
+   4.3
+  ]
+ },
+ {
+  "name": "Cabin_Roof_06_RoofBoard",
+  "level": 1,
+  "kind": "RoofBoard",
+  "section": "Roof",
+  "stage": 5,
+  "row": 0,
+  "material": "Wood",
+  "color": "744129",
+  "center": [
+   5.3,
+   13.275,
+   6.45
+  ],
+  "size": [
+   10.6,
+   5.89097,
+   4.3
+  ]
+ },
+ {
+  "name": "Cabin_Roof_07_RoofBoard",
+  "level": 1,
+  "kind": "RoofBoard",
+  "section": "Roof",
+  "stage": 5,
+  "row": 0,
+  "material": "Wood",
+  "color": "6E3D27",
+  "center": [
+   5.3,
+   13.275,
+   2.15
+  ],
+  "size": [
+   10.6,
+   5.89097,
+   4.3
+  ]
+ },
+ {
+  "name": "Cabin_Roof_08_RoofBoard",
+  "level": 1,
+  "kind": "RoofBoard",
+  "section": "Roof",
+  "stage": 5,
+  "row": 0,
+  "material": "Wood",
+  "color": "744129",
+  "center": [
+   5.3,
+   13.275,
+   -2.15
+  ],
+  "size": [
+   10.6,
+   5.89097,
+   4.3
+  ]
+ },
+ {
+  "name": "Cabin_Roof_09_RoofBoard",
+  "level": 1,
+  "kind": "RoofBoard",
+  "section": "Roof",
+  "stage": 5,
+  "row": 0,
+  "material": "Wood",
+  "color": "7B462B",
+  "center": [
+   5.3,
+   13.275,
+   -6.45
+  ],
+  "size": [
+   10.6,
+   5.89097,
+   4.3
+  ]
+ },
+ {
+  "name": "Cabin_Openings_01_DoorFrame",
+  "level": 1,
+  "kind": "DoorFrame",
+  "section": "Openings",
+  "stage": 6,
+  "row": 0,
+  "material": "Wood",
+  "color": "CE8840",
+  "center": [
+   -2.7,
+   5.4,
+   6.88
+  ],
+  "size": [
+   4.6,
+   8.4,
+   1.4
+  ]
+ },
+ {
+  "name": "Cabin_Openings_02_Door",
+  "level": 1,
+  "kind": "Door",
+  "section": "Openings",
+  "stage": 6,
+  "row": 0,
+  "material": "Wood",
+  "color": "B16B32",
+  "center": [
+   -2.71,
+   5.2,
+   7.12
+  ],
+  "size": [
+   3.98,
+   8.0,
+   0.36
+  ]
+ },
+ {
+  "name": "Cabin_Openings_03_WindowFrame",
+  "level": 1,
+  "kind": "WindowFrame",
+  "section": "Openings",
+  "stage": 6,
+  "row": 0,
+  "material": "Wood",
+  "color": "CE8840",
+  "center": [
+   4.1,
+   6.6,
+   6.88
+  ],
+  "size": [
+   3.8,
+   3.6,
+   1.4
+  ]
+ },
+ {
+  "name": "Cabin_Openings_04_Glass",
+  "level": 1,
+  "kind": "Glass",
+  "section": "Openings",
+  "stage": 6,
+  "row": 0,
+  "material": "Glass",
+  "color": "60B5E7",
+  "center": [
+   4.1,
+   6.6,
+   7.16
+  ],
+  "size": [
+   3.2,
+   3.0,
+   0.16
+  ]
+ },
+ {
+  "name": "Cabin_Openings_05_WindowFrame",
+  "level": 1,
+  "kind": "WindowFrame",
+  "section": "Openings",
+  "stage": 6,
+  "row": 0,
+  "material": "Wood",
+  "color": "CE8840",
+  "center": [
+   8.78,
+   6.0,
+   0.6
+  ],
+  "size": [
+   1.4,
+   3.6,
+   3.8
+  ]
+ },
+ {
+  "name": "Cabin_Openings_06_Glass",
+  "level": 1,
+  "kind": "Glass",
+  "section": "Openings",
+  "stage": 6,
+  "row": 0,
+  "material": "Glass",
+  "color": "60B5E7",
+  "center": [
+   9.06,
+   6.0,
+   0.6
+  ],
+  "size": [
+   0.16,
+   3.0,
+   3.2
+  ]
+ }
+]

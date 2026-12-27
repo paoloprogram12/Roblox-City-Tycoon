@@ -1,4 +1,4 @@
--- Testing only: an extra plot with a finished vendor stand and all three shacks on it, to build
+-- Testing only: an extra plot with a finished vendor stand, all three shacks and a cabin on it, to build
 -- on and tear down. It is only made in Studio, so it never appears in the published game.
 --   * The blue pad next to spawn takes you there, and another one brings you back.
 --   * The green pad on the plot puts everything back and tops up your materials.
@@ -11,6 +11,7 @@ local RunService = game:GetService("RunService")
 local BuildingCatalog = require(ReplicatedStorage.Shared.BuildingCatalog)
 local MapLayout = require(ReplicatedStorage.Shared.MapLayout)
 local PlotGrid = require(ReplicatedStorage.Shared.PlotGrid)
+local HouseDoor = require(script.Parent.HouseDoor)
 local StepPad = require(script.Parent.StepPad)
 
 if not RunService:IsStudio() then
@@ -27,6 +28,7 @@ local BUILDINGS = {
 	{ "FramedShackLevel1", 9, 20 },
 	{ "FramedShackLevel2", 15, 20 },
 	{ "FramedShackLevel3", 25, 20 },
+	{ "Cabin", 33, 20 },
 }
 
 local templates = ReplicatedStorage:WaitForChild("Buildings")
@@ -75,6 +77,7 @@ local function fill(player: Player)
 		} do
 			model:SetAttribute(name, value)
 		end
+		HouseDoor.attach(model)
 		model.Parent = plot.Buildings
 	end
 end

@@ -41,7 +41,7 @@ local SETTLE_TIME = 1.5 -- wait for the construction props to pop away before th
 local REACH = 22 -- how close you have to be to use the menus
 -- Which sign and mailbox each kind of home gets.
 local signs = { vacant = "ShackSign", taken = "ShackMailbox" }
-local PROPS = { Shack = signs, House = signs }
+local PROPS = { Shack = signs, Cabin = signs, House = signs }
 local NOT_SOLID = { Grass = true, Flyer = true, Flag = true } -- the flag swings up and down
 local BODY = { Floor = true, Side = true, Back = true, Tin = true, Board = true, Scrap = true } -- the wide part
 local CORE_GAP = 0.45 -- how far below the top the smooth core stops, so you stand on the real thing
@@ -77,9 +77,16 @@ local function findSpot(model: Model, plot: Model): CFrame
 	params.FilterType = Enum.RaycastFilterType.Include
 	params.FilterDescendantsInstances = { plot:FindFirstChild("Buildings") :: Instance, plot:FindFirstChild("Resources") :: Instance, curbside(plot) }
 	local first
+	-- The front is -Z. Out of the way of the door: the other side of the front comes first.
+	local right, left = Vector3.new(half.X - 1.5, 0, -half.Z - 2.2), Vector3.new(-half.X + 0.5, 0, -half.Z - 2.2)
+	for _, part in model:GetDescendants() do
+		if part:GetAttribute("Kind") == "DoorFrame" and box:PointToObjectSpace(part.Position).X > 1 then
+			right, left = left, right
+			break
+		end
+	end
 	for _, offset in {
-		-- The front is -Z. The door is on the -X side of it, so try the other side first.
-		Vector3.new(half.X - 1.5, 0, -half.Z - 2.2), Vector3.new(-half.X + 0.5, 0, -half.Z - 2.2),
+		right, left,
 		Vector3.new(half.X + 2.8, 0, -half.Z + 1), Vector3.new(-half.X - 2.8, 0, -half.Z + 1),
 		Vector3.new(half.X + 2.8, 0, half.Z - 1), Vector3.new(-half.X - 2.8, 0, half.Z - 1),
 		Vector3.new(half.X - 1.5, 0, half.Z + 2.2), Vector3.new(-half.X + 1.5, 0, half.Z + 2.2),
@@ -157,6 +164,10 @@ local function addCore(prop: Model, spot: CFrame)
 	core.Parent = prop
 end
 
+local function owned(name: string): string
+	return name .. (if string.sub(name, -1) == "s" then "'" else "'s")
+end
+
 -- Swaps in the right prop and prompt for the home's state.
 local function dress(home)
 	if home.prop then
@@ -188,7 +199,7 @@ local function dress(home)
 		home.prop, home.health = prop, PROP_HEALTH
 	end
 	local text = PROMPTS[home.state]
-	home.prompt.ObjectText = if home.state == "taken" then home.tenant.name .. "'s mailbox (hold to open)" else text[1]
+	home.prompt.ObjectText = if home.state == "taken" then owned(home.tenant.name) .. " mailbox (hold to open)" else text[1]
 	home.prompt.HoldDuration = if home.state == "taken" then HOLD_TIME else 0
 	home.prompt.ActionText = text[2]
 	home.model:SetAttribute("Tenancy", home.state)

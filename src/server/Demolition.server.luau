@@ -49,11 +49,13 @@ local HEALTH = {
 	-- Floor and skin.
 	-- A house: whole wall sections, so they take a bit more.
 	Slab = 12, Stud = 3, Truss = 6, RoofDeck = 6, Shingle = 1, RoofTrim = 1, FloorPlank = 1, Window = 2, Glass = 1, Door = 3, DoorFrame = 2, Drywall = 2, Corner = 2,
+	-- A cabin.
+	Log = 5, WindowFrame = 2,
 	Plank = 5, Board = 3, Siding = 3, Brace = 2, RoofBoard = 4, Batten = 2, Rafter = 4, Step = 2,
 }
 local DEFAULT_HEALTH = 3
 -- Which kinds hold the building up, for buildings whose pieces have no Role.
-local FRAME = { Plank = true, Post = true, Plate = true, Ridge = true, Beam = true, Rail = true, Rafter = true }
+local FRAME = { Plank = true, Post = true, Plate = true, Ridge = true, Beam = true, Rail = true, Rafter = true, Log = true }
 
 local rng = Random.new()
 local buildings: { [Model]: any } = {}
@@ -216,6 +218,25 @@ local function takeOut(data, piece)
 	end
 end
 
+-- Logs land rolling, away from the middle of the building, or the way they were hit.
+local LOG = PhysicalProperties.new(0.7, 0.6, 0.15) -- weight, friction, bounce
+local function roll(data, part, push: Vector3?)
+	if part:GetAttribute("Kind") ~= "Log" then
+		return
+	end
+	part.CustomPhysicalProperties = LOG
+	local along = if part.Size.X > part.Size.Z then part.CFrame.RightVector else part.CFrame.LookVector
+	local side = along:Cross(Vector3.yAxis)
+	local toward = push or part.Position - data.model:GetPivot().Position
+	if toward:Dot(side) < 0 then
+		side = -side
+	end
+	local speed = rng:NextNumber(6, 11)
+	part.AssemblyLinearVelocity += side * speed
+	-- Spinning the way a wheel does at that speed.
+	part.AssemblyAngularVelocity = Vector3.yAxis:Cross(side) * speed / (part.Size.Y / 2)
+end
+
 -- One board snaps where it is. Long straight ones break in two.
 local function snap(data, piece, push: Vector3)
 	local part = piece.part
@@ -234,6 +255,7 @@ local function snap(data, piece, push: Vector3)
 		push *= 0.6
 	end
 	release(data, part, push, Vector3.yAxis:Cross(push) * 0.2)
+	roll(data, part, push)
 end
 
 -- Unsupported boards fall in panels: nailed together until they land, then they scatter.
@@ -250,7 +272,7 @@ local function fall(data, falling)
 		end
 		local welds = {}
 		local first = chunk[1].part
-		for i = 2, #chunk do
+		for i = 2, if chunk[1].kind == "Log" then 1 else #chunk do -- logs are only stacked
 			local weld = Instance.new("WeldConstraint")
 			weld.Part0, weld.Part1 = first, chunk[i].part
 			weld.Parent = first
@@ -259,6 +281,7 @@ local function fall(data, falling)
 		local spin = Vector3.new(rng:NextNumber(-0.5, 0.5), rng:NextNumber(-0.2, 0.2), rng:NextNumber(-0.5, 0.5))
 		for _, piece in chunk do
 			release(data, piece.part, Vector3.new(0, -2, 0), spin)
+			roll(data, piece.part)
 		end
 		local drop = math.max(center.Y - base, 0.5)
 		local landing = math.sqrt(2 * drop / workspace.Gravity) + 0.1
