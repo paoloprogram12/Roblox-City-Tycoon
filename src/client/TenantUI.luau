@@ -402,7 +402,7 @@ function TenantUI.start(onOpen: () -> ())
 		end
 	end)
 	local function watchPrompt(prompt: Instance)
-		if prompt:IsA("ProximityPrompt") and (prompt.Name == "TenantPrompt" or prompt.Name == "ShopPrompt") then
+		if prompt:IsA("ProximityPrompt") and (prompt.Name == "TenantPrompt" or prompt.Name == "ShopPrompt" or prompt.Name == "DoorPrompt") then
 			clickable[prompt] = true
 			setClickable(prompt)
 			prompt.Destroying:Connect(function()

@@ -97,7 +97,7 @@ local function setUp(model: Model, player: Player)
 		end)
 	end
 	for _, part in parts do
-		if not part:IsA("BasePart") then
+		if not part:IsA("BasePart") or part.Name == "Knob" then -- a doorknob goes with its door
 			continue
 		end
 		-- The board's box, measured along the building's own axes so rotated buildings work.
@@ -201,11 +201,19 @@ local function release(data, part: BasePart, velocity: Vector3, spin: Vector3)
 	part.Parent = plot and plot:FindFirstChild("Drops") or workspace -- cleared with the plot
 	part.AssemblyLinearVelocity = velocity
 	part.AssemblyAngularVelocity = spin
-	TweenService:Create(
-		part,
-		TweenInfo.new(FADE_TIME, Enum.EasingStyle.Quad, Enum.EasingDirection.In, 0, false, RUBBLE_TIME),
-		{ Transparency = 1 }
-	):Play()
+	local fading = { part }
+	for _, child in part:GetChildren() do
+		if child.Name == "Knob" then
+			table.insert(fading, child)
+		end
+	end
+	for _, thing in fading do
+		TweenService:Create(
+			thing,
+			TweenInfo.new(FADE_TIME, Enum.EasingStyle.Quad, Enum.EasingDirection.In, 0, false, RUBBLE_TIME),
+			{ Transparency = 1 }
+		):Play()
+	end
 	Debris:AddItem(part, RUBBLE_TIME + FADE_TIME + 0.2)
 end
 

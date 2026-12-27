@@ -10,6 +10,7 @@ local TweenService = game:GetService("TweenService")
 local NPCLooks = require(ReplicatedStorage.Shared.NPCLooks)
 local TenantCatalog = require(ReplicatedStorage.Shared.TenantCatalog)
 local CollisionGroups = require(script.Parent.CollisionGroups)
+local HouseDoor = require(script.Parent.HouseDoor)
 
 local TenantNPC = {}
 
@@ -215,20 +216,56 @@ local function newPerson(kind: string, name: string, home, index: number, count:
 		return true
 	end
 
-	-- Walks there along a path round trees and buildings. False if it can't, or gives up.
-	local function goTo(point: Vector3): boolean
+	-- The way from one point to another, or nil. Paths don't notice a house's thin walls and cut
+	-- through it; those don't count.
+	local function route(from: Vector3, to: Vector3): { PathWaypoint }?
 		local path = PathfindingService:CreatePath({ AgentRadius = 1.6, AgentHeight = 5, AgentCanJump = true })
-		local ok = pcall(path.ComputeAsync, path, root.Position, point)
+		local ok = pcall(path.ComputeAsync, path, from, to)
 		if not ok or path.Status ~= Enum.PathStatus.Success then
-			return false
+			return nil
 		end
 		local waypoints = path:GetWaypoints()
-		-- Paths don't notice a house's thin walls and cut through it. Somewhere else, then.
 		for _, waypoint in waypoints do
 			local at = boxCFrame:PointToObjectSpace(waypoint.Position)
 			if math.abs(at.X) < half.X - 2.5 and math.abs(at.Z) < half.Z - 2.5 then
-				return false
+				return nil
 			end
+		end
+		return waypoints
+	end
+
+	-- The same, past the corners on one side of the home.
+	local function around(from: Vector3, to: Vector3): { PathWaypoint }?
+		local start, finish = boxCFrame:PointToObjectSpace(from), boxCFrame:PointToObjectSpace(to)
+		local near = if start.X + finish.X >= 0 then 1 else -1 -- the shorter side first
+		for _, side in { near, -near } do
+			local stops = { from }
+			for _, z in if start.Z > finish.Z then { 1, -1 } else { -1, 1 } do
+				local out = if z < 0 then 7 else 3 -- wide of the mailbox out front
+				local corner = boxCFrame:PointToWorldSpace(Vector3.new(side * (half.X + 3), 0, z * (half.Z + out)))
+				table.insert(stops, Vector3.new(corner.X, top, corner.Z))
+			end
+			table.insert(stops, to)
+			local all = {}
+			for i = 2, #stops do
+				local leg = route(stops[i - 1], stops[i])
+				if not leg then
+					break
+				end
+				table.move(leg, 1, #leg, #all + 1, all)
+				if i == #stops then
+					return all
+				end
+			end
+		end
+		return nil
+	end
+
+	-- Walks there along a path round trees and buildings. False if it can't, or gives up.
+	local function goTo(point: Vector3): boolean
+		local waypoints = route(root.Position, point) or around(root.Position, point)
+		if not waypoints then
+			return false
 		end
 		for i, waypoint in waypoints do
 			if i == 1 then
@@ -293,7 +330,10 @@ local function newPerson(kind: string, name: string, home, index: number, count:
 		if not goTo(Vector3.new(outside.X, top, outside.Z)) then
 			return
 		end
-		if straightTo(inside) then
+		HouseDoor.hold(home.model)
+		local entered = straightTo(inside)
+		HouseDoor.release(home.model) -- shuts behind them
+		if entered then
 			if count > 1 then
 				straightTo(inside + boxCFrame:VectorToWorldSpace(INDOORS[(index - 1) % #INDOORS + 1]))
 			end
@@ -302,8 +342,12 @@ local function newPerson(kind: string, name: string, home, index: number, count:
 				straightTo(inside) -- back to the door
 			end
 		end
-		if living and body.Parent and not straightTo(outside) and living then
-			body:PivotTo(CFrame.new(outside.X, top + 3, outside.Z)) -- never trapped in there
+		if living and body.Parent then
+			HouseDoor.hold(home.model)
+			if not straightTo(outside) and living then
+				body:PivotTo(CFrame.new(outside.X, top + 3, outside.Z)) -- never trapped in there
+			end
+			HouseDoor.release(home.model)
 		end
 	end
 
