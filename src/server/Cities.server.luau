@@ -4,6 +4,7 @@
 -- What's in a save (all places are counted from the plot's own corner, so it fits any plot):
 --   cash, materials   drops still lying on the ground count as picked up
 --   tools             your level in each tool line (ToolCatalog)
+--   workers           who you hired (HiringCatalog)
 --   built             whether you've finished a shack before: the first one is quicker
 --   field             the trees, rocks and ore that are left (ResourceField)
 --   buildings         each with its place, and: b  how far it's built, if it isn't finished
@@ -13,12 +14,13 @@
 -- Rent goes on while you're away, until the mailbox is full.
 -- To save something new, add it to `pack` and `unpack`. Old saves won't have it, so allow for nil.
 --
--- Developers get three pads on the sidewalk in front of their plot (see DEVELOPERS).
+-- Developers get four pads on the sidewalk in front of their plot (see DEVELOPERS).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local BuildingCatalog = require(ReplicatedStorage.Shared.BuildingCatalog)
+local HiringCatalog = require(ReplicatedStorage.Shared.HiringCatalog)
 local MapLayout = require(ReplicatedStorage.Shared.MapLayout)
 local RoadCatalog = require(ReplicatedStorage.Shared.RoadCatalog)
 local RoadGrid = require(ReplicatedStorage.Shared.RoadGrid)
@@ -93,6 +95,10 @@ local function pack(session: Session)
 	}
 	for _, value in materials:GetChildren() do
 		city.materials[value.Name] = (value :: IntValue).Value
+	end
+	city.workers = {}
+	for i, worker in CityState.workers[session.player] or {} do
+		city.workers[i] = table.clone(worker)
 	end
 	for _, line in ToolCatalog.lines do
 		city.tools[line.id] = ToolCatalog.levelOf(session.player, line.id)
@@ -202,6 +208,13 @@ local function unpack(session: Session, city: any)
 		built = built or (entry.id == "Shack" and not entry.b) -- saves from before this was kept
 	end
 	player:SetAttribute("HasBuilt", built)
+	local workers = {}
+	for _, worker in if city then city.workers or {} else {} do
+		if HiringCatalog.tierById[worker.tier] and HiringCatalog.JOBS[worker.job] then
+			table.insert(workers, table.clone(worker))
+		end
+	end
+	CityState.workers[player] = workers
 	session.strange = {}
 	local rent, now = 0, workspace:GetServerTimeNow()
 	for i, entry in if city then city.buildings or {} else {} do
@@ -363,6 +376,9 @@ local function addPads(session: Session)
 		end
 		notice:FireClient(player, `All tools: level {level}`)
 	end)
+	pad("MoreCash", 44, "DEV: +$10,000", "5DBB2F", function()
+		values(session.player).Value += 10000
+	end)
 end
 
 local taken: { [Model]: boolean } = {}
@@ -438,6 +454,7 @@ local function leave(player: Player)
 	for _, pad in session.pads do
 		pad:Destroy()
 	end
+	CityState.workers[player] = nil
 	clear(session.plot)
 	session.plot:SetAttribute("OwnerUserId", 0)
 	session.plot:SetAttribute("Loading", nil)

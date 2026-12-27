@@ -1,4 +1,5 @@
--- Every kind of NPC who can rent a building. Rents are starting values.
+-- Every kind of NPC who can rent a building. A house takes over twice as long to build as a cabin, so
+-- it has to pay well over twice as much to be worth it.
 --   homes     which buildings they'd live in: the building's `home` and the lowest `level` they accept
 --   rent      { least, most } dollars per minute; each NPC rolls their own
 --   rents     what they pay somewhere else than usual, by the building's `home`
@@ -32,7 +33,7 @@ TenantCatalog.kinds = {
 		lines = { "I can fix that roof.", "Seen worse. Built worse.", "Got room for my tools?" },
 	},
 	{
-		id = "Couple", title = "Young couple", homes = { Cabin = 1, House = 1 }, rent = { 35, 45 }, rents = { Cabin = { 28, 35 } },
+		id = "Couple", title = "Young couple", homes = { Cabin = 1, House = 1 }, rent = { 85, 105 }, rents = { Cabin = { 28, 35 } },
 		names = { "Maya & Leo", "Priya & Sam", "Grace & Theo", "Nina & Zoe" },
 		people = {
 			["Maya & Leo"] = { "Maya", "Leo" }, ["Priya & Sam"] = { "Priya", "Sam" },
@@ -41,7 +42,7 @@ TenantCatalog.kinds = {
 		lines = { "Our first real place!", "We'll put plants everywhere.", "It feels like home already." },
 	},
 	{
-		id = "Family", title = "Family", homes = { House = 1 }, rent = { 50, 65 },
+		id = "Family", title = "Family", homes = { House = 1 }, rent = { 110, 140 },
 		names = { "The Parkers", "The Okafors", "The Garcias" },
 		people = {
 			["The Parkers"] = { "Dana", "Chris", "Lily" }, ["The Okafors"] = { "Ada", "Femi", "Tobi" },

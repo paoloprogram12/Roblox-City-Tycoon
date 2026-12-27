@@ -746,6 +746,18 @@ function actions.place(player, site, step, box)
 	return
 end
 
+-- One hit on a loose piece, by a player or a hired builder (their body).
+local function land(site, step, box, where, entry, who: Instance)
+	where.hits += entry.power
+	local alpha = math.min(where.hits / step.hits, 1)
+	fx:FireAllClients("nail", box.CFrame, box.Size, who, alpha == 1)
+	if alpha == 1 then
+		fasten(site, box, where)
+	else
+		where.piece.CFrame = site.info[where.piece].at + where.loose * (1 - alpha)
+	end
+end
+
 function actions.nail(player, site, step, box)
 	local where = mayPlace(site, player, box)
 	local tool = player.Character and player.Character:FindFirstChildOfClass("Tool")
@@ -755,14 +767,7 @@ function actions.nail(player, site, step, box)
 		return
 	end
 	lastSwing[player] = now + ToolCatalog.cooldown(entry, SWING_COOLDOWN)
-	where.hits += entry.power
-	local alpha = math.min(where.hits / step.hits, 1)
-	fx:FireAllClients("nail", box.CFrame, box.Size, player, alpha == 1)
-	if alpha == 1 then
-		fasten(site, box, where)
-	else
-		where.piece.CFrame = site.info[where.piece].at + where.loose * (1 - alpha)
-	end
+	land(site, step, box, where, entry, player)
 	-- From level 8 one hit reaches the other loose pieces too.
 	local number, more = site.number, entry.count - 1
 	if more > 0 then
@@ -958,6 +963,48 @@ function HouseBuild.takeFrom(player: Player, house: Model, most: number): (numbe
 		return 0
 	end
 	return if holding[player] then holding[player].count else 0, message
+end
+
+-- What only needs hammering, and which houses are being built (see Construction.loose and open).
+function HouseBuild.loose(player: Player): { any }
+	local list = {}
+	for house, site in byHouse do
+		local step = STEPS[site.number]
+		if site.owner ~= player or site.ending or not step then
+			continue
+		end
+		if step.kind == "Place" then
+			for box, where in site.areas do
+				if box:GetAttribute("State") == "Loose" then
+					table.insert(list, {
+						model = house, parts = { box },
+						needed = function()
+							return site.areas[box] == where and not site.ending and STEPS[site.number] == step
+						end,
+						hit = function(entry, who)
+							land(site, step, box, where, entry, who)
+						end,
+					})
+				end
+			end
+		elseif step.kind == "Walls" and site.walls then
+			for _, job in WallRaise.loose(site.walls) do
+				job.model = house
+				table.insert(list, job)
+			end
+		end
+	end
+	return list
+end
+
+function HouseBuild.open(player: Player): { Model }
+	local list = {}
+	for house, site in byHouse do
+		if site.owner == player and STEPS[site.number] and not STEPS[site.number].optional then
+			table.insert(list, house)
+		end
+	end
+	return list
 end
 
 -- How far it is, for a save: the step, how far that is, and which pieces are there ("0110").

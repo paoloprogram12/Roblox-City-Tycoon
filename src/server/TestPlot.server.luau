@@ -1,5 +1,5 @@
--- Testing only: an extra plot with a finished vendor stand, all three shacks and a cabin on it, to build
--- on and tear down. It is only made in Studio, so it never appears in the published game.
+-- Testing only: an extra plot with a finished vendor stand, a hiring office, all three shacks and a
+-- cabin on it, to build on and tear down. It is only made in Studio, so it never appears in the published game.
 --   * The blue pad next to spawn takes you there, and another one brings you back.
 --   * The green pad on the plot puts everything back and tops up your materials.
 -- It belongs to whoever stepped on the blue pad last. It works like your own plot while you're
@@ -25,6 +25,7 @@ local MATERIALS = 200 -- the green pad fills you up to this much of each
 -- What stands on it: building id and the grid cell of its corner. The fronts face the pads.
 local BUILDINGS = {
 	{ "VendorStand", 4, 20 },
+	{ "HiringOffice", 4, 29 },
 	{ "FramedShackLevel1", 9, 20 },
 	{ "FramedShackLevel2", 15, 20 },
 	{ "FramedShackLevel3", 25, 20 },

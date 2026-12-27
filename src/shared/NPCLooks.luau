@@ -2,6 +2,8 @@
 -- roblox.com/catalog/<id> to see one, and swap the number to change it. NPCs wear them for free.
 --   skin           color of the head, arms and legs
 --   shirt, pants   classic clothing
+--   uniform        plain colors instead: { top, legs }
+--   gear           things they wear on top, from server/WorkerGear
 --   face           their expression, a name from FACES below
 --   size           1 is a grown-up; kids are smaller
 --   the rest       Hat, Hair, Face (beards, glasses), Neck, Shoulders, Front, Back, Waist accessories
@@ -24,6 +26,37 @@ NPCLooks.FACES = {
 NPCLooks.Vendor = {
 	skin = LIGHT, face = "Cheerful", shirt = 16280993552, pants = 95922565018573,
 	Front = 140313233159752, Hair = 81053574391534, Face = 103395143072346,
+}
+
+-- The manager at the hiring office.
+NPCLooks.HiringManager = {
+	skin = DARK, face = "Friendly", shirt = 5857164175, pants = 10573397716, Hair = 13324683117, Face = 16058881593,
+}
+
+-- Hired workers, by job (see HiringCatalog). Rent collectors wear a blue uniform and carry a bag.
+local MAIL = { top = Color3.fromRGB(58, 112, 186), legs = Color3.fromRGB(38, 48, 78) }
+NPCLooks.RentCollector = {
+	Rosa = { skin = TAN, face = "Cheerful", uniform = MAIL, gear = "Mail", Hair = 12270980095 },
+	Tyrell = { skin = DARK, face = "BigGrin", uniform = MAIL, gear = "Mail", Hair = 108135886388668 },
+	Mei = { skin = LIGHT, face = "Chill", uniform = MAIL, gear = "Mail", Hair = 16409592170 },
+	Omar = { skin = BROWN, face = "Friendly", uniform = MAIL, gear = "Mail", Hair = 76461613235817, Face = 103395143072346 },
+	Janelle = { skin = DARK, face = "Laughing", uniform = MAIL, gear = "Mail", Hair = 6983883787 },
+	Pete = { skin = LIGHT, face = "Tired", uniform = MAIL, gear = "Mail", Hair = 5163619571, Face = 13597777419 },
+	Lupe = { skin = TAN, face = "Smirk", uniform = MAIL, gear = "Mail", Hair = 122117226947549 },
+	Hana = { skin = LIGHT, face = "Wink", uniform = MAIL, gear = "Mail", Hair = 120836523862952 },
+}
+
+-- Builders wear an orange vest and a hard hat.
+local VEST = { top = Color3.fromRGB(238, 122, 44), legs = Color3.fromRGB(58, 78, 112) }
+NPCLooks.Builder = {
+	Diego = { skin = TAN, face = "BigGrin", uniform = VEST, gear = "Builder", Face = 103395143072346 },
+	Bea = { skin = LIGHT, face = "Cheerful", uniform = VEST, gear = "Builder", Hair = 90847158093148 },
+	Marcus = { skin = DARK, face = "Friendly", uniform = VEST, gear = "Builder" },
+	Ines = { skin = TAN, face = "Smirk", uniform = VEST, gear = "Builder", Hair = 12270980095 },
+	Kofi = { skin = DARK, face = "Laughing", uniform = VEST, gear = "Builder", Face = 13597777419 },
+	Pam = { skin = DARK, face = "Wink", uniform = VEST, gear = "Builder", Hair = 13324683117 },
+	Ravi = { skin = BROWN, face = "Chill", uniform = VEST, gear = "Builder", Face = 96842327519524 },
+	Tess = { skin = LIGHT, face = "SquintGrin", uniform = VEST, gear = "Builder", Hair = 122117226947549 },
 }
 
 -- Worn-out clothes, warm hats and scarves.

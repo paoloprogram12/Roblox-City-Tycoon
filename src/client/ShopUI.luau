@@ -7,6 +7,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local Style = require(ReplicatedStorage.Shared.UIStyle)
+local HiringCatalog = require(ReplicatedStorage.Shared.HiringCatalog)
 local ShopCatalog = require(ReplicatedStorage.Shared.ShopCatalog)
 local Art = require(script.Parent.Artwork)
 local Panel = require(script.Parent.Panel)
@@ -350,7 +351,8 @@ local function watchVendor(body: Model)
 			near = true
 			if os.clock() >= nextGreeting then
 				nextGreeting = os.clock() + GREET_WAIT
-				bubble = say(head, ShopCatalog.GREETINGS[math.random(#ShopCatalog.GREETINGS)])
+				local lines = if body:GetAttribute("Greets") == "hiring" then HiringCatalog.GREETINGS else ShopCatalog.GREETINGS
+				bubble = say(head, lines[math.random(#lines)])
 			end
 		end
 	end)

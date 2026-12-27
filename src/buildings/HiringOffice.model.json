@@ -1,0 +1,4293 @@
+{
+ "className": "Model",
+ "properties": {
+  "WorldPivot": {
+   "CFrame": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "orientation": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "children": [
+  {
+   "name": "Pieces",
+   "className": "Folder",
+   "children": [
+    {
+     "name": "Floor",
+     "className": "Folder",
+     "attributes": {
+      "Stage": 1,
+      "Work": 3
+     },
+     "children": [
+      {
+       "name": "O1_Floor_01_Plank",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Floor",
+        "Stage": 1,
+        "Material": "Wood",
+        "Kind": "Plank",
+        "Role": "Frame",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://79034453593863",
+        "TextureID": "rbxassetid://135111839273378",
+        "InitialSize": [
+         5.86,
+         0.4,
+         1.7
+        ],
+        "Size": [
+         15.2,
+         0.4,
+         2.8
+        ],
+        "Color": [
+         1,
+         1,
+         1
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           0,
+           0.2,
+           -4.2
+          ],
+          "orientation": [
+           [
+            1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Floor_02_Plank",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Floor",
+        "Stage": 1,
+        "Material": "Wood",
+        "Kind": "Plank",
+        "Role": "Frame",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://79034453593863",
+        "TextureID": "rbxassetid://135111839273378",
+        "InitialSize": [
+         5.86,
+         0.4,
+         1.7
+        ],
+        "Size": [
+         15.2,
+         0.4,
+         2.8
+        ],
+        "Color": [
+         1,
+         1,
+         1
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           0,
+           0.2,
+           -1.4
+          ],
+          "orientation": [
+           [
+            1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Floor_03_Plank",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Floor",
+        "Stage": 1,
+        "Material": "Wood",
+        "Kind": "Plank",
+        "Role": "Frame",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://79034453593863",
+        "TextureID": "rbxassetid://135111839273378",
+        "InitialSize": [
+         5.86,
+         0.4,
+         1.7
+        ],
+        "Size": [
+         15.2,
+         0.4,
+         2.8
+        ],
+        "Color": [
+         1,
+         1,
+         1
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           0,
+           0.2,
+           1.4
+          ],
+          "orientation": [
+           [
+            1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Floor_04_Plank",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Floor",
+        "Stage": 1,
+        "Material": "Wood",
+        "Kind": "Plank",
+        "Role": "Frame",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://79034453593863",
+        "TextureID": "rbxassetid://135111839273378",
+        "InitialSize": [
+         5.86,
+         0.4,
+         1.7
+        ],
+        "Size": [
+         15.2,
+         0.4,
+         2.8
+        ],
+        "Color": [
+         1,
+         1,
+         1
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           0,
+           0.2,
+           4.2
+          ],
+          "orientation": [
+           [
+            1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            1
+           ]
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Frame",
+     "className": "Folder",
+     "attributes": {
+      "Stage": 2,
+      "Work": 3
+     },
+     "children": [
+      {
+       "name": "O1_Frame_01_Post",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Frame",
+        "Stage": 2,
+        "Material": "Wood",
+        "Kind": "Post",
+        "Role": "Frame",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://132774706856416",
+        "TextureID": "",
+        "InitialSize": [
+         0.68,
+         6.86,
+         0.68
+        ],
+        "Size": [
+         0.7,
+         8,
+         0.7
+        ],
+        "Color": [
+         0.2275,
+         0.502,
+         0.5333
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           7.25,
+           4.4,
+           -5.25
+          ],
+          "orientation": [
+           [
+            1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Frame_02_Post",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Frame",
+        "Stage": 2,
+        "Material": "Wood",
+        "Kind": "Post",
+        "Role": "Frame",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://132774706856416",
+        "TextureID": "",
+        "InitialSize": [
+         0.68,
+         6.86,
+         0.68
+        ],
+        "Size": [
+         0.7,
+         8,
+         0.7
+        ],
+        "Color": [
+         0.2275,
+         0.502,
+         0.5333
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           -7.25,
+           4.4,
+           -5.25
+          ],
+          "orientation": [
+           [
+            1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Frame_03_Post",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Frame",
+        "Stage": 2,
+        "Material": "Wood",
+        "Kind": "Post",
+        "Role": "Frame",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://132774706856416",
+        "TextureID": "",
+        "InitialSize": [
+         0.68,
+         6.86,
+         0.68
+        ],
+        "Size": [
+         0.7,
+         8,
+         0.7
+        ],
+        "Color": [
+         0.2275,
+         0.502,
+         0.5333
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           7.25,
+           4.4,
+           5.25
+          ],
+          "orientation": [
+           [
+            1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Frame_04_Post",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Frame",
+        "Stage": 2,
+        "Material": "Wood",
+        "Kind": "Post",
+        "Role": "Frame",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://132774706856416",
+        "TextureID": "",
+        "InitialSize": [
+         0.68,
+         6.86,
+         0.68
+        ],
+        "Size": [
+         0.7,
+         8,
+         0.7
+        ],
+        "Color": [
+         0.2275,
+         0.502,
+         0.5333
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           -7.25,
+           4.4,
+           5.25
+          ],
+          "orientation": [
+           [
+            1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Frame_05_Post",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Frame",
+        "Stage": 2,
+        "Material": "Wood",
+        "Kind": "Post",
+        "Role": "Frame",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://132774706856416",
+        "TextureID": "",
+        "InitialSize": [
+         0.68,
+         6.86,
+         0.68
+        ],
+        "Size": [
+         0.5,
+         8,
+         0.6
+        ],
+        "Color": [
+         0.2275,
+         0.502,
+         0.5333
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           -5.9,
+           4.4,
+           -5.25
+          ],
+          "orientation": [
+           [
+            1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Frame_06_Post",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Frame",
+        "Stage": 2,
+        "Material": "Wood",
+        "Kind": "Post",
+        "Role": "Frame",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://132774706856416",
+        "TextureID": "",
+        "InitialSize": [
+         0.68,
+         6.86,
+         0.68
+        ],
+        "Size": [
+         0.5,
+         8,
+         0.6
+        ],
+        "Color": [
+         0.2275,
+         0.502,
+         0.5333
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           -1.9,
+           4.4,
+           -5.25
+          ],
+          "orientation": [
+           [
+            1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Frame_07_Post",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Frame",
+        "Stage": 2,
+        "Material": "Wood",
+        "Kind": "Post",
+        "Role": "Frame",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://132774706856416",
+        "TextureID": "",
+        "InitialSize": [
+         0.68,
+         6.86,
+         0.68
+        ],
+        "Size": [
+         0.5,
+         8,
+         0.6
+        ],
+        "Color": [
+         0.2275,
+         0.502,
+         0.5333
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           1.35,
+           4.4,
+           5.25
+          ],
+          "orientation": [
+           [
+            1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Frame_08_Post",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Frame",
+        "Stage": 2,
+        "Material": "Wood",
+        "Kind": "Post",
+        "Role": "Frame",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://132774706856416",
+        "TextureID": "",
+        "InitialSize": [
+         0.68,
+         6.86,
+         0.68
+        ],
+        "Size": [
+         0.5,
+         8,
+         0.6
+        ],
+        "Color": [
+         0.2275,
+         0.502,
+         0.5333
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           5.25,
+           4.4,
+           5.25
+          ],
+          "orientation": [
+           [
+            1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Frame_09_Beam",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Frame",
+        "Stage": 2,
+        "Material": "Wood",
+        "Kind": "Beam",
+        "Role": "Frame",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://108270934086807",
+        "TextureID": "",
+        "InitialSize": [
+         7.38,
+         1.08,
+         0.87
+        ],
+        "Size": [
+         15.2,
+         0.8,
+         0.7
+        ],
+        "Color": [
+         0.2275,
+         0.502,
+         0.5333
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           0,
+           8.8,
+           -5.25
+          ],
+          "orientation": [
+           [
+            1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Frame_10_Beam",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Frame",
+        "Stage": 2,
+        "Material": "Wood",
+        "Kind": "Beam",
+        "Role": "Frame",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://108270934086807",
+        "TextureID": "",
+        "InitialSize": [
+         7.38,
+         1.08,
+         0.87
+        ],
+        "Size": [
+         15.2,
+         0.8,
+         0.7
+        ],
+        "Color": [
+         0.2275,
+         0.502,
+         0.5333
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           0,
+           8.8,
+           5.25
+          ],
+          "orientation": [
+           [
+            1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Frame_11_Beam",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Frame",
+        "Stage": 2,
+        "Material": "Wood",
+        "Kind": "Beam",
+        "Role": "Frame",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://108270934086807",
+        "TextureID": "",
+        "InitialSize": [
+         7.38,
+         1.08,
+         0.87
+        ],
+        "Size": [
+         9.8,
+         0.8,
+         0.7
+        ],
+        "Color": [
+         0.2275,
+         0.502,
+         0.5333
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           7.25,
+           8.8,
+           0
+          ],
+          "orientation": [
+           [
+            0,
+            0,
+            -1
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            1,
+            0,
+            0
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Frame_12_Beam",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Frame",
+        "Stage": 2,
+        "Material": "Wood",
+        "Kind": "Beam",
+        "Role": "Frame",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://108270934086807",
+        "TextureID": "",
+        "InitialSize": [
+         7.38,
+         1.08,
+         0.87
+        ],
+        "Size": [
+         9.8,
+         0.8,
+         0.7
+        ],
+        "Color": [
+         0.2275,
+         0.502,
+         0.5333
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           -7.25,
+           8.8,
+           0
+          ],
+          "orientation": [
+           [
+            0,
+            0,
+            1
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            -1,
+            0,
+            0
+           ]
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Left",
+     "className": "Folder",
+     "attributes": {
+      "Stage": 3,
+      "Work": 3
+     },
+     "children": [
+      {
+       "name": "O1_Left_01_Siding",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Left",
+        "Stage": 3,
+        "Material": "Wood",
+        "Kind": "Siding",
+        "Role": "Skin",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://82976775074208",
+        "TextureID": "",
+        "InitialSize": [
+         5.86,
+         0.82,
+         0.437
+        ],
+        "Size": [
+         9.8,
+         1.6,
+         0.4
+        ],
+        "Color": [
+         0.9412,
+         0.8824,
+         0.7608
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           -7.25,
+           1.2,
+           0
+          ],
+          "orientation": [
+           [
+            0,
+            0,
+            1
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            -1,
+            0,
+            0
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Left_02_Siding",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Left",
+        "Stage": 3,
+        "Material": "Wood",
+        "Kind": "Siding",
+        "Role": "Skin",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://82976775074208",
+        "TextureID": "",
+        "InitialSize": [
+         5.86,
+         0.82,
+         0.437
+        ],
+        "Size": [
+         9.8,
+         1.6,
+         0.4
+        ],
+        "Color": [
+         0.9412,
+         0.8824,
+         0.7608
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           -7.25,
+           2.8,
+           0
+          ],
+          "orientation": [
+           [
+            0,
+            0,
+            1
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            -1,
+            0,
+            0
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Left_03_Siding",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Left",
+        "Stage": 3,
+        "Material": "Wood",
+        "Kind": "Siding",
+        "Role": "Skin",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://82976775074208",
+        "TextureID": "",
+        "InitialSize": [
+         5.86,
+         0.82,
+         0.437
+        ],
+        "Size": [
+         9.8,
+         1.6,
+         0.4
+        ],
+        "Color": [
+         0.9412,
+         0.8824,
+         0.7608
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           -7.25,
+           4.4,
+           0
+          ],
+          "orientation": [
+           [
+            0,
+            0,
+            1
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            -1,
+            0,
+            0
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Left_04_Siding",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Left",
+        "Stage": 3,
+        "Material": "Wood",
+        "Kind": "Siding",
+        "Role": "Skin",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://82976775074208",
+        "TextureID": "",
+        "InitialSize": [
+         5.86,
+         0.82,
+         0.437
+        ],
+        "Size": [
+         9.8,
+         1.6,
+         0.4
+        ],
+        "Color": [
+         0.9412,
+         0.8824,
+         0.7608
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           -7.25,
+           6.0,
+           0
+          ],
+          "orientation": [
+           [
+            0,
+            0,
+            1
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            -1,
+            0,
+            0
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Left_05_Siding",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Left",
+        "Stage": 3,
+        "Material": "Wood",
+        "Kind": "Siding",
+        "Role": "Skin",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://82976775074208",
+        "TextureID": "",
+        "InitialSize": [
+         5.86,
+         0.82,
+         0.437
+        ],
+        "Size": [
+         9.8,
+         1.6,
+         0.4
+        ],
+        "Color": [
+         0.9412,
+         0.8824,
+         0.7608
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           -7.25,
+           7.6,
+           0
+          ],
+          "orientation": [
+           [
+            0,
+            0,
+            1
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            -1,
+            0,
+            0
+           ]
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Right",
+     "className": "Folder",
+     "attributes": {
+      "Stage": 3,
+      "Work": 3
+     },
+     "children": [
+      {
+       "name": "O1_Right_01_Siding",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Right",
+        "Stage": 3,
+        "Material": "Wood",
+        "Kind": "Siding",
+        "Role": "Skin",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://82976775074208",
+        "TextureID": "",
+        "InitialSize": [
+         5.86,
+         0.82,
+         0.437
+        ],
+        "Size": [
+         9.8,
+         1.6,
+         0.4
+        ],
+        "Color": [
+         0.9412,
+         0.8824,
+         0.7608
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           7.25,
+           1.2,
+           0
+          ],
+          "orientation": [
+           [
+            0,
+            0,
+            -1
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            1,
+            0,
+            0
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Right_02_Siding",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Right",
+        "Stage": 3,
+        "Material": "Wood",
+        "Kind": "Siding",
+        "Role": "Skin",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://82976775074208",
+        "TextureID": "",
+        "InitialSize": [
+         5.86,
+         0.82,
+         0.437
+        ],
+        "Size": [
+         9.8,
+         1.6,
+         0.4
+        ],
+        "Color": [
+         0.9412,
+         0.8824,
+         0.7608
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           7.25,
+           2.8,
+           0
+          ],
+          "orientation": [
+           [
+            0,
+            0,
+            -1
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            1,
+            0,
+            0
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Right_03_Siding",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Right",
+        "Stage": 3,
+        "Material": "Wood",
+        "Kind": "Siding",
+        "Role": "Skin",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://82976775074208",
+        "TextureID": "",
+        "InitialSize": [
+         5.86,
+         0.82,
+         0.437
+        ],
+        "Size": [
+         9.8,
+         1.6,
+         0.4
+        ],
+        "Color": [
+         0.9412,
+         0.8824,
+         0.7608
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           7.25,
+           4.4,
+           0
+          ],
+          "orientation": [
+           [
+            0,
+            0,
+            -1
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            1,
+            0,
+            0
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Right_04_Siding",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Right",
+        "Stage": 3,
+        "Material": "Wood",
+        "Kind": "Siding",
+        "Role": "Skin",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://82976775074208",
+        "TextureID": "",
+        "InitialSize": [
+         5.86,
+         0.82,
+         0.437
+        ],
+        "Size": [
+         9.8,
+         1.6,
+         0.4
+        ],
+        "Color": [
+         0.9412,
+         0.8824,
+         0.7608
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           7.25,
+           6.0,
+           0
+          ],
+          "orientation": [
+           [
+            0,
+            0,
+            -1
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            1,
+            0,
+            0
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Right_05_Siding",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Right",
+        "Stage": 3,
+        "Material": "Wood",
+        "Kind": "Siding",
+        "Role": "Skin",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://82976775074208",
+        "TextureID": "",
+        "InitialSize": [
+         5.86,
+         0.82,
+         0.437
+        ],
+        "Size": [
+         9.8,
+         1.6,
+         0.4
+        ],
+        "Color": [
+         0.9412,
+         0.8824,
+         0.7608
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           7.25,
+           7.6,
+           0
+          ],
+          "orientation": [
+           [
+            0,
+            0,
+            -1
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            1,
+            0,
+            0
+           ]
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Back",
+     "className": "Folder",
+     "attributes": {
+      "Stage": 3,
+      "Work": 3
+     },
+     "children": [
+      {
+       "name": "O1_Back_01_Siding",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Back",
+        "Stage": 3,
+        "Material": "Wood",
+        "Kind": "Siding",
+        "Role": "Skin",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://82976775074208",
+        "TextureID": "",
+        "InitialSize": [
+         5.86,
+         0.82,
+         0.437
+        ],
+        "Size": [
+         8.0,
+         1.6,
+         0.4
+        ],
+        "Color": [
+         0.9412,
+         0.8824,
+         0.7608
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           -2.9,
+           1.2,
+           5.25
+          ],
+          "orientation": [
+           [
+            -1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            -1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Back_02_Siding",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Back",
+        "Stage": 3,
+        "Material": "Wood",
+        "Kind": "Siding",
+        "Role": "Skin",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://82976775074208",
+        "TextureID": "",
+        "InitialSize": [
+         5.86,
+         0.82,
+         0.437
+        ],
+        "Size": [
+         8.0,
+         1.6,
+         0.4
+        ],
+        "Color": [
+         0.9412,
+         0.8824,
+         0.7608
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           -2.9,
+           2.8,
+           5.25
+          ],
+          "orientation": [
+           [
+            -1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            -1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Back_03_Siding",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Back",
+        "Stage": 3,
+        "Material": "Wood",
+        "Kind": "Siding",
+        "Role": "Skin",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://82976775074208",
+        "TextureID": "",
+        "InitialSize": [
+         5.86,
+         0.82,
+         0.437
+        ],
+        "Size": [
+         8.0,
+         1.6,
+         0.4
+        ],
+        "Color": [
+         0.9412,
+         0.8824,
+         0.7608
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           -2.9,
+           4.4,
+           5.25
+          ],
+          "orientation": [
+           [
+            -1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            -1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Back_04_Siding",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Back",
+        "Stage": 3,
+        "Material": "Wood",
+        "Kind": "Siding",
+        "Role": "Skin",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://82976775074208",
+        "TextureID": "",
+        "InitialSize": [
+         5.86,
+         0.82,
+         0.437
+        ],
+        "Size": [
+         8.0,
+         1.6,
+         0.4
+        ],
+        "Color": [
+         0.9412,
+         0.8824,
+         0.7608
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           -2.9,
+           6.0,
+           5.25
+          ],
+          "orientation": [
+           [
+            -1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            -1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Back_05_Siding",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Back",
+        "Stage": 3,
+        "Material": "Wood",
+        "Kind": "Siding",
+        "Role": "Skin",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://82976775074208",
+        "TextureID": "",
+        "InitialSize": [
+         5.86,
+         0.82,
+         0.437
+        ],
+        "Size": [
+         8.0,
+         1.6,
+         0.4
+        ],
+        "Color": [
+         0.9412,
+         0.8824,
+         0.7608
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           -2.9,
+           7.6,
+           5.25
+          ],
+          "orientation": [
+           [
+            -1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            -1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Back_06_Siding",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Back",
+        "Stage": 3,
+        "Material": "Wood",
+        "Kind": "Siding",
+        "Role": "Skin",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://82976775074208",
+        "TextureID": "",
+        "InitialSize": [
+         5.86,
+         0.82,
+         0.437
+        ],
+        "Size": [
+         1.4,
+         8,
+         0.4
+        ],
+        "Color": [
+         0.9412,
+         0.8824,
+         0.7608
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           6.2,
+           4.4,
+           5.25
+          ],
+          "orientation": [
+           [
+            -1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            -1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Back_07_Siding",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Back",
+        "Stage": 3,
+        "Material": "Wood",
+        "Kind": "Siding",
+        "Role": "Skin",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://82976775074208",
+        "TextureID": "",
+        "InitialSize": [
+         5.86,
+         0.82,
+         0.437
+        ],
+        "Size": [
+         3.4,
+         1.2,
+         0.4
+        ],
+        "Color": [
+         0.9412,
+         0.8824,
+         0.7608
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           3.3,
+           7.8,
+           5.25
+          ],
+          "orientation": [
+           [
+            -1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            -1
+           ]
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Front",
+     "className": "Folder",
+     "attributes": {
+      "Stage": 3,
+      "Work": 3
+     },
+     "children": [
+      {
+       "name": "O1_Front_01_Siding",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Front",
+        "Stage": 3,
+        "Material": "Wood",
+        "Kind": "Siding",
+        "Role": "Skin",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://82976775074208",
+        "TextureID": "",
+        "InitialSize": [
+         5.86,
+         0.82,
+         0.437
+        ],
+        "Size": [
+         0.75,
+         8,
+         0.4
+        ],
+        "Color": [
+         0.9412,
+         0.8824,
+         0.7608
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           -6.525,
+           4.4,
+           -5.25
+          ],
+          "orientation": [
+           [
+            1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Front_02_Siding",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Front",
+        "Stage": 3,
+        "Material": "Wood",
+        "Kind": "Siding",
+        "Role": "Skin",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://82976775074208",
+        "TextureID": "",
+        "InitialSize": [
+         5.86,
+         0.82,
+         0.437
+        ],
+        "Size": [
+         3.5,
+         1.2,
+         0.4
+        ],
+        "Color": [
+         0.9412,
+         0.8824,
+         0.7608
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           -3.9,
+           7.8,
+           -5.25
+          ],
+          "orientation": [
+           [
+            1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Front_03_Siding",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Front",
+        "Stage": 3,
+        "Material": "Wood",
+        "Kind": "Siding",
+        "Role": "Skin",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://82976775074208",
+        "TextureID": "",
+        "InitialSize": [
+         5.86,
+         0.82,
+         0.437
+        ],
+        "Size": [
+         8.55,
+         1.6,
+         0.4
+        ],
+        "Color": [
+         0.9412,
+         0.8824,
+         0.7608
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           2.625,
+           1.2,
+           -5.25
+          ],
+          "orientation": [
+           [
+            1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Front_04_Siding",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Front",
+        "Stage": 3,
+        "Material": "Wood",
+        "Kind": "Siding",
+        "Role": "Skin",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://82976775074208",
+        "TextureID": "",
+        "InitialSize": [
+         5.86,
+         0.82,
+         0.437
+        ],
+        "Size": [
+         8.55,
+         1.6,
+         0.4
+        ],
+        "Color": [
+         0.9412,
+         0.8824,
+         0.7608
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           2.625,
+           2.8,
+           -5.25
+          ],
+          "orientation": [
+           [
+            1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Front_05_Glass",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Front",
+        "Stage": 3,
+        "Material": "Wood",
+        "Kind": "Glass",
+        "Role": "Skin",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://79034453593863",
+        "TextureID": "",
+        "InitialSize": [
+         5.86,
+         0.4,
+         1.7
+        ],
+        "Size": [
+         8.55,
+         3.2,
+         0.15
+        ],
+        "Color": [
+         0.6667,
+         0.8627,
+         0.9255
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           2.625,
+           5.2,
+           -5.25
+          ],
+          "orientation": [
+           [
+            1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            1
+           ]
+          ]
+         }
+        },
+        "Transparency": 0.55
+       }
+      },
+      {
+       "name": "O1_Front_06_Batten",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Front",
+        "Stage": 3,
+        "Material": "Wood",
+        "Kind": "Batten",
+        "Role": "Skin",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://108270934086807",
+        "TextureID": "",
+        "InitialSize": [
+         7.38,
+         1.08,
+         0.87
+        ],
+        "Size": [
+         0.3,
+         3.2,
+         0.45
+        ],
+        "Color": [
+         0.2275,
+         0.502,
+         0.5333
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           2.625,
+           5.2,
+           -5.25
+          ],
+          "orientation": [
+           [
+            1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Front_07_Siding",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Front",
+        "Stage": 3,
+        "Material": "Wood",
+        "Kind": "Siding",
+        "Role": "Skin",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://82976775074208",
+        "TextureID": "",
+        "InitialSize": [
+         5.86,
+         0.82,
+         0.437
+        ],
+        "Size": [
+         8.55,
+         1.6,
+         0.4
+        ],
+        "Color": [
+         0.9412,
+         0.8824,
+         0.7608
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           2.625,
+           7.6,
+           -5.25
+          ],
+          "orientation": [
+           [
+            1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            1
+           ]
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Roof",
+     "className": "Folder",
+     "attributes": {
+      "Stage": 4,
+      "Work": 3
+     },
+     "children": [
+      {
+       "name": "O1_Roof_01_RoofBoard",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Roof",
+        "Stage": 4,
+        "Material": "Wood",
+        "Kind": "RoofBoard",
+        "Role": "Skin",
+        "Resource": "Wood",
+        "Span": true
+       },
+       "properties": {
+        "MeshId": "rbxassetid://79034453593863",
+        "TextureID": "",
+        "InitialSize": [
+         5.86,
+         0.4,
+         1.7
+        ],
+        "Size": [
+         3.9,
+         0.5,
+         11.9
+        ],
+        "Color": [
+         0.3765,
+         0.3451,
+         0.3686
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           -5.85,
+           9.45,
+           0
+          ],
+          "orientation": [
+           [
+            1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Roof_02_RoofBoard",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Roof",
+        "Stage": 4,
+        "Material": "Wood",
+        "Kind": "RoofBoard",
+        "Role": "Skin",
+        "Resource": "Wood",
+        "Span": true
+       },
+       "properties": {
+        "MeshId": "rbxassetid://79034453593863",
+        "TextureID": "",
+        "InitialSize": [
+         5.86,
+         0.4,
+         1.7
+        ],
+        "Size": [
+         3.9,
+         0.5,
+         11.9
+        ],
+        "Color": [
+         0.3765,
+         0.3451,
+         0.3686
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           -1.95,
+           9.45,
+           0
+          ],
+          "orientation": [
+           [
+            1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Roof_03_RoofBoard",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Roof",
+        "Stage": 4,
+        "Material": "Wood",
+        "Kind": "RoofBoard",
+        "Role": "Skin",
+        "Resource": "Wood",
+        "Span": true
+       },
+       "properties": {
+        "MeshId": "rbxassetid://79034453593863",
+        "TextureID": "",
+        "InitialSize": [
+         5.86,
+         0.4,
+         1.7
+        ],
+        "Size": [
+         3.9,
+         0.5,
+         11.9
+        ],
+        "Color": [
+         0.3765,
+         0.3451,
+         0.3686
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           1.95,
+           9.45,
+           0
+          ],
+          "orientation": [
+           [
+            1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Roof_04_RoofBoard",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Roof",
+        "Stage": 4,
+        "Material": "Wood",
+        "Kind": "RoofBoard",
+        "Role": "Skin",
+        "Resource": "Wood",
+        "Span": true
+       },
+       "properties": {
+        "MeshId": "rbxassetid://79034453593863",
+        "TextureID": "",
+        "InitialSize": [
+         5.86,
+         0.4,
+         1.7
+        ],
+        "Size": [
+         3.9,
+         0.5,
+         11.9
+        ],
+        "Color": [
+         0.3765,
+         0.3451,
+         0.3686
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           5.85,
+           9.45,
+           0
+          ],
+          "orientation": [
+           [
+            1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Roof_05_Batten",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Roof",
+        "Stage": 4,
+        "Material": "Wood",
+        "Kind": "Batten",
+        "Role": "Skin",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://108270934086807",
+        "TextureID": "",
+        "InitialSize": [
+         7.38,
+         1.08,
+         0.87
+        ],
+        "Size": [
+         15.6,
+         1.7,
+         0.4
+        ],
+        "Color": [
+         0.2275,
+         0.502,
+         0.5333
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           0,
+           10.55,
+           -5.75
+          ],
+          "orientation": [
+           [
+            1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Roof_06_Batten",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Roof",
+        "Stage": 4,
+        "Material": "Wood",
+        "Kind": "Batten",
+        "Role": "Skin",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://108270934086807",
+        "TextureID": "",
+        "InitialSize": [
+         7.38,
+         1.08,
+         0.87
+        ],
+        "Size": [
+         15.6,
+         0.6,
+         0.4
+        ],
+        "Color": [
+         0.2275,
+         0.502,
+         0.5333
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           0,
+           10.0,
+           5.75
+          ],
+          "orientation": [
+           [
+            1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Roof_07_Batten",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Roof",
+        "Stage": 4,
+        "Material": "Wood",
+        "Kind": "Batten",
+        "Role": "Skin",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://108270934086807",
+        "TextureID": "",
+        "InitialSize": [
+         7.38,
+         1.08,
+         0.87
+        ],
+        "Size": [
+         11.1,
+         0.6,
+         0.4
+        ],
+        "Color": [
+         0.2275,
+         0.502,
+         0.5333
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           7.6,
+           10.0,
+           0
+          ],
+          "orientation": [
+           [
+            0,
+            0,
+            -1
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            1,
+            0,
+            0
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Roof_08_Batten",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Roof",
+        "Stage": 4,
+        "Material": "Wood",
+        "Kind": "Batten",
+        "Role": "Skin",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://108270934086807",
+        "TextureID": "",
+        "InitialSize": [
+         7.38,
+         1.08,
+         0.87
+        ],
+        "Size": [
+         11.1,
+         0.6,
+         0.4
+        ],
+        "Color": [
+         0.2275,
+         0.502,
+         0.5333
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           -7.6,
+           10.0,
+           0
+          ],
+          "orientation": [
+           [
+            0,
+            0,
+            1
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            -1,
+            0,
+            0
+           ]
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Awning",
+     "className": "Folder",
+     "attributes": {
+      "Stage": 5,
+      "Work": 3
+     },
+     "children": [
+      {
+       "name": "O1_Awning_01_RoofBoard",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Awning",
+        "Stage": 5,
+        "Material": "Wood",
+        "Kind": "RoofBoard",
+        "Role": "Skin",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://111299959696269",
+        "TextureID": "rbxassetid://135111839273378",
+        "InitialSize": [
+         3.92,
+         1.085,
+         7.36
+        ],
+        "Size": [
+         8.55,
+         0.7,
+         2.0
+        ],
+        "Color": [
+         1,
+         1,
+         1
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           2.625,
+           7.55,
+           -6.45
+          ],
+          "orientation": [
+           [
+            1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            1
+           ]
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Desk",
+     "className": "Folder",
+     "attributes": {
+      "Stage": 5,
+      "Work": 3
+     },
+     "children": [
+      {
+       "name": "O1_Desk_01_Post",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Desk",
+        "Stage": 5,
+        "Material": "Wood",
+        "Kind": "Post",
+        "Role": "Frame",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://132774706856416",
+        "TextureID": "rbxassetid://135111839273378",
+        "InitialSize": [
+         0.68,
+         6.86,
+         0.68
+        ],
+        "Size": [
+         0.3,
+         2.6,
+         1.7
+        ],
+        "Color": [
+         1,
+         1,
+         1
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           1.25,
+           1.7,
+           0.9
+          ],
+          "orientation": [
+           [
+            1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Desk_02_Post",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Desk",
+        "Stage": 5,
+        "Material": "Wood",
+        "Kind": "Post",
+        "Role": "Frame",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://132774706856416",
+        "TextureID": "rbxassetid://135111839273378",
+        "InitialSize": [
+         0.68,
+         6.86,
+         0.68
+        ],
+        "Size": [
+         0.3,
+         2.6,
+         1.7
+        ],
+        "Color": [
+         1,
+         1,
+         1
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           5.35,
+           1.7,
+           0.9
+          ],
+          "orientation": [
+           [
+            1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Desk_03_Plank",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Desk",
+        "Stage": 5,
+        "Material": "Wood",
+        "Kind": "Plank",
+        "Role": "Frame",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://79034453593863",
+        "TextureID": "rbxassetid://135111839273378",
+        "InitialSize": [
+         5.86,
+         0.4,
+         1.7
+        ],
+        "Size": [
+         4.8,
+         0.35,
+         2.0
+        ],
+        "Color": [
+         1,
+         1,
+         1
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           3.3,
+           3.175,
+           0.9
+          ],
+          "orientation": [
+           [
+            1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            1
+           ]
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "O1_Desk_04_Siding",
+       "className": "MeshPart",
+       "attributes": {
+        "Section": "Desk",
+        "Stage": 5,
+        "Material": "Wood",
+        "Kind": "Siding",
+        "Role": "Skin",
+        "Resource": "Wood"
+       },
+       "properties": {
+        "MeshId": "rbxassetid://82976775074208",
+        "TextureID": "rbxassetid://135111839273378",
+        "InitialSize": [
+         5.86,
+         0.82,
+         0.437
+        ],
+        "Size": [
+         3.9,
+         2.2,
+         0.25
+        ],
+        "Color": [
+         1,
+         1,
+         1
+        ],
+        "Anchored": true,
+        "CanCollide": true,
+        "CanTouch": false,
+        "CanQuery": true,
+        "CFrame": {
+         "CFrame": {
+          "position": [
+           3.3,
+           1.75,
+           0.25
+          ],
+          "orientation": [
+           [
+            1,
+            0,
+            0
+           ],
+           [
+            0,
+            1,
+            0
+           ],
+           [
+            0,
+            0,
+            1
+           ]
+          ]
+         }
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Decor",
+   "className": "Folder",
+   "children": [
+    {
+     "name": "SignEdge",
+     "className": "Part",
+     "attributes": {
+      "Section": "Decor",
+      "Stage": 0,
+      "Kind": "SignEdge",
+      "Role": "Decor",
+      "Hangs": true
+     },
+     "properties": {
+      "Size": [
+       10.4,
+       1.5,
+       0.16
+      ],
+      "Color": [
+       0.2902,
+       0.1725,
+       0.0941
+      ],
+      "Material": "SmoothPlastic",
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         0,
+         10.55,
+         -6.0
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "name": "Sign",
+     "className": "Part",
+     "attributes": {
+      "Section": "Decor",
+      "Stage": 0,
+      "Kind": "Sign",
+      "Role": "Decor",
+      "Hangs": true
+     },
+     "properties": {
+      "Size": [
+       10.0,
+       1.15,
+       0.1
+      ],
+      "Color": [
+       0.9686,
+       0.7451,
+       0.2431
+      ],
+      "Material": "SmoothPlastic",
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         0,
+         10.55,
+         -6.1
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     },
+     "children": [
+      {
+       "name": "Face",
+       "className": "SurfaceGui",
+       "properties": {
+        "Face": "Front",
+        "SizingMode": "PixelsPerStud",
+        "PixelsPerStud": 50,
+        "LightInfluence": 1
+       },
+       "children": [
+        {
+         "name": "Text",
+         "className": "TextLabel",
+         "properties": {
+          "BackgroundTransparency": 1,
+          "Size": {
+           "UDim2": [
+            [
+             1,
+             0
+            ],
+            [
+             1,
+             0
+            ]
+           ]
+          },
+          "Text": "HIRING OFFICE",
+          "Font": "FredokaOne",
+          "TextScaled": true,
+          "TextColor3": [
+           0.2902,
+           0.1725,
+           0.0941
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Board",
+     "className": "Part",
+     "attributes": {
+      "Section": "Decor",
+      "Stage": 0,
+      "Kind": "Board",
+      "Role": "Decor",
+      "Hangs": true
+     },
+     "properties": {
+      "Size": [
+       6.4,
+       2.9,
+       0.12
+      ],
+      "Color": [
+       0.7686,
+       0.5725,
+       0.3608
+      ],
+      "Material": "SmoothPlastic",
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -2.9,
+         5.3,
+         4.98
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "name": "PosterA",
+     "className": "Part",
+     "attributes": {
+      "Section": "Decor",
+      "Stage": 0,
+      "Kind": "PosterA",
+      "Role": "Decor",
+      "Hangs": true
+     },
+     "properties": {
+      "Size": [
+       1.5,
+       2.0,
+       0.06
+      ],
+      "Color": [
+       0.9804,
+       0.9412,
+       0.8392
+      ],
+      "Material": "SmoothPlastic",
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -0.9,
+         5.3,
+         4.9
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     },
+     "children": [
+      {
+       "name": "Face",
+       "className": "SurfaceGui",
+       "properties": {
+        "Face": "Front",
+        "SizingMode": "PixelsPerStud",
+        "PixelsPerStud": 50,
+        "LightInfluence": 1
+       },
+       "children": [
+        {
+         "name": "Text",
+         "className": "TextLabel",
+         "properties": {
+          "BackgroundTransparency": 1,
+          "Size": {
+           "UDim2": [
+            [
+             1,
+             0
+            ],
+            [
+             1,
+             0
+            ]
+           ]
+          },
+          "Text": "HELP WANTED",
+          "Font": "FredokaOne",
+          "TextScaled": true,
+          "TextColor3": [
+           0.7843,
+           0.2353,
+           0.1725
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "PosterB",
+     "className": "Part",
+     "attributes": {
+      "Section": "Decor",
+      "Stage": 0,
+      "Kind": "PosterB",
+      "Role": "Decor",
+      "Hangs": true
+     },
+     "properties": {
+      "Size": [
+       1.5,
+       1.7,
+       0.06
+      ],
+      "Color": [
+       0.6196,
+       0.8157,
+       0.8863
+      ],
+      "Material": "SmoothPlastic",
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -2.9,
+         5.4,
+         4.9
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     },
+     "children": [
+      {
+       "name": "Face",
+       "className": "SurfaceGui",
+       "properties": {
+        "Face": "Front",
+        "SizingMode": "PixelsPerStud",
+        "PixelsPerStud": 50,
+        "LightInfluence": 1
+       },
+       "children": [
+        {
+         "name": "Text",
+         "className": "TextLabel",
+         "properties": {
+          "BackgroundTransparency": 1,
+          "Size": {
+           "UDim2": [
+            [
+             1,
+             0
+            ],
+            [
+             1,
+             0
+            ]
+           ]
+          },
+          "Text": "GOOD PAY",
+          "Font": "FredokaOne",
+          "TextScaled": true,
+          "TextColor3": [
+           0.1569,
+           0.2745,
+           0.3922
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "PosterC",
+     "className": "Part",
+     "attributes": {
+      "Section": "Decor",
+      "Stage": 0,
+      "Kind": "PosterC",
+      "Role": "Decor",
+      "Hangs": true
+     },
+     "properties": {
+      "Size": [
+       1.5,
+       2.0,
+       0.06
+      ],
+      "Color": [
+       0.7451,
+       0.8706,
+       0.549
+      ],
+      "Material": "SmoothPlastic",
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -4.9,
+         5.25,
+         4.9
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     },
+     "children": [
+      {
+       "name": "Face",
+       "className": "SurfaceGui",
+       "properties": {
+        "Face": "Front",
+        "SizingMode": "PixelsPerStud",
+        "PixelsPerStud": 50,
+        "LightInfluence": 1
+       },
+       "children": [
+        {
+         "name": "Text",
+         "className": "TextLabel",
+         "properties": {
+          "BackgroundTransparency": 1,
+          "Size": {
+           "UDim2": [
+            [
+             1,
+             0
+            ],
+            [
+             1,
+             0
+            ]
+           ]
+          },
+          "Text": "JOIN US!",
+          "Font": "FredokaOne",
+          "TextScaled": true,
+          "TextColor3": [
+           0.1961,
+           0.3294,
+           0.1569
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Clipboard",
+     "className": "Part",
+     "attributes": {
+      "Section": "Decor",
+      "Stage": 0,
+      "Kind": "Clipboard",
+      "Role": "Decor"
+     },
+     "properties": {
+      "Size": [
+       0.95,
+       0.06,
+       1.25
+      ],
+      "Color": [
+       0.5882,
+       0.3843,
+       0.2196
+      ],
+      "Material": "SmoothPlastic",
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         4.5,
+         3.38,
+         0.8
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "name": "Paper",
+     "className": "Part",
+     "attributes": {
+      "Section": "Decor",
+      "Stage": 0,
+      "Kind": "Paper",
+      "Role": "Decor"
+     },
+     "properties": {
+      "Size": [
+       0.8,
+       0.04,
+       1.0
+      ],
+      "Color": [
+       0.9882,
+       0.9725,
+       0.9255
+      ],
+      "Material": "SmoothPlastic",
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         4.5,
+         3.43,
+         0.85
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "name": "Pot",
+     "className": "Part",
+     "attributes": {
+      "Section": "Decor",
+      "Stage": 0,
+      "Kind": "Pot",
+      "Role": "Decor"
+     },
+     "properties": {
+      "Size": [
+       1.1,
+       1.1,
+       1.1
+      ],
+      "Color": [
+       0.7686,
+       0.3765,
+       0.2431
+      ],
+      "Material": "SmoothPlastic",
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -6.2,
+         0.95,
+         4.2
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "name": "Leaves",
+     "className": "Part",
+     "attributes": {
+      "Section": "Decor",
+      "Stage": 0,
+      "Kind": "Leaves",
+      "Role": "Decor"
+     },
+     "properties": {
+      "Size": [
+       1.6,
+       1.9,
+       1.6
+      ],
+      "Color": [
+       0.3843,
+       0.6275,
+       0.2824
+      ],
+      "Material": "SmoothPlastic",
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -6.2,
+         2.4,
+         4.2
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "name": "Bench",
+     "className": "Part",
+     "attributes": {
+      "Section": "Decor",
+      "Stage": 0,
+      "Kind": "Bench",
+      "Role": "Decor"
+     },
+     "properties": {
+      "Size": [
+       1.5,
+       0.3,
+       5.0
+      ],
+      "Color": [
+       0.651,
+       0.4078,
+       0.2275
+      ],
+      "Material": "SmoothPlastic",
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -6.1,
+         1.7,
+         -0.4
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "name": "BenchLegA",
+     "className": "Part",
+     "attributes": {
+      "Section": "Decor",
+      "Stage": 0,
+      "Kind": "BenchLegA",
+      "Role": "Decor"
+     },
+     "properties": {
+      "Size": [
+       1.2,
+       1.15,
+       0.3
+      ],
+      "Color": [
+       0.4314,
+       0.2667,
+       0.1569
+      ],
+      "Material": "SmoothPlastic",
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -6.1,
+         0.97,
+         -2.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "name": "BenchLegB",
+     "className": "Part",
+     "attributes": {
+      "Section": "Decor",
+      "Stage": 0,
+      "Kind": "BenchLegB",
+      "Role": "Decor"
+     },
+     "properties": {
+      "Size": [
+       1.2,
+       1.15,
+       0.3
+      ],
+      "Color": [
+       0.4314,
+       0.2667,
+       0.1569
+      ],
+      "Material": "SmoothPlastic",
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -6.1,
+         0.97,
+         1.7
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "name": "Lantern",
+     "className": "MeshPart",
+     "attributes": {
+      "Section": "Decor",
+      "Stage": 0,
+      "Material": "Wood",
+      "Kind": "Lantern",
+      "Role": "Decor",
+      "Resource": "Wood"
+     },
+     "properties": {
+      "MeshId": "rbxassetid://101455955798592",
+      "TextureID": "rbxassetid://135111839273378",
+      "InitialSize": [
+       0.83,
+       1.554,
+       0.83
+      ],
+      "Size": [
+       0.83,
+       1.554,
+       0.83
+      ],
+      "Color": [
+       1,
+       1,
+       1
+      ],
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         1.7,
+         4.12,
+         0.9
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

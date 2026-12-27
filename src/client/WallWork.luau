@@ -44,7 +44,8 @@ local pushing: Model? = nil
 local putAway: Tool? = nil -- what you were holding before you pushed
 
 local function rootOf(who: Player): BasePart?
-	return who.Character and who.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
+	local body: any = if who:IsA("Player") then who.Character else who -- a hired builder is just a body
+	return body and body:FindFirstChild("HumanoidRootPart") :: BasePart?
 end
 
 local function hammerInHand(): boolean
@@ -457,7 +458,7 @@ function WallWork.start()
 	-- After Roblox's animations, like in CarryPose.
 	RunService.PreSimulation:Connect(function()
 		for _, who in Players:GetPlayers() do
-			if who:GetAttribute("Pushing") then
+			if who:GetAttribute("Pushing") == true then -- a number means a cart
 				poseArms(who)
 			end
 		end

@@ -139,7 +139,7 @@ local function buildCashPill(parent: GuiObject)
 	end)
 
 	local function renderIncome()
-		incomeLabel.Text = "+" .. UIStyle.formatMoney(income.Value) .. "/min"
+		incomeLabel.Text = (if income.Value < 0 then "-" else "+") .. UIStyle.formatMoney(income.Value) .. "/min"
 	end
 	income.Changed:Connect(renderIncome)
 	renderIncome()

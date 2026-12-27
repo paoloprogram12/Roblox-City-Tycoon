@@ -7,6 +7,14 @@ CityState.damageOf = nil :: ((model: Model) -> any)? -- Demolition: missing boar
 CityState.damage = nil :: ((model: Model, player: Player, saved: any) -> ())? -- Demolition
 CityState.loadRoads = nil :: ((plot: Model, saved: { any }) -> ())? -- Roads
 
+CityState.mailboxes = nil :: ((player: Player, plot: Model) -> { any })? -- Tenants: every mailbox on a plot
+CityState.collectRent = nil :: ((model: Model) -> number)? -- Tenants: empties one into the owner's cash
+
+CityState.toolModel = nil :: ((id: string) -> Tool)? -- ToolKit: a copy of any tool, for workers
+
+-- Everyone's hired workers: Workers uses the list, Cities saves it and puts it back.
+CityState.workers = {} :: { [Player]: { any } }
+
 -- Saved tenancies of buildings that were just put back. Tenants picks them up.
 CityState.tenancy = {} :: { [Model]: any }
 

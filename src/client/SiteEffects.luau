@@ -383,7 +383,8 @@ local function onHit(folder: Instance, work: number, goal: number, hitter: Playe
 	if not folder or not target or not target.Parent or not closeEnough(target.Position) then
 		return
 	end
-	local root = hitter.Character and hitter.Character:FindFirstChild("HumanoidRootPart")
+	local body: any = if hitter:IsA("Player") then hitter.Character else hitter -- a hired builder is just a body
+	local root = body and body:FindFirstChild("HumanoidRootPart")
 	local point = if root then nearestPoint(target, root.Position) else target.Position
 	local metal = target:GetAttribute("Resource") == "Metal"
 

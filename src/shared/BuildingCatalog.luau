@@ -2,6 +2,7 @@
 -- `cost` is in materials (Wood / Stone / Metal), gathered by clearing your plot.
 -- `home` and `level` decide which NPCs would live there (TenantCatalog); their rent is the income.
 -- `shop` is the tool shop's level. Each plot can only have one shop at a time.
+-- `hiring` is the hiring office's level (HiringCatalog). Only one of those at a time too.
 -- `income` is only a guide for buildings that don't take tenants yet.
 local MATERIALS = { "Wood", "Stone", "Metal" }
 
@@ -14,6 +15,7 @@ local shack = {
 }
 local list = {
 	{ id = "VendorStand", name = "Vendor Stand", model = "VendorStand", cost = { Wood = 6, Stone = 0, Metal = 0 }, shop = 1, unlocked = true },
+	{ id = "HiringOffice", name = "Hiring Office", model = "HiringOffice", cost = { Wood = 35, Stone = 10, Metal = 6 }, hiring = 1, unlocked = true },
 	shack,
 	{ id = "Cabin", name = "Log Cabin", model = "Cabin", cost = { Wood = 25, Stone = 10, Metal = 0 }, income = 4, home = "Cabin", level = 1, unlocked = true },
 	{ id = "House", name = "House", model = "House", cost = { Wood = 40, Stone = 25, Metal = 10 }, income = 8, home = "House", level = 1, unlocked = true },

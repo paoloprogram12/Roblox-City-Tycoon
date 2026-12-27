@@ -15,8 +15,9 @@
 -- What the tools look like (in your hand and on the buttons) is in ToolShapes.
 local ToolCatalog = {}
 
--- One number per level. The prices from level 8 up are placeholders until bigger buildings pay rent.
-local PRICES = { 0, 40, 120, 400, 1200, 4000, 12000, 30000, 75000, 200000, 500000, 1000000, 3000000, 8000000, 20000000 }
+-- One number per level. The prices are set so everything takes about 20 hours of playing to buy with
+-- shacks, cabins and houses. Raise them from level 8 up when apartments start paying rent.
+local PRICES = { 0, 40, 120, 400, 1200, 3500, 8000, 15000, 25000, 40000, 65000, 100000, 160000, 250000, 500000 }
 local POWER = { 1, 1.2, 1.5, 1.72, 2, 2.4, 3, 4, 4, 4, 6, 6, 6, 6, 12 }
 local HITS = { 12, 10, 8, 7, 6, 5, 4, 3, 3, 3, 2, 2, 2, 2, 1 } -- what POWER comes to, for the shop
 local COUNT = { 1, 1, 1, 1, 1, 1, 1, 2, 3, 4, 6, 8, 12, 16, 25 }
@@ -44,11 +45,11 @@ ToolCatalog.lines = {
 		id = "Destroy", title = "Demolition tool", side = "Destroy", tool = true, unit = "hits a wall",
 		levels = { { "Crowbar", "Crowbar" }, { "SteelCrowbar", "Steel crowbar" }, { "Sledgehammer", "Sledgehammer" }, { "HeavySledgehammer", "Heavy sledge" }, { "DemolitionHammer", "Demo hammer" }, { "ConcreteSaw", "Concrete saw" }, { "Dynamite", "Dynamite" }, { "GiantSledge", "Giant sledge" }, { "DoubleDemo", "Dbl. demo hammer" }, { "RocketHammer", "Rocket hammer" }, { "ShockSledge", "Shock sledge" }, { "LaserCutter", "Laser cutter" }, { "RobotFist", "Robot fist" }, { "GravityCannon", "Gravity cannon" }, { "GoldenCrowbar", "Golden crowbar" } },
 	},
-	-- Walking takes longer than hammering, so carrying more costs double up to level 4.
+	-- Walking takes longer than hammering, so carrying more costs double up to level 7.
 	-- From level 5 you get something to move the pieces with (server/Carts); how much you take in your
 	-- arms stays at 4.
 	{
-		id = "Carry", title = "Strength", side = "Carry", unit = "pieces a trip", prices = { 0, 80, 240, 800, 2400, 8000, 24000, 30000, 75000, 200000, 500000, 1000000, 3000000, 8000000, 20000000 }, stats = { 1, 2, 3, 4, 6, 8, 12, 15, 20, 25, 30, 40, 50, 75, 150 },
+		id = "Carry", title = "Strength", side = "Carry", unit = "pieces a trip", prices = { 0, 80, 240, 800, 2400, 7000, 16000, 20000, 30000, 45000, 65000, 100000, 160000, 250000, 500000 }, stats = { 1, 2, 3, 4, 6, 8, 12, 15, 20, 25, 30, 40, 50, 75, 150 },
 		levels = { { "Strength1", "Strength 1" }, { "Strength2", "Strength 2" }, { "Strength3", "Strength 3" }, { "Strength4", "Strength 4" }, { "Wheelbarrow", "Wheelbarrow" }, { "BigWheelbarrow", "Big wheelbarrow" }, { "FlatbedCart", "Flatbed cart" }, { "GiantWheelbarrow", "Giant barrow" }, { "TwoStoryCart", "Two-story cart" }, { "MotorCart", "Motor cart" }, { "HoverCart", "Hover cart" }, { "LaserLift", "Laser lift" }, { "RobotHelper", "Robot helper" }, { "GravityGlove", "Gravity glove" }, { "GoldenGloves", "Golden gloves" } },
 	},
 	{

@@ -422,6 +422,31 @@ function Construction.supplies(player)
 	return list
 end
 
+-- For hired builders: everything of this player that's in place and only needs hammering. Each has
+-- the building, the parts, whether it still needs it, and `hit(tool, who)`. `who` is the worker's body.
+function Construction.loose(player)
+	local list = HouseBuild.loose(player)
+	for model,data in sites do
+		if data.player ~= player then continue end
+		for _,section in data.sections do
+			if section.stage ~= data.stage or section.done or section.count < #section.parts then continue end
+			table.insert(list,{model=model,parts=section.parts,
+				needed=function() return sites[model] == data and not section.done end,
+				hit=function(entry,who,target) fasten(data,section,entry.power,who,target) end})
+		end
+	end
+	return list
+end
+
+-- The buildings this player is working on.
+function Construction.open(player)
+	local list = HouseBuild.open(player)
+	for model,data in sites do
+		if data.player == player then table.insert(list,model) end
+	end
+	return list
+end
+
 -- Takes pieces for the building `site` out of the wheelbarrow, `most` at a time. Returns how many
 -- the player has in their hands now, or 0 and why not.
 function Construction.takeFrom(player,site,most)

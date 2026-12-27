@@ -7,10 +7,12 @@ local PathfindingService = game:GetService("PathfindingService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 
+local HiringCatalog = require(ReplicatedStorage.Shared.HiringCatalog)
 local NPCLooks = require(ReplicatedStorage.Shared.NPCLooks)
 local TenantCatalog = require(ReplicatedStorage.Shared.TenantCatalog)
 local CollisionGroups = require(script.Parent.CollisionGroups)
 local HouseDoor = require(script.Parent.HouseDoor)
+local WorkerGear = require(script.Parent.WorkerGear)
 
 local TenantNPC = {}
 
@@ -38,12 +40,17 @@ local function dress(look): Model
 	wearing.HeadColor, wearing.LeftArmColor, wearing.RightArmColor = skin or YELLOW, skin or YELLOW, skin or YELLOW
 	wearing.TorsoColor = skin or BLUE
 	wearing.LeftLegColor, wearing.RightLegColor = skin or GREEN, skin or GREEN
+	local uniform = look and look.uniform
+	if uniform then
+		wearing.TorsoColor, wearing.LeftArmColor, wearing.RightArmColor = uniform.top, uniform.top, uniform.top
+		wearing.LeftLegColor, wearing.RightLegColor = uniform.legs, uniform.legs
+	end
 	for what, id in look or {} do
 		if what == "shirt" then
 			wearing.Shirt = id
 		elseif what == "pants" then
 			wearing.Pants = id
-		elseif what ~= "skin" and what ~= "face" and what ~= "size" then
+		elseif what ~= "skin" and what ~= "face" and what ~= "size" and what ~= "uniform" and what ~= "gear" then
 			(wearing :: any)[what .. "Accessory"] = string.format("%d", id)
 		end
 	end
@@ -92,6 +99,9 @@ local function make(key: string, look): Model
 			end
 		end
 	end
+	if look and look.gear then
+		WorkerGear[look.gear](body)
+	end
 	if look and look.size then
 		body:ScaleTo(look.size)
 	end
@@ -123,6 +133,14 @@ end
 -- Dresses everyone ahead of time, so nobody has to wait for clothes to load.
 function TenantNPC.prepare()
 	task.spawn(TenantNPC.template, "Vendor")
+	task.spawn(TenantNPC.template, "HiringManager")
+	for id, job in HiringCatalog.JOBS do
+		task.spawn(function()
+			for _, name in job.names do
+				TenantNPC.template(id, name)
+			end
+		end)
+	end
 	for _, kind in TenantCatalog.kinds do
 		task.spawn(function()
 			for _, name in kind.names do

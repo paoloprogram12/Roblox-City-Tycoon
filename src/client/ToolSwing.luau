@@ -155,9 +155,11 @@ function ToolSwing.play(style: string?): boolean
 end
 
 -- Show other players' swings.
-remote.OnClientEvent:Connect(function(swinger: Player, style: string?)
-	if swinger ~= player then
-		ToolSwing.animate(swinger.Character, style)
+remote.OnClientEvent:Connect(function(swinger: Instance?, style: string?)
+	if swinger and swinger:IsA("Model") then
+		ToolSwing.animate(swinger, style) -- a hired builder
+	elseif swinger and swinger ~= player then
+		ToolSwing.animate((swinger :: Player).Character, style)
 	end
 end)
 

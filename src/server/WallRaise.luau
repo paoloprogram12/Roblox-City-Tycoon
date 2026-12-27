@@ -230,29 +230,9 @@ end
 -- Hammering
 ----------------------------------------------------------------------------------------------------
 
-local function hit(player: Player, wall: Wall, part: any)
-	local root = body(player)
-	local tool = player.Character and player.Character:FindFirstChildOfClass("Tool")
-	local entry = tool and ToolCatalog.byId[tool:GetAttribute("ToolId")]
-	if not root or not entry or entry.side ~= "Build" then
-		return
-	end
-	local now = os.clock()
-	if now < (lastSwing[player] or 0) then
-		return
-	end
+-- One hit on a board, by a player or a hired builder (their body).
+local function land(wall: Wall, part: BasePart, entry, who: Instance)
 	local state = wall.model:GetAttribute("State")
-	local board = if typeof(part) == "Instance" then wall.boards[part] else nil
-	if not board or part:GetAttribute("Missing") or (state == "Nail" and board.work >= board.goal) or (state ~= "Nail" and state ~= "Brace") then
-		return
-	end
-	local ok, why = Reach.check(root, part, WallShape.NAIL)
-	if not ok then
-		work:FireClient(player, why)
-		return
-	end
-	lastSwing[player] = now + ToolCatalog.cooldown(entry, SWING_COOLDOWN)
-
 	if state == "Nail" then
 		local struck = { part }
 		for other, info in if entry.count > 1 then wall.boards else {} do
@@ -278,13 +258,13 @@ local function hit(player: Player, wall: Wall, part: any)
 					setState(wall, "Raise")
 				end
 			end
-			fx:FireAllClients("nail", wall.model, each, player, done)
+			fx:FireAllClients("nail", wall.model, each, who, done)
 		end
 	else
 		wall.hits = math.min(BRACE_WORK, wall.hits + entry.power)
 		wall.model:SetAttribute("Hits", wall.hits)
 		local done = wall.hits >= BRACE_WORK
-		fx:FireAllClients("nail", wall.model, part, player, done)
+		fx:FireAllClients("nail", wall.model, part, who, done)
 		if done then
 			setState(wall, "Done")
 			-- Everyone's screen gets a moment to stand it up straight.
@@ -298,6 +278,60 @@ local function hit(player: Player, wall: Wall, part: any)
 			end)
 		end
 	end
+end
+
+local function hit(player: Player, wall: Wall, part: any)
+	local root = body(player)
+	local tool = player.Character and player.Character:FindFirstChildOfClass("Tool")
+	local entry = tool and ToolCatalog.byId[tool:GetAttribute("ToolId")]
+	if not root or not entry or entry.side ~= "Build" then
+		return
+	end
+	local now = os.clock()
+	if now < (lastSwing[player] or 0) then
+		return
+	end
+	local state = wall.model:GetAttribute("State")
+	local board = if typeof(part) == "Instance" then wall.boards[part] else nil
+	if not board or part:GetAttribute("Missing") or (state == "Nail" and board.work >= board.goal) or (state ~= "Nail" and state ~= "Brace") then
+		return
+	end
+	local ok, why = Reach.check(root, part, WallShape.NAIL)
+	if not ok then
+		work:FireClient(player, why)
+		return
+	end
+	lastSwing[player] = now + ToolCatalog.cooldown(entry, SWING_COOLDOWN)
+
+	land(wall, part, entry, player)
+end
+
+-- What only needs hammering, for hired builders (see Construction.loose).
+function WallRaise.loose(model: Model): { any }
+	local list = {}
+	for _, wall in walls do
+		local state = wall.model:GetAttribute("State")
+		if wall.site.model ~= model or (state ~= "Nail" and state ~= "Brace") then
+			continue
+		end
+		for part, board in wall.boards do
+			local function needed(): boolean
+				if walls[wall.model] ~= wall or wall.model:GetAttribute("State") ~= state then
+					return false
+				end
+				return state == "Brace" or (board.work < board.goal and not part:GetAttribute("Missing"))
+			end
+			if (state == "Nail" or part:GetAttribute("Bottom")) and needed() then
+				table.insert(list, {
+					parts = { part }, needed = needed,
+					hit = function(entry, who)
+						land(wall, part, entry, who)
+					end,
+				})
+			end
+		end
+	end
+	return list
 end
 
 ----------------------------------------------------------------------------------------------------

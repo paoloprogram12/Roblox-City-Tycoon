@@ -612,6 +612,26 @@ CityState.tenancyOf = function(model: Model)
 	}
 end
 
+-- For the rent collectors (see Workers).
+CityState.mailboxes = function(player: Player, plot: Model)
+	local list = {}
+	for model, home in homes do
+		if home.player == player and home.plot == plot and home.state == "taken" then
+			table.insert(list, { model = model, spot = home.spot, mail = home.mail, payments = home.payments })
+		end
+	end
+	return list
+end
+CityState.collectRent = function(model: Model): number
+	local home = homes[model]
+	if not home or home.state ~= "taken" then
+		return 0
+	end
+	local amount = collect(home)
+	showRent(home)
+	return amount
+end
+
 local function watchPlot(plot: Instance)
 	local buildings = plot:WaitForChild("Buildings")
 	local function watch(model: Instance)
@@ -679,7 +699,8 @@ while true do
 		local stats = player:FindFirstChild("leaderstats")
 		local income = stats and stats:FindFirstChild("Income")
 		if income then
-			income.Value = perMinute[player] or 0
+			-- What's left after paying your workers.
+			income.Value = (perMinute[player] or 0) - (player:GetAttribute("Wages") or 0)
 		end
 	end
 end

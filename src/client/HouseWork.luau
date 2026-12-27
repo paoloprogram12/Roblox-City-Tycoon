@@ -57,7 +57,8 @@ local color = 1
 local level: any = nil -- the window you're leveling: { box, unit, angle, speed, time }
 
 local function rootOf(who: Player): BasePart?
-	return who.Character and who.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
+	local body: any = if who:IsA("Player") then who.Character else who -- a hired builder is just a body
+	return body and body:FindFirstChild("HumanoidRootPart") :: BasePart?
 end
 
 local function hammerInHand(): boolean

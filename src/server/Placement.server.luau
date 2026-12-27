@@ -115,12 +115,15 @@ placeBuilding.OnServerInvoke = function(player: Player, buildingId: any, cellX: 
 	if not building or not building.unlocked then
 		return false, "That building is locked"
 	end
-	if building.shop then
+	for what, message in { shop = "You already have a shop. Tear it down first", hiring = "You already have a hiring office. Tear it down first" } do
+		if not building[what] then
+			continue
+		end
 		local plot = PlotGrid.plotOf(player)
 		for _, model in if plot then plot.Buildings:GetChildren() else {} do
 			local other = BuildingCatalog.byId[model:GetAttribute("BuildingId")]
-			if other and other.shop then
-				return false, "You already have a shop. Tear it down first"
+			if other and other[what] then
+				return false, message
 			end
 		end
 	end

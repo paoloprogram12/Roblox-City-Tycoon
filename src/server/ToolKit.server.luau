@@ -8,6 +8,7 @@ local StarterPack = game:GetService("StarterPack")
 
 local ToolCatalog = require(ReplicatedStorage.Shared.ToolCatalog)
 local ToolShapes = require(ReplicatedStorage.Shared.ToolShapes)
+local CityState = require(script.Parent.CityState)
 
 local SCALE = 1 / 20 -- studs per unit of the drawing
 local SHOP_REACH = 20 -- studs from your shop's counter
@@ -91,6 +92,10 @@ for _, entry in ToolCatalog.list do
 	tool:SetAttribute("Fast", entry.fast or nil)
 	tool:SetAttribute("Auto", entry.auto or nil)
 	templates[entry.id] = tool
+end
+
+CityState.toolModel = function(id: string): Tool
+	return templates[id]:Clone()
 end
 
 -- Puts the tool of your level in your backpack for every line, and takes the older ones away.

@@ -43,8 +43,8 @@ function Sprint.start()
 		end
 		local sprinting = held or toggled
 		local speed = if sprinting then ToolCatalog.current(player, "Shoes").stat else WALK -- 28 at first; walking is 16
-		local push = player:GetAttribute("Pushing") -- a share of your speed, or the speed of what you drive
-		if push then
+		local push = player:GetAttribute("Pushing") -- a cart: a share of your speed, or the speed of what you drive
+		if typeof(push) == "number" then -- it's just true while you push up a wall
 			speed = if push > 2 then push else speed * push
 		end
 		if humanoid.WalkSpeed ~= speed then
