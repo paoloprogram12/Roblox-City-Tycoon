@@ -28,6 +28,8 @@ CityBuildings.TYPES = {
 	{ name = "SteppedTower", kit = true, floors = 12, least = 12, every = 1, material = "Glass", colors = { Color3.fromRGB(221, 201, 169), Color3.fromRGB(200, 180, 150) } },
 	{ name = "ParkingGarage", kit = true, floors = 4, least = 4, every = 1, material = "Concrete", pancake = true, colors = { Color3.fromRGB(194, 180, 165), Color3.fromRGB(160, 147, 135) } },
 	{ name = "CornerStore", kit = true, small = true, floors = 1, least = 1, every = 1, material = "Concrete", pancake = true, colors = { Color3.fromRGB(255, 176, 58), Color3.fromRGB(217, 58, 58) } },
+	{ name = "Diner", kit = true, small = true, floors = 1, least = 1, every = 1, material = "Concrete", pancake = true, colors = { Color3.fromRGB(255, 229, 188), Color3.fromRGB(0, 153, 159) } },
+	{ name = "Warehouse", kit = true, small = true, floors = 1, least = 1, every = 1, material = "Concrete", pancake = true, colors = { Color3.fromRGB(197, 105, 68), Color3.fromRGB(119, 123, 132) } },
 	{ name = "BrickApartments", kit = true, small = true, floors = 3, least = 3, every = 1, material = "Concrete", colors = { Color3.fromRGB(197, 82, 53), Color3.fromRGB(136, 137, 147) } },
 }
 CityBuildings.byName = {}
@@ -86,7 +88,7 @@ end
 local function loadMeshes(model: Model)
 	local groups: { [string]: { MeshPart } } = {}
 	for _, part in model:GetDescendants() do
-		if part:IsA("MeshPart") and part.MeshId ~= "" and part.MeshSize == Vector3.zero then
+		if part:IsA("MeshPart") and part.MeshId ~= "" and (part.MeshSize == Vector3.zero or (part:GetAttribute("Sloped") and part.CollisionFidelity ~= Enum.CollisionFidelity.Hull)) then
 			groups[part.MeshId] = groups[part.MeshId] or {}
 			table.insert(groups[part.MeshId], part)
 		end
@@ -95,7 +97,10 @@ local function loadMeshes(model: Model)
 	for id, parts in groups do
 		waiting += 1
 		task.spawn(function()
-			local ok, fresh = pcall(AssetService.CreateMeshPartAsync, AssetService, Content.fromUri(id), { CollisionFidelity = Enum.CollisionFidelity.Box })
+			local ok, fresh = pcall(AssetService.CreateMeshPartAsync, AssetService, Content.fromUri(id), {
+				-- A box, but a sloping roof has to be solid in its own shape.
+				CollisionFidelity = if parts[1]:GetAttribute("Sloped") then Enum.CollisionFidelity.Hull else Enum.CollisionFidelity.Box,
+			})
 			if ok then
 				for _, part in parts do
 					local size, texture = part.Size, part.TextureID

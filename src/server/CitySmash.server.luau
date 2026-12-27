@@ -143,9 +143,15 @@ local function setUp(model: Model)
 	for _, floor in if data.small then data.floors else {} do
 		for _, trim in floor.Decor do
 			trim.on = {}
-			for _, kind in { "Panel", "Slab" } do
+			-- Some trim covers a whole corner. Only that corner's walls, roof or both hold it.
+			local corner = trim.part:GetAttribute("FixedTo")
+			for _, kind in if corner and corner ~= "Both" then { corner } else { "Panel", "Slab" } do
 				for _, piece in floor[kind] do
-					if math.abs(piece.x - trim.x) < piece.halfX + trim.halfX - 0.3 and math.abs(piece.z - trim.z) < piece.halfZ + trim.halfZ + 0.2 then
+					if corner then
+						if math.abs(piece.x - trim.x) < piece.halfX + trim.halfX - 0.3 and math.abs(piece.z - trim.z) < piece.halfZ + trim.halfZ - 0.3 then
+							table.insert(trim.on, piece)
+						end
+					elseif math.abs(piece.x - trim.x) < piece.halfX + trim.halfX - 0.3 and math.abs(piece.z - trim.z) < piece.halfZ + trim.halfZ + 0.2 then
 						table.insert(trim.on, piece)
 					elseif math.abs(piece.z - trim.z) < piece.halfZ + trim.halfZ - 0.3 and math.abs(piece.x - trim.x) < piece.halfX + trim.halfX + 0.2 then
 						table.insert(trim.on, piece)
@@ -159,6 +165,11 @@ end
 
 local function takeOut(data, piece)
 	piece.gone = true
+	for _, child in if piece.kind == "Decor" then piece.part:GetChildren() else {} do
+		if child.Name:find("^Collider") then
+			child:Destroy() -- it would stay behind in the air
+		end
+	end
 	if data.byPart[piece.part] then
 		data.byPart[piece.part] = nil
 		for _, helper in piece.part:GetChildren() do
@@ -194,6 +205,11 @@ local function fade(part: BasePart)
 	for _, texture in if pane then pane:GetChildren() else {} do
 		if texture:IsA("Texture") then
 			TweenService:Create(texture, info, { Transparency = 1 }):Play()
+		end
+	end
+	for _, label in part:GetDescendants() do
+		if label:IsA("TextLabel") then
+			TweenService:Create(label, info, { TextTransparency = 1 }):Play()
 		end
 	end
 	Debris:AddItem(part, wait + FADE_TIME + 0.2)

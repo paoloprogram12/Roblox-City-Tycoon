@@ -1,0 +1,1082 @@
+[
+  {
+    "name": "HiringOfficeMedium_Floor_01_Plank",
+    "mesh": "Floor",
+    "section": "Floor",
+    "stage": 1,
+    "kind": "Plank",
+    "role": "Frame",
+    "material": "Stone",
+    "center": [
+      -8.325,
+      0,
+      0.175
+    ],
+    "size": [
+      5.55,
+      15.2,
+      0.35
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_Floor_02_Plank",
+    "mesh": "Floor",
+    "section": "Floor",
+    "stage": 1,
+    "kind": "Plank",
+    "role": "Frame",
+    "material": "Stone",
+    "center": [
+      -2.775,
+      0,
+      0.175
+    ],
+    "size": [
+      5.55,
+      15.2,
+      0.35
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_Floor_03_Plank",
+    "mesh": "Floor",
+    "section": "Floor",
+    "stage": 1,
+    "kind": "Plank",
+    "role": "Frame",
+    "material": "Stone",
+    "center": [
+      2.775,
+      0,
+      0.175
+    ],
+    "size": [
+      5.55,
+      15.2,
+      0.35
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_Floor_04_Plank",
+    "mesh": "Floor",
+    "section": "Floor",
+    "stage": 1,
+    "kind": "Plank",
+    "role": "Frame",
+    "material": "Stone",
+    "center": [
+      8.325,
+      0,
+      0.175
+    ],
+    "size": [
+      5.55,
+      15.2,
+      0.35
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_Frame_01_Post",
+    "mesh": "Timber",
+    "section": "Frame",
+    "stage": 2,
+    "kind": "Post",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      -10.75,
+      -7.25,
+      5.575
+    ],
+    "size": [
+      0.7,
+      0.7,
+      10.450000000000001
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_Frame_02_Post",
+    "mesh": "Timber",
+    "section": "Frame",
+    "stage": 2,
+    "kind": "Post",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      -10.75,
+      7.25,
+      5.575
+    ],
+    "size": [
+      0.7,
+      0.7,
+      10.450000000000001
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_Frame_03_Post",
+    "mesh": "Timber",
+    "section": "Frame",
+    "stage": 2,
+    "kind": "Post",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      10.75,
+      -7.25,
+      5.575
+    ],
+    "size": [
+      0.7,
+      0.7,
+      10.450000000000001
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_Frame_04_Post",
+    "mesh": "Timber",
+    "section": "Frame",
+    "stage": 2,
+    "kind": "Post",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      10.75,
+      7.25,
+      5.575
+    ],
+    "size": [
+      0.7,
+      0.7,
+      10.450000000000001
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_Frame_05_Post",
+    "mesh": "Timber",
+    "section": "Frame",
+    "stage": 2,
+    "kind": "Post",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      -4.05,
+      -7.25,
+      5.575
+    ],
+    "size": [
+      0.7,
+      0.7,
+      10.450000000000001
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_Frame_06_Post",
+    "mesh": "Timber",
+    "section": "Frame",
+    "stage": 2,
+    "kind": "Post",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      4.05,
+      -7.25,
+      5.575
+    ],
+    "size": [
+      0.7,
+      0.7,
+      10.450000000000001
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_Frame_07_Post",
+    "mesh": "Timber",
+    "section": "Frame",
+    "stage": 2,
+    "kind": "Post",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      0,
+      7.25,
+      5.575
+    ],
+    "size": [
+      0.7,
+      0.7,
+      10.450000000000001
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_Beams_01_Beam",
+    "mesh": "Timber",
+    "section": "Beams",
+    "stage": 2,
+    "kind": "Beam",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      -7.574999999999999,
+      -7.425,
+      11.175
+    ],
+    "size": [
+      7.05,
+      0.35,
+      0.75
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_Beams_02_Beam",
+    "mesh": "Timber",
+    "section": "Beams",
+    "stage": 2,
+    "kind": "Beam",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      0.0,
+      -7.425,
+      11.175
+    ],
+    "size": [
+      8.1,
+      0.35,
+      0.75
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_Beams_03_Beam",
+    "mesh": "Timber",
+    "section": "Beams",
+    "stage": 2,
+    "kind": "Beam",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      7.574999999999999,
+      -7.425,
+      11.175
+    ],
+    "size": [
+      7.05,
+      0.35,
+      0.75
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_Beams_04_Beam",
+    "mesh": "Timber",
+    "section": "Beams",
+    "stage": 2,
+    "kind": "Beam",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      -10.75,
+      0,
+      11.175
+    ],
+    "size": [
+      14.5,
+      0.7,
+      0.75
+    ],
+    "turn": 1
+  },
+  {
+    "name": "HiringOfficeMedium_Beams_05_Beam",
+    "mesh": "Timber",
+    "section": "Beams",
+    "stage": 2,
+    "kind": "Beam",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      -5.55,
+      7.425,
+      11.175
+    ],
+    "size": [
+      11.1,
+      0.35,
+      0.75
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_Beams_06_Beam",
+    "mesh": "Timber",
+    "section": "Beams",
+    "stage": 2,
+    "kind": "Beam",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      5.55,
+      7.425,
+      11.175
+    ],
+    "size": [
+      11.1,
+      0.35,
+      0.75
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_Beams_07_Beam",
+    "mesh": "Timber",
+    "section": "Beams",
+    "stage": 2,
+    "kind": "Beam",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      10.75,
+      0,
+      11.175
+    ],
+    "size": [
+      14.5,
+      0.7,
+      0.75
+    ],
+    "turn": 1
+  },
+  {
+    "name": "HiringOfficeMedium_Back_01_Batten",
+    "mesh": "Trim",
+    "section": "Back",
+    "stage": 3,
+    "kind": "Batten",
+    "role": "Skin",
+    "material": "Stone",
+    "center": [
+      -5.75,
+      7.8,
+      0.675
+    ],
+    "size": [
+      11.5,
+      0.4,
+      1.35
+    ],
+    "turn": 2
+  },
+  {
+    "name": "HiringOfficeMedium_Back_02_Batten",
+    "mesh": "Trim",
+    "section": "Back",
+    "stage": 3,
+    "kind": "Batten",
+    "role": "Skin",
+    "material": "Stone",
+    "center": [
+      5.75,
+      7.8,
+      0.675
+    ],
+    "size": [
+      11.5,
+      0.4,
+      1.35
+    ],
+    "turn": 2
+  },
+  {
+    "name": "HiringOfficeMedium_Back_03_Siding",
+    "mesh": "Boards",
+    "section": "Back",
+    "stage": 3,
+    "kind": "Siding",
+    "role": "Skin",
+    "material": "Stone",
+    "center": [
+      -5.75,
+      7.8,
+      6.450000000000001
+    ],
+    "size": [
+      11.5,
+      0.4,
+      10.200000000000001
+    ],
+    "turn": 2
+  },
+  {
+    "name": "HiringOfficeMedium_Back_04_Siding",
+    "mesh": "Boards",
+    "section": "Back",
+    "stage": 3,
+    "kind": "Siding",
+    "role": "Skin",
+    "material": "Stone",
+    "center": [
+      5.75,
+      7.8,
+      6.450000000000001
+    ],
+    "size": [
+      11.5,
+      0.4,
+      10.200000000000001
+    ],
+    "turn": 2
+  },
+  {
+    "name": "HiringOfficeMedium_Left_01_Batten",
+    "mesh": "Trim",
+    "section": "Left",
+    "stage": 3,
+    "kind": "Batten",
+    "role": "Skin",
+    "material": "Stone",
+    "center": [
+      -11.3,
+      0.0,
+      0.675
+    ],
+    "size": [
+      15.2,
+      0.4,
+      1.35
+    ],
+    "turn": 3
+  },
+  {
+    "name": "HiringOfficeMedium_Left_02_Siding",
+    "mesh": "Boards",
+    "section": "Left",
+    "stage": 3,
+    "kind": "Siding",
+    "role": "Skin",
+    "material": "Stone",
+    "center": [
+      -11.3,
+      -3.8,
+      6.450000000000001
+    ],
+    "size": [
+      7.6,
+      0.4,
+      10.200000000000001
+    ],
+    "turn": 3
+  },
+  {
+    "name": "HiringOfficeMedium_Left_03_Siding",
+    "mesh": "Boards",
+    "section": "Left",
+    "stage": 3,
+    "kind": "Siding",
+    "role": "Skin",
+    "material": "Stone",
+    "center": [
+      -11.3,
+      3.8,
+      6.450000000000001
+    ],
+    "size": [
+      7.6,
+      0.4,
+      10.200000000000001
+    ],
+    "turn": 3
+  },
+  {
+    "name": "HiringOfficeMedium_Right_01_Batten",
+    "mesh": "Trim",
+    "section": "Right",
+    "stage": 3,
+    "kind": "Batten",
+    "role": "Skin",
+    "material": "Stone",
+    "center": [
+      11.3,
+      0.0,
+      0.675
+    ],
+    "size": [
+      15.2,
+      0.4,
+      1.35
+    ],
+    "turn": 1
+  },
+  {
+    "name": "HiringOfficeMedium_Right_02_Siding",
+    "mesh": "Boards",
+    "section": "Right",
+    "stage": 3,
+    "kind": "Siding",
+    "role": "Skin",
+    "material": "Stone",
+    "center": [
+      11.3,
+      -3.8,
+      6.450000000000001
+    ],
+    "size": [
+      7.6,
+      0.4,
+      10.200000000000001
+    ],
+    "turn": 1
+  },
+  {
+    "name": "HiringOfficeMedium_Right_03_Siding",
+    "mesh": "Boards",
+    "section": "Right",
+    "stage": 3,
+    "kind": "Siding",
+    "role": "Skin",
+    "material": "Stone",
+    "center": [
+      11.3,
+      3.8,
+      6.450000000000001
+    ],
+    "size": [
+      7.6,
+      0.4,
+      10.200000000000001
+    ],
+    "turn": 1
+  },
+  {
+    "name": "HiringOfficeMedium_Front_01_Batten",
+    "mesh": "Trim",
+    "section": "Front",
+    "stage": 3,
+    "kind": "Batten",
+    "role": "Skin",
+    "material": "Stone",
+    "center": [
+      -7.6,
+      -7.8,
+      0.675
+    ],
+    "size": [
+      7.8,
+      0.4,
+      1.35
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_Front_02_Siding",
+    "mesh": "Surround",
+    "section": "Front",
+    "stage": 3,
+    "kind": "Siding",
+    "role": "Skin",
+    "material": "Wood",
+    "center": [
+      -7.6,
+      -7.8,
+      6.450000000000001
+    ],
+    "size": [
+      7.8,
+      0.4,
+      10.200000000000001
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_Front_03_Batten",
+    "mesh": "Window",
+    "section": "Front",
+    "stage": 3,
+    "kind": "Batten",
+    "role": "Skin",
+    "material": "Metal",
+    "center": [
+      -7.6,
+      -7.8,
+      5.4300000000000015
+    ],
+    "size": [
+      5.616,
+      0.4,
+      6.12
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_Front_04_Glass",
+    "mesh": "Glass",
+    "section": "Front",
+    "stage": 3,
+    "kind": "Glass",
+    "role": "Skin",
+    "material": "Metal",
+    "center": [
+      -7.6,
+      -7.79,
+      5.4300000000000015
+    ],
+    "size": [
+      4.9608,
+      0.08,
+      5.263199999999999
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_Front_05_Batten",
+    "mesh": "Trim",
+    "section": "Front",
+    "stage": 3,
+    "kind": "Batten",
+    "role": "Skin",
+    "material": "Stone",
+    "center": [
+      7.6,
+      -7.8,
+      0.675
+    ],
+    "size": [
+      7.8,
+      0.4,
+      1.35
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_Front_06_Siding",
+    "mesh": "Surround",
+    "section": "Front",
+    "stage": 3,
+    "kind": "Siding",
+    "role": "Skin",
+    "material": "Wood",
+    "center": [
+      7.6,
+      -7.8,
+      6.450000000000001
+    ],
+    "size": [
+      7.8,
+      0.4,
+      10.200000000000001
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_Front_07_Batten",
+    "mesh": "Window",
+    "section": "Front",
+    "stage": 3,
+    "kind": "Batten",
+    "role": "Skin",
+    "material": "Metal",
+    "center": [
+      7.6,
+      -7.8,
+      5.4300000000000015
+    ],
+    "size": [
+      5.616,
+      0.4,
+      6.12
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_Front_08_Glass",
+    "mesh": "Glass",
+    "section": "Front",
+    "stage": 3,
+    "kind": "Glass",
+    "role": "Skin",
+    "material": "Metal",
+    "center": [
+      7.6,
+      -7.79,
+      5.4300000000000015
+    ],
+    "size": [
+      4.9608,
+      0.08,
+      5.263199999999999
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_Beams_08_Beam",
+    "mesh": "Timber",
+    "section": "Beams",
+    "stage": 2,
+    "kind": "Beam",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      0,
+      -7.8,
+      10.25
+    ],
+    "size": [
+      7.4,
+      0.4,
+      2.6000000000000014
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_Roof_01_RoofBoard",
+    "mesh": "Roof",
+    "section": "Roof",
+    "stage": 4,
+    "kind": "RoofBoard",
+    "role": "Frame",
+    "material": "Stone",
+    "center": [
+      -8.625,
+      0,
+      11.75
+    ],
+    "size": [
+      5.75,
+      16,
+      0.4
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_Roof_02_RoofBoard",
+    "mesh": "Roof",
+    "section": "Roof",
+    "stage": 4,
+    "kind": "RoofBoard",
+    "role": "Frame",
+    "material": "Stone",
+    "center": [
+      -2.875,
+      0,
+      11.75
+    ],
+    "size": [
+      5.75,
+      16,
+      0.4
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_Roof_03_RoofBoard",
+    "mesh": "Roof",
+    "section": "Roof",
+    "stage": 4,
+    "kind": "RoofBoard",
+    "role": "Frame",
+    "material": "Stone",
+    "center": [
+      2.875,
+      0,
+      11.75
+    ],
+    "size": [
+      5.75,
+      16,
+      0.4
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_Roof_04_RoofBoard",
+    "mesh": "Roof",
+    "section": "Roof",
+    "stage": 4,
+    "kind": "RoofBoard",
+    "role": "Frame",
+    "material": "Stone",
+    "center": [
+      8.625,
+      0,
+      11.75
+    ],
+    "size": [
+      5.75,
+      16,
+      0.4
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_RoofEdge_01_Batten",
+    "mesh": "Trim",
+    "section": "RoofEdge",
+    "stage": 4,
+    "kind": "Batten",
+    "role": "Skin",
+    "material": "Stone",
+    "center": [
+      -5.75,
+      -7.75,
+      12.4
+    ],
+    "size": [
+      11.5,
+      0.5,
+      0.9
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_RoofEdge_02_Batten",
+    "mesh": "Trim",
+    "section": "RoofEdge",
+    "stage": 4,
+    "kind": "Batten",
+    "role": "Skin",
+    "material": "Stone",
+    "center": [
+      5.75,
+      -7.75,
+      12.4
+    ],
+    "size": [
+      11.5,
+      0.5,
+      0.9
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_RoofEdge_03_Batten",
+    "mesh": "Trim",
+    "section": "RoofEdge",
+    "stage": 4,
+    "kind": "Batten",
+    "role": "Skin",
+    "material": "Stone",
+    "center": [
+      -11.25,
+      0,
+      12.4
+    ],
+    "size": [
+      15,
+      0.5,
+      0.9
+    ],
+    "turn": 1
+  },
+  {
+    "name": "HiringOfficeMedium_RoofEdge_04_Batten",
+    "mesh": "Trim",
+    "section": "RoofEdge",
+    "stage": 4,
+    "kind": "Batten",
+    "role": "Skin",
+    "material": "Stone",
+    "center": [
+      -5.75,
+      7.75,
+      12.4
+    ],
+    "size": [
+      11.5,
+      0.5,
+      0.9
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_RoofEdge_05_Batten",
+    "mesh": "Trim",
+    "section": "RoofEdge",
+    "stage": 4,
+    "kind": "Batten",
+    "role": "Skin",
+    "material": "Stone",
+    "center": [
+      5.75,
+      7.75,
+      12.4
+    ],
+    "size": [
+      11.5,
+      0.5,
+      0.9
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_RoofEdge_06_Batten",
+    "mesh": "Trim",
+    "section": "RoofEdge",
+    "stage": 4,
+    "kind": "Batten",
+    "role": "Skin",
+    "material": "Stone",
+    "center": [
+      11.25,
+      0,
+      12.4
+    ],
+    "size": [
+      15,
+      0.5,
+      0.9
+    ],
+    "turn": 1
+  },
+  {
+    "name": "HiringOfficeMedium_Doors_01_Door",
+    "mesh": "DoorL",
+    "section": "Doors",
+    "stage": 5,
+    "kind": "Door",
+    "role": "Skin",
+    "material": "Metal",
+    "center": [
+      -1.85,
+      -7.91,
+      4.6499999999999995
+    ],
+    "size": [
+      3.7,
+      0.54,
+      8.6
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_DoorGlass_01_Glass",
+    "mesh": "Glass",
+    "section": "DoorGlass",
+    "stage": 5,
+    "kind": "Glass",
+    "role": "Skin",
+    "material": "Metal",
+    "center": [
+      -1.85,
+      -7.8,
+      4.838124999999999
+    ],
+    "size": [
+      3.0524999999999998,
+      0.08,
+      7.4712499999999995
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_Doors_02_Door",
+    "mesh": "DoorR",
+    "section": "Doors",
+    "stage": 5,
+    "kind": "Door",
+    "role": "Skin",
+    "material": "Metal",
+    "center": [
+      1.8500000000000005,
+      -7.91,
+      4.6499999999999995
+    ],
+    "size": [
+      3.7,
+      0.54,
+      8.6
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_DoorGlass_02_Glass",
+    "mesh": "Glass",
+    "section": "DoorGlass",
+    "stage": 5,
+    "kind": "Glass",
+    "role": "Skin",
+    "material": "Metal",
+    "center": [
+      1.8500000000000005,
+      -7.8,
+      4.838124999999999
+    ],
+    "size": [
+      3.0524999999999998,
+      0.08,
+      7.4712499999999995
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_Desk_01_Plank",
+    "mesh": "Timber",
+    "section": "Desk",
+    "stage": 5,
+    "kind": "Plank",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      0,
+      2.25,
+      1.65
+    ],
+    "size": [
+      6.84,
+      1.55,
+      2.6
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_Desk_02_Plank",
+    "mesh": "DeskTop",
+    "section": "Desk",
+    "stage": 5,
+    "kind": "Plank",
+    "role": "Skin",
+    "material": "Stone",
+    "center": [
+      0,
+      2.25,
+      3.1750000000000003
+    ],
+    "size": [
+      7.2,
+      2,
+      0.45
+    ],
+    "turn": 0
+  },
+  {
+    "name": "HiringOfficeMedium_Decor_01_Sign",
+    "mesh": "Sign",
+    "section": "Decor",
+    "stage": 0,
+    "kind": "Sign",
+    "role": "Decor",
+    "material": "Metal",
+    "center": [
+      0,
+      -8.2275,
+      11.21
+    ],
+    "size": [
+      13,
+      0.455,
+      2.65
+    ],
+    "turn": 0
+  }
+]

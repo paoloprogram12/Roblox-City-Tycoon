@@ -71,6 +71,24 @@ local KITS = {
 			{ sheet = "rbxassetid://102405373776777", chips = { "B4492F", "4E9A5A" } }, -- brick red
 		},
 	},
+	-- The sign on the roof is blank in the model, so the word is added here.
+	Diner = {
+		sign = "DINER",
+		glass = Color3.fromRGB(38, 122, 170), shine = Color3.fromRGB(86, 176, 214),
+		looks = {
+			{ sheet = "rbxassetid://102910086880559", chips = { "FFE5BC", "00999F" } }, -- cream
+			{ sheet = "rbxassetid://106125129730770", chips = { "8FD1C6", "246F78" } }, -- teal
+			{ sheet = "rbxassetid://116636971261976", chips = { "FFD879", "C65436" } }, -- yellow
+		},
+	},
+	Warehouse = {
+		glass = Color3.fromRGB(38, 122, 170), shine = Color3.fromRGB(86, 176, 214),
+		looks = {
+			{ sheet = "rbxassetid://83688503488848", chips = { "C56944", "505562" } }, -- orange
+			{ sheet = "rbxassetid://108675568579337", chips = { "59816A", "505562" } }, -- green
+			{ sheet = "rbxassetid://139981003074353", chips = { "AB4338", "505562" } }, -- red
+		},
+	},
 	-- The stairs go in the back corner, between the walls and the column.
 	BrickApartments = {
 		stairs = Vector3.new(-8.3, 0, -12), last = 3,
@@ -524,6 +542,21 @@ local function addStairs(model: Model, shift: Vector3, last: number)
 	end
 end
 
+-- Puts a word on both sides of a roof sign.
+local function write(board: BasePart, word: string)
+	for _, face in { Enum.NormalId.Front, Enum.NormalId.Back } do
+		local gui = Instance.new("SurfaceGui")
+		gui.Face, gui.SizingMode, gui.PixelsPerStud = face, Enum.SurfaceGuiSizingMode.PixelsPerStud, 28
+		gui.LightInfluence, gui.MaxDistance = 1, 1000 -- or it's only there up close
+		gui.Parent = board
+		local text = Instance.new("TextLabel")
+		text.BackgroundTransparency, text.Size = 1, UDim2.fromScale(1, 1)
+		text.Font, text.TextSize, text.TextColor3 = Enum.Font.FredokaOne, 95, Color3.fromRGB(255, 244, 222)
+		text.Text = word
+		text.Parent = gui
+	end
+end
+
 -- For the buildings in KITS. Their rubble is cut from their own meshes, so the bricks stay bricks.
 -- `number` is which of its looks this is, for the ones that have more than one.
 function CityParts.addToKit(model: Model, number: number?)
@@ -544,8 +577,12 @@ function CityParts.addToKit(model: Model, number: number?)
 		end
 		if part:FindFirstAncestor("Decor") then
 			-- Meshes only get a plain box here: a fire escape's would be a big invisible block.
-			if not part.Name:find("^Marking") and not part.Name:find("^Platform") and not part.Name:find("^Stairs") then
+			-- So would trim that goes round a corner, but a sloping roof has its own shape.
+			if (not part:GetAttribute("FixedTo") or part:GetAttribute("Sloped")) and not part.Name:find("^Marking") and not part.Name:find("^Platform") and not part.Name:find("^Stairs") then
 				part.CanCollide = true
+			end
+			if kit.sign and part.Name:find("^Sign_") then
+				write(part, kit.sign)
 			end
 			continue
 		end

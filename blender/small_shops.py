@@ -32,6 +32,21 @@ def mesh(key,vertices,faces,tiles):
             co=coords[m.loops[li].vertex_index]
             s,r=co[u],co[v]
             if t=='glass' and normal[1]>0: s=1-s
+            if name=='Warehouse' and t==0:
+                x,y,z=xyz[m.loops[li].vertex_index]
+                if axis==0:
+                    along=y if normal[0]>0 else 1-y
+                    if key=='Gable':along=y+1
+                else:
+                    along=x+int(key=='Side')
+                if key in ('Side','Back') and axis!=1:
+                    # Sample the brick interior on the raised edges.
+                    cx,cy,cz=xyz[list(p.vertices)].mean(0)
+                    if cy<.2 or cy>.8:
+                        along=cx+int(key=='Side')-.2*normal[0]
+                        z=cz-.2*normal[2]
+                s=along/16
+                r=(z+12*int(key=='Gable'))/18
             if t=='brick':
                 # UV distance in studs, including the one-stud side returns at the corners.
                 x,y,z=xyz[m.loops[li].vertex_index]
@@ -47,6 +62,9 @@ def mesh(key,vertices,faces,tiles):
                 s,r=u0/16,z/12
             uv.data[li].uv=((a+s*w)/1024,(b+r*h)/1024)
     bm=bmesh.new(); bm.from_mesh(m)
+    if name=='Warehouse':
+        assert all(len(e.link_faces)==2 and e.calc_length()>1e-6 for e in bm.edges),key
+        assert all(f.calc_area()>1e-9 for f in bm.faces),key
     assert all(e.is_manifold and e.is_contiguous for e in bm.edges),key
     assert all(v.is_manifold for v in bm.verts) and bm.calc_volume(signed=True)>0,key
     seen=set(); stack=[bm.verts[:][0]]
@@ -122,6 +140,21 @@ def validate():
             box=np.stack([-box[:,1,::-1],box[:,0,:],box[:,2,:]],axis=1)
         return box+np.array(row['center'])[None,:,None]
     boxes=[bounds(r) for r in rows]
+    # The two sloped surfaces coincide over the whole quadrant. Use their
+    # shared pitch to check the interface before flattening it for box tests.
+    if name=='Warehouse':
+        for i,r in enumerate(rows):
+            if r['mesh'] not in ('Gable','RoofSheet'):continue
+            verts=np.array([v.co[:] for v in meshes[r['mesh']].vertices])
+            x=verts[:,0]+abs(r['center'][0])
+            z=verts[:,2]+r['center'][2]
+            gap=z-(17.05-.305*x)
+            if r['mesh']=='RoofSheet':
+                assert min(gap)>-1e-5 and np.isclose(gap,0,atol=1e-5).sum()==len(z)//2
+                boxes[i][:,2,0]=13
+            else:
+                assert max(gap)<1e-5 and np.isclose(gap,0,atol=1e-5).sum()==4
+                boxes[i][:,2,1]=13
     low=np.array([b[:,:,0].min(0) for b in boxes])
     high=np.array([b[:,:,1].max(0) for b in boxes])
     graph=[set() for _ in rows]
@@ -133,6 +166,13 @@ def validate():
             assert not np.any(overlap.min(axis=2)>1e-5),(rows[i],rows[j])
             if np.any((overlap.min(axis=2)>-1e-5)&((overlap>1e-5).sum(axis=2)>=2)):
                 graph[i].add(j); graph[j].add(i)
+    if name=='Diner':
+        for prefix in ('Canopy','BaseTrim'):
+            corners=[i for i,r in enumerate(rows) if r['mesh'].startswith(prefix)]
+            assert len(corners)==4
+            for i in corners:
+                walls=[j for j in graph[i] if rows[j]['kind']=='Panel' and not rows[j]['parent']]
+                assert len(walls)>=2,rows[i]
     reached=set(np.where(low[:,2]<1e-5)[0])
     todo=list(reached)
     while todo:
@@ -147,12 +187,12 @@ def validate():
 
     if name=='BrickApartments':return boxes,clear
     assert np.all(low[:,:2]>=-18.00001) and np.all(high[:,:2]<=18.00001)
-    assert abs(low[:,2].min())<1e-5 and high[:,2].max()<=14
+    assert abs(low[:,2].min())<1e-5 and high[:,2].max()<=(18 if name in ('Diner','Warehouse') else 14)
     return boxes,clear
 
-def check_store():
+def check_store(decor_count=11):
     boxes,clear=validate()
-    assert Counter(r['kind'] for r in rows if not r['parent'])==dict(Column=4,Slab=4,Panel=9,Decor=11)
+    assert Counter(r['kind'] for r in rows if not r['parent'])==dict(Column=4,Slab=4,Panel=9,Decor=decor_count)
     clear([-3.75,-18,0],[3.75,14,9.25])
     assert len({tuple(r['center']) for r in rows if r['kind']=='Column'})==4
     for r,A in zip(rows,boxes):
@@ -189,10 +229,12 @@ def atlas(variants):
         a[256:,:,:3]=np.array([.055,.31,.50])+t[:,:,None]*[.11,.38,.39]+glow[:,:,None]*[.12,.09,.06]
         a[256:,:,3]=np.where(glow,.84,.68)
         regions['glass']=(8,264,1008,752)
-        if name=='BrickApartments':
+        if name in ('BrickApartments','Warehouse'):
             # One texel scale for every facade. Three complete running-bond pairs per floor.
-            yy,xx=np.mgrid[:480,:672]
-            u=(xx-16+.5)/36;v=(yy-16+.5)/36
+            warehouse_sheet=name=='Warehouse'
+            height,width,scale=(576,640,30) if warehouse_sheet else (480,672,36)
+            yy,xx=np.mgrid[:height,:width]
+            u=(xx-16+.5)/scale;v=(yy-16+.5)/scale
             # The same deterministic bond is used for all three palettes. At
             # half-brick joins the cells at either side of a panel share a shade.
             course=np.floor(v/2).astype(int)
@@ -205,17 +247,22 @@ def atlas(variants):
             brightness=shades[course%6,column%4]
             base=np.array([int(colors[0][i:i+2],16)/255 for i in (0,2,4)])
             mortar=base*.42+np.array([.96,.90,.81])*.58
-            a[256:736,:672,:3]=np.where(joint[:,:,None],mortar,brightness[:,:,None]*base)
-            a[256:736,:672,3]=1
+            a[256:256+height,:width,:3]=np.where(joint[:,:,None],mortar,brightness[:,:,None]*base)
+            a[256:256+height,:width,3]=1
+        if name=='BrickApartments':
             regions['brick']=(16,272,576,432)
             sy,sx=np.mgrid[:288,:1024]
             band=((sx-2.4*sy)%960<165)
             a[736:,:,:3]=np.array([.05,.43,.68])+(1-sy/288)[:,:,None]*[.11,.25,.22]+band[:,:,None]*[.115,.09,.07]
             a[736:,:,3]=np.where(band,.84,.71)
             regions['glass']=(8,752,1008,264)
+        if name=='Warehouse':
+            regions[0]=(16,272,480,540)
+            regions['glass']=(656,272,352,736)
         if first is None:first=a.copy()
         else:
             diff=(a!=first).any(2)
+            if name=='Warehouse':diff[256:832,:640]=False
             if name=='BrickApartments':
                 diff[256:736,:672]=False
                 diff[:128,:256]=False
@@ -227,6 +274,7 @@ def atlas(variants):
             a[y:y+6,x:x+6]=(142/255,138/255,132/255,1)
         im.pixels.foreach_set(a.ravel());im.update()
         im.filepath_raw=str(OUT/(name+suffix+'.png'));im.file_format='PNG';im.save();im.pack()
+        if name in ('Diner','Warehouse'):im.use_fake_user=True
         images.append(im)
     m=bpy.data.materials.new(name);m.use_nodes=True
     tree=m.node_tree;tex=tree.nodes.new('ShaderNodeTexImage');tex.image=images[0]
@@ -250,6 +298,23 @@ def stripe(key,tile):
     # Check winding for the end caps in the YZ plane.
     mesh(key,verts,faces,[tile]*len(faces))
 
+def store_door_meshes(warehouse_entry=False):
+    def cell(a,b,c,d,t):return (a,b,0,1,c,d,t)
+    door=[cell(0,10,9.75,12,0),cell(.75,9.25,9.25,9.75,2)]
+    for a,b,c,d in [(0,.75,.75,1.25),(9.25,10,8.75,9.25)]:
+        door.extend([cell(a,b,0,1,1),cell(a,b,1,9.75,0),cell(c,d,0,9.25,2)])
+    if warehouse_entry:
+        door[0]=cell(0,10,9.75,9.8,0)
+        door.extend(warehouse_windows([2.45,7.55]))
+        # Snap 2.45 - 1.7 to the jamb at .75 before grid subdivision.
+        # Otherwise the tiny intervening faces collapse in float32 GLB data.
+        door=[tuple(round(v,6) for v in cell) for cell in door]
+    solid('Door',door)
+    for key,a in [('DoorFrame',3.45),('RightFrame',0)]:
+        solid(key,[(0,3.75,0,.2,0,.34,2),(0,3.75,0,.2,8.91,9.25,2),
+             (0,.3,0,.2,.34,8.91,2),(3.45,3.75,0,.2,.34,8.91,2),(a,a+.3,-.17,0,3.75,5,1)])
+
+
 def corner_store():
     box('Column',6);box('Slab',7);box('Rim',1);box('Pane','glass')
     solid('Plain',[(0,1,0,1,0,1,1),(0,1,0,1,1,12,0)])
@@ -258,13 +323,7 @@ def corner_store():
         cell(0,.55,2.15,9.25,0),cell(9.45,10,2.15,9.25,0),
         cell(.55,9.45,2.15,2.6,2),cell(.55,9.45,8.8,9.25,2),
         cell(.55,1,2.6,8.8,2),cell(9,9.45,2.6,8.8,2)])
-    door=[cell(0,10,9.75,12,0),cell(.75,9.25,9.25,9.75,2)]
-    for a,b,c,d in [(0,.75,.75,1.25),(9.25,10,8.75,9.25)]:
-        door.extend([cell(a,b,0,1,1),cell(a,b,1,9.75,0),cell(c,d,0,9.25,2)])
-    solid('Door',door)
-    for key,a in [('DoorFrame',3.45),('RightFrame',0)]:
-        solid(key,[(0,3.75,0,.2,0,.34,2),(0,3.75,0,.2,8.91,9.25,2),
-             (0,.3,0,.2,.34,8.91,2),(3.45,3.75,0,.2,.34,8.91,2),(a,a+.3,-.17,0,3.75,5,1)])
+    store_door_meshes()
     stripe('Stripe',4);stripe('Cream',5)
     for x,y in product((-12,12),repeat=2):
         put('Column','Column',(x,y,5.5),(2.4,2.4,11))
@@ -291,6 +350,239 @@ def palette(wall,stripe):
 
 SHOPS={'CornerStore':(corner_store,[('',palette('FFB234','D83130')),
     ('Teal',palette('15A19B','F07D29')),('Brick',palette('B85039','298754'))])}
+
+def diner_rim(key, inner, radius, profile, quadrant=0):
+    """Sweep one corner. Front trim ends at the original sliding-door clearance."""
+    cut=math.atan2(15,7.5)
+    start=quadrant*math.pi/2
+    angles=[start+i*math.pi/24 for i in range(13)]
+    if quadrant==2:
+        angles=[a for a in angles if a<math.pi+cut]+[math.pi+cut]
+    elif quadrant==3:
+        angles=[2*math.pi-cut]+[a for a in angles if a>2*math.pi-cut]
+    verts=[]
+    for a in angles:
+        x,y=math.cos(a),math.sin(a)
+        for half,z,tile in profile:
+            if half==inner:
+                scale=inner/max(abs(x),abs(y))
+            else:
+                # Intersect the radial line with a rounded square.
+                lo,hi=0,half*math.sqrt(2)
+                for _ in range(40):
+                    mid=(lo+hi)/2
+                    dx=max(0,abs(x)*mid-(half-radius))
+                    dy=max(0,abs(y)*mid-(half-radius))
+                    if dx*dx+dy*dy>radius*radius:hi=mid
+                    else:lo=mid
+                scale=lo
+            verts.append((x*scale,y*scale,z))
+    n=len(profile)
+    faces=[];tiles=[]
+    for i in range(len(angles)-1):
+        nxt=i+1
+        for k,(_,_,tile) in enumerate(profile):
+            j=(k+1)%n
+            faces.append((i*n+k,nxt*n+k,nxt*n+j,i*n+j))
+            tiles.append(tile)
+    faces.extend([tuple(range(n)),tuple(range(len(verts)-n,len(verts)))[::-1]])
+    tiles.extend([profile[1][2]]*2)
+    mesh(key,verts,faces,tiles)
+    # Bound each leg separately for the support and clearance checks.
+    low=np.min(verts,axis=0)
+    high=np.max(verts,axis=0)
+    x0,y0,z0=low
+    x1,y1,z1=high
+    side=(-abs(x0),-inner) if quadrant==2 else (inner,x1)
+    end=(y0,-inner) if quadrant in (2,3) else (inner,y1)
+    volumes[key]=[(*side,y0,y1,z0,z1),(x0,x1,*end,z0,z1)]
+    return tuple((low+high)/2)
+
+
+def diner_sign():
+    # The blank plaque in the reference has rounded corners and a small bevel.
+    verts=[]
+    for y,inset in [(-.46,.12),(-.34,0),(.34,0),(.46,.12)]:
+        for k in range(4):
+            a=k*math.pi/2
+            cx=math.copysign(7.2,math.cos(a+math.pi/4))
+            cz=math.copysign(1.28,math.sin(a+math.pi/4))
+            for i in range(5):
+                theta=a+i*math.pi/8
+                r=.52-inset
+                verts.append((cx+r*math.cos(theta),y,cz+r*math.sin(theta)))
+    faces=[tuple(range(20)),tuple(range(60,80))[::-1]]
+    for row in range(3):
+        for i in range(20):
+            j=(i+1)%20
+            faces.append((20*row+j,20*row+i,20*(row+1)+i,20*(row+1)+j))
+    mesh('Sign',verts,faces,[5]*len(faces))
+
+
+def diner():
+    box('Column',6);box('Slab',7);box('Pane','glass');box('SignPost',2)
+    store_door_meshes()
+    solid('Plain',[(0,1,0,1,0,1,1),(0,1,0,1,1,12,0)])
+    def cell(a,b,c,d,t):return (a,b,0,1,c,d,t)
+    solid('Window',[cell(0,10,0,1,1),cell(0,10,1,2.55,0),
+        cell(0,10,2.55,2.84,2),cell(0,10,9.05,9.25,2),cell(0,10,9.25,12,0),
+        cell(0,.32,2.84,9.05,2),cell(9.68,10,2.84,9.05,2)])
+    diner_rim('Canopy',13.55,3.05,[(13.55,0,0),(16.12,0,0),(16.38,.2,0),
+        (16.38,.48,4),(16.38,1.39,0),(16.38,1.79,0),(16.1,2,0),(13.55,2,0)])
+    trim_profile=[(15,0,0),(15.54,0,1),(15.68,.13,1),
+        (15.68,.74,1),(15.53,.91,1),(15,.91,1)]
+    diner_rim('BaseTrim',15,1.28,trim_profile)
+    left=diner_rim('BaseTrimLeft',15,1.28,trim_profile,2)
+    right=diner_rim('BaseTrimRight',15,1.28,trim_profile,3)
+    diner_sign()
+    for x,y in product((-12,12),repeat=2):
+        put('Column','Column',(x,y,5.5),(2.4,2.4,11))
+    for x,y in product((-7,7),repeat=2):
+        put('Slab','Slab',(x,y,11.5),(14,14,1))
+    for s in (-1,1):
+        x=10*s
+        w=put('Window','Window',(x,-14.5,6),(10,1,12))
+        put('Pane','Pane',(x,-14.85,5.945),(9.36,.12,6.21),material='Glass',parent=w)
+        put('Plain','Panel',(7.5*s,14.5,6),(15,1,12),2)
+        turn=1 if s>0 else 3
+        w=put('Window','Window',(14.5*s,-7,6),(14,1,12),turn)
+        put('Pane','Pane',(14.85*s,-7,5.945),(13.104,.12,6.21),turn,material='Glass',parent=w)
+        put('Plain','Panel',(14.5*s,7,6),(14,1,12),turn)
+    w=put('Door','Door',(0,-14.5,6),(10,1,12))
+    for s in (-1,1):
+        put('DoorFrame' if s<0 else 'RightFrame','DoorFrame',(s*1.875,-15.185,4.625),material='Metal',parent=w,slide=-s*3.75)
+        put('Pane','DoorGlass',(s*1.875,-15.10,4.625),(3.15,.08,8.57),material='Glass',parent=w,slide=-s*3.75)
+        put('SignPost','SignPost',(s*5.05,-5.2,13.1),(1.12,.72,2.2),material='Metal',decor=True)
+    for turn,(sx,sy) in enumerate(((1,1),(-1,1),(-1,-1),(1,-1))):
+        put('Canopy','Canopy',(sx*8.19,sy*8.19,13),turn=turn,decor=True)
+        if sy>0:
+            put('BaseTrim','BaseTrim',(sx*7.84,7.84,.455),turn=turn,decor=True)
+    put('BaseTrimLeft','BaseTrim',left,decor=True)
+    put('BaseTrimRight','BaseTrim',right,decor=True)
+    put('Sign','Sign',(0,-5.2,16),material='Metal',decor=True)
+    check_store(decor_count=11)
+    panels=[r for r in rows if r['kind']=='Panel' and not r['parent']]
+    assert {(r['center'],r['size'][0]) for r in panels}==(
+        {((x,-14.5,6),10) for x in (-10,0,10)} |
+        {((x,14.5,6),15) for x in (-7.5,7.5)} |
+        {((x,y,6),14) for x,y in product((-14.5,14.5),(-7,7))})
+    assert sum(r['name']=='Pane' for r in rows)==4
+    assert sum(r['name']=='DoorGlass' for r in rows)==2
+
+
+def diner_palette(wall,accent,sign):
+    return [wall,'626975','3F4C5C','26445C',accent,sign,'9D9D98','686F78']
+
+
+SHOPS['Diner']=(diner,[('',diner_palette('FFE5BC','00999F','00A2A7')),
+    ('Teal',diner_palette('8FD1C6','246F78','287D82')),
+    ('Yellow',diner_palette('FFD879','C65436','D4683E'))])
+
+
+def warehouse_roof():
+    # Half-gable and standing-seam sheet share the same pitch.
+    def pitch(x):
+        return 5.05-.305*x
+
+    def sweep(key,width,stations):
+        verts=[];faces=[];tiles=[]
+        for y,rise in stations:
+            for x in (0,width):
+                z=pitch(x)
+                bottom=0 if key=='Gable' else z
+                top=z if key=='Gable' else z+.68+rise
+                verts.extend([(x,y,bottom),(x,y,top)])
+        ring=[0,1,3,2]
+        for i in range(len(stations)-1):
+            for j,a in enumerate(ring):
+                b=ring[(j+1)%4]
+                faces.append([4*i+a,4*i+b,4*i+b+4,4*i+a+4])
+                tiles.append(0 if key=='Gable' else 7 if j==1 and stations[i][1]==0 else 1)
+        end=len(verts)-4
+        faces.extend([ring[::-1],[end+a for a in ring]])
+        tiles.extend([0 if key=='Gable' else 2]*2)
+        mesh(key,verts,faces,tiles)
+    sweep('Gable',15,[(0,0),(15,0)])
+    stations=[(0,0)]
+    for y in range(1,16,2):
+        stations.extend([(y-.18,0),(y-.09,.17),(y+.09,.17),(y+.18,0)])
+    sweep('RoofSheet',16,stations+[(16,0)])
+
+
+def warehouse():
+    box('Column',6); box('Slab',7); box('Pane','glass')
+    store_door_meshes(warehouse_entry=True)
+    warehouse_roof()
+    solid('Belt',[(0,15,15,15.36,0,.5,1),(15,15.36,0,15.36,0,.5,1)])
+    for key,width in [('Back',15),('Side',14)]:
+        side=key=='Side'
+        depth=.8 if side else 1
+        # Keep the belt bearing flush. Side panels use opposite faces in
+        # successive bays, so the 14-stud span continues the running bond.
+        cells=[(0,width,0,1,0,.9,1),(0,width,.2,depth,.9,9.3,0),
+               (0,width,0,1,9.3,9.8,0),(0,width,.2,depth,9.8,12,0)]
+        for x,course in [(2.5,1),(5,2),(7.5,3),(5,5)]:
+            left=x+.1-int(side)
+            bottom=2*course+.1
+            for low,high in ([(0,.2),(.8,1)] if side else [(0,.2)]):
+                cells.append((left,left+4.8,low,high,bottom,bottom+1.8,0))
+        solid(key,cells)
+
+    bay=[(0,10,0,1,8.95,9.8,0),(0,10,0,1,8.45,8.95,2)]
+    for a,b in [(0,.55),(9.45,10)]:
+        bay.extend([(a,b,0,1,0,.9,1),(a,b,0,1,.9,8.45,0)])
+    for a,b in [(.55,1.02),(8.98,9.45)]:
+        bay.append((a,b,0,1,0,8.45,2))
+    # Recess each shutter seam into the panel, keeping the inside face flat.
+    for i in range(9):
+        z=8.45*i/9
+        bay.extend([(1.02,8.98,.24,1,z,z+.075,3),
+                    (1.02,8.98,.14,1,z+.075,8.45*(i+1)/9,4)])
+    solid('Loading',bay+warehouse_windows([5]))
+    for x,y in product((-12,12),repeat=2):
+        put('Column','Column',(x,y,5.5),(2.4,2.4,11))
+    for x,y in product((-7,7),repeat=2):
+        put('Slab','Slab',(x,y,11.5),(14,14,1))
+    for s in (-1,1):
+        put('Back','Panel',(7.5*s,14.5,6),(15,1,12),2)
+        for y in (-7,7):
+            put('Side','Panel',(14.5*s,y,6),(14,1,12),1 if y<0 else 3)
+    for x in (-10,0,10):
+        key='Loading' if x else 'Door'
+        wall=put(key,'Panel' if x else 'Door',(x,-14.5,6),(10,1,12))
+        for center in ([x] if x else [-2.55,2.55]):
+            put('Pane','Pane',(center,-14.8,10.88),(2.8,.1,1.38),material='Glass',parent=wall)
+        if x==0:
+            for s in (-1,1):
+                put('DoorFrame' if s<0 else 'RightFrame','DoorFrame',(s*1.875,-15.185,4.625),material='Metal',parent=wall,slide=-s*3.75)
+                put('Pane','DoorGlass',(s*1.875,-15.1,4.625),(3.15,.08,8.57),material='Glass',parent=wall,slide=-s*3.75)
+    for turn,(sx,sy) in enumerate(((1,1),(-1,1),(-1,-1),(1,-1))):
+        put('Belt','Trim',(sx*7.68,sy*7.68,9.55),turn=turn,decor=True)
+        rot=0 if sx>0 else 2
+        put('Gable','Gable',(sx*7.5,sy*7.5,14.525),turn=rot,decor=True)
+        put('RoofSheet','RoofSheet',(sx*8,sy*8,15.035),turn=rot,material='Metal',decor=True)
+    check_store(decor_count=12)
+    assert Counter(r['mesh'] for r in rows if r['kind']=='Decor')==dict(Belt=4,Gable=4,RoofSheet=4)
+    assert sum(r['name']=='Pane' for r in rows)==4
+
+
+def warehouse_windows(centers):
+    cells=[]
+    left=0
+    for c in centers:
+        cells.extend([(left,c-1.7,0,1,9.8,12,0),
+                      (c-1.7,c+1.7,0,1,9.8,10.19,1),
+                      (c-1.7,c+1.7,0,1,11.57,11.88,1),
+                      (c-1.7,c+1.7,0,1,11.88,12,0),
+                      (c-1.7,c-1.4,0,1,10.19,11.57,2),
+                      (c+1.4,c+1.7,0,1,10.19,11.57,2)])
+        left=c+1.7
+    return cells+[(left,10,0,1,9.8,12,0)]
+
+
+SHOPS['Warehouse']=(warehouse,[(suffix,[wall,'777B84','505562','282D37','434955','BCC1C7','999A99','646E80'])
+    for suffix,wall in [('', 'C56944'),('Green','59816A'),('Red','AB4338')]])
+
 
 def render_views():
     scene.render.engine='CYCLES';scene.cycles.samples=8;scene.cycles.use_denoising=True
@@ -338,7 +630,40 @@ def render_views():
                 else:o.location+=Vector((14 if r['mesh']=='Stairs' else 10,0,5 if r['mesh']=='Stairs' else 0))
         render('Exploded',119,(4,0,35),(.53,-1,.46))
         return
-    render('',49,(0,-1,6.4),(.43,-1,.27))
+    if name in ('Diner','Warehouse'):
+        view=(.38,-1,.22)
+        across=Vector((1,.38,0)).normalized()
+        previews=[]
+        for index,suffix in [(-1,''),(1,SHOPS[name][1][2][0])]:
+            # Use the same meshes with only the packed atlas swapped.
+            copies={}
+            preview_mat=mat.copy() if suffix else mat
+            if suffix:
+                next(n for n in preview_mat.node_tree.nodes if n.type=='TEX_IMAGE').image=bpy.data.images[name+suffix]
+            for o in assembled:
+                clone=o.copy()
+                if suffix:
+                    if o.data not in copies:
+                        copies[o.data]=o.data.copy()
+                        copies[o.data].materials[0]=preview_mat
+                    clone.data=copies[o.data]
+                scene.collection.objects.link(clone)
+                clone.location+=across*index*40
+                previews.append(clone)
+        # Give the center model its own material assignment for the teal preview.
+        teal=mat.copy()
+        next(n for n in teal.node_tree.nodes if n.type=='TEX_IMAGE').image=bpy.data.images[name+SHOPS[name][1][1][0]]
+        for o in assembled:
+            o.material_slots[0].link='OBJECT'
+            o.material_slots[0].material=teal
+        scene.render.resolution_x=2200; scene.render.resolution_y=800
+        render('',124,(0,0,8.2),view)
+        for o in previews:bpy.data.objects.remove(o,do_unlink=True)
+        for o in assembled:o.material_slots[0].link='DATA'
+        scene.render.resolution_x=1400; scene.render.resolution_y=1100
+    else:
+        render('',49,(0,-1,6.4),(.43,-1,.27))
+
     for o,r in zip(assembled,rows):
         x,y,z=r['center'];k=r['kind']
         if k=='Slab':o.location+=Vector((x*.25,y*.25,8))
@@ -347,10 +672,24 @@ def render_views():
                 distance=9 if not r['parent'] else {'Pane':13,'DoorFrame':15,'DoorGlass':18}[r['name']]
                 o.location+=Vector((x*.28,-distance,0))
             elif y>14:o.location+=Vector((x*.28,9,0))
-            else:o.location+=Vector((math.copysign(9,x),y*.28,0))
+            else:
+                spread=14 if name=='Diner' and r['parent'] else 9
+                o.location+=Vector((math.copysign(spread,x),y*.28,0))
         elif r['mesh']=='Rim':o.location+=Vector((x*.35,y*.35,14))
+        elif name=='Warehouse' and k=='Decor':
+            shift,lift={'Belt':(1.4,4),'Gable':(.52,14),'RoofSheet':(.7,21)}[r['mesh']]
+            o.location+=Vector((x*shift,y*shift,lift))
+        elif name=='Diner' and k=='Decor':
+            offsets={'Canopy':(x*.55,2+y*.55,14),'BaseTrim':(x*.75,y*.75,-2),
+                     'SignPost':(x*.55,-.5,22),'Sign':(0,-.5,26)}
+            o.location+=Vector(offsets[r['name'].split('_')[0]])
         elif k=='Decor':o.location+=Vector((x*.45,-11,8))
-    render('Exploded',88,(0,-4,12),(.51,-1,.63))
+    if name in ('Warehouse','Diner'):
+        # The exploded render has a lowered backdrop for the detached base trim.
+        bpy.data.objects['Plane'].location.z=-2.01
+        render('Exploded',88,(0,-4,16),(.47,-1,.61))
+    else:
+        render('Exploded',88,(0,-4,12),(.51,-1,.63))
 
 def build(label,builder,variants):
     global name,level,scene,folder,ornaments,regions,meshes,sizes,rows,volumes,mat,assembled
