@@ -28,6 +28,7 @@ CityBuildings.TYPES = {
 	{ name = "SteppedTower", kit = true, floors = 12, least = 12, every = 1, material = "Glass", colors = { Color3.fromRGB(221, 201, 169), Color3.fromRGB(200, 180, 150) } },
 	{ name = "ParkingGarage", kit = true, floors = 4, least = 4, every = 1, material = "Concrete", pancake = true, colors = { Color3.fromRGB(194, 180, 165), Color3.fromRGB(160, 147, 135) } },
 	{ name = "CornerStore", kit = true, small = true, floors = 1, least = 1, every = 1, material = "Concrete", pancake = true, colors = { Color3.fromRGB(255, 176, 58), Color3.fromRGB(217, 58, 58) } },
+	{ name = "BrickApartments", kit = true, small = true, floors = 3, least = 3, every = 1, material = "Concrete", colors = { Color3.fromRGB(197, 82, 53), Color3.fromRGB(136, 137, 147) } },
 }
 CityBuildings.byName = {}
 for _, kind in CityBuildings.TYPES do

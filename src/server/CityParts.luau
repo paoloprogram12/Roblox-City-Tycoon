@@ -66,9 +66,19 @@ local KITS = {
 	CornerStore = {
 		glass = Color3.fromRGB(38, 122, 170), shine = Color3.fromRGB(86, 176, 214),
 		looks = {
-			{ sheet = "rbxassetid://107292748799632", chips = { "FFB03A", "D93A3A" } }, -- yellow
-			{ sheet = "rbxassetid://114002088968517", chips = { "2FA8A0", "F08A3C" } }, -- teal
-			{ sheet = "rbxassetid://106369619718723", chips = { "B4492F", "4E9A5A" } }, -- brick red
+			{ sheet = "rbxassetid://129803376079045", chips = { "FFB03A", "D93A3A" } }, -- yellow
+			{ sheet = "rbxassetid://122674336322292", chips = { "2FA8A0", "F08A3C" } }, -- teal
+			{ sheet = "rbxassetid://102405373776777", chips = { "B4492F", "4E9A5A" } }, -- brick red
+		},
+	},
+	-- The stairs go in the back corner, between the walls and the column.
+	BrickApartments = {
+		stairs = Vector3.new(-8.3, 0, -12), last = 3,
+		glass = Color3.fromRGB(38, 122, 170), shine = Color3.fromRGB(86, 176, 214),
+		looks = {
+			{ sheet = "rbxassetid://97329623790837", chips = { "C55235", "888993" } }, -- red
+			{ sheet = "rbxassetid://137203452507115", chips = { "D4A26E", "888993" } }, -- tan
+			{ sheet = "rbxassetid://70528026392829", chips = { "744330", "888993" } }, -- brown
 		},
 	},
 }
@@ -533,7 +543,8 @@ function CityParts.addToKit(model: Model, number: number?)
 			continue
 		end
 		if part:FindFirstAncestor("Decor") then
-			if not part.Name:find("^Marking") then
+			-- Meshes only get a plain box here: a fire escape's would be a big invisible block.
+			if not part.Name:find("^Marking") and not part.Name:find("^Platform") and not part.Name:find("^Stairs") then
 				part.CanCollide = true
 			end
 			continue

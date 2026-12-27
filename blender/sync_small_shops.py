@@ -26,5 +26,5 @@ def colliders(part, item):
 
 if __name__ == '__main__':
     city.colliders = colliders
-    for name in ['CornerStore']:
+    for name in ['CornerStore', 'BrickApartments']:
         city.generate(name)

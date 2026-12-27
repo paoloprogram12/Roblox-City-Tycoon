@@ -1,10 +1,10 @@
 {
   "assetId": "121024096082197",
-  "texture": "rbxassetid://107292748799632",
+  "texture": "rbxassetid://129803376079045",
   "textures": [
-    "rbxassetid://107292748799632",
-    "rbxassetid://114002088968517",
-    "rbxassetid://106369619718723"
+    "rbxassetid://129803376079045",
+    "rbxassetid://122674336322292",
+    "rbxassetid://102405373776777"
   ],
   "meshes": {
     "Slab": "rbxassetid://114310648475680",

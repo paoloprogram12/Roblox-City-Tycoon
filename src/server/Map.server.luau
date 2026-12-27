@@ -81,12 +81,13 @@ end
 
 -- How the buildings change on the way out. `across` is how many stand side by side on a block.
 -- With `floors` (the heights to pick from) and `towers` (which kinds) it's a real building you can smash: CitySmash puts it on the spot marked here.
--- `shops` are small ones you can smash: one on each block, in place of one of the plain buildings.
+-- `shops` are small ones you can smash: `each` of them on every block (1, or 2 in opposite corners),
+-- in place of the plain buildings. `rng` picks where, the same every time.
 local STYLES = {
 	{ upTo = 0.25, across = 1, floors = { 7, 10, 14, 8, 11, 6 }, towers = { "OfficeTowerGlass", "SteppedTower", "OfficeTowerConcrete", "BrickTower", "OfficeTowerConcrete", "OfficeTowerGlass", "BrickTower" }, height = { 95, 160 }, colors = DOWNTOWN, material = Enum.Material.Concrete },
 	{ upTo = 0.5, across = 1, floors = { 5, 8, 4, 6, 7 }, towers = { "OfficeTowerConcrete", "ParkingGarage", "OfficeTowerGlass", "BrickTower", "OfficeTowerConcrete", "OfficeTowerGlass" }, height = { 50, 90 }, colors = DOWNTOWN, material = Enum.Material.Concrete },
-	{ upTo = 0.7, across = 2, height = { 24, 46 }, colors = MIDTOWN, material = Enum.Material.Brick },
-	{ upTo = 1, across = 2, height = { 12, 24 }, colors = OLD_TOWN, material = Enum.Material.Brick, shops = { "CornerStore" } },
+	{ upTo = 0.7, across = 2, height = { 24, 46 }, colors = MIDTOWN, material = Enum.Material.Brick, shops = { "BrickApartments" }, each = 2, rng = Random.new(23) },
+	{ upTo = 1, across = 2, height = { 12, 24 }, colors = OLD_TOWN, material = Enum.Material.Brick, shops = { "CornerStore" }, each = 1, rng = Random.new(19) },
 }
 
 -- Greenery and street furniture wait until the trees are ready (see the end).
@@ -96,7 +97,6 @@ local city, places = Instance.new("Folder"), Instance.new("Folder")
 city.Name, places.Name = "City", "Places"
 places.Parent = city
 local towerRng = Random.new(31)
-local shopRng = Random.new(19)
 local turns: { [any]: number } = {}
 -- Goes through a list in turn, so everything on it gets used.
 local function nextOf(list: { any }): any
@@ -113,11 +113,11 @@ local function tower(at: Vector3, floors: { number }, towers: { string })
 end
 
 -- With its front to the street. `side` is which corner of the block it's on.
-local function shop(at: Vector3, side: Vector3, shops: { string })
-	local out = if shopRng:NextNumber() < 0.5 then Vector3.new(side.X, 0, 0) else Vector3.new(0, 0, side.Z)
+local function shop(at: Vector3, side: Vector3, style)
+	local out = if style.rng:NextNumber() < 0.5 then Vector3.new(side.X, 0, 0) else Vector3.new(0, 0, side.Z)
 	local place = Instance.new("Configuration")
 	place.Name = "Place"
-	place:SetAttribute("Building", nextOf(shops))
+	place:SetAttribute("Building", nextOf(style.shops))
 	place:SetAttribute("Floors", 1)
 	place:SetAttribute("Place", CFrame.lookAlong(at, out))
 	place.Parent = places
@@ -157,7 +157,7 @@ for _, x in spans do
 		local lot = size / style.across
 		local shopX, shopZ = 0, 0 -- which lot gets the shop
 		if style.shops then
-			shopX, shopZ = shopRng:NextInteger(1, style.across), shopRng:NextInteger(1, style.across)
+			shopX, shopZ = style.rng:NextInteger(1, style.across), style.rng:NextInteger(1, style.across)
 		end
 		for ix = 1, style.across do
 			for iz = 1, style.across do
@@ -166,8 +166,8 @@ for _, x in spans do
 				local color = style.colors[rng:NextInteger(1, #style.colors)]
 				if style.floors then
 					tower(at, style.floors, style.towers)
-				elseif ix == shopX and iz == shopZ then
-					shop(at, Vector3.new(math.sign(ix - 1.5), 0, math.sign(iz - 1.5)), style.shops)
+				elseif (ix == shopX and iz == shopZ) or (style.each == 2 and ix ~= shopX and iz ~= shopZ) then
+					shop(at, Vector3.new(math.sign(ix - 1.5), 0, math.sign(iz - 1.5)), style)
 				else
 					block("Building", building, at, color, style.material)
 				end
