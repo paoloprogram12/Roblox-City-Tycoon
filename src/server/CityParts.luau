@@ -62,10 +62,19 @@ local KITS = {
 	SteppedTower = { stairs = Vector3.new(-7, 0, -11), last = 11, glass = Color3.fromRGB(11, 154, 161), shine = Color3.fromRGB(18, 203, 207), chips = { "DDC9A9", "F8E7CA" } },
 	-- No stairs: you use the ramps.
 	ParkingGarage = { chips = { "C2B4A5", "A09387" } },
+	-- From blender/small_shops.py. One texture sheet per colour; the glass is the same in all of them.
+	CornerStore = {
+		glass = Color3.fromRGB(38, 122, 170), shine = Color3.fromRGB(86, 176, 214),
+		looks = {
+			{ sheet = "rbxassetid://107292748799632", chips = { "FFB03A", "D93A3A" } }, -- yellow
+			{ sheet = "rbxassetid://114002088968517", chips = { "2FA8A0", "F08A3C" } }, -- teal
+			{ sheet = "rbxassetid://106369619718723", chips = { "B4492F", "4E9A5A" } }, -- brick red
+		},
+	},
 }
 
 function CityParts.looks(name: string): { any }
-	return LOOKS[name] or { KITS[name] }
+	return LOOKS[name] or (KITS[name] and KITS[name].looks) or { KITS[name] }
 end
 local SHARED_LOOK = LOOKS.OfficeTowerGlass[1] -- concrete and metal are the same in every look
 -- Which paint the loose trim outside gets.
@@ -506,8 +515,18 @@ local function addStairs(model: Model, shift: Vector3, last: number)
 end
 
 -- For the buildings in KITS. Their rubble is cut from their own meshes, so the bricks stay bricks.
-function CityParts.addToKit(model: Model)
+-- `number` is which of its looks this is, for the ones that have more than one.
+function CityParts.addToKit(model: Model, number: number?)
 	local kit = KITS[model.Name]
+	local name = model.Name .. (number or "")
+	local look = number and kit.looks and kit.looks[number]
+	if look then
+		for _, part in model:GetDescendants() do
+			if part:IsA("MeshPart") and part.TextureID ~= "" then
+				part.TextureID = look.sheet
+			end
+		end
+	end
 	local jobs = {}
 	for _, part in model:GetDescendants() do
 		if not part:IsA("BasePart") then
@@ -527,7 +546,7 @@ function CityParts.addToKit(model: Model)
 		end
 		local size = part.Size
 		local kind = `{part.Name:match("^%a+")} {math.round(size.X * 10)} {math.round(size.Z * 10)}`
-		part:SetAttribute("Breaks", model.Name .. "/" .. kind)
+		part:SetAttribute("Breaks", name .. "/" .. kind)
 		if jobs[kind] then
 			continue
 		end
@@ -553,7 +572,7 @@ function CityParts.addToKit(model: Model)
 	if kit.stairs then
 		addStairs(model, kit.stairs, kit.last)
 	end
-	task.spawn(run, model.Name, jobs)
+	task.spawn(run, name, jobs)
 end
 
 -- Adds the doors, stairs and holes to a building's model, which stands at the origin.
@@ -633,7 +652,8 @@ end
 function CityParts.chips(name: string, number: number): { Color3 }?
 	local kit = KITS[name]
 	if kit then
-		return { Color3.fromHex(kit.chips[1]), Color3.fromHex(kit.chips[2]), kit.glass, kit.shine }
+		local chips = if kit.looks then kit.looks[number].chips else kit.chips
+		return { Color3.fromHex(chips[1]), Color3.fromHex(chips[2]), kit.glass, kit.shine }
 	end
 	local look = LOOKS[name] and LOOKS[name][number]
 	return look and { paint(look, 0), paint(look, 1), look.glass, look.shine }

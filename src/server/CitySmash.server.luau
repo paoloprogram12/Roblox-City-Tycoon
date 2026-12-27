@@ -36,6 +36,7 @@ local CollisionGroups = require(script.Parent.CollisionGroups)
 local FLOOR = CityBuildings.FLOOR
 local SWING_COOLDOWN = 0.35
 local HITS = { Panel = 5, Column = 30, Slab = 14, Stairs = 16, Ramp = 16, Railing = 4 } -- damage each kind can take
+local SMALL_HITS = 0.4 -- a small shop's columns and roof take this share of that
 local CRUSH_COLUMN = 10 -- damage a falling floor does to a column
 local ENOUGH = 0.45 -- share of a floor's columns that can just hold up what's above
 local BALANCE = 10 -- studs the columns have to reach past the middle on every side (the ones by the doors, at 9.6, don't)
@@ -114,6 +115,10 @@ local function setUp(model: Model)
 			halfZ = math.abs(right.Z) + math.abs(back.Z) + math.abs(up.Z),
 			hits = HITS[kind] or 3, left = HITS[kind] or 3, gone = false,
 		}
+		if data.small and (kind == "Column" or kind == "Slab") then
+			piece.hits *= SMALL_HITS
+			piece.left = piece.hits
+		end
 		table.insert(data.floors[floor][kind], piece)
 		if not decor then
 			table.insert(data.pieces, piece)
@@ -130,6 +135,21 @@ local function setUp(model: Model)
 	for _, floor in data.floors do
 		for _, slab in floor.Slab do
 			slab.rests = columnsUnder(floor, slab)
+		end
+	end
+	-- What a small shop's awning and roof edge are fixed to: the walls and roof they touch.
+	for _, floor in if data.small then data.floors else {} do
+		for _, trim in floor.Decor do
+			trim.on = {}
+			for _, kind in { "Panel", "Slab" } do
+				for _, piece in floor[kind] do
+					if math.abs(piece.x - trim.x) < piece.halfX + trim.halfX - 0.3 and math.abs(piece.z - trim.z) < piece.halfZ + trim.halfZ + 0.2 then
+						table.insert(trim.on, piece)
+					elseif math.abs(piece.z - trim.z) < piece.halfZ + trim.halfZ - 0.3 and math.abs(piece.x - trim.x) < piece.halfX + trim.halfX + 0.2 then
+						table.insert(trim.on, piece)
+					end
+				end
+			end
 		end
 	end
 	return data
@@ -295,6 +315,19 @@ local function slabAt(data, floor: number, x: number, z: number): boolean
 		end
 	end
 	return false
+end
+
+-- An awning or roof edge comes off when everything it was fixed to is gone.
+local function dropTrim(data)
+	for _, floor in if data.small then data.floors else {} do
+		for _, trim in floor.Decor do
+			if not trim.gone and #trim.on > 0 and #standing(trim.on) == 0 then
+				takeOut(data, trim)
+				loosen(trim.part, Vector3.new(rng:NextNumber(-2, 2), 1, rng:NextNumber(-2, 2)), Vector3.new(rng:NextNumber(-2, 2), 0, rng:NextNumber(-2, 2)))
+				fade(trim.part)
+			end
+		end
+	end
 end
 
 -- Pieces with nothing holding them any more.
@@ -514,6 +547,7 @@ local function topple(data, number: number, way: Vector3, reach: number)
 		part.Parent = model
 	end
 	model.Parent = rubble
+	Debris:AddItem(model, 30) -- everything in it has faded by then
 	if data.pancake then
 		-- The floors drop flat on top of each other.
 		for _, piece in block do
@@ -639,7 +673,7 @@ end
 local function putUp(spot, slowly: boolean)
 	local model = CityBuildings.make(spot.name, spot.floors, spot.place, spot.look, spot.roof)
 	local kind = CityBuildings.byName[model.Name]
-	records[model] = { model = model, spot = spot, chips = CityParts.chips(spot.name, spot.look), material = kind.material, pancake = kind.pancake }
+	records[model] = { model = model, spot = spot, chips = CityParts.chips(spot.name, spot.look), material = kind.material, pancake = kind.pancake, small = kind.small }
 	model.Destroying:Connect(function()
 		records[model] = nil
 	end)
@@ -720,6 +754,7 @@ function settle(data)
 		else
 			local loose = hanging(data)
 			if #loose == 0 then
+				dropTrim(data)
 				break
 			end
 			for _, piece in loose do

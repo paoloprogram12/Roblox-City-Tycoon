@@ -20,12 +20,14 @@ local LOAD_TIME = 15 -- seconds to wait for the meshes at most
 
 -- `tallest` is how high they can go: floors 3 and 4 are repeated. `every` is how many floors apart
 -- the ledges are. `kit` ones come with everything but stairs, and `least` is the lowest they can be.
+-- `small` ones have weaker columns, and their trim falls with the wall it's on (see CitySmash).
 CityBuildings.TYPES = {
 	{ name = "OfficeTowerGlass", floors = 11, tallest = 15, every = 2, material = "Glass", colors = { Color3.fromRGB(86, 152, 172), Color3.fromRGB(104, 172, 188) } },
 	{ name = "OfficeTowerConcrete", floors = 8, tallest = 14, every = 1, material = "Concrete", colors = { Color3.fromRGB(196, 172, 138), Color3.fromRGB(182, 158, 126) } },
 	{ name = "BrickTower", kit = true, floors = 14, least = 10, every = 2, material = "Concrete", colors = { Color3.fromRGB(158, 72, 52), Color3.fromRGB(140, 64, 46) } },
 	{ name = "SteppedTower", kit = true, floors = 12, least = 12, every = 1, material = "Glass", colors = { Color3.fromRGB(221, 201, 169), Color3.fromRGB(200, 180, 150) } },
 	{ name = "ParkingGarage", kit = true, floors = 4, least = 4, every = 1, material = "Concrete", pancake = true, colors = { Color3.fromRGB(194, 180, 165), Color3.fromRGB(160, 147, 135) } },
+	{ name = "CornerStore", kit = true, small = true, floors = 1, least = 1, every = 1, material = "Concrete", pancake = true, colors = { Color3.fromRGB(255, 176, 58), Color3.fromRGB(217, 58, 58) } },
 }
 CityBuildings.byName = {}
 for _, kind in CityBuildings.TYPES do
@@ -225,9 +227,14 @@ end
 local templates: { [string]: { Model } } = {}
 for _, kind in CityBuildings.byName do
 	if kind.kit then
-		CityParts.addToKit(bases[kind.name])
-		lightUp(bases[kind.name])
-		templates[kind.name] = { bases[kind.name] }
+		local looks = CityParts.looks(kind.name)
+		templates[kind.name] = {}
+		for number in looks do
+			local template = if #looks > 1 then bases[kind.name]:Clone() else bases[kind.name]
+			CityParts.addToKit(template, if #looks > 1 then number else nil)
+			lightUp(template)
+			templates[kind.name][number] = template
+		end
 		continue
 	end
 	templates[kind.name] = {}
@@ -253,7 +260,7 @@ function CityBuildings.make(name: string, floors: number, place: CFrame, look: n
 			most = math.max(most, part:GetAttribute("Floor"))
 		end
 	end
-	local out = math.clamp(most - floors, 0, most - 3)
+	local out = math.clamp(most - floors, 0, math.max(most - 3, 0))
 	out -= out % kind.every -- keeps the ledges evenly spaced
 	for _, part in model:GetDescendants() do
 		if not part:IsA("BasePart") then
