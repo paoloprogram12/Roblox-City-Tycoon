@@ -11,6 +11,8 @@
 --            and fall when the frame behind them goes. The floor doesn't hold skin up.
 --   Span     (span=true) a wide roof panel that has to rest on something at both ends: it
 --            never hangs from one side.
+--   Boxes    (boxes={{min=,max=},...}) a piece with a corner or a hole in it only touches others with
+--            the boxes it's made of. Its min and max still go round all of them.
 --   Load     every piece passes its weight, and all it carries, down to its supports. Lose
 --            some supports and the rest carry more; past their limit they snap too.
 -- (Kept to plain Lua syntax on purpose, so the outside test can run this exact file.)
@@ -26,6 +28,28 @@ local function overlap(a, b, axis)
 	return math.max(a.min[axis], b.min[axis]), math.min(a.max[axis], b.max[axis])
 end
 
+-- Where two pieces touch: how far they overlap along X and Z, and if any of it is on top of the
+-- other. Nil if they don't touch.
+local function touching(a, b)
+	local x0, x1, z0, z1, on = math.huge, -math.huge, math.huge, -math.huge, false
+	for _, one in ipairs(a.boxes or { a }) do
+		for _, two in ipairs(b.boxes or { b }) do
+			local xa, xb = overlap(one, two, 1)
+			local ya, yb = overlap(one, two, 2)
+			local za, zb = overlap(one, two, 3)
+			if xb - xa > -TOUCH and yb - ya > -TOUCH and zb - za > -TOUCH then
+				x0, x1 = math.min(x0, xa), math.max(x1, xb)
+				z0, z1 = math.min(z0, za), math.max(z1, zb)
+				on = on or (xb - xa > 0.1 and zb - za > 0.1)
+			end
+		end
+	end
+	if x1 == -math.huge then
+		return nil
+	end
+	return x0, x1, z0, z1, on
+end
+
 -- Finds which pieces touch. Call once, while the building is intact.
 function Structure.connect(pieces)
 	local ground = math.huge
@@ -34,15 +58,13 @@ function Structure.connect(pieces)
 	end
 	for index, piece in ipairs(pieces) do
 		piece.index = index
-		piece.grounded = piece.min[2] <= ground + 0.3
+		piece.grounded = piece.min[2] <= ground + 0.301 -- exactly 0.3 counts
 		piece.links = {}
 	end
 	for i, a in ipairs(pieces) do
 		for j, b in ipairs(pieces) do
 			if i ~= j then
-				local x0, x1 = overlap(a, b, 1)
-				local y0, y1 = overlap(a, b, 2)
-				local z0, z1 = overlap(a, b, 3)
+				local x0, x1, z0, z1, on = touching(a, b)
 				-- Skin can't hold up the frame, or other sections; the floor can't hold up skin.
 				local holds = not b.skin or (a.skin and a.section == b.section)
 				if a.skin and b.grounded and not b.skin and b.max[2] - b.min[2] < FLOOR_HEIGHT then
@@ -50,8 +72,10 @@ function Structure.connect(pieces)
 				end
 				-- Sloped house pieces have tall boxes that also touch the walls.
 				if a.supportKind and b.kind ~= a.supportKind then holds = false end
-				if holds and x1 - x0 > -TOUCH and y1 - y0 > -TOUCH and z1 - z0 > -TOUCH then
-					local above = x1 - x0 > 0.1 and z1 - z0 > 0.1 and b.min[2] < a.min[2] - 0.3
+				-- You walk on stairs: they hold their railing, never the floor above.
+				if b.kind == "Stairs" and a.kind ~= "Railing" then holds = false end
+				if holds and x0 then
+					local above = on and b.min[2] < a.min[2] - 0.3
 					-- Sideways distance from middle to middle, by way of where they touch.
 					local cx, cz = (x0 + x1) / 2, (z0 + z1) / 2
 					local ax, az = (a.min[1] + a.max[1]) / 2, (a.min[3] + a.max[3]) / 2

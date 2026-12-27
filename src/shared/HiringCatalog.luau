@@ -17,6 +17,8 @@ HiringCatalog.OFFERS = 3 -- people to choose from
 HiringCatalog.REFILL_TIME = 60 -- seconds before a passed person's place has someone new
 HiringCatalog.PAY_TIME = 60 -- seconds between paydays
 HiringCatalog.SLOTS = { 1, 3, 5 } -- how many workers you can have, by office level
+-- Who's there the first time you look, so you see what's on offer. The third one is anybody.
+HiringCatalog.FIRST = { { "Rookie", "Regular" }, { "Regular", "Pro" }, { "Pro", "Expert" } }
 HiringCatalog.SPREAD = 0.15 -- how far speed and pay can be from the tier's
 HiringCatalog.HIRE_SPREAD = 0.1
 HiringCatalog.HITS_PER_BREAK = 12

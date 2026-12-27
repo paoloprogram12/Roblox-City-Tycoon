@@ -8,7 +8,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local GIVE_UP = 15 -- seconds; anything not ready by then keeps its box
 local RESOURCES = { "Oaks", "Stones", "IronOre" } -- folders in ReplicatedStorage.Shared
 
-local HOLLOW = { DoorFrame = true, WindowFrame = true } -- these keep the hole in the middle
+local HOLLOW = { DoorFrame = true, WindowFrame = true } -- these keep the hole in the middle, and so does anything with Boxes (see Structure)
 
 local Hitboxes = {}
 
@@ -44,7 +44,7 @@ local function run()
 			end
 			local id = part.MeshId
 			asked[id] = true
-			local shape = if HOLLOW[part:GetAttribute("Kind")]
+			local shape = if HOLLOW[part:GetAttribute("Kind")] or part:GetAttribute("Boxes")
 				then Enum.CollisionFidelity.PreciseConvexDecomposition
 				else Enum.CollisionFidelity.Hull
 			waiting += 1

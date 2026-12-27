@@ -10,6 +10,7 @@ local TweenService = game:GetService("TweenService")
 
 local BuildingCatalog = require(ReplicatedStorage.Shared.BuildingCatalog)
 local CollisionGroups = require(script.Parent.CollisionGroups)
+local HouseDoor = require(script.Parent.HouseDoor)
 local TenantNPC = require(script.Parent.TenantNPC)
 
 local plots = workspace:WaitForChild("Plots")
@@ -22,17 +23,41 @@ local FADE_TIME = 0.5
 -- By what the building has in BuildingCatalog. Places are from the middle of the building, on the
 -- ground; the front is -Z.
 --   behind   the middle of the person      counter   where you press E
--- Both have a way out right behind them, to run away through.
+--   out      where they run when you tear it down. Without it, straight out the back.
+--   lights   how high a light hangs in the middle of each floor
+-- `places` has these for each building, if there's more than one kind.
 local COUNTERS = {
 	shop = { npc = "Vendor", name = "Vendor", action = "Shop", prompt = "ShopPrompt", spot = "ShopSpot", folder = "Shop", behind = CFrame.new(0, 3, 0.2), counter = CFrame.new(0, 3.5, -2.6) },
-	hiring = { npc = "HiringManager", name = "Hiring manager", action = "Hire workers", prompt = "HiringPrompt", spot = "HiringSpot", folder = "Hiring", behind = CFrame.new(3.3, 3.4, 2.9), counter = CFrame.new(3.3, 3.5, 0) },
+	hiring = { npc = "HiringManager", name = "Hiring manager", action = "Hire workers", prompt = "HiringPrompt", spot = "HiringSpot", folder = "Hiring", places = {
+		HiringOffice = {
+			lights = { 8 }, behind = CFrame.new(0, 3.35, 4.2), counter = CFrame.new(0, 3.5, 0.2),
+			out = { Vector3.new(4.6, 3.35, 4.2), Vector3.new(4.6, 3.35, -2), Vector3.new(3.3, 3.35, -5), Vector3.new(3.3, 3, -34) },
+		},
+		HiringOfficeMedium = {
+			lights = { 9 }, behind = CFrame.new(0, 3.35, 4.8), counter = CFrame.new(0, 3.5, 0.8),
+			out = { Vector3.new(5.6, 3.35, 4.8), Vector3.new(5.6, 3.35, -1), Vector3.new(1.8, 3.35, -5), Vector3.new(1.8, 3, -34) },
+		},
+		HiringOfficeBig = {
+			lights = { 9, 21 }, behind = CFrame.new(0, 3.65, 5.3), counter = CFrame.new(0, 3.8, 1),
+			out = { Vector3.new(5, 3.65, 5.3), Vector3.new(4.8, 3.65, -2), Vector3.new(2, 3.65, -10), Vector3.new(2, 3, -42) },
+		},
+	} },
 }
 
 local shops: { [Model]: boolean } = {}
 
--- Turns round and dashes out the open back. He's moved directly (still anchored), so
--- falling boards can't trip him.
-local function runAway(body: Model, behind: CFrame)
+local function fadeOut(body: Model)
+	for _, thing in body:GetDescendants() do
+		if (thing:IsA("BasePart") and thing.Name ~= "HumanoidRootPart") or thing:IsA("Decal") then
+			TweenService:Create(thing, TweenInfo.new(FADE_TIME), { Transparency = 1 }):Play()
+		end
+	end
+	task.wait(FADE_TIME)
+end
+
+-- Turns round and dashes out the open back, or past the points in `out`. He's moved directly (still
+-- anchored), so falling boards can't trip him.
+local function runAway(body: Model, behind: CFrame, stand: CFrame, out: { Vector3 }?)
 	CollectionService:RemoveTag(body, "Vendor") -- stop turning to face people
 	local humanoid = body:FindFirstChildOfClass("Humanoid") :: Humanoid
 	local root = body:FindFirstChild("HumanoidRootPart") :: BasePart
@@ -40,17 +65,28 @@ local function runAway(body: Model, behind: CFrame)
 	local walk = animator:LoadAnimation(body:FindFirstChild("Walk") :: Animation)
 	walk.Priority, walk.Looped = Enum.AnimationPriority.Movement, true
 	walk:Play(0.1, 1, RUN_SPEED / 14)
+	if out then
+		local from = root.Position
+		for i, point in out do
+			local to = stand * point
+			local flat = Vector3.new(to.X, from.Y, to.Z)
+			TweenService:Create(root, TweenInfo.new(0.12), { CFrame = CFrame.lookAt(from, flat) }):Play()
+			task.wait(0.12)
+			local time = (to - from).Magnitude / RUN_SPEED
+			TweenService:Create(root, TweenInfo.new(time, Enum.EasingStyle.Linear), { CFrame = CFrame.lookAt(from, flat).Rotation + to }):Play()
+			task.wait(if i == #out then time - FADE_TIME else time)
+			from = to
+		end
+		fadeOut(body)
+		body:Destroy()
+		return
+	end
 	local landing = behind * CFrame.Angles(0, math.pi, 0) * CFrame.new(0, 0, -2.8) -- facing out the back
 	TweenService:Create(root, TweenInfo.new(TURN_TIME, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { CFrame = landing }):Play()
 	task.wait(TURN_TIME)
 	TweenService:Create(root, TweenInfo.new(RUN_TIME, Enum.EasingStyle.Linear), { CFrame = landing * CFrame.new(0, 0, -RUN_SPEED * RUN_TIME) }):Play()
 	task.wait(RUN_TIME - FADE_TIME)
-	for _, thing in body:GetDescendants() do
-		if (thing:IsA("BasePart") and thing.Name ~= "HumanoidRootPart") or thing:IsA("Decal") then
-			TweenService:Create(thing, TweenInfo.new(FADE_TIME), { Transparency = 1 }):Play()
-		end
-	end
-	task.wait(FADE_TIME)
+	fadeOut(body)
 	body:Destroy()
 end
 
@@ -73,6 +109,7 @@ local function open(model: Model, plot: Instance)
 		return
 	end
 	local counter = COUNTERS[kind]
+	local place = if counter.places then counter.places[entry.id] else counter
 	shops[model] = true
 	task.wait(SETTLE_TIME)
 	local body = TenantNPC.template(counter.npc):Clone()
@@ -86,12 +123,18 @@ local function open(model: Model, plot: Instance)
 	local box, size = model:GetBoundingBox()
 	local stand = box * CFrame.new(0, -size.Y / 2, 0)
 	local floor = model.Pieces:FindFirstChild("Floor")
+	local half = size / 2
 	if floor then -- something sticks out at the front, so go by the floor
 		local middle = Vector3.zero
 		for _, part in floor:GetChildren() do
 			middle += part.Position / #floor:GetChildren()
 		end
 		stand = CFrame.new(middle.X, stand.Y, middle.Z) * box.Rotation
+		half = Vector3.zero
+		for _, part in floor:GetChildren() do
+			local at = stand:PointToObjectSpace(part.Position)
+			half = half:Max(at:Abs() + part.Size / 2)
+		end
 	end
 	local folder = Instance.new("Folder")
 	folder.Name = counter.folder
@@ -103,7 +146,7 @@ local function open(model: Model, plot: Instance)
 	local root = body:FindFirstChild("HumanoidRootPart") :: BasePart
 	root.Anchored = true
 	-- An NPC's pivot is its head, so work out where that goes from where the body goes.
-	body:PivotTo(stand * counter.behind * root.CFrame:ToObjectSpace(body:GetPivot()))
+	body:PivotTo(stand * place.behind * root.CFrame:ToObjectSpace(body:GetPivot()))
 	body.Parent = folder
 
 	local spot = Instance.new("Part")
@@ -111,9 +154,11 @@ local function open(model: Model, plot: Instance)
 	spot.Anchored, spot.CanCollide, spot.CanTouch, spot.CanQuery = true, false, false, false
 	spot.Transparency = 1
 	spot.Size = Vector3.one
-	spot.CFrame = stand * counter.counter
+	spot.CFrame = stand * place.counter
 	spot:SetAttribute("OwnerUserId", plot:GetAttribute("OwnerUserId"))
 	spot:SetAttribute("Office", stand) -- the middle of the building
+	spot:SetAttribute("Half", half) -- how far its floor goes from there
+	spot:SetAttribute("Level", entry[kind])
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.Name = counter.prompt
 	prompt.ObjectText, prompt.ActionText = counter.name, counter.action
@@ -121,6 +166,15 @@ local function open(model: Model, plot: Instance)
 	prompt.MaxActivationDistance = 9
 	prompt.RequiresLineOfSight = false
 	prompt.Parent = spot
+	-- The offices are closed in, so they get a light on every floor. They go out with the manager.
+	for _, height in place.lights or {} do
+		local lamp = Instance.new("Attachment")
+		lamp.Name, lamp.Position = "Lamp", spot.CFrame:PointToObjectSpace(stand * Vector3.new(0, height, 0))
+		local light = Instance.new("PointLight")
+		light.Color, light.Range, light.Brightness, light.Shadows = Color3.fromRGB(255, 232, 200), 26, 0.55, false
+		light.Parent = lamp
+		lamp.Parent = spot
+	end
 	spot.Parent = folder
 	folder.Parent = plot
 	CollectionService:AddTag(body, "Vendor")
@@ -140,7 +194,10 @@ local function open(model: Model, plot: Instance)
 		spot:Destroy()
 		if run then
 			dropSigns(model)
-			runAway(body, stand * counter.behind)
+			if place.out then
+				task.spawn(HouseDoor.hold, model) -- through the front door
+			end
+			runAway(body, stand * place.behind, stand, place.out)
 		end
 		folder:Destroy()
 	end

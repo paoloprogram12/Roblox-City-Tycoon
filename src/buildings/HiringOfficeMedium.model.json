@@ -1,0 +1,4041 @@
+{
+  "className": "Model",
+  "properties": {
+    "WorldPivot": {
+      "CFrame": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "orientation": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "children": [
+    {
+      "name": "Pieces",
+      "className": "Folder",
+      "children": [
+        {
+          "name": "Floor",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 1,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "HiringOfficeMedium_Floor_01_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Floor",
+                "Stage": 1,
+                "Material": "Wood",
+                "Kind": "Plank",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://97919847820678",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1.0000001192092896,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  5.55,
+                  0.35,
+                  15.2
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      8.325,
+                      0.175,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Floor_02_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Floor",
+                "Stage": 1,
+                "Material": "Wood",
+                "Kind": "Plank",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://97919847820678",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1.0000001192092896,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  5.55,
+                  0.35,
+                  15.2
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      2.775,
+                      0.175,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Floor_03_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Floor",
+                "Stage": 1,
+                "Material": "Wood",
+                "Kind": "Plank",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://97919847820678",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1.0000001192092896,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  5.55,
+                  0.35,
+                  15.2
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -2.775,
+                      0.175,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Floor_04_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Floor",
+                "Stage": 1,
+                "Material": "Wood",
+                "Kind": "Plank",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://97919847820678",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1.0000001192092896,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  5.55,
+                  0.35,
+                  15.2
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -8.325,
+                      0.175,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Frame",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 2,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "HiringOfficeMedium_Frame_01_Post",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Frame",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Post",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://81137367382227",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  0.7,
+                  10.450000000000001,
+                  0.7
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      10.75,
+                      5.575,
+                      -7.25
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Frame_02_Post",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Frame",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Post",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://81137367382227",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  0.7,
+                  10.450000000000001,
+                  0.7
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      10.75,
+                      5.575,
+                      7.25
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Frame_03_Post",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Frame",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Post",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://81137367382227",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  0.7,
+                  10.450000000000001,
+                  0.7
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -10.75,
+                      5.575,
+                      -7.25
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Frame_04_Post",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Frame",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Post",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://81137367382227",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  0.7,
+                  10.450000000000001,
+                  0.7
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -10.75,
+                      5.575,
+                      7.25
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Frame_05_Post",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Frame",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Post",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://81137367382227",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  0.7,
+                  10.450000000000001,
+                  0.7
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      4.05,
+                      5.575,
+                      -7.25
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Frame_06_Post",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Frame",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Post",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://81137367382227",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  0.7,
+                  10.450000000000001,
+                  0.7
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -4.05,
+                      5.575,
+                      -7.25
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Frame_07_Post",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Frame",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Post",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://81137367382227",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  0.7,
+                  10.450000000000001,
+                  0.7
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      0,
+                      5.575,
+                      7.25
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Beams",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 2,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "HiringOfficeMedium_Beams_01_Beam",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Beams",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Beam",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://81137367382227",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  7.05,
+                  0.75,
+                  0.35
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      7.574999999999999,
+                      11.175,
+                      -7.425
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Beams_02_Beam",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Beams",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Beam",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://81137367382227",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  8.1,
+                  0.75,
+                  0.35
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -0.0,
+                      11.175,
+                      -7.425
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Beams_03_Beam",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Beams",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Beam",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://81137367382227",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  7.05,
+                  0.75,
+                  0.35
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -7.574999999999999,
+                      11.175,
+                      -7.425
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Beams_04_Beam",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Beams",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Beam",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://81137367382227",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  14.5,
+                  0.75,
+                  0.7
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      10.75,
+                      11.175,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        -1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Beams_05_Beam",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Beams",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Beam",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://81137367382227",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  11.1,
+                  0.75,
+                  0.35
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      5.55,
+                      11.175,
+                      7.425
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Beams_06_Beam",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Beams",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Beam",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://81137367382227",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  11.1,
+                  0.75,
+                  0.35
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -5.55,
+                      11.175,
+                      7.425
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Beams_07_Beam",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Beams",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Beam",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://81137367382227",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  14.5,
+                  0.75,
+                  0.7
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -10.75,
+                      11.175,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        -1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Back",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 3,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "HiringOfficeMedium_Back_01_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Back",
+                "Stage": 3,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  11.5,
+                  1.35,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      5.75,
+                      0.675,
+                      7.8
+                    ],
+                    "orientation": [
+                      [
+                        -1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        -1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Back_02_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Back",
+                "Stage": 3,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  11.5,
+                  1.35,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -5.75,
+                      0.675,
+                      7.8
+                    ],
+                    "orientation": [
+                      [
+                        -1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        -1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Back_03_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Back",
+                "Stage": 3,
+                "Material": "Wood",
+                "Kind": "Siding",
+                "Role": "Skin",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://98526549434750",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  10,
+                  10,
+                  0.40000152587890625
+                ],
+                "Size": [
+                  11.5,
+                  10.200000000000001,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      5.75,
+                      6.450000000000001,
+                      7.8
+                    ],
+                    "orientation": [
+                      [
+                        -1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        -1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Back_04_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Back",
+                "Stage": 3,
+                "Material": "Wood",
+                "Kind": "Siding",
+                "Role": "Skin",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://98526549434750",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  10,
+                  10,
+                  0.40000152587890625
+                ],
+                "Size": [
+                  11.5,
+                  10.200000000000001,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -5.75,
+                      6.450000000000001,
+                      7.8
+                    ],
+                    "orientation": [
+                      [
+                        -1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        -1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Left",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 3,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "HiringOfficeMedium_Left_01_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Left",
+                "Stage": 3,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  15.2,
+                  1.35,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      11.3,
+                      0.675,
+                      0.0
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        -1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Left_02_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Left",
+                "Stage": 3,
+                "Material": "Wood",
+                "Kind": "Siding",
+                "Role": "Skin",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://98526549434750",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  10,
+                  10,
+                  0.40000152587890625
+                ],
+                "Size": [
+                  7.6,
+                  10.200000000000001,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      11.3,
+                      6.450000000000001,
+                      -3.8
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        -1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Left_03_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Left",
+                "Stage": 3,
+                "Material": "Wood",
+                "Kind": "Siding",
+                "Role": "Skin",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://98526549434750",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  10,
+                  10,
+                  0.40000152587890625
+                ],
+                "Size": [
+                  7.6,
+                  10.200000000000001,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      11.3,
+                      6.450000000000001,
+                      3.8
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        -1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Right",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 3,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "HiringOfficeMedium_Right_01_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Right",
+                "Stage": 3,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  15.2,
+                  1.35,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -11.3,
+                      0.675,
+                      0.0
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        -1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Right_02_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Right",
+                "Stage": 3,
+                "Material": "Wood",
+                "Kind": "Siding",
+                "Role": "Skin",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://98526549434750",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  10,
+                  10,
+                  0.40000152587890625
+                ],
+                "Size": [
+                  7.6,
+                  10.200000000000001,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -11.3,
+                      6.450000000000001,
+                      -3.8
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        -1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Right_03_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Right",
+                "Stage": 3,
+                "Material": "Wood",
+                "Kind": "Siding",
+                "Role": "Skin",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://98526549434750",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  10,
+                  10,
+                  0.40000152587890625
+                ],
+                "Size": [
+                  7.6,
+                  10.200000000000001,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -11.3,
+                      6.450000000000001,
+                      3.8
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        -1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "FrontRight",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 3,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "HiringOfficeMedium_Front_01_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "FrontRight",
+                "Stage": 3,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  7.8,
+                  1.35,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      7.6,
+                      0.675,
+                      -7.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Front_02_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "FrontRight",
+                "Stage": 3,
+                "Material": "Wood",
+                "Kind": "Siding",
+                "Role": "Skin",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://121423676980189",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  10.000003814697266,
+                  10,
+                  0.40000152587890625
+                ],
+                "Size": [
+                  7.8,
+                  10.200000000000001,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      7.6,
+                      6.450000000000001,
+                      -7.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Windows_01_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "FrontRight",
+                "Stage": 3,
+                "Material": "Metal",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Metal"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://87174189770971",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  6,
+                  5,
+                  0.31999969482421875
+                ],
+                "Size": [
+                  5.616,
+                  6.12,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      7.6,
+                      5.4300000000000015,
+                      -7.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Windows_02_Glass",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "FrontRight",
+                "Stage": 3,
+                "Material": "Metal",
+                "Kind": "Glass",
+                "Role": "Skin",
+                "Resource": "Metal"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://82064686146869",
+                "TextureID": "",
+                "InitialSize": [
+                  1.0000001192092896,
+                  1,
+                  1
+                ],
+                "Size": [
+                  4.9608,
+                  5.263199999999999,
+                  0.08
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      7.6,
+                      5.4300000000000015,
+                      -7.79
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Transparency": 0.02,
+                "CastShadow": false
+              },
+              "children": [
+                {
+                  "name": "WindowFinish",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://93742558109807",
+                    "AlphaMode": "Transparency"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "FrontLeft",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 3,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "HiringOfficeMedium_Front_03_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "FrontLeft",
+                "Stage": 3,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  7.8,
+                  1.35,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -7.6,
+                      0.675,
+                      -7.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Front_04_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "FrontLeft",
+                "Stage": 3,
+                "Material": "Wood",
+                "Kind": "Siding",
+                "Role": "Skin",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://121423676980189",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  10.000003814697266,
+                  10,
+                  0.40000152587890625
+                ],
+                "Size": [
+                  7.8,
+                  10.200000000000001,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -7.6,
+                      6.450000000000001,
+                      -7.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Windows_03_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "FrontLeft",
+                "Stage": 3,
+                "Material": "Metal",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Metal"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://87174189770971",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  6,
+                  5,
+                  0.31999969482421875
+                ],
+                "Size": [
+                  5.616,
+                  6.12,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -7.6,
+                      5.4300000000000015,
+                      -7.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Windows_04_Glass",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "FrontLeft",
+                "Stage": 3,
+                "Material": "Metal",
+                "Kind": "Glass",
+                "Role": "Skin",
+                "Resource": "Metal"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://82064686146869",
+                "TextureID": "",
+                "InitialSize": [
+                  1.0000001192092896,
+                  1,
+                  1
+                ],
+                "Size": [
+                  4.9608,
+                  5.263199999999999,
+                  0.08
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -7.6,
+                      5.4300000000000015,
+                      -7.79
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Transparency": 0.02,
+                "CastShadow": false
+              },
+              "children": [
+                {
+                  "name": "WindowFinish",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://93742558109807",
+                    "AlphaMode": "Transparency"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "HiringOfficeMedium_Front_05_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "FrontLeft",
+                "Stage": 3,
+                "Material": "Wood",
+                "Kind": "Siding",
+                "Role": "Skin",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://81137367382227",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  7.4,
+                  2.6000000000000014,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      0,
+                      10.25,
+                      -7.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Roof",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 4,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "HiringOfficeMedium_Roof_01_RoofBoard",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Roof",
+                "Stage": 4,
+                "Material": "Stone",
+                "Kind": "RoofBoard",
+                "Role": "Frame",
+                "Resource": "Stone",
+                "Span": true
+              },
+              "properties": {
+                "MeshId": "rbxassetid://77678699743860",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  5.75,
+                  0.4,
+                  16
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      8.625,
+                      11.75,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Roof_02_RoofBoard",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Roof",
+                "Stage": 4,
+                "Material": "Stone",
+                "Kind": "RoofBoard",
+                "Role": "Frame",
+                "Resource": "Stone",
+                "Span": true
+              },
+              "properties": {
+                "MeshId": "rbxassetid://77678699743860",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  5.75,
+                  0.4,
+                  16
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      2.875,
+                      11.75,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Roof_03_RoofBoard",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Roof",
+                "Stage": 4,
+                "Material": "Stone",
+                "Kind": "RoofBoard",
+                "Role": "Frame",
+                "Resource": "Stone",
+                "Span": true
+              },
+              "properties": {
+                "MeshId": "rbxassetid://77678699743860",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  5.75,
+                  0.4,
+                  16
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -2.875,
+                      11.75,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Roof_04_RoofBoard",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Roof",
+                "Stage": 4,
+                "Material": "Stone",
+                "Kind": "RoofBoard",
+                "Role": "Frame",
+                "Resource": "Stone",
+                "Span": true
+              },
+              "properties": {
+                "MeshId": "rbxassetid://77678699743860",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  5.75,
+                  0.4,
+                  16
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -8.625,
+                      11.75,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "RoofEdge",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 4,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "HiringOfficeMedium_RoofEdge_01_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "RoofEdge",
+                "Stage": 4,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  11.5,
+                  0.9,
+                  0.5
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      5.75,
+                      12.4,
+                      -7.75
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_RoofEdge_02_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "RoofEdge",
+                "Stage": 4,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  11.5,
+                  0.9,
+                  0.5
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -5.75,
+                      12.4,
+                      -7.75
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_RoofEdge_03_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "RoofEdge",
+                "Stage": 4,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  15,
+                  0.9,
+                  0.5
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      11.25,
+                      12.4,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        -1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_RoofEdge_04_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "RoofEdge",
+                "Stage": 4,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  11.5,
+                  0.9,
+                  0.5
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      5.75,
+                      12.4,
+                      7.75
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_RoofEdge_05_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "RoofEdge",
+                "Stage": 4,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  11.5,
+                  0.9,
+                  0.5
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -5.75,
+                      12.4,
+                      7.75
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_RoofEdge_06_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "RoofEdge",
+                "Stage": 4,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  15,
+                  0.9,
+                  0.5
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -11.25,
+                      12.4,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        -1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Doors",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 5,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "HiringOfficeMedium_Doors_01_Door",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Doors",
+                "Stage": 5,
+                "Material": "Metal",
+                "Kind": "Door",
+                "Role": "Skin",
+                "Resource": "Metal",
+                "Hinge": 1,
+                "GlassSize": {
+                  "Vector3": [
+                    3.0524999999999998,
+                    7.4712499999999995,
+                    0.08
+                  ]
+                },
+                "GlassAt": {
+                  "Vector3": [
+                    0.0,
+                    0.18812499999999943,
+                    0.11000000000000032
+                  ]
+                }
+              },
+              "properties": {
+                "MeshId": "rbxassetid://93316278586767",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  4,
+                  8,
+                  0.5400009155273438
+                ],
+                "Size": [
+                  3.7,
+                  8.6,
+                  0.54
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      1.85,
+                      4.6499999999999995,
+                      -7.91
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Doors_02_Door",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Doors",
+                "Stage": 5,
+                "Material": "Metal",
+                "Kind": "Door",
+                "Role": "Skin",
+                "Resource": "Metal",
+                "Hinge": -1,
+                "GlassSize": {
+                  "Vector3": [
+                    3.0524999999999998,
+                    7.4712499999999995,
+                    0.08
+                  ]
+                },
+                "GlassAt": {
+                  "Vector3": [
+                    0.0,
+                    0.18812499999999943,
+                    0.11000000000000032
+                  ]
+                }
+              },
+              "properties": {
+                "MeshId": "rbxassetid://78262133177239",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  4,
+                  8,
+                  0.5400009155273438
+                ],
+                "Size": [
+                  3.7,
+                  8.6,
+                  0.54
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -1.8500000000000005,
+                      4.6499999999999995,
+                      -7.91
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Desk",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 5,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "HiringOfficeMedium_Desk_01_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Desk",
+                "Stage": 5,
+                "Material": "Wood",
+                "Kind": "Plank",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://81137367382227",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  6.84,
+                  2.6,
+                  1.55
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      0,
+                      1.65,
+                      2.25
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeMedium_Desk_02_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Desk",
+                "Stage": 5,
+                "Material": "Stone",
+                "Kind": "Plank",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://118792712256482",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  6,
+                  0.44999998807907104,
+                  2
+                ],
+                "Size": [
+                  7.2,
+                  0.45,
+                  2
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      0,
+                      3.1750000000000003,
+                      2.25
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Decor",
+      "className": "Folder",
+      "children": [
+        {
+          "name": "HiringOfficeMedium_Decor_01_Sign",
+          "className": "MeshPart",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Material": "Metal",
+            "Kind": "Sign",
+            "Role": "Decor",
+            "Resource": "Metal",
+            "Hangs": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://106284682826533",
+            "TextureID": "rbxassetid://93742558109807",
+            "InitialSize": [
+              8,
+              2.5,
+              0.4550018310546875
+            ],
+            "Size": [
+              13,
+              2.65,
+              0.455
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0,
+                  11.21,
+                  -8.2275
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "children": [
+            {
+              "name": "Face",
+              "className": "SurfaceGui",
+              "properties": {
+                "Face": "Front",
+                "SizingMode": "PixelsPerStud",
+                "PixelsPerStud": 28,
+                "LightInfluence": 1,
+                "MaxDistance": 1000
+              },
+              "children": [
+                {
+                  "name": "Text",
+                  "className": "TextLabel",
+                  "properties": {
+                    "BackgroundTransparency": 1,
+                    "Size": {
+                      "UDim2": [
+                        [
+                          0.9,
+                          0
+                        ],
+                        [
+                          0.72,
+                          0
+                        ]
+                      ]
+                    },
+                    "Position": {
+                      "UDim2": [
+                        [
+                          0.05,
+                          0
+                        ],
+                        [
+                          0.14,
+                          0
+                        ]
+                      ]
+                    },
+                    "Text": "HIRING OFFICE",
+                    "Font": "FredokaOne",
+                    "TextScaled": true,
+                    "TextColor3": [
+                      1,
+                      0.957,
+                      0.871
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Board",
+          "className": "Part",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Kind": "Board",
+            "Role": "Decor",
+            "Hangs": true
+          },
+          "properties": {
+            "Size": [
+              5.6,
+              2.9,
+              0.12
+            ],
+            "Color": [
+              0.7686,
+              0.5725,
+              0.3608
+            ],
+            "Material": "SmoothPlastic",
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -6.4,
+                  5.6,
+                  7.54
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "PosterA",
+          "className": "Part",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Kind": "PosterA",
+            "Role": "Decor",
+            "Hangs": true
+          },
+          "properties": {
+            "Size": [
+              1.5,
+              2,
+              0.06
+            ],
+            "Color": [
+              0.9804,
+              0.9412,
+              0.8392
+            ],
+            "Material": "SmoothPlastic",
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -4.6,
+                  5.6,
+                  7.45
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "children": [
+            {
+              "name": "Face",
+              "className": "SurfaceGui",
+              "properties": {
+                "Face": "Front",
+                "SizingMode": "PixelsPerStud",
+                "PixelsPerStud": 50,
+                "LightInfluence": 1,
+                "MaxDistance": 1000
+              },
+              "children": [
+                {
+                  "name": "Text",
+                  "className": "TextLabel",
+                  "properties": {
+                    "BackgroundTransparency": 1,
+                    "Size": {
+                      "UDim2": [
+                        [
+                          0.9,
+                          0
+                        ],
+                        [
+                          0.72,
+                          0
+                        ]
+                      ]
+                    },
+                    "Position": {
+                      "UDim2": [
+                        [
+                          0.05,
+                          0
+                        ],
+                        [
+                          0.14,
+                          0
+                        ]
+                      ]
+                    },
+                    "Text": "HELP WANTED",
+                    "Font": "FredokaOne",
+                    "TextScaled": true,
+                    "TextColor3": [
+                      0.7843,
+                      0.2353,
+                      0.1725
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "PosterB",
+          "className": "Part",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Kind": "PosterB",
+            "Role": "Decor",
+            "Hangs": true
+          },
+          "properties": {
+            "Size": [
+              1.5,
+              1.7,
+              0.06
+            ],
+            "Color": [
+              0.6196,
+              0.8157,
+              0.8863
+            ],
+            "Material": "SmoothPlastic",
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -6.4,
+                  5.7,
+                  7.45
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "children": [
+            {
+              "name": "Face",
+              "className": "SurfaceGui",
+              "properties": {
+                "Face": "Front",
+                "SizingMode": "PixelsPerStud",
+                "PixelsPerStud": 50,
+                "LightInfluence": 1,
+                "MaxDistance": 1000
+              },
+              "children": [
+                {
+                  "name": "Text",
+                  "className": "TextLabel",
+                  "properties": {
+                    "BackgroundTransparency": 1,
+                    "Size": {
+                      "UDim2": [
+                        [
+                          0.9,
+                          0
+                        ],
+                        [
+                          0.72,
+                          0
+                        ]
+                      ]
+                    },
+                    "Position": {
+                      "UDim2": [
+                        [
+                          0.05,
+                          0
+                        ],
+                        [
+                          0.14,
+                          0
+                        ]
+                      ]
+                    },
+                    "Text": "GOOD PAY",
+                    "Font": "FredokaOne",
+                    "TextScaled": true,
+                    "TextColor3": [
+                      0.1569,
+                      0.2745,
+                      0.3922
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "PosterC",
+          "className": "Part",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Kind": "PosterC",
+            "Role": "Decor",
+            "Hangs": true
+          },
+          "properties": {
+            "Size": [
+              1.5,
+              2,
+              0.06
+            ],
+            "Color": [
+              0.7451,
+              0.8706,
+              0.549
+            ],
+            "Material": "SmoothPlastic",
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -8.2,
+                  5.55,
+                  7.45
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "children": [
+            {
+              "name": "Face",
+              "className": "SurfaceGui",
+              "properties": {
+                "Face": "Front",
+                "SizingMode": "PixelsPerStud",
+                "PixelsPerStud": 50,
+                "LightInfluence": 1,
+                "MaxDistance": 1000
+              },
+              "children": [
+                {
+                  "name": "Text",
+                  "className": "TextLabel",
+                  "properties": {
+                    "BackgroundTransparency": 1,
+                    "Size": {
+                      "UDim2": [
+                        [
+                          0.9,
+                          0
+                        ],
+                        [
+                          0.72,
+                          0
+                        ]
+                      ]
+                    },
+                    "Position": {
+                      "UDim2": [
+                        [
+                          0.05,
+                          0
+                        ],
+                        [
+                          0.14,
+                          0
+                        ]
+                      ]
+                    },
+                    "Text": "JOIN US!",
+                    "Font": "FredokaOne",
+                    "TextScaled": true,
+                    "TextColor3": [
+                      0.1961,
+                      0.3294,
+                      0.1569
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Clipboard",
+          "className": "Part",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Kind": "Clipboard",
+            "Role": "Decor"
+          },
+          "properties": {
+            "Size": [
+              0.95,
+              0.06,
+              1.25
+            ],
+            "Color": [
+              0.5882,
+              0.3843,
+              0.2196
+            ],
+            "Material": "SmoothPlastic",
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  1.2,
+                  3.44,
+                  1.9
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Paper",
+          "className": "Part",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Kind": "Paper",
+            "Role": "Decor"
+          },
+          "properties": {
+            "Size": [
+              0.8,
+              0.04,
+              1
+            ],
+            "Color": [
+              0.9882,
+              0.9725,
+              0.9255
+            ],
+            "Material": "SmoothPlastic",
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  1.2,
+                  3.49,
+                  1.95
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Pot",
+          "className": "Part",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Kind": "Pot",
+            "Role": "Decor"
+          },
+          "properties": {
+            "Size": [
+              1.1,
+              1.1,
+              1.1
+            ],
+            "Color": [
+              0.302,
+              0.2039,
+              0.3373
+            ],
+            "Material": "SmoothPlastic",
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -8.5,
+                  0.9,
+                  6.4
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Leaves",
+          "className": "Part",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Kind": "Leaves",
+            "Role": "Decor"
+          },
+          "properties": {
+            "Size": [
+              1.9,
+              1.9,
+              1.9
+            ],
+            "Color": [
+              0.3843,
+              0.6275,
+              0.2824
+            ],
+            "Material": "SmoothPlastic",
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -8.5,
+                  2.35,
+                  6.4
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Shape": "Ball"
+          }
+        }
+      ]
+    }
+  ]
+}

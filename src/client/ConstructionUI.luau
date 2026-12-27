@@ -23,13 +23,17 @@ local stageNames = {"Floor","Walls","Roof"}
 local framedStageNames = {"Floor","Frame","Walls","Roof"}
 local standStageNames = {"Frame","Counter","Roof"}
 local cabinStageNames = {"Floor","Low logs","Middle logs","Top logs","Roof","Door & windows"}
+local officeStageNames = {"Floor","Frame","Walls","Roof","Doors & desk"}
+local bigOfficeStageNames = {"Floor","Frame","Stairs & second floor","Walls","Upper frame","Upper walls","Roof edge","Roof","Doors, desk & railing"}
 local function stageName(site, stage)
 	local pieces = site.Pieces
 	local names = if pieces:FindFirstChild("WallsLow") then cabinStageNames
 		elseif pieces:FindFirstChild("Counter") then standStageNames
+		elseif pieces:FindFirstChild("SecondFloor") then bigOfficeStageNames
+		elseif pieces:FindFirstChild("Desk") then officeStageNames
 		elseif pieces:FindFirstChild("Frame") then framedStageNames
 		else stageNames
-	return names[stage]
+	return names[stage] or "Finishing"
 end
 -- Some slots are hidden behind other pieces (roof battens, the ridge from the ground). The dot
 -- reaches an open slot this far behind whatever is in the way.

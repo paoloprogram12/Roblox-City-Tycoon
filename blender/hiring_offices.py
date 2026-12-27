@@ -47,12 +47,19 @@ mat.use_backface_culling=True
 for key,tile in [('Floor',3),('Trim',1),('Timber',0),('Roof',7),('Glass','glass')]:
     kit.box(key,tile)
 
+# Cream fascia on the vertical roof-board ends.
+roof=kit.meshes['Roof']
+for face in roof.polygons:
+    if abs(face.normal.z)<.5:
+        for index in face.loop_indices:
+            roof.uv_layers.active.data[index].uv=(.375,.0625)
+
 def ring(key,w,h,bottom,handle=None):
     cells=[(0,w,0,.32,0,bottom,2),(0,w,0,.32,h-.35,h,2),
            (0,.35,0,.32,bottom,h-.35,2),(w-.35,w,0,.32,bottom,h-.35,2)]
     if handle is not None:
-        a=w-.35 if handle else 0
-        cells.append((a,a+.35,-.22,0,3.45,4.8,5))
+        a=w-.33 if handle else .09
+        cells.append((a,a+.24,-.22,0,3.45,4.8,5))
     kit.solid(key,cells)
 
 ring('Window',6,5,.35)
@@ -76,7 +83,8 @@ def boards(key,opening=False):
 boards('Boards')
 boards('Surround',True)
 # Atlas colors and UVs stay shared across both sizes.
-assert len(kit.meshes)<=24
+assert set(kit.meshes)=={'Trim','Timber','Surround','Sign','DeskTop','Window',
+                         'Floor','DoorR','Boards','Glass','DoorL','Roof'}
 for i,(key,data) in enumerate(kit.meshes.items()):
     ob=bpy.data.objects.new(key,data)
     scene.collection.objects.link(ob)
@@ -84,7 +92,7 @@ for i,(key,data) in enumerate(kit.meshes.items()):
 bpy.ops.export_scene.gltf(filepath=str(out/'HiringOfficeKit.glb'),export_format='GLB',export_yup=True)
 for ob in list(scene.objects):bpy.data.objects.remove(ob,do_unlink=True)
 
-stages={'Floor':1,'Frame':2,'Beams':2,'Front':3,'Back':3,'Left':3,'Right':3,
+stages={'Floor':1,'Frame':2,'Beams':2,'Front':3,'Windows':3,'Back':3,'Left':3,'Right':3,
         'Roof':4,'RoofEdge':4,'Doors':5,'DoorGlass':5,'Desk':5,'Decor':0}
 models=[]
 def office(medium):
@@ -112,7 +120,7 @@ def office(medium):
         objects.append(obj)
     masonry='Stone' if medium else 'Wood'
     for i in range(4):
-        add('Floor','Floor','Plank',((i-1.5)*x/2,0,floor/2),(x/2,2*y,floor),masonry,role='Frame')
+        add('Floor','Floor','Plank',((i-1.5)*x/2,0,floor/2),(x/2,2*y,floor),'Wood',role='Frame')
     posts=[(a,b) for a in (-x+.35,x-.35) for b in (-y+.35,y-.35)]
     posts.extend([(left-.35,-y+.35),(right+.35,-y+.35)])
     if medium:posts.append((0,y-.35))
@@ -140,10 +148,10 @@ def office(medium):
         if glazed:
             ww,wh=w*.72,wall_h*.6
             z=base+wall_h*.4
-            add('Front','Window','Batten',(mid,-Y+.2,z),(ww,.4,wh),'Metal')
-            add('Front','Glass','Glass',(mid,-Y+.21,z),(ww*5.3/6,.08,wh*4.3/5),'Metal')
+            add('Windows' if medium else 'Front','Window','Batten',(mid,-Y+.2,z),(ww,.4,wh),'Metal')
+            add('Windows' if medium else 'Front','Glass','Glass',(mid,-Y+.21,z),(ww*5.3/6,.08,wh*4.3/5),'Metal')
     top=floor+door_h
-    add('Beams','Timber','Beam',(dx,-Y+.2,(height+top)/2),(door_w,.4,height-top),role='Frame')
+    add('Front','Timber','Siding',(dx,-Y+.2,(height+top)/2),(door_w,.4,height-top))
     for i in range(4):
         add('Roof','Roof','RoofBoard',((i-1.5)*width/4,0,height+.2),(width/4,depth,.4),masonry,role='Frame')
     for s in (-1,1):
@@ -184,7 +192,7 @@ def check(rows,medium,counts,left,right,y,desk_y,post_top):
         assert max(r['size'])<=16 and np.all(abs(b)<=limit[None,:,None]+1e-5),r
         section=r['section']
         if section=='Frame':assert list(contacts(i,'Floor'))
-        if section=='Beams':assert list(contacts(i,'Frame')) or list(contacts(i,'Beams'))
+        if section=='Beams':assert list(contacts(i,'Frame'))
         if section=='Roof':
             ends={np.sign(t['center'][1]) for t in contacts(i,'Beams') if abs(t['center'][1])>6}
             assert ends=={-1,1}
@@ -192,6 +200,11 @@ def check(rows,medium,counts,left,right,y,desk_y,post_top):
         if section not in ('Doors','DoorGlass'):
             d=np.minimum(b[:,:,1],[right,-y+1,.35+(8.5 if medium else 8)])-np.maximum(b[:,:,0],[left,-10,.35])
             assert not (d.min(1)>1e-5).any(),r
+    materials=Counter(r['material'] for r in rows)
+    assert abs(materials['Wood']-materials['Stone'])<=1 if medium else materials['Wood']>len(rows)/2
+    assert all(r['role'] in ('Frame','Skin','Decor') for r in rows)
+    assert len([r for r in rows if r['kind']=='Door'])==(2 if medium else 1)
+    assert counts['Decor']==1 and stages['Decor']==0
     print('CHECK',len(rows),counts,Counter(r['material'] for r in rows),flush=True)
 
 office(False)
@@ -204,21 +217,23 @@ scene.render.resolution_y=840
 scene.render.resolution_percentage=100
 scene.view_settings.view_transform='Standard'
 scene.world=bpy.data.worlds.new('Sky')
-scene.world.color=(.82,.78,.75)
+scene.world.use_nodes=True
+scene.world.node_tree.nodes.get('Background').inputs[0].default_value=(1,.94,.89,1)
+scene.world.node_tree.nodes.get('Background').inputs[1].default_value=.86
 bpy.ops.mesh.primitive_plane_add(size=800,location=(0,0,-.015))
 paper=bpy.data.materials.new('Paper')
-paper.diffuse_color=(.85,.77,.72,1)
+paper.use_nodes=True
+paper.node_tree.nodes.get('Principled BSDF').inputs[0].default_value=(.85,.77,.72,1)
 bpy.context.object.data.materials.append(paper)
 bpy.ops.object.light_add(type='SUN')
 sun=bpy.context.object
-sun.data.energy=1.65
+sun.data.energy=1.85
 sun.data.angle=.32
 sun.rotation_euler=Vector((-.38,.65,-1)).to_track_quat('-Z','Y').to_euler()
 bpy.ops.object.camera_add()
 cam=scene.camera=bpy.context.object
 cam.data.type='ORTHO'
-for suffix,angle,scale,focus in [('',.28,52,5.6),('Open',1.15,54,5),('Exploded',.68,98,11)]:
-    exploded=suffix=='Exploded'
+for suffix,angle,scale,focus in [('',.24,55,5.6),('Open',1.15,56,5)]:
     cam.data.ortho_scale=scale
     view=Vector((.32,-1,angle))
     cam.location=Vector((0,0,focus))+view*90
@@ -229,18 +244,7 @@ for suffix,angle,scale,focus in [('',.28,52,5.6),('Open',1.15,54,5),('Exploded',
             section=r['section']
             obj.hide_render=suffix=='Open' and section=='Roof'
             x,y,z=r['center']
-            obj.location=Vector((x,y,z))+across*((-12 if idx==0 else 10)*(1.99 if exploded else 1))
-            if exploded:
-                if section=='Floor':obj.location.x+=.14*x
-                if section=='Frame':obj.location.z+=1
-                if section=='Beams':obj.location.z+=3
-                if section=='Roof':obj.location+=Vector((.28*x,0,8))
-                if section=='RoofEdge':obj.location+=Vector((.28*x,.36*y,13))
-                if section in ('Left','Right'):obj.location+=Vector((math.copysign(7,x),.25*y,2))
-                if section=='Back':obj.location+=Vector((.23*x,7,2))
-                if section=='Front':obj.location+=Vector((.23*x,-{'Siding':6,'Batten':8,'Glass':11}[r['kind']],2))
-                if section in ('Doors','DoorGlass'):obj.location+=Vector((x*.21,-12 if section=='Doors' else -15,1))
-                if section=='Decor':obj.location+=Vector((0,-10,5))
-                if section=='Desk' and r['mesh']=='DeskTop':obj.location.z+=1.6
+            obj.location=Vector((x,y,z))+across*((-14.5 if idx==0 else 10.9))
+            if suffix=='Open' and section=='RoofEdge':obj.location.z-=.4
     scene.render.filepath=str(root/('HiringOffices'+suffix+'.png'))
     bpy.ops.render.render(write_still=True)

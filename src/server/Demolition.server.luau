@@ -46,7 +46,7 @@ local FADE_TIME = 1
 -- Hits with a power-1 tool to break each kind of board.
 local HEALTH = {
 	-- Frame: worth going for, but tough.
-	Post = 6, Plate = 6, Ridge = 6, Beam = 4, Rail = 3,
+	Post = 6, Plate = 6, Ridge = 6, Beam = 4, Rail = 3, Stairs = 8, Railing = 2,
 	-- Floor and skin.
 	-- A house: whole wall sections, so they take a bit more.
 	Slab = 12, Stud = 3, Truss = 6, RoofDeck = 6, Shingle = 1, RoofTrim = 1, FloorPlank = 1, Window = 2, Glass = 1, Door = 3, DoorFrame = 2, Drywall = 2, Corner = 2,
@@ -71,6 +71,9 @@ local lastHit: { [Player]: number } = {}
 local function restDecor(model: Model, pieces, pivot: CFrame)
 	local folder = model:FindFirstChild("Decor")
 	for _, part in if folder then folder:GetChildren() else {} do
+		if part:GetAttribute("Hangs") then
+			continue -- a shop's signs fall off at the first hit (see Shop)
+		end
 		local spot = pivot:PointToObjectSpace(part.Position)
 		local bottom = spot.Y - part.Size.Y / 2
 		for _, piece in pieces do
@@ -115,7 +118,8 @@ local function setUp(model: Model, player: Player)
 		local hits = HEALTH[kind] or DEFAULT_HEALTH
 		local piece = {
 			part = part,
-			section = part.Parent,
+			-- What it's nailed to can be put up in another step (NailedTo).
+			section = model.Pieces:FindFirstChild(part:GetAttribute("NailedTo") or "") or part.Parent,
 			kind = kind,
 			supportKind = part:GetAttribute("SupportKind"),
 			skin = role == "Skin", -- nailed on; holds nothing up
@@ -128,6 +132,22 @@ local function setUp(model: Model, player: Player)
 			hits = hits,
 			left = hits,
 		}
+		-- What a piece with a corner or a hole in it is made of.
+		local shape = part:GetAttribute("Boxes")
+		if shape then
+			piece.boxes = {}
+			for _, text in string.split(shape, ";") do
+				local n = {}
+				for _, value in string.split(text, " ") do
+					table.insert(n, tonumber(value) :: number)
+				end
+				local at, size = frame * Vector3.new(n[1], n[2], n[3]), Vector3.new(n[4], n[5], n[6]) / 2
+				local side, along = frame.RightVector * size.X, frame.LookVector * size.Z
+				local span = Vector3.new(math.abs(side.X) + math.abs(along.X), size.Y, math.abs(side.Z) + math.abs(along.Z))
+				local least, most = at - span, at + span
+				table.insert(piece.boxes, { min = { least.X, least.Y, least.Z }, max = { most.X, most.Y, most.Z } })
+			end
+		end
 		table.insert(pieces, piece)
 		byPart[part] = piece
 	end

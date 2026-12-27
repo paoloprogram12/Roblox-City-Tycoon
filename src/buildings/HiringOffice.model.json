@@ -1,4293 +1,3516 @@
 {
- "className": "Model",
- "properties": {
-  "WorldPivot": {
-   "CFrame": {
-    "position": [
-     0,
-     0,
-     0
-    ],
-    "orientation": [
-     [
-      1,
-      0,
-      0
-     ],
-     [
-      0,
-      1,
-      0
-     ],
-     [
-      0,
-      0,
-      1
-     ]
-    ]
-   }
-  }
- },
- "children": [
-  {
-   "name": "Pieces",
-   "className": "Folder",
-   "children": [
-    {
-     "name": "Floor",
-     "className": "Folder",
-     "attributes": {
-      "Stage": 1,
-      "Work": 3
-     },
-     "children": [
-      {
-       "name": "O1_Floor_01_Plank",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Floor",
-        "Stage": 1,
-        "Material": "Wood",
-        "Kind": "Plank",
-        "Role": "Frame",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://79034453593863",
-        "TextureID": "rbxassetid://135111839273378",
-        "InitialSize": [
-         5.86,
-         0.4,
-         1.7
+  "className": "Model",
+  "properties": {
+    "WorldPivot": {
+      "CFrame": {
+        "position": [
+          0,
+          0,
+          0
         ],
-        "Size": [
-         15.2,
-         0.4,
-         2.8
-        ],
-        "Color": [
-         1,
-         1,
-         1
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           0,
-           0.2,
-           -4.2
+        "orientation": [
+          [
+            1,
+            0,
+            0
           ],
-          "orientation": [
-           [
-            1,
-            0,
-            0
-           ],
-           [
+          [
             0,
             1,
             0
-           ],
-           [
+          ],
+          [
             0,
             0,
             1
-           ]
           ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Floor_02_Plank",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Floor",
-        "Stage": 1,
-        "Material": "Wood",
-        "Kind": "Plank",
-        "Role": "Frame",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://79034453593863",
-        "TextureID": "rbxassetid://135111839273378",
-        "InitialSize": [
-         5.86,
-         0.4,
-         1.7
-        ],
-        "Size": [
-         15.2,
-         0.4,
-         2.8
-        ],
-        "Color": [
-         1,
-         1,
-         1
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           0,
-           0.2,
-           -1.4
-          ],
-          "orientation": [
-           [
-            1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            1
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Floor_03_Plank",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Floor",
-        "Stage": 1,
-        "Material": "Wood",
-        "Kind": "Plank",
-        "Role": "Frame",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://79034453593863",
-        "TextureID": "rbxassetid://135111839273378",
-        "InitialSize": [
-         5.86,
-         0.4,
-         1.7
-        ],
-        "Size": [
-         15.2,
-         0.4,
-         2.8
-        ],
-        "Color": [
-         1,
-         1,
-         1
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           0,
-           0.2,
-           1.4
-          ],
-          "orientation": [
-           [
-            1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            1
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Floor_04_Plank",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Floor",
-        "Stage": 1,
-        "Material": "Wood",
-        "Kind": "Plank",
-        "Role": "Frame",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://79034453593863",
-        "TextureID": "rbxassetid://135111839273378",
-        "InitialSize": [
-         5.86,
-         0.4,
-         1.7
-        ],
-        "Size": [
-         15.2,
-         0.4,
-         2.8
-        ],
-        "Color": [
-         1,
-         1,
-         1
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           0,
-           0.2,
-           4.2
-          ],
-          "orientation": [
-           [
-            1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            1
-           ]
-          ]
-         }
-        }
-       }
+        ]
       }
-     ]
-    },
-    {
-     "name": "Frame",
-     "className": "Folder",
-     "attributes": {
-      "Stage": 2,
-      "Work": 3
-     },
-     "children": [
-      {
-       "name": "O1_Frame_01_Post",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Frame",
-        "Stage": 2,
-        "Material": "Wood",
-        "Kind": "Post",
-        "Role": "Frame",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://132774706856416",
-        "TextureID": "",
-        "InitialSize": [
-         0.68,
-         6.86,
-         0.68
-        ],
-        "Size": [
-         0.7,
-         8,
-         0.7
-        ],
-        "Color": [
-         0.2275,
-         0.502,
-         0.5333
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           7.25,
-           4.4,
-           -5.25
-          ],
-          "orientation": [
-           [
-            1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            1
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Frame_02_Post",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Frame",
-        "Stage": 2,
-        "Material": "Wood",
-        "Kind": "Post",
-        "Role": "Frame",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://132774706856416",
-        "TextureID": "",
-        "InitialSize": [
-         0.68,
-         6.86,
-         0.68
-        ],
-        "Size": [
-         0.7,
-         8,
-         0.7
-        ],
-        "Color": [
-         0.2275,
-         0.502,
-         0.5333
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           -7.25,
-           4.4,
-           -5.25
-          ],
-          "orientation": [
-           [
-            1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            1
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Frame_03_Post",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Frame",
-        "Stage": 2,
-        "Material": "Wood",
-        "Kind": "Post",
-        "Role": "Frame",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://132774706856416",
-        "TextureID": "",
-        "InitialSize": [
-         0.68,
-         6.86,
-         0.68
-        ],
-        "Size": [
-         0.7,
-         8,
-         0.7
-        ],
-        "Color": [
-         0.2275,
-         0.502,
-         0.5333
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           7.25,
-           4.4,
-           5.25
-          ],
-          "orientation": [
-           [
-            1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            1
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Frame_04_Post",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Frame",
-        "Stage": 2,
-        "Material": "Wood",
-        "Kind": "Post",
-        "Role": "Frame",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://132774706856416",
-        "TextureID": "",
-        "InitialSize": [
-         0.68,
-         6.86,
-         0.68
-        ],
-        "Size": [
-         0.7,
-         8,
-         0.7
-        ],
-        "Color": [
-         0.2275,
-         0.502,
-         0.5333
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           -7.25,
-           4.4,
-           5.25
-          ],
-          "orientation": [
-           [
-            1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            1
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Frame_05_Post",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Frame",
-        "Stage": 2,
-        "Material": "Wood",
-        "Kind": "Post",
-        "Role": "Frame",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://132774706856416",
-        "TextureID": "",
-        "InitialSize": [
-         0.68,
-         6.86,
-         0.68
-        ],
-        "Size": [
-         0.5,
-         8,
-         0.6
-        ],
-        "Color": [
-         0.2275,
-         0.502,
-         0.5333
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           -5.9,
-           4.4,
-           -5.25
-          ],
-          "orientation": [
-           [
-            1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            1
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Frame_06_Post",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Frame",
-        "Stage": 2,
-        "Material": "Wood",
-        "Kind": "Post",
-        "Role": "Frame",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://132774706856416",
-        "TextureID": "",
-        "InitialSize": [
-         0.68,
-         6.86,
-         0.68
-        ],
-        "Size": [
-         0.5,
-         8,
-         0.6
-        ],
-        "Color": [
-         0.2275,
-         0.502,
-         0.5333
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           -1.9,
-           4.4,
-           -5.25
-          ],
-          "orientation": [
-           [
-            1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            1
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Frame_07_Post",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Frame",
-        "Stage": 2,
-        "Material": "Wood",
-        "Kind": "Post",
-        "Role": "Frame",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://132774706856416",
-        "TextureID": "",
-        "InitialSize": [
-         0.68,
-         6.86,
-         0.68
-        ],
-        "Size": [
-         0.5,
-         8,
-         0.6
-        ],
-        "Color": [
-         0.2275,
-         0.502,
-         0.5333
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           1.35,
-           4.4,
-           5.25
-          ],
-          "orientation": [
-           [
-            1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            1
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Frame_08_Post",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Frame",
-        "Stage": 2,
-        "Material": "Wood",
-        "Kind": "Post",
-        "Role": "Frame",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://132774706856416",
-        "TextureID": "",
-        "InitialSize": [
-         0.68,
-         6.86,
-         0.68
-        ],
-        "Size": [
-         0.5,
-         8,
-         0.6
-        ],
-        "Color": [
-         0.2275,
-         0.502,
-         0.5333
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           5.25,
-           4.4,
-           5.25
-          ],
-          "orientation": [
-           [
-            1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            1
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Frame_09_Beam",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Frame",
-        "Stage": 2,
-        "Material": "Wood",
-        "Kind": "Beam",
-        "Role": "Frame",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://108270934086807",
-        "TextureID": "",
-        "InitialSize": [
-         7.38,
-         1.08,
-         0.87
-        ],
-        "Size": [
-         15.2,
-         0.8,
-         0.7
-        ],
-        "Color": [
-         0.2275,
-         0.502,
-         0.5333
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           0,
-           8.8,
-           -5.25
-          ],
-          "orientation": [
-           [
-            1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            1
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Frame_10_Beam",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Frame",
-        "Stage": 2,
-        "Material": "Wood",
-        "Kind": "Beam",
-        "Role": "Frame",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://108270934086807",
-        "TextureID": "",
-        "InitialSize": [
-         7.38,
-         1.08,
-         0.87
-        ],
-        "Size": [
-         15.2,
-         0.8,
-         0.7
-        ],
-        "Color": [
-         0.2275,
-         0.502,
-         0.5333
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           0,
-           8.8,
-           5.25
-          ],
-          "orientation": [
-           [
-            1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            1
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Frame_11_Beam",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Frame",
-        "Stage": 2,
-        "Material": "Wood",
-        "Kind": "Beam",
-        "Role": "Frame",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://108270934086807",
-        "TextureID": "",
-        "InitialSize": [
-         7.38,
-         1.08,
-         0.87
-        ],
-        "Size": [
-         9.8,
-         0.8,
-         0.7
-        ],
-        "Color": [
-         0.2275,
-         0.502,
-         0.5333
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           7.25,
-           8.8,
-           0
-          ],
-          "orientation": [
-           [
-            0,
-            0,
-            -1
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            1,
-            0,
-            0
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Frame_12_Beam",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Frame",
-        "Stage": 2,
-        "Material": "Wood",
-        "Kind": "Beam",
-        "Role": "Frame",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://108270934086807",
-        "TextureID": "",
-        "InitialSize": [
-         7.38,
-         1.08,
-         0.87
-        ],
-        "Size": [
-         9.8,
-         0.8,
-         0.7
-        ],
-        "Color": [
-         0.2275,
-         0.502,
-         0.5333
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           -7.25,
-           8.8,
-           0
-          ],
-          "orientation": [
-           [
-            0,
-            0,
-            1
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            -1,
-            0,
-            0
-           ]
-          ]
-         }
-        }
-       }
-      }
-     ]
-    },
-    {
-     "name": "Left",
-     "className": "Folder",
-     "attributes": {
-      "Stage": 3,
-      "Work": 3
-     },
-     "children": [
-      {
-       "name": "O1_Left_01_Siding",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Left",
-        "Stage": 3,
-        "Material": "Wood",
-        "Kind": "Siding",
-        "Role": "Skin",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://82976775074208",
-        "TextureID": "",
-        "InitialSize": [
-         5.86,
-         0.82,
-         0.437
-        ],
-        "Size": [
-         9.8,
-         1.6,
-         0.4
-        ],
-        "Color": [
-         0.9412,
-         0.8824,
-         0.7608
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           -7.25,
-           1.2,
-           0
-          ],
-          "orientation": [
-           [
-            0,
-            0,
-            1
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            -1,
-            0,
-            0
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Left_02_Siding",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Left",
-        "Stage": 3,
-        "Material": "Wood",
-        "Kind": "Siding",
-        "Role": "Skin",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://82976775074208",
-        "TextureID": "",
-        "InitialSize": [
-         5.86,
-         0.82,
-         0.437
-        ],
-        "Size": [
-         9.8,
-         1.6,
-         0.4
-        ],
-        "Color": [
-         0.9412,
-         0.8824,
-         0.7608
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           -7.25,
-           2.8,
-           0
-          ],
-          "orientation": [
-           [
-            0,
-            0,
-            1
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            -1,
-            0,
-            0
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Left_03_Siding",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Left",
-        "Stage": 3,
-        "Material": "Wood",
-        "Kind": "Siding",
-        "Role": "Skin",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://82976775074208",
-        "TextureID": "",
-        "InitialSize": [
-         5.86,
-         0.82,
-         0.437
-        ],
-        "Size": [
-         9.8,
-         1.6,
-         0.4
-        ],
-        "Color": [
-         0.9412,
-         0.8824,
-         0.7608
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           -7.25,
-           4.4,
-           0
-          ],
-          "orientation": [
-           [
-            0,
-            0,
-            1
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            -1,
-            0,
-            0
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Left_04_Siding",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Left",
-        "Stage": 3,
-        "Material": "Wood",
-        "Kind": "Siding",
-        "Role": "Skin",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://82976775074208",
-        "TextureID": "",
-        "InitialSize": [
-         5.86,
-         0.82,
-         0.437
-        ],
-        "Size": [
-         9.8,
-         1.6,
-         0.4
-        ],
-        "Color": [
-         0.9412,
-         0.8824,
-         0.7608
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           -7.25,
-           6.0,
-           0
-          ],
-          "orientation": [
-           [
-            0,
-            0,
-            1
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            -1,
-            0,
-            0
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Left_05_Siding",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Left",
-        "Stage": 3,
-        "Material": "Wood",
-        "Kind": "Siding",
-        "Role": "Skin",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://82976775074208",
-        "TextureID": "",
-        "InitialSize": [
-         5.86,
-         0.82,
-         0.437
-        ],
-        "Size": [
-         9.8,
-         1.6,
-         0.4
-        ],
-        "Color": [
-         0.9412,
-         0.8824,
-         0.7608
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           -7.25,
-           7.6,
-           0
-          ],
-          "orientation": [
-           [
-            0,
-            0,
-            1
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            -1,
-            0,
-            0
-           ]
-          ]
-         }
-        }
-       }
-      }
-     ]
-    },
-    {
-     "name": "Right",
-     "className": "Folder",
-     "attributes": {
-      "Stage": 3,
-      "Work": 3
-     },
-     "children": [
-      {
-       "name": "O1_Right_01_Siding",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Right",
-        "Stage": 3,
-        "Material": "Wood",
-        "Kind": "Siding",
-        "Role": "Skin",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://82976775074208",
-        "TextureID": "",
-        "InitialSize": [
-         5.86,
-         0.82,
-         0.437
-        ],
-        "Size": [
-         9.8,
-         1.6,
-         0.4
-        ],
-        "Color": [
-         0.9412,
-         0.8824,
-         0.7608
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           7.25,
-           1.2,
-           0
-          ],
-          "orientation": [
-           [
-            0,
-            0,
-            -1
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            1,
-            0,
-            0
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Right_02_Siding",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Right",
-        "Stage": 3,
-        "Material": "Wood",
-        "Kind": "Siding",
-        "Role": "Skin",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://82976775074208",
-        "TextureID": "",
-        "InitialSize": [
-         5.86,
-         0.82,
-         0.437
-        ],
-        "Size": [
-         9.8,
-         1.6,
-         0.4
-        ],
-        "Color": [
-         0.9412,
-         0.8824,
-         0.7608
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           7.25,
-           2.8,
-           0
-          ],
-          "orientation": [
-           [
-            0,
-            0,
-            -1
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            1,
-            0,
-            0
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Right_03_Siding",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Right",
-        "Stage": 3,
-        "Material": "Wood",
-        "Kind": "Siding",
-        "Role": "Skin",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://82976775074208",
-        "TextureID": "",
-        "InitialSize": [
-         5.86,
-         0.82,
-         0.437
-        ],
-        "Size": [
-         9.8,
-         1.6,
-         0.4
-        ],
-        "Color": [
-         0.9412,
-         0.8824,
-         0.7608
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           7.25,
-           4.4,
-           0
-          ],
-          "orientation": [
-           [
-            0,
-            0,
-            -1
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            1,
-            0,
-            0
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Right_04_Siding",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Right",
-        "Stage": 3,
-        "Material": "Wood",
-        "Kind": "Siding",
-        "Role": "Skin",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://82976775074208",
-        "TextureID": "",
-        "InitialSize": [
-         5.86,
-         0.82,
-         0.437
-        ],
-        "Size": [
-         9.8,
-         1.6,
-         0.4
-        ],
-        "Color": [
-         0.9412,
-         0.8824,
-         0.7608
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           7.25,
-           6.0,
-           0
-          ],
-          "orientation": [
-           [
-            0,
-            0,
-            -1
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            1,
-            0,
-            0
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Right_05_Siding",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Right",
-        "Stage": 3,
-        "Material": "Wood",
-        "Kind": "Siding",
-        "Role": "Skin",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://82976775074208",
-        "TextureID": "",
-        "InitialSize": [
-         5.86,
-         0.82,
-         0.437
-        ],
-        "Size": [
-         9.8,
-         1.6,
-         0.4
-        ],
-        "Color": [
-         0.9412,
-         0.8824,
-         0.7608
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           7.25,
-           7.6,
-           0
-          ],
-          "orientation": [
-           [
-            0,
-            0,
-            -1
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            1,
-            0,
-            0
-           ]
-          ]
-         }
-        }
-       }
-      }
-     ]
-    },
-    {
-     "name": "Back",
-     "className": "Folder",
-     "attributes": {
-      "Stage": 3,
-      "Work": 3
-     },
-     "children": [
-      {
-       "name": "O1_Back_01_Siding",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Back",
-        "Stage": 3,
-        "Material": "Wood",
-        "Kind": "Siding",
-        "Role": "Skin",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://82976775074208",
-        "TextureID": "",
-        "InitialSize": [
-         5.86,
-         0.82,
-         0.437
-        ],
-        "Size": [
-         8.0,
-         1.6,
-         0.4
-        ],
-        "Color": [
-         0.9412,
-         0.8824,
-         0.7608
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           -2.9,
-           1.2,
-           5.25
-          ],
-          "orientation": [
-           [
-            -1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            -1
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Back_02_Siding",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Back",
-        "Stage": 3,
-        "Material": "Wood",
-        "Kind": "Siding",
-        "Role": "Skin",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://82976775074208",
-        "TextureID": "",
-        "InitialSize": [
-         5.86,
-         0.82,
-         0.437
-        ],
-        "Size": [
-         8.0,
-         1.6,
-         0.4
-        ],
-        "Color": [
-         0.9412,
-         0.8824,
-         0.7608
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           -2.9,
-           2.8,
-           5.25
-          ],
-          "orientation": [
-           [
-            -1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            -1
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Back_03_Siding",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Back",
-        "Stage": 3,
-        "Material": "Wood",
-        "Kind": "Siding",
-        "Role": "Skin",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://82976775074208",
-        "TextureID": "",
-        "InitialSize": [
-         5.86,
-         0.82,
-         0.437
-        ],
-        "Size": [
-         8.0,
-         1.6,
-         0.4
-        ],
-        "Color": [
-         0.9412,
-         0.8824,
-         0.7608
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           -2.9,
-           4.4,
-           5.25
-          ],
-          "orientation": [
-           [
-            -1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            -1
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Back_04_Siding",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Back",
-        "Stage": 3,
-        "Material": "Wood",
-        "Kind": "Siding",
-        "Role": "Skin",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://82976775074208",
-        "TextureID": "",
-        "InitialSize": [
-         5.86,
-         0.82,
-         0.437
-        ],
-        "Size": [
-         8.0,
-         1.6,
-         0.4
-        ],
-        "Color": [
-         0.9412,
-         0.8824,
-         0.7608
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           -2.9,
-           6.0,
-           5.25
-          ],
-          "orientation": [
-           [
-            -1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            -1
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Back_05_Siding",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Back",
-        "Stage": 3,
-        "Material": "Wood",
-        "Kind": "Siding",
-        "Role": "Skin",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://82976775074208",
-        "TextureID": "",
-        "InitialSize": [
-         5.86,
-         0.82,
-         0.437
-        ],
-        "Size": [
-         8.0,
-         1.6,
-         0.4
-        ],
-        "Color": [
-         0.9412,
-         0.8824,
-         0.7608
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           -2.9,
-           7.6,
-           5.25
-          ],
-          "orientation": [
-           [
-            -1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            -1
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Back_06_Siding",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Back",
-        "Stage": 3,
-        "Material": "Wood",
-        "Kind": "Siding",
-        "Role": "Skin",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://82976775074208",
-        "TextureID": "",
-        "InitialSize": [
-         5.86,
-         0.82,
-         0.437
-        ],
-        "Size": [
-         1.4,
-         8,
-         0.4
-        ],
-        "Color": [
-         0.9412,
-         0.8824,
-         0.7608
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           6.2,
-           4.4,
-           5.25
-          ],
-          "orientation": [
-           [
-            -1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            -1
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Back_07_Siding",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Back",
-        "Stage": 3,
-        "Material": "Wood",
-        "Kind": "Siding",
-        "Role": "Skin",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://82976775074208",
-        "TextureID": "",
-        "InitialSize": [
-         5.86,
-         0.82,
-         0.437
-        ],
-        "Size": [
-         3.4,
-         1.2,
-         0.4
-        ],
-        "Color": [
-         0.9412,
-         0.8824,
-         0.7608
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           3.3,
-           7.8,
-           5.25
-          ],
-          "orientation": [
-           [
-            -1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            -1
-           ]
-          ]
-         }
-        }
-       }
-      }
-     ]
-    },
-    {
-     "name": "Front",
-     "className": "Folder",
-     "attributes": {
-      "Stage": 3,
-      "Work": 3
-     },
-     "children": [
-      {
-       "name": "O1_Front_01_Siding",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Front",
-        "Stage": 3,
-        "Material": "Wood",
-        "Kind": "Siding",
-        "Role": "Skin",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://82976775074208",
-        "TextureID": "",
-        "InitialSize": [
-         5.86,
-         0.82,
-         0.437
-        ],
-        "Size": [
-         0.75,
-         8,
-         0.4
-        ],
-        "Color": [
-         0.9412,
-         0.8824,
-         0.7608
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           -6.525,
-           4.4,
-           -5.25
-          ],
-          "orientation": [
-           [
-            1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            1
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Front_02_Siding",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Front",
-        "Stage": 3,
-        "Material": "Wood",
-        "Kind": "Siding",
-        "Role": "Skin",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://82976775074208",
-        "TextureID": "",
-        "InitialSize": [
-         5.86,
-         0.82,
-         0.437
-        ],
-        "Size": [
-         3.5,
-         1.2,
-         0.4
-        ],
-        "Color": [
-         0.9412,
-         0.8824,
-         0.7608
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           -3.9,
-           7.8,
-           -5.25
-          ],
-          "orientation": [
-           [
-            1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            1
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Front_03_Siding",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Front",
-        "Stage": 3,
-        "Material": "Wood",
-        "Kind": "Siding",
-        "Role": "Skin",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://82976775074208",
-        "TextureID": "",
-        "InitialSize": [
-         5.86,
-         0.82,
-         0.437
-        ],
-        "Size": [
-         8.55,
-         1.6,
-         0.4
-        ],
-        "Color": [
-         0.9412,
-         0.8824,
-         0.7608
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           2.625,
-           1.2,
-           -5.25
-          ],
-          "orientation": [
-           [
-            1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            1
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Front_04_Siding",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Front",
-        "Stage": 3,
-        "Material": "Wood",
-        "Kind": "Siding",
-        "Role": "Skin",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://82976775074208",
-        "TextureID": "",
-        "InitialSize": [
-         5.86,
-         0.82,
-         0.437
-        ],
-        "Size": [
-         8.55,
-         1.6,
-         0.4
-        ],
-        "Color": [
-         0.9412,
-         0.8824,
-         0.7608
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           2.625,
-           2.8,
-           -5.25
-          ],
-          "orientation": [
-           [
-            1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            1
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Front_05_Glass",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Front",
-        "Stage": 3,
-        "Material": "Wood",
-        "Kind": "Glass",
-        "Role": "Skin",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://79034453593863",
-        "TextureID": "",
-        "InitialSize": [
-         5.86,
-         0.4,
-         1.7
-        ],
-        "Size": [
-         8.55,
-         3.2,
-         0.15
-        ],
-        "Color": [
-         0.6667,
-         0.8627,
-         0.9255
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           2.625,
-           5.2,
-           -5.25
-          ],
-          "orientation": [
-           [
-            1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            1
-           ]
-          ]
-         }
-        },
-        "Transparency": 0.55
-       }
-      },
-      {
-       "name": "O1_Front_06_Batten",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Front",
-        "Stage": 3,
-        "Material": "Wood",
-        "Kind": "Batten",
-        "Role": "Skin",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://108270934086807",
-        "TextureID": "",
-        "InitialSize": [
-         7.38,
-         1.08,
-         0.87
-        ],
-        "Size": [
-         0.3,
-         3.2,
-         0.45
-        ],
-        "Color": [
-         0.2275,
-         0.502,
-         0.5333
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           2.625,
-           5.2,
-           -5.25
-          ],
-          "orientation": [
-           [
-            1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            1
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Front_07_Siding",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Front",
-        "Stage": 3,
-        "Material": "Wood",
-        "Kind": "Siding",
-        "Role": "Skin",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://82976775074208",
-        "TextureID": "",
-        "InitialSize": [
-         5.86,
-         0.82,
-         0.437
-        ],
-        "Size": [
-         8.55,
-         1.6,
-         0.4
-        ],
-        "Color": [
-         0.9412,
-         0.8824,
-         0.7608
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           2.625,
-           7.6,
-           -5.25
-          ],
-          "orientation": [
-           [
-            1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            1
-           ]
-          ]
-         }
-        }
-       }
-      }
-     ]
-    },
-    {
-     "name": "Roof",
-     "className": "Folder",
-     "attributes": {
-      "Stage": 4,
-      "Work": 3
-     },
-     "children": [
-      {
-       "name": "O1_Roof_01_RoofBoard",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Roof",
-        "Stage": 4,
-        "Material": "Wood",
-        "Kind": "RoofBoard",
-        "Role": "Skin",
-        "Resource": "Wood",
-        "Span": true
-       },
-       "properties": {
-        "MeshId": "rbxassetid://79034453593863",
-        "TextureID": "",
-        "InitialSize": [
-         5.86,
-         0.4,
-         1.7
-        ],
-        "Size": [
-         3.9,
-         0.5,
-         11.9
-        ],
-        "Color": [
-         0.3765,
-         0.3451,
-         0.3686
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           -5.85,
-           9.45,
-           0
-          ],
-          "orientation": [
-           [
-            1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            1
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Roof_02_RoofBoard",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Roof",
-        "Stage": 4,
-        "Material": "Wood",
-        "Kind": "RoofBoard",
-        "Role": "Skin",
-        "Resource": "Wood",
-        "Span": true
-       },
-       "properties": {
-        "MeshId": "rbxassetid://79034453593863",
-        "TextureID": "",
-        "InitialSize": [
-         5.86,
-         0.4,
-         1.7
-        ],
-        "Size": [
-         3.9,
-         0.5,
-         11.9
-        ],
-        "Color": [
-         0.3765,
-         0.3451,
-         0.3686
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           -1.95,
-           9.45,
-           0
-          ],
-          "orientation": [
-           [
-            1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            1
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Roof_03_RoofBoard",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Roof",
-        "Stage": 4,
-        "Material": "Wood",
-        "Kind": "RoofBoard",
-        "Role": "Skin",
-        "Resource": "Wood",
-        "Span": true
-       },
-       "properties": {
-        "MeshId": "rbxassetid://79034453593863",
-        "TextureID": "",
-        "InitialSize": [
-         5.86,
-         0.4,
-         1.7
-        ],
-        "Size": [
-         3.9,
-         0.5,
-         11.9
-        ],
-        "Color": [
-         0.3765,
-         0.3451,
-         0.3686
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           1.95,
-           9.45,
-           0
-          ],
-          "orientation": [
-           [
-            1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            1
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Roof_04_RoofBoard",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Roof",
-        "Stage": 4,
-        "Material": "Wood",
-        "Kind": "RoofBoard",
-        "Role": "Skin",
-        "Resource": "Wood",
-        "Span": true
-       },
-       "properties": {
-        "MeshId": "rbxassetid://79034453593863",
-        "TextureID": "",
-        "InitialSize": [
-         5.86,
-         0.4,
-         1.7
-        ],
-        "Size": [
-         3.9,
-         0.5,
-         11.9
-        ],
-        "Color": [
-         0.3765,
-         0.3451,
-         0.3686
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           5.85,
-           9.45,
-           0
-          ],
-          "orientation": [
-           [
-            1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            1
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Roof_05_Batten",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Roof",
-        "Stage": 4,
-        "Material": "Wood",
-        "Kind": "Batten",
-        "Role": "Skin",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://108270934086807",
-        "TextureID": "",
-        "InitialSize": [
-         7.38,
-         1.08,
-         0.87
-        ],
-        "Size": [
-         15.6,
-         1.7,
-         0.4
-        ],
-        "Color": [
-         0.2275,
-         0.502,
-         0.5333
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           0,
-           10.55,
-           -5.75
-          ],
-          "orientation": [
-           [
-            1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            1
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Roof_06_Batten",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Roof",
-        "Stage": 4,
-        "Material": "Wood",
-        "Kind": "Batten",
-        "Role": "Skin",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://108270934086807",
-        "TextureID": "",
-        "InitialSize": [
-         7.38,
-         1.08,
-         0.87
-        ],
-        "Size": [
-         15.6,
-         0.6,
-         0.4
-        ],
-        "Color": [
-         0.2275,
-         0.502,
-         0.5333
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           0,
-           10.0,
-           5.75
-          ],
-          "orientation": [
-           [
-            1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            1
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Roof_07_Batten",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Roof",
-        "Stage": 4,
-        "Material": "Wood",
-        "Kind": "Batten",
-        "Role": "Skin",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://108270934086807",
-        "TextureID": "",
-        "InitialSize": [
-         7.38,
-         1.08,
-         0.87
-        ],
-        "Size": [
-         11.1,
-         0.6,
-         0.4
-        ],
-        "Color": [
-         0.2275,
-         0.502,
-         0.5333
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           7.6,
-           10.0,
-           0
-          ],
-          "orientation": [
-           [
-            0,
-            0,
-            -1
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            1,
-            0,
-            0
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Roof_08_Batten",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Roof",
-        "Stage": 4,
-        "Material": "Wood",
-        "Kind": "Batten",
-        "Role": "Skin",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://108270934086807",
-        "TextureID": "",
-        "InitialSize": [
-         7.38,
-         1.08,
-         0.87
-        ],
-        "Size": [
-         11.1,
-         0.6,
-         0.4
-        ],
-        "Color": [
-         0.2275,
-         0.502,
-         0.5333
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           -7.6,
-           10.0,
-           0
-          ],
-          "orientation": [
-           [
-            0,
-            0,
-            1
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            -1,
-            0,
-            0
-           ]
-          ]
-         }
-        }
-       }
-      }
-     ]
-    },
-    {
-     "name": "Awning",
-     "className": "Folder",
-     "attributes": {
-      "Stage": 5,
-      "Work": 3
-     },
-     "children": [
-      {
-       "name": "O1_Awning_01_RoofBoard",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Awning",
-        "Stage": 5,
-        "Material": "Wood",
-        "Kind": "RoofBoard",
-        "Role": "Skin",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://111299959696269",
-        "TextureID": "rbxassetid://135111839273378",
-        "InitialSize": [
-         3.92,
-         1.085,
-         7.36
-        ],
-        "Size": [
-         8.55,
-         0.7,
-         2.0
-        ],
-        "Color": [
-         1,
-         1,
-         1
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           2.625,
-           7.55,
-           -6.45
-          ],
-          "orientation": [
-           [
-            1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            1
-           ]
-          ]
-         }
-        }
-       }
-      }
-     ]
-    },
-    {
-     "name": "Desk",
-     "className": "Folder",
-     "attributes": {
-      "Stage": 5,
-      "Work": 3
-     },
-     "children": [
-      {
-       "name": "O1_Desk_01_Post",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Desk",
-        "Stage": 5,
-        "Material": "Wood",
-        "Kind": "Post",
-        "Role": "Frame",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://132774706856416",
-        "TextureID": "rbxassetid://135111839273378",
-        "InitialSize": [
-         0.68,
-         6.86,
-         0.68
-        ],
-        "Size": [
-         0.3,
-         2.6,
-         1.7
-        ],
-        "Color": [
-         1,
-         1,
-         1
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           1.25,
-           1.7,
-           0.9
-          ],
-          "orientation": [
-           [
-            1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            1
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Desk_02_Post",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Desk",
-        "Stage": 5,
-        "Material": "Wood",
-        "Kind": "Post",
-        "Role": "Frame",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://132774706856416",
-        "TextureID": "rbxassetid://135111839273378",
-        "InitialSize": [
-         0.68,
-         6.86,
-         0.68
-        ],
-        "Size": [
-         0.3,
-         2.6,
-         1.7
-        ],
-        "Color": [
-         1,
-         1,
-         1
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           5.35,
-           1.7,
-           0.9
-          ],
-          "orientation": [
-           [
-            1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            1
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Desk_03_Plank",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Desk",
-        "Stage": 5,
-        "Material": "Wood",
-        "Kind": "Plank",
-        "Role": "Frame",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://79034453593863",
-        "TextureID": "rbxassetid://135111839273378",
-        "InitialSize": [
-         5.86,
-         0.4,
-         1.7
-        ],
-        "Size": [
-         4.8,
-         0.35,
-         2.0
-        ],
-        "Color": [
-         1,
-         1,
-         1
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           3.3,
-           3.175,
-           0.9
-          ],
-          "orientation": [
-           [
-            1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            1
-           ]
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "O1_Desk_04_Siding",
-       "className": "MeshPart",
-       "attributes": {
-        "Section": "Desk",
-        "Stage": 5,
-        "Material": "Wood",
-        "Kind": "Siding",
-        "Role": "Skin",
-        "Resource": "Wood"
-       },
-       "properties": {
-        "MeshId": "rbxassetid://82976775074208",
-        "TextureID": "rbxassetid://135111839273378",
-        "InitialSize": [
-         5.86,
-         0.82,
-         0.437
-        ],
-        "Size": [
-         3.9,
-         2.2,
-         0.25
-        ],
-        "Color": [
-         1,
-         1,
-         1
-        ],
-        "Anchored": true,
-        "CanCollide": true,
-        "CanTouch": false,
-        "CanQuery": true,
-        "CFrame": {
-         "CFrame": {
-          "position": [
-           3.3,
-           1.75,
-           0.25
-          ],
-          "orientation": [
-           [
-            1,
-            0,
-            0
-           ],
-           [
-            0,
-            1,
-            0
-           ],
-           [
-            0,
-            0,
-            1
-           ]
-          ]
-         }
-        }
-       }
-      }
-     ]
     }
-   ]
   },
-  {
-   "name": "Decor",
-   "className": "Folder",
-   "children": [
+  "children": [
     {
-     "name": "SignEdge",
-     "className": "Part",
-     "attributes": {
-      "Section": "Decor",
-      "Stage": 0,
-      "Kind": "SignEdge",
-      "Role": "Decor",
-      "Hangs": true
-     },
-     "properties": {
-      "Size": [
-       10.4,
-       1.5,
-       0.16
-      ],
-      "Color": [
-       0.2902,
-       0.1725,
-       0.0941
-      ],
-      "Material": "SmoothPlastic",
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         0,
-         10.55,
-         -6.0
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      }
-     }
-    },
-    {
-     "name": "Sign",
-     "className": "Part",
-     "attributes": {
-      "Section": "Decor",
-      "Stage": 0,
-      "Kind": "Sign",
-      "Role": "Decor",
-      "Hangs": true
-     },
-     "properties": {
-      "Size": [
-       10.0,
-       1.15,
-       0.1
-      ],
-      "Color": [
-       0.9686,
-       0.7451,
-       0.2431
-      ],
-      "Material": "SmoothPlastic",
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         0,
-         10.55,
-         -6.1
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      }
-     },
-     "children": [
-      {
-       "name": "Face",
-       "className": "SurfaceGui",
-       "properties": {
-        "Face": "Front",
-        "SizingMode": "PixelsPerStud",
-        "PixelsPerStud": 50,
-        "LightInfluence": 1
-       },
-       "children": [
+      "name": "Pieces",
+      "className": "Folder",
+      "children": [
         {
-         "name": "Text",
-         "className": "TextLabel",
-         "properties": {
-          "BackgroundTransparency": 1,
-          "Size": {
-           "UDim2": [
-            [
-             1,
-             0
-            ],
-            [
-             1,
-             0
-            ]
-           ]
+          "name": "Floor",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 1,
+            "Work": 3
           },
-          "Text": "HIRING OFFICE",
-          "Font": "FredokaOne",
-          "TextScaled": true,
-          "TextColor3": [
-           0.2902,
-           0.1725,
-           0.0941
+          "children": [
+            {
+              "name": "HiringOfficeSmall_Floor_01_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Floor",
+                "Stage": 1,
+                "Material": "Wood",
+                "Kind": "Plank",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://97919847820678",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1.0000001192092896,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  3.55,
+                  0.35,
+                  14.0
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      5.324999999999999,
+                      0.175,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeSmall_Floor_02_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Floor",
+                "Stage": 1,
+                "Material": "Wood",
+                "Kind": "Plank",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://97919847820678",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1.0000001192092896,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  3.55,
+                  0.35,
+                  14.0
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      1.775,
+                      0.175,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeSmall_Floor_03_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Floor",
+                "Stage": 1,
+                "Material": "Wood",
+                "Kind": "Plank",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://97919847820678",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1.0000001192092896,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  3.55,
+                  0.35,
+                  14.0
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -1.775,
+                      0.175,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeSmall_Floor_04_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Floor",
+                "Stage": 1,
+                "Material": "Wood",
+                "Kind": "Plank",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://97919847820678",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1.0000001192092896,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  3.55,
+                  0.35,
+                  14.0
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -5.324999999999999,
+                      0.175,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
           ]
-         }
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "name": "Board",
-     "className": "Part",
-     "attributes": {
-      "Section": "Decor",
-      "Stage": 0,
-      "Kind": "Board",
-      "Role": "Decor",
-      "Hangs": true
-     },
-     "properties": {
-      "Size": [
-       6.4,
-       2.9,
-       0.12
-      ],
-      "Color": [
-       0.7686,
-       0.5725,
-       0.3608
-      ],
-      "Material": "SmoothPlastic",
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         -2.9,
-         5.3,
-         4.98
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      }
-     }
-    },
-    {
-     "name": "PosterA",
-     "className": "Part",
-     "attributes": {
-      "Section": "Decor",
-      "Stage": 0,
-      "Kind": "PosterA",
-      "Role": "Decor",
-      "Hangs": true
-     },
-     "properties": {
-      "Size": [
-       1.5,
-       2.0,
-       0.06
-      ],
-      "Color": [
-       0.9804,
-       0.9412,
-       0.8392
-      ],
-      "Material": "SmoothPlastic",
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         -0.9,
-         5.3,
-         4.9
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      }
-     },
-     "children": [
-      {
-       "name": "Face",
-       "className": "SurfaceGui",
-       "properties": {
-        "Face": "Front",
-        "SizingMode": "PixelsPerStud",
-        "PixelsPerStud": 50,
-        "LightInfluence": 1
-       },
-       "children": [
+        },
         {
-         "name": "Text",
-         "className": "TextLabel",
-         "properties": {
-          "BackgroundTransparency": 1,
-          "Size": {
-           "UDim2": [
-            [
-             1,
-             0
-            ],
-            [
-             1,
-             0
-            ]
-           ]
+          "name": "Frame",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 2,
+            "Work": 3
           },
-          "Text": "HELP WANTED",
-          "Font": "FredokaOne",
-          "TextScaled": true,
-          "TextColor3": [
-           0.7843,
-           0.2353,
-           0.1725
+          "children": [
+            {
+              "name": "HiringOfficeSmall_Frame_01_Post",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Frame",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Post",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://81137367382227",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  0.7,
+                  8.85,
+                  0.7
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      6.75,
+                      4.7749999999999995,
+                      -6.65
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeSmall_Frame_02_Post",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Frame",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Post",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://81137367382227",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  0.7,
+                  8.85,
+                  0.7
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      6.75,
+                      4.7749999999999995,
+                      6.65
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeSmall_Frame_03_Post",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Frame",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Post",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://81137367382227",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  0.7,
+                  8.85,
+                  0.7
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -6.75,
+                      4.7749999999999995,
+                      -6.65
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeSmall_Frame_04_Post",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Frame",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Post",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://81137367382227",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  0.7,
+                  8.85,
+                  0.7
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -6.75,
+                      4.7749999999999995,
+                      6.65
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeSmall_Frame_05_Post",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Frame",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Post",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://81137367382227",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  0.7,
+                  8.85,
+                  0.7
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      5.699999999999999,
+                      4.7749999999999995,
+                      -6.65
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeSmall_Frame_06_Post",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Frame",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Post",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://81137367382227",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  0.7,
+                  8.85,
+                  0.7
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      0.9,
+                      4.7749999999999995,
+                      -6.65
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
           ]
-         }
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "name": "PosterB",
-     "className": "Part",
-     "attributes": {
-      "Section": "Decor",
-      "Stage": 0,
-      "Kind": "PosterB",
-      "Role": "Decor",
-      "Hangs": true
-     },
-     "properties": {
-      "Size": [
-       1.5,
-       1.7,
-       0.06
-      ],
-      "Color": [
-       0.6196,
-       0.8157,
-       0.8863
-      ],
-      "Material": "SmoothPlastic",
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         -2.9,
-         5.4,
-         4.9
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      }
-     },
-     "children": [
-      {
-       "name": "Face",
-       "className": "SurfaceGui",
-       "properties": {
-        "Face": "Front",
-        "SizingMode": "PixelsPerStud",
-        "PixelsPerStud": 50,
-        "LightInfluence": 1
-       },
-       "children": [
+        },
         {
-         "name": "Text",
-         "className": "TextLabel",
-         "properties": {
-          "BackgroundTransparency": 1,
-          "Size": {
-           "UDim2": [
-            [
-             1,
-             0
-            ],
-            [
-             1,
-             0
-            ]
-           ]
+          "name": "Beams",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 2,
+            "Work": 3
           },
-          "Text": "GOOD PAY",
-          "Font": "FredokaOne",
-          "TextScaled": true,
-          "TextColor3": [
-           0.1569,
-           0.2745,
-           0.3922
+          "children": [
+            {
+              "name": "HiringOfficeSmall_Beams_01_Beam",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Beams",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Beam",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://81137367382227",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  14.2,
+                  0.75,
+                  0.35
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -0.0,
+                      9.575,
+                      -6.825
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeSmall_Beams_02_Beam",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Beams",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Beam",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://81137367382227",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  13.3,
+                  0.75,
+                  0.7
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      6.75,
+                      9.575,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        -1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeSmall_Beams_03_Beam",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Beams",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Beam",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://81137367382227",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  14.2,
+                  0.75,
+                  0.35
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -0.0,
+                      9.575,
+                      6.825
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeSmall_Beams_04_Beam",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Beams",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Beam",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://81137367382227",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  13.3,
+                  0.75,
+                  0.7
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -6.75,
+                      9.575,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        -1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
           ]
-         }
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "name": "PosterC",
-     "className": "Part",
-     "attributes": {
-      "Section": "Decor",
-      "Stage": 0,
-      "Kind": "PosterC",
-      "Role": "Decor",
-      "Hangs": true
-     },
-     "properties": {
-      "Size": [
-       1.5,
-       2.0,
-       0.06
-      ],
-      "Color": [
-       0.7451,
-       0.8706,
-       0.549
-      ],
-      "Material": "SmoothPlastic",
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         -4.9,
-         5.25,
-         4.9
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      }
-     },
-     "children": [
-      {
-       "name": "Face",
-       "className": "SurfaceGui",
-       "properties": {
-        "Face": "Front",
-        "SizingMode": "PixelsPerStud",
-        "PixelsPerStud": 50,
-        "LightInfluence": 1
-       },
-       "children": [
+        },
         {
-         "name": "Text",
-         "className": "TextLabel",
-         "properties": {
-          "BackgroundTransparency": 1,
-          "Size": {
-           "UDim2": [
-            [
-             1,
-             0
-            ],
-            [
-             1,
-             0
-            ]
-           ]
+          "name": "Back",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 3,
+            "Work": 3
           },
-          "Text": "JOIN US!",
-          "Font": "FredokaOne",
-          "TextScaled": true,
-          "TextColor3": [
-           0.1961,
-           0.3294,
-           0.1569
+          "children": [
+            {
+              "name": "HiringOfficeSmall_Back_01_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Back",
+                "Stage": 3,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  15,
+                  1.35,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -0.0,
+                      0.675,
+                      7.2
+                    ],
+                    "orientation": [
+                      [
+                        -1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        -1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeSmall_Back_02_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Back",
+                "Stage": 3,
+                "Material": "Wood",
+                "Kind": "Siding",
+                "Role": "Skin",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://98526549434750",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  10,
+                  10,
+                  0.40000152587890625
+                ],
+                "Size": [
+                  7.5,
+                  8.6,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      3.75,
+                      5.65,
+                      7.2
+                    ],
+                    "orientation": [
+                      [
+                        -1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        -1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeSmall_Back_03_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Back",
+                "Stage": 3,
+                "Material": "Wood",
+                "Kind": "Siding",
+                "Role": "Skin",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://98526549434750",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  10,
+                  10,
+                  0.40000152587890625
+                ],
+                "Size": [
+                  7.5,
+                  8.6,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -3.75,
+                      5.65,
+                      7.2
+                    ],
+                    "orientation": [
+                      [
+                        -1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        -1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
           ]
-         }
+        },
+        {
+          "name": "Left",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 3,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "HiringOfficeSmall_Left_01_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Left",
+                "Stage": 3,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  14.0,
+                  1.35,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      7.3,
+                      0.675,
+                      0.0
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        -1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeSmall_Left_02_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Left",
+                "Stage": 3,
+                "Material": "Wood",
+                "Kind": "Siding",
+                "Role": "Skin",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://98526549434750",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  10,
+                  10,
+                  0.40000152587890625
+                ],
+                "Size": [
+                  7.0,
+                  8.6,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      7.3,
+                      5.65,
+                      -3.5
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        -1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeSmall_Left_03_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Left",
+                "Stage": 3,
+                "Material": "Wood",
+                "Kind": "Siding",
+                "Role": "Skin",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://98526549434750",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  10,
+                  10,
+                  0.40000152587890625
+                ],
+                "Size": [
+                  7.0,
+                  8.6,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      7.3,
+                      5.65,
+                      3.5
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        -1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Right",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 3,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "HiringOfficeSmall_Right_01_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Right",
+                "Stage": 3,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  14.0,
+                  1.35,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -7.3,
+                      0.675,
+                      0.0
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        -1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeSmall_Right_02_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Right",
+                "Stage": 3,
+                "Material": "Wood",
+                "Kind": "Siding",
+                "Role": "Skin",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://98526549434750",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  10,
+                  10,
+                  0.40000152587890625
+                ],
+                "Size": [
+                  7.0,
+                  8.6,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -7.3,
+                      5.65,
+                      -3.5
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        -1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeSmall_Right_03_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Right",
+                "Stage": 3,
+                "Material": "Wood",
+                "Kind": "Siding",
+                "Role": "Skin",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://98526549434750",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  10,
+                  10,
+                  0.40000152587890625
+                ],
+                "Size": [
+                  7.0,
+                  8.6,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -7.3,
+                      5.65,
+                      3.5
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        -1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 3,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "HiringOfficeSmall_Front_01_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Front",
+                "Stage": 3,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  2.1500000000000004,
+                  1.35,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      6.425,
+                      0.675,
+                      -7.2
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeSmall_Front_02_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Front",
+                "Stage": 3,
+                "Material": "Wood",
+                "Kind": "Siding",
+                "Role": "Skin",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://98526549434750",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  10,
+                  10,
+                  0.40000152587890625
+                ],
+                "Size": [
+                  2.1500000000000004,
+                  8.6,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      6.425,
+                      5.65,
+                      -7.2
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeSmall_Front_03_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Front",
+                "Stage": 3,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  8.75,
+                  1.35,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -3.125,
+                      0.675,
+                      -7.2
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeSmall_Front_04_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Front",
+                "Stage": 3,
+                "Material": "Wood",
+                "Kind": "Siding",
+                "Role": "Skin",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://121423676980189",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  10.000003814697266,
+                  10,
+                  0.40000152587890625
+                ],
+                "Size": [
+                  8.75,
+                  8.6,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -3.125,
+                      5.65,
+                      -7.2
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeSmall_Front_05_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Front",
+                "Stage": 3,
+                "Material": "Metal",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Metal"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://87174189770971",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  6,
+                  5,
+                  0.31999969482421875
+                ],
+                "Size": [
+                  6.3,
+                  5.159999999999999,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -3.125,
+                      4.79,
+                      -7.2
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeSmall_Front_06_Glass",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Front",
+                "Stage": 3,
+                "Material": "Metal",
+                "Kind": "Glass",
+                "Role": "Skin",
+                "Resource": "Metal"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://82064686146869",
+                "TextureID": "",
+                "InitialSize": [
+                  1.0000001192092896,
+                  1,
+                  1
+                ],
+                "Size": [
+                  5.565,
+                  4.437599999999999,
+                  0.08
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -3.125,
+                      4.79,
+                      -7.19
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Transparency": 0.02,
+                "CastShadow": false
+              },
+              "children": [
+                {
+                  "name": "WindowFinish",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://93742558109807",
+                    "AlphaMode": "Transparency"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "HiringOfficeSmall_Front_07_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Front",
+                "Stage": 3,
+                "Material": "Wood",
+                "Kind": "Siding",
+                "Role": "Skin",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://81137367382227",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  4.1,
+                  1.549999999999999,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      3.3,
+                      9.175,
+                      -7.2
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Roof",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 4,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "HiringOfficeSmall_Roof_01_RoofBoard",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Roof",
+                "Stage": 4,
+                "Material": "Wood",
+                "Kind": "RoofBoard",
+                "Role": "Frame",
+                "Resource": "Wood",
+                "Span": true
+              },
+              "properties": {
+                "MeshId": "rbxassetid://77678699743860",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  3.75,
+                  0.4,
+                  14.8
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      5.625,
+                      10.149999999999999,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeSmall_Roof_02_RoofBoard",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Roof",
+                "Stage": 4,
+                "Material": "Wood",
+                "Kind": "RoofBoard",
+                "Role": "Frame",
+                "Resource": "Wood",
+                "Span": true
+              },
+              "properties": {
+                "MeshId": "rbxassetid://77678699743860",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  3.75,
+                  0.4,
+                  14.8
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      1.875,
+                      10.149999999999999,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeSmall_Roof_03_RoofBoard",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Roof",
+                "Stage": 4,
+                "Material": "Wood",
+                "Kind": "RoofBoard",
+                "Role": "Frame",
+                "Resource": "Wood",
+                "Span": true
+              },
+              "properties": {
+                "MeshId": "rbxassetid://77678699743860",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  3.75,
+                  0.4,
+                  14.8
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -1.875,
+                      10.149999999999999,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeSmall_Roof_04_RoofBoard",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Roof",
+                "Stage": 4,
+                "Material": "Wood",
+                "Kind": "RoofBoard",
+                "Role": "Frame",
+                "Resource": "Wood",
+                "Span": true
+              },
+              "properties": {
+                "MeshId": "rbxassetid://77678699743860",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  3.75,
+                  0.4,
+                  14.8
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -5.625,
+                      10.149999999999999,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "RoofEdge",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 4,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "HiringOfficeSmall_RoofEdge_01_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "RoofEdge",
+                "Stage": 4,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  7.5,
+                  0.9,
+                  0.5
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      3.75,
+                      10.799999999999999,
+                      -7.15
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeSmall_RoofEdge_02_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "RoofEdge",
+                "Stage": 4,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  7.5,
+                  0.9,
+                  0.5
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -3.75,
+                      10.799999999999999,
+                      -7.15
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeSmall_RoofEdge_03_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "RoofEdge",
+                "Stage": 4,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  13.8,
+                  0.9,
+                  0.5
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      7.25,
+                      10.799999999999999,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        -1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeSmall_RoofEdge_04_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "RoofEdge",
+                "Stage": 4,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  7.5,
+                  0.9,
+                  0.5
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      3.75,
+                      10.799999999999999,
+                      7.15
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeSmall_RoofEdge_05_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "RoofEdge",
+                "Stage": 4,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  7.5,
+                  0.9,
+                  0.5
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -3.75,
+                      10.799999999999999,
+                      7.15
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeSmall_RoofEdge_06_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "RoofEdge",
+                "Stage": 4,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  13.8,
+                  0.9,
+                  0.5
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -7.25,
+                      10.799999999999999,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        -1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Doors",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 5,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "HiringOfficeSmall_Doors_01_Door",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Doors",
+                "Stage": 5,
+                "Material": "Metal",
+                "Kind": "Door",
+                "Role": "Skin",
+                "Resource": "Metal",
+                "Hinge": 1,
+                "GlassSize": {
+                  "Vector3": [
+                    3.3824999999999994,
+                    6.993437500000001,
+                    0.08
+                  ]
+                },
+                "GlassAt": {
+                  "Vector3": [
+                    0.0,
+                    0.17609374999999972,
+                    0.11000000000000032
+                  ]
+                }
+              },
+              "properties": {
+                "MeshId": "rbxassetid://93316278586767",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  4,
+                  8,
+                  0.5400009155273438
+                ],
+                "Size": [
+                  4.1,
+                  8.05,
+                  0.54
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      3.3,
+                      4.375,
+                      -7.3100000000000005
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Desk",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 5,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "HiringOfficeSmall_Desk_01_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Desk",
+                "Stage": 5,
+                "Material": "Wood",
+                "Kind": "Plank",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://81137367382227",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  5.34,
+                  2.6,
+                  1.55
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      0,
+                      1.65,
+                      1.6500000000000004
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "HiringOfficeSmall_Desk_02_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Desk",
+                "Stage": 5,
+                "Material": "Wood",
+                "Kind": "Plank",
+                "Role": "Skin",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://118792712256482",
+                "TextureID": "rbxassetid://93742558109807",
+                "InitialSize": [
+                  6,
+                  0.44999998807907104,
+                  2
+                ],
+                "Size": [
+                  5.7,
+                  0.45,
+                  2
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      0,
+                      3.1750000000000003,
+                      1.6500000000000004
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
         }
-       ]
-      }
-     ]
+      ]
     },
     {
-     "name": "Clipboard",
-     "className": "Part",
-     "attributes": {
-      "Section": "Decor",
-      "Stage": 0,
-      "Kind": "Clipboard",
-      "Role": "Decor"
-     },
-     "properties": {
-      "Size": [
-       0.95,
-       0.06,
-       1.25
-      ],
-      "Color": [
-       0.5882,
-       0.3843,
-       0.2196
-      ],
-      "Material": "SmoothPlastic",
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         4.5,
-         3.38,
-         0.8
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      }
-     }
-    },
-    {
-     "name": "Paper",
-     "className": "Part",
-     "attributes": {
-      "Section": "Decor",
-      "Stage": 0,
-      "Kind": "Paper",
-      "Role": "Decor"
-     },
-     "properties": {
-      "Size": [
-       0.8,
-       0.04,
-       1.0
-      ],
-      "Color": [
-       0.9882,
-       0.9725,
-       0.9255
-      ],
-      "Material": "SmoothPlastic",
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         4.5,
-         3.43,
-         0.85
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      }
-     }
-    },
-    {
-     "name": "Pot",
-     "className": "Part",
-     "attributes": {
-      "Section": "Decor",
-      "Stage": 0,
-      "Kind": "Pot",
-      "Role": "Decor"
-     },
-     "properties": {
-      "Size": [
-       1.1,
-       1.1,
-       1.1
-      ],
-      "Color": [
-       0.7686,
-       0.3765,
-       0.2431
-      ],
-      "Material": "SmoothPlastic",
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         -6.2,
-         0.95,
-         4.2
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      }
-     }
-    },
-    {
-     "name": "Leaves",
-     "className": "Part",
-     "attributes": {
-      "Section": "Decor",
-      "Stage": 0,
-      "Kind": "Leaves",
-      "Role": "Decor"
-     },
-     "properties": {
-      "Size": [
-       1.6,
-       1.9,
-       1.6
-      ],
-      "Color": [
-       0.3843,
-       0.6275,
-       0.2824
-      ],
-      "Material": "SmoothPlastic",
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         -6.2,
-         2.4,
-         4.2
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      }
-     }
-    },
-    {
-     "name": "Bench",
-     "className": "Part",
-     "attributes": {
-      "Section": "Decor",
-      "Stage": 0,
-      "Kind": "Bench",
-      "Role": "Decor"
-     },
-     "properties": {
-      "Size": [
-       1.5,
-       0.3,
-       5.0
-      ],
-      "Color": [
-       0.651,
-       0.4078,
-       0.2275
-      ],
-      "Material": "SmoothPlastic",
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         -6.1,
-         1.7,
-         -0.4
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      }
-     }
-    },
-    {
-     "name": "BenchLegA",
-     "className": "Part",
-     "attributes": {
-      "Section": "Decor",
-      "Stage": 0,
-      "Kind": "BenchLegA",
-      "Role": "Decor"
-     },
-     "properties": {
-      "Size": [
-       1.2,
-       1.15,
-       0.3
-      ],
-      "Color": [
-       0.4314,
-       0.2667,
-       0.1569
-      ],
-      "Material": "SmoothPlastic",
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         -6.1,
-         0.97,
-         -2.5
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      }
-     }
-    },
-    {
-     "name": "BenchLegB",
-     "className": "Part",
-     "attributes": {
-      "Section": "Decor",
-      "Stage": 0,
-      "Kind": "BenchLegB",
-      "Role": "Decor"
-     },
-     "properties": {
-      "Size": [
-       1.2,
-       1.15,
-       0.3
-      ],
-      "Color": [
-       0.4314,
-       0.2667,
-       0.1569
-      ],
-      "Material": "SmoothPlastic",
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         -6.1,
-         0.97,
-         1.7
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      }
-     }
-    },
-    {
-     "name": "Lantern",
-     "className": "MeshPart",
-     "attributes": {
-      "Section": "Decor",
-      "Stage": 0,
-      "Material": "Wood",
-      "Kind": "Lantern",
-      "Role": "Decor",
-      "Resource": "Wood"
-     },
-     "properties": {
-      "MeshId": "rbxassetid://101455955798592",
-      "TextureID": "rbxassetid://135111839273378",
-      "InitialSize": [
-       0.83,
-       1.554,
-       0.83
-      ],
-      "Size": [
-       0.83,
-       1.554,
-       0.83
-      ],
-      "Color": [
-       1,
-       1,
-       1
-      ],
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         1.7,
-         4.12,
-         0.9
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      }
-     }
+      "name": "Decor",
+      "className": "Folder",
+      "children": [
+        {
+          "name": "HiringOfficeSmall_Decor_01_Sign",
+          "className": "MeshPart",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Material": "Metal",
+            "Kind": "Sign",
+            "Role": "Decor",
+            "Resource": "Metal",
+            "Hangs": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://106284682826533",
+            "TextureID": "rbxassetid://93742558109807",
+            "InitialSize": [
+              8,
+              2.5,
+              0.4550018310546875
+            ],
+            "Size": [
+              6.35,
+              2.15,
+              0.455
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  3.3,
+                  9.61,
+                  -7.6275
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "children": [
+            {
+              "name": "Face",
+              "className": "SurfaceGui",
+              "properties": {
+                "Face": "Front",
+                "SizingMode": "PixelsPerStud",
+                "PixelsPerStud": 28,
+                "LightInfluence": 1,
+                "MaxDistance": 1000
+              },
+              "children": [
+                {
+                  "name": "Text",
+                  "className": "TextLabel",
+                  "properties": {
+                    "BackgroundTransparency": 1,
+                    "Size": {
+                      "UDim2": [
+                        [
+                          0.9,
+                          0
+                        ],
+                        [
+                          0.72,
+                          0
+                        ]
+                      ]
+                    },
+                    "Position": {
+                      "UDim2": [
+                        [
+                          0.05,
+                          0
+                        ],
+                        [
+                          0.14,
+                          0
+                        ]
+                      ]
+                    },
+                    "Text": "HIRING",
+                    "Font": "FredokaOne",
+                    "TextScaled": true,
+                    "TextColor3": [
+                      1,
+                      0.957,
+                      0.871
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Board",
+          "className": "Part",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Kind": "Board",
+            "Role": "Decor",
+            "Hangs": true
+          },
+          "properties": {
+            "Size": [
+              5.6,
+              2.9,
+              0.12
+            ],
+            "Color": [
+              0.7686,
+              0.5725,
+              0.3608
+            ],
+            "Material": "SmoothPlastic",
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -3.4,
+                  5.6,
+                  6.94
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "PosterA",
+          "className": "Part",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Kind": "PosterA",
+            "Role": "Decor",
+            "Hangs": true
+          },
+          "properties": {
+            "Size": [
+              1.5,
+              2,
+              0.06
+            ],
+            "Color": [
+              0.9804,
+              0.9412,
+              0.8392
+            ],
+            "Material": "SmoothPlastic",
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -1.6,
+                  5.6,
+                  6.85
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "children": [
+            {
+              "name": "Face",
+              "className": "SurfaceGui",
+              "properties": {
+                "Face": "Front",
+                "SizingMode": "PixelsPerStud",
+                "PixelsPerStud": 50,
+                "LightInfluence": 1,
+                "MaxDistance": 1000
+              },
+              "children": [
+                {
+                  "name": "Text",
+                  "className": "TextLabel",
+                  "properties": {
+                    "BackgroundTransparency": 1,
+                    "Size": {
+                      "UDim2": [
+                        [
+                          0.9,
+                          0
+                        ],
+                        [
+                          0.72,
+                          0
+                        ]
+                      ]
+                    },
+                    "Position": {
+                      "UDim2": [
+                        [
+                          0.05,
+                          0
+                        ],
+                        [
+                          0.14,
+                          0
+                        ]
+                      ]
+                    },
+                    "Text": "HELP WANTED",
+                    "Font": "FredokaOne",
+                    "TextScaled": true,
+                    "TextColor3": [
+                      0.7843,
+                      0.2353,
+                      0.1725
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "PosterB",
+          "className": "Part",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Kind": "PosterB",
+            "Role": "Decor",
+            "Hangs": true
+          },
+          "properties": {
+            "Size": [
+              1.5,
+              1.7,
+              0.06
+            ],
+            "Color": [
+              0.6196,
+              0.8157,
+              0.8863
+            ],
+            "Material": "SmoothPlastic",
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -3.4,
+                  5.7,
+                  6.85
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "children": [
+            {
+              "name": "Face",
+              "className": "SurfaceGui",
+              "properties": {
+                "Face": "Front",
+                "SizingMode": "PixelsPerStud",
+                "PixelsPerStud": 50,
+                "LightInfluence": 1,
+                "MaxDistance": 1000
+              },
+              "children": [
+                {
+                  "name": "Text",
+                  "className": "TextLabel",
+                  "properties": {
+                    "BackgroundTransparency": 1,
+                    "Size": {
+                      "UDim2": [
+                        [
+                          0.9,
+                          0
+                        ],
+                        [
+                          0.72,
+                          0
+                        ]
+                      ]
+                    },
+                    "Position": {
+                      "UDim2": [
+                        [
+                          0.05,
+                          0
+                        ],
+                        [
+                          0.14,
+                          0
+                        ]
+                      ]
+                    },
+                    "Text": "GOOD PAY",
+                    "Font": "FredokaOne",
+                    "TextScaled": true,
+                    "TextColor3": [
+                      0.1569,
+                      0.2745,
+                      0.3922
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "PosterC",
+          "className": "Part",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Kind": "PosterC",
+            "Role": "Decor",
+            "Hangs": true
+          },
+          "properties": {
+            "Size": [
+              1.5,
+              2,
+              0.06
+            ],
+            "Color": [
+              0.7451,
+              0.8706,
+              0.549
+            ],
+            "Material": "SmoothPlastic",
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -5.2,
+                  5.55,
+                  6.85
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "children": [
+            {
+              "name": "Face",
+              "className": "SurfaceGui",
+              "properties": {
+                "Face": "Front",
+                "SizingMode": "PixelsPerStud",
+                "PixelsPerStud": 50,
+                "LightInfluence": 1,
+                "MaxDistance": 1000
+              },
+              "children": [
+                {
+                  "name": "Text",
+                  "className": "TextLabel",
+                  "properties": {
+                    "BackgroundTransparency": 1,
+                    "Size": {
+                      "UDim2": [
+                        [
+                          0.9,
+                          0
+                        ],
+                        [
+                          0.72,
+                          0
+                        ]
+                      ]
+                    },
+                    "Position": {
+                      "UDim2": [
+                        [
+                          0.05,
+                          0
+                        ],
+                        [
+                          0.14,
+                          0
+                        ]
+                      ]
+                    },
+                    "Text": "JOIN US!",
+                    "Font": "FredokaOne",
+                    "TextScaled": true,
+                    "TextColor3": [
+                      0.1961,
+                      0.3294,
+                      0.1569
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Clipboard",
+          "className": "Part",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Kind": "Clipboard",
+            "Role": "Decor"
+          },
+          "properties": {
+            "Size": [
+              0.95,
+              0.06,
+              1.25
+            ],
+            "Color": [
+              0.5882,
+              0.3843,
+              0.2196
+            ],
+            "Material": "SmoothPlastic",
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  1.2,
+                  3.44,
+                  1.3
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Paper",
+          "className": "Part",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Kind": "Paper",
+            "Role": "Decor"
+          },
+          "properties": {
+            "Size": [
+              0.8,
+              0.04,
+              1
+            ],
+            "Color": [
+              0.9882,
+              0.9725,
+              0.9255
+            ],
+            "Material": "SmoothPlastic",
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  1.2,
+                  3.49,
+                  1.35
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Pot",
+          "className": "Part",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Kind": "Pot",
+            "Role": "Decor"
+          },
+          "properties": {
+            "Size": [
+              1.1,
+              1.1,
+              1.1
+            ],
+            "Color": [
+              0.302,
+              0.2039,
+              0.3373
+            ],
+            "Material": "SmoothPlastic",
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -5.5,
+                  0.9,
+                  5.8
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "Leaves",
+          "className": "Part",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Kind": "Leaves",
+            "Role": "Decor"
+          },
+          "properties": {
+            "Size": [
+              1.9,
+              1.9,
+              1.9
+            ],
+            "Color": [
+              0.3843,
+              0.6275,
+              0.2824
+            ],
+            "Material": "SmoothPlastic",
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -5.5,
+                  2.35,
+                  5.8
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Shape": "Ball"
+          }
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }

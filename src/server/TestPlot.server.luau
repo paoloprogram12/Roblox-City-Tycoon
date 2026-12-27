@@ -26,6 +26,8 @@ local MATERIALS = 200 -- the green pad fills you up to this much of each
 local BUILDINGS = {
 	{ "VendorStand", 4, 20 },
 	{ "HiringOffice", 4, 29 },
+	{ "HiringOfficeMedium", 11, 30 },
+	{ "HiringOfficeBig", 20, 30 },
 	{ "FramedShackLevel1", 9, 20 },
 	{ "FramedShackLevel2", 15, 20 },
 	{ "FramedShackLevel3", 25, 20 },

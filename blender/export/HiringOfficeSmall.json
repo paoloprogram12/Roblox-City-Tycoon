@@ -580,12 +580,12 @@
     "turn": 0
   },
   {
-    "name": "HiringOfficeSmall_Beams_05_Beam",
+    "name": "HiringOfficeSmall_Front_07_Siding",
     "mesh": "Timber",
-    "section": "Beams",
-    "stage": 2,
-    "kind": "Beam",
-    "role": "Frame",
+    "section": "Front",
+    "stage": 3,
+    "kind": "Siding",
+    "role": "Skin",
     "material": "Wood",
     "center": [
       -3.3,

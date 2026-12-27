@@ -1,4 +1,5 @@
--- The hiring office's menu: three people to choose from, and whoever works for you now.
+-- The hiring office's menu: three people to choose from, and whoever works for you now. An office
+-- with room for more than one worker has a tab for each place.
 -- The server decides everything; see server/Workers. Prices and tiers are in shared/HiringCatalog.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
@@ -25,7 +26,10 @@ local INK, SOFT = Color3.fromHex("482718"), Color3.fromHex("815030")
 local RED_TEXT = Color3.fromHex("FFB9A3")
 
 local action: RemoteFunction
-local holder, box, tray, hint
+local holder, box, tray, hint, tabs
+local SIZE, TAB_ROOM = Vector2.new(640, 436), 50 -- the menu, and how much taller the tabs make it
+local chosen = 1 -- which place in the office you're looking at
+local team = -1 -- how many workers there were last time
 local openSpot: BasePart? = nil
 local page = "" -- what the tray shows now, to know when to draw it again
 local live = nil -- the texts that change while a worker's page is open
@@ -201,9 +205,49 @@ local function refreshWorker(worker)
 	live.pay.Text = `{money(worker.pay)} in 0:{string.format("%02d", math.min(math.ceil(worker.left), 59))}`
 end
 
+-- One for every place: a worker's name, or "Hire" if it's free.
+local drawTabs
+function drawTabs(view, count: number)
+	local key = tostring(chosen)
+	for i = 1, count do
+		local worker = view.workers[i]
+		key ..= if worker then ` {worker.name} {worker.tier}` else " -"
+	end
+	if tabs:GetAttribute("Shows") == key then
+		return
+	end
+	tabs:SetAttribute("Shows", key)
+	tabs:ClearAllChildren()
+	local width = (592 - (count - 1) * 8) / count
+	for i = 1, count do
+		local worker = view.workers[i]
+		local hex = if worker then HiringCatalog.tierById[worker.tier].color else GREEN
+		local face, caption = button(tabs, "Place" .. i, if worker then worker.name else "+ Hire", (i - 1) * (width + 8), 0, width, 40, if i == chosen then hex else "504139", function()
+			chosen = i
+			drawTabs(view, count)
+			draw(view)
+		end)
+		face.AutoButtonColor = false
+		caption.TextColor3 = if i == chosen then colors.White else colors.Cream
+	end
+end
+
 function draw(view)
-	local worker = view.workers[1] -- the first office only has room for one
-	local key = if worker then "worker " .. worker.name else "offers"
+	if #view.workers > team and team >= 0 then
+		chosen = #view.workers -- whoever you just hired
+	end
+	team = #view.workers
+	local count = math.max(view.slots, #view.workers)
+	chosen = math.min(chosen, count)
+	local extra = if count > 1 then TAB_ROOM else 0
+	holder.Size = UDim2.fromOffset(SIZE.X, SIZE.Y + extra)
+	tray.Position, hint.Position = UDim2.fromOffset(24, 88 + extra), UDim2.fromOffset(34, 388 + extra)
+	tabs.Visible = count > 1
+	if count > 1 then
+		drawTabs(view, count)
+	end
+	local worker = view.workers[chosen]
+	local key = if worker then `worker {chosen} {worker.name}` else "offers"
 	if not worker then
 		for _, offer in view.offers do
 			key ..= " " .. (offer.name or "-")
@@ -223,8 +267,8 @@ function draw(view)
 			end
 		end
 		if worker then
-			workerPage(worker, 1)
-			hint.Text = "This office has room for 1 worker"
+			workerPage(worker, chosen)
+			hint.Text = if view.slots == 1 then "This office has room for 1 worker" else `{#view.workers} of {view.slots} places taken`
 		else
 			for slot, offer in view.offers do
 				offerCard(slot, offer)
@@ -262,6 +306,7 @@ function HiringUI.close()
 	if openSpot then
 		openSpot = nil
 		page, live = "", nil
+		chosen, team = 1, -1
 		holder.Visible = false
 		ProximityPromptService.Enabled = true
 	end
@@ -271,11 +316,15 @@ end
 function HiringUI.start(onOpen: () -> ())
 	action = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("HiringAction") :: RemoteFunction
 	local body
-	holder, box, body = Panel.create("HiringMenu", "WORKERS", HiringUI.close, "Wrench", nil, Vector2.new(640, 436))
+	holder, box, body = Panel.create("HiringMenu", "WORKERS", HiringUI.close, "Wrench", nil, SIZE)
 	tray = create("Frame", {
 		Name = "Tray", Position = UDim2.fromOffset(24, 88), Size = UDim2.fromOffset(592, 292), Parent = body,
 	}, { Style.corner(16), Style.outline(3) })
 	Art.fill(tray, "3B2C26")
+	tabs = create("Frame", {
+		Name = "Places", BackgroundTransparency = 1, Visible = false,
+		Position = UDim2.fromOffset(24, 86), Size = UDim2.fromOffset(592, 40), Parent = body,
+	})
 	hint = label(body, "", 34, 388, 572, 34, 20, colors.Cream)
 
 	local function watchSpot(spot: Instance)

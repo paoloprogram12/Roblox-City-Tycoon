@@ -29,14 +29,15 @@ local COLLECT_TIME = 0.7 -- seconds at each mailbox
 local HAMMER_TIME = 0.75 -- seconds between a builder's hits; yours take 0.4
 local IMPACT = 0.22 -- seconds into a swing the hammer lands (client/ToolSwing)
 local ARM = 8 -- studs a builder reaches without walking on
-local OFFICE_LEVEL = 1 -- there's only the first office so far
--- Where workers wait, from the middle of the office: beside it, out of the way of the door.
-local WAIT_SPOTS = { CFrame.new(10.5, 0, -5), CFrame.new(-10.5, 0, -5), CFrame.new(10.5, 0, 0), CFrame.new(-10.5, 0, 0), CFrame.new(3, 0, -11) }
+-- Where workers wait: beside the office, out of the way of the door. X is from its side and Z from
+-- its middle; a negative X is the other side.
+local WAIT_SPOTS = { Vector3.new(3.4, 0, -5), Vector3.new(-3.4, 0, -5), Vector3.new(3.4, 0, 0), Vector3.new(-3.4, 0, 0), Vector3.new(3.4, 0, 5) }
 
 local rng = Random.new()
 local offices: { [Player]: BasePart } = {} -- the spot at the counter
 local offers: { [Player]: { any } } = {}
 local bodies: { [any]: any } = {} -- worker -> its WorkerNPC and what it's doing
+local offersFor: { [Player]: number } = {} -- which level of office the offers were made for
 local lastAction: { [Player]: number } = {}
 
 local function notify(player: Player, text: string)
@@ -60,22 +61,39 @@ local function plotOf(office: BasePart): Model?
 	return office.Parent and office.Parent.Parent :: Model?
 end
 
+local function levelOf(office: BasePart): number
+	return office:GetAttribute("Level") or 1
+end
+
+local function slotsOf(office: BasePart): number
+	return HiringCatalog.SLOTS[levelOf(office)]
+end
+
 ------------------------------------------------------------------------------------------
 -- The jobs. Each is called over and over while the worker is paid; it does one thing and returns.
 ------------------------------------------------------------------------------------------
 
--- The mailboxes a rent collector looks after: the ones closest to the office.
+-- The mailboxes a rent collector looks after: the ones closest to the office that the collectors
+-- hired before them don't have already.
 local function roundOf(player: Player, office: BasePart, worker): { any }
 	local plot = plotOf(office)
 	local boxes = if plot and CityState.mailboxes then CityState.mailboxes(player, plot) else {}
 	table.sort(boxes, function(a, b)
 		return (a.spot.Position - office.Position).Magnitude < (b.spot.Position - office.Position).Magnitude
 	end)
-	local most = HiringCatalog.tierById[worker.tier].boxes
-	while #boxes > most do
-		table.remove(boxes)
+	local first = 1
+	for number, other in workersOf(player) do
+		if other == worker or number > slotsOf(office) then
+			break
+		elseif other.job == worker.job then
+			first += HiringCatalog.tierById[other.tier].boxes
+		end
 	end
-	return boxes
+	local mine = {}
+	for i = first, math.min(first + HiringCatalog.tierById[worker.tier].boxes - 1, #boxes) do
+		table.insert(mine, boxes[i])
+	end
+	return mine
 end
 
 -- Rests at the office. Lower tiers do that after every `often` times `tier.breakEvery` things done.
@@ -229,13 +247,25 @@ function jobs.Builder(player: Player, office: BasePart, worker, at, keepGoing: (
 	end
 	local here = npc.position()
 	-- The closest piece that only needs hammering.
-	local best, bestPart, bestAway
+	at.target = nil
+	-- Builders spread out: a piece next to where another one is hammering counts as further away.
+	local taken = {}
+	for _, other in bodies do
+		if other ~= at and other.player == player and other.target then
+			table.insert(taken, other.target)
+		end
+	end
+	local best, bestPart, bestAway, bestScore
 	for _, job in Construction.loose(player) do
 		if job.model:IsDescendantOf(plot) then
 			for _, part in job.parts do
 				local away = (Blast.nearest(part, here) - here) * Vector3.new(1, 0.3, 1)
-				if not best or away.Magnitude < bestAway then
-					best, bestPart, bestAway = job, part, away.Magnitude
+				local score = away.Magnitude
+				for _, spot in taken do
+					score += if (part.Position - spot).Magnitude < 5 then 25 else 0
+				end
+				if not best or score < bestScore then
+					best, bestPart, bestAway, bestScore = job, part, away.Magnitude, score
 				end
 			end
 		end
@@ -259,6 +289,7 @@ function jobs.Builder(player: Player, office: BasePart, worker, at, keepGoing: (
 		return
 	end
 	at.doing = "Hammering"
+	at.target = bestPart.Position
 	local entry = ToolCatalog.lineById.Build.entries[tier.tool]
 	npc.hold(entry.id)
 	local function wanted(): boolean
@@ -298,7 +329,7 @@ function facts.RentCollector(player: Player, office: BasePart, worker)
 	local homes = if plot and CityState.mailboxes then #CityState.mailboxes(player, plot) else 0
 	return {
 		-- Says so when they can't get to all of them.
-		{ "Mailboxes", if homes > round then `{round} of your {homes}` else tostring(round) },
+		{ "Mailboxes", if round == 0 and homes > 0 then "The others have them all" elseif homes > round then `{round} of your {homes}` else tostring(round) },
 		{ "Collected so far", UIStyle.formatMoney(worker.collected or 0), true },
 	}
 end
@@ -318,17 +349,21 @@ local function waitSpot(office: BasePart, number: number): CFrame
 	local plot = plotOf(office) :: Model
 	local ground = plot:FindFirstChild("Ground") :: BasePart
 	local top = ground.Position.Y + ground.Size.Y / 2
-	local middle = office:GetAttribute("Office") :: CFrame
+	local middle, half = office:GetAttribute("Office") :: CFrame, office:GetAttribute("Half") :: Vector3
 	local params = OverlapParams.new()
 	params.FilterDescendantsInstances = { ground, office.Parent }
 	local first
 	for i = 1, #WAIT_SPOTS do
-		local spot = middle * WAIT_SPOTS[(i + number - 2) % #WAIT_SPOTS + 1]
+		local from = WAIT_SPOTS[(i + number - 2) % #WAIT_SPOTS + 1]
+		local spot = middle * CFrame.new(from.X + math.sign(from.X) * half.X, 0, from.Z)
 		spot = CFrame.new(spot.X, top, spot.Z) * middle.Rotation
 		first = first or spot
 		local free = true
 		for _, part in workspace:GetPartBoundsInBox(spot * CFrame.new(0, 3.2, 0), Vector3.new(3, 5, 3), params) do
 			free = free and not part.CanCollide
+		end
+		for _, other in bodies do
+			free = free and (other.home.Position - spot.Position).Magnitude > 2
 		end
 		if free then
 			return spot
@@ -416,11 +451,13 @@ end)
 -- The menu
 ------------------------------------------------------------------------------------------
 
-local function refreshOffers(player: Player)
-	local list = offers[player]
+local function refreshOffers(player: Player, level: number)
+	-- A better office gets different people.
+	local list = if offersFor[player] == level then offers[player] else nil
 	local first = list == nil
 	list = list or {}
 	offers[player] = list
+	offersFor[player] = level
 	local now, taken, looking = workspace:GetServerTimeNow(), {}, {}
 	for _, worker in workersOf(player) do
 		taken[worker.name] = true
@@ -435,8 +472,8 @@ local function refreshOffers(player: Player)
 		local offer = list[i]
 		if not offer or (offer.readyAt and now >= offer.readyAt) then
 			-- The first time there's always one of each, so you see what's on offer.
-			local only = if first then ({ "Rookie", "Regular" })[i] else nil
-			local fresh = HiringCatalog.roll(OFFICE_LEVEL, taken, looking, rng, only)
+			local only = if first then HiringCatalog.FIRST[level][i] else nil
+			local fresh = HiringCatalog.roll(level, taken, looking, rng, only)
 			if fresh then
 				taken[fresh.name] = true
 				looking[fresh.job] = (looking[fresh.job] or 0) + 1
@@ -451,13 +488,14 @@ local function view(player: Player, office: BasePart)
 	local list = {}
 	for i, worker in workersOf(player) do
 		local at = bodies[worker]
+		local room = i <= slotsOf(office)
 		list[i] = {
 			name = worker.name, job = worker.job, tier = worker.tier, speed = worker.speed, pay = worker.pay,
-			doing = if at then at.doing else "Getting ready", facts = facts[worker.job](player, office, worker),
+			doing = if not room then "No room for them here" elseif at then at.doing else "Getting ready", facts = facts[worker.job](player, office, worker),
 			left = math.max(worker.left or 0, 0),
 		}
 	end
-	return { slots = HiringCatalog.SLOTS[OFFICE_LEVEL], workers = list, offers = refreshOffers(player) }
+	return { slots = slotsOf(office), workers = list, offers = refreshOffers(player, levelOf(office)) }
 end
 
 local actions = {}
@@ -466,13 +504,13 @@ function actions.look()
 	return nil
 end
 
-function actions.hire(player: Player, slot: any)
+function actions.hire(player: Player, slot: any, office: BasePart)
 	local offer = offers[player] and offers[player][slot]
 	if not offer or not offer.name then
 		return "They're not available anymore"
 	end
 	local workers = workersOf(player)
-	if #workers >= HiringCatalog.SLOTS[OFFICE_LEVEL] then
+	if #workers >= slotsOf(office) then
 		return "Your office is full. Let someone go first"
 	end
 	local cash = cashOf(player)
@@ -510,6 +548,13 @@ end
 action.OnServerInvoke = function(player: Player, what: any, number: any)
 	local office = offices[player]
 	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
+	-- Only the test plot can give you two offices. Your workers move to the one you use.
+	for _, spot in if root then CollectionService:GetTagged("HiringSpot") else {} do
+		if spot:GetAttribute("OwnerUserId") == player.UserId and (not office or (spot.Position - root.Position).Magnitude < (office.Position - root.Position).Magnitude) then
+			office = spot
+			offices[player] = office
+		end
+	end
 	local run = typeof(what) == "string" and actions[what]
 	if not run or not office or not root or (root.Position - office.Position).Magnitude > REACH then
 		return nil
@@ -524,7 +569,7 @@ action.OnServerInvoke = function(player: Player, what: any, number: any)
 		end
 		lastAction[player] = now + 0.15
 	end
-	local message = run(player, number)
+	local message = run(player, number, office)
 	return view(player, office), message
 end
 
@@ -538,7 +583,7 @@ Players.PlayerRemoving:Connect(function(player)
 			stop(worker, false)
 		end
 	end
-	offices[player], offers[player], lastAction[player] = nil, nil, nil
+	offices[player], offers[player], offersFor[player], lastAction[player] = nil, nil, nil, nil
 end)
 
 local function payday(player: Player, worker, at, passed: number)
@@ -572,7 +617,9 @@ while true do
 				stop(worker, office == nil)
 				at = nil
 			end
-			if office and office.Parent and plotOf(office) then
+			if at and office and number > slotsOf(office) then
+				stop(worker, true) -- a smaller office
+			elseif office and office.Parent and plotOf(office) and number <= slotsOf(office) then
 				if not at then
 					start(player, office, worker, number)
 					at = bodies[worker]

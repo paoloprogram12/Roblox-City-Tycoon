@@ -6,7 +6,7 @@
     "stage": 1,
     "kind": "Plank",
     "role": "Frame",
-    "material": "Stone",
+    "material": "Wood",
     "center": [
       -8.325,
       0,
@@ -26,7 +26,7 @@
     "stage": 1,
     "kind": "Plank",
     "role": "Frame",
-    "material": "Stone",
+    "material": "Wood",
     "center": [
       -2.775,
       0,
@@ -46,7 +46,7 @@
     "stage": 1,
     "kind": "Plank",
     "role": "Frame",
-    "material": "Stone",
+    "material": "Wood",
     "center": [
       2.775,
       0,
@@ -66,7 +66,7 @@
     "stage": 1,
     "kind": "Plank",
     "role": "Frame",
-    "material": "Stone",
+    "material": "Wood",
     "center": [
       8.325,
       0,
@@ -600,9 +600,9 @@
     "turn": 0
   },
   {
-    "name": "HiringOfficeMedium_Front_03_Batten",
+    "name": "HiringOfficeMedium_Windows_01_Batten",
     "mesh": "Window",
-    "section": "Front",
+    "section": "Windows",
     "stage": 3,
     "kind": "Batten",
     "role": "Skin",
@@ -620,9 +620,9 @@
     "turn": 0
   },
   {
-    "name": "HiringOfficeMedium_Front_04_Glass",
+    "name": "HiringOfficeMedium_Windows_02_Glass",
     "mesh": "Glass",
-    "section": "Front",
+    "section": "Windows",
     "stage": 3,
     "kind": "Glass",
     "role": "Skin",
@@ -640,7 +640,7 @@
     "turn": 0
   },
   {
-    "name": "HiringOfficeMedium_Front_05_Batten",
+    "name": "HiringOfficeMedium_Front_03_Batten",
     "mesh": "Trim",
     "section": "Front",
     "stage": 3,
@@ -660,7 +660,7 @@
     "turn": 0
   },
   {
-    "name": "HiringOfficeMedium_Front_06_Siding",
+    "name": "HiringOfficeMedium_Front_04_Siding",
     "mesh": "Surround",
     "section": "Front",
     "stage": 3,
@@ -680,9 +680,9 @@
     "turn": 0
   },
   {
-    "name": "HiringOfficeMedium_Front_07_Batten",
+    "name": "HiringOfficeMedium_Windows_03_Batten",
     "mesh": "Window",
-    "section": "Front",
+    "section": "Windows",
     "stage": 3,
     "kind": "Batten",
     "role": "Skin",
@@ -700,9 +700,9 @@
     "turn": 0
   },
   {
-    "name": "HiringOfficeMedium_Front_08_Glass",
+    "name": "HiringOfficeMedium_Windows_04_Glass",
     "mesh": "Glass",
-    "section": "Front",
+    "section": "Windows",
     "stage": 3,
     "kind": "Glass",
     "role": "Skin",
@@ -720,12 +720,12 @@
     "turn": 0
   },
   {
-    "name": "HiringOfficeMedium_Beams_08_Beam",
+    "name": "HiringOfficeMedium_Front_05_Siding",
     "mesh": "Timber",
-    "section": "Beams",
-    "stage": 2,
-    "kind": "Beam",
-    "role": "Frame",
+    "section": "Front",
+    "stage": 3,
+    "kind": "Siding",
+    "role": "Skin",
     "material": "Wood",
     "center": [
       0,
