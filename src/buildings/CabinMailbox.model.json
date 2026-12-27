@@ -1,0 +1,1379 @@
+{
+  "className": "Model",
+  "properties": {
+    "WorldPivot": {
+      "CFrame": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "orientation": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "children": [
+    {
+      "name": "Pieces",
+      "className": "Folder",
+      "children": [
+        {
+          "name": "CabinMailbox_01_Post",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Post",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://76174118035669",
+            "Size": [
+              0.69,
+              2.35,
+              0.69
+            ],
+            "InitialSize": [
+              0.69,
+              2.35,
+              0.69
+            ],
+            "Color": [
+              0.8588235294117647,
+              0.5882352941176471,
+              0.2784313725490196
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  1.175,
+                  0.0
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "CabinMailbox_02_Floor",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Floor",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://83859932805748",
+            "Size": [
+              2.0,
+              0.12,
+              2.38
+            ],
+            "InitialSize": [
+              2.0,
+              0.12,
+              2.38
+            ],
+            "Color": [
+              0.7411764705882353,
+              0.47058823529411764,
+              0.21568627450980393
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  2.41,
+                  0.0
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "CabinMailbox_03_Log",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Log",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://115344377070587",
+            "Size": [
+              0.4,
+              0.4,
+              2.56
+            ],
+            "InitialSize": [
+              0.4,
+              0.4,
+              2.56
+            ],
+            "Color": [
+              0.8588235294117647,
+              0.5647058823529412,
+              0.2549019607843137
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.91,
+                  2.67,
+                  -0.04
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "CabinMailbox_04_Log",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Log",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://115344377070587",
+            "Size": [
+              0.4,
+              0.4,
+              2.56
+            ],
+            "InitialSize": [
+              0.4,
+              0.4,
+              2.56
+            ],
+            "Color": [
+              0.8745098039215686,
+              0.596078431372549,
+              0.28627450980392155
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.91,
+                  3.07,
+                  -0.04
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "CabinMailbox_05_Log",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Log",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://115344377070587",
+            "Size": [
+              0.4,
+              0.4,
+              2.56
+            ],
+            "InitialSize": [
+              0.4,
+              0.4,
+              2.56
+            ],
+            "Color": [
+              0.8549019607843137,
+              0.5686274509803921,
+              0.25098039215686274
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.91,
+                  3.47,
+                  -0.04
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "CabinMailbox_06_Log",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Log",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://115344377070587",
+            "Size": [
+              0.4,
+              0.4,
+              2.56
+            ],
+            "InitialSize": [
+              0.4,
+              0.4,
+              2.56
+            ],
+            "Color": [
+              0.8823529411764706,
+              0.611764705882353,
+              0.2980392156862745
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.91,
+                  3.87,
+                  -0.04
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "CabinMailbox_07_Log",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Log",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://115344377070587",
+            "Size": [
+              0.4,
+              0.4,
+              2.56
+            ],
+            "InitialSize": [
+              0.4,
+              0.4,
+              2.56
+            ],
+            "Color": [
+              0.8588235294117647,
+              0.5647058823529412,
+              0.2549019607843137
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.91,
+                  2.67,
+                  -0.04
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "CabinMailbox_08_Log",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Log",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://115344377070587",
+            "Size": [
+              0.4,
+              0.4,
+              2.56
+            ],
+            "InitialSize": [
+              0.4,
+              0.4,
+              2.56
+            ],
+            "Color": [
+              0.8745098039215686,
+              0.596078431372549,
+              0.28627450980392155
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.91,
+                  3.07,
+                  -0.04
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "CabinMailbox_09_Log",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Log",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://115344377070587",
+            "Size": [
+              0.4,
+              0.4,
+              2.56
+            ],
+            "InitialSize": [
+              0.4,
+              0.4,
+              2.56
+            ],
+            "Color": [
+              0.8549019607843137,
+              0.5686274509803921,
+              0.25098039215686274
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.91,
+                  3.47,
+                  -0.04
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "CabinMailbox_10_Log",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Log",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://115344377070587",
+            "Size": [
+              0.4,
+              0.4,
+              2.56
+            ],
+            "InitialSize": [
+              0.4,
+              0.4,
+              2.56
+            ],
+            "Color": [
+              0.8823529411764706,
+              0.611764705882353,
+              0.2980392156862745
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.91,
+                  3.87,
+                  -0.04
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "CabinMailbox_11_Back",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Back",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://82661008557792",
+            "Size": [
+              1.42,
+              1.6,
+              0.17
+            ],
+            "InitialSize": [
+              1.42,
+              1.6,
+              0.17
+            ],
+            "Color": [
+              0.7137254901960784,
+              0.4392156862745098,
+              0.19607843137254902
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  3.27,
+                  1.105
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "CabinMailbox_12_Frame",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Frame",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://91455879809314",
+            "Size": [
+              1.42,
+              1.6,
+              0.18
+            ],
+            "InitialSize": [
+              1.42,
+              1.6,
+              0.18
+            ],
+            "Color": [
+              0.8941176470588236,
+              0.6274509803921569,
+              0.30196078431372547
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  3.27,
+                  -1.13
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "CabinMailbox_13_Door",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Door",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://127601785708342",
+            "Size": [
+              1.136,
+              1.277,
+              0.14
+            ],
+            "InitialSize": [
+              1.136,
+              1.277,
+              0.14
+            ],
+            "Color": [
+              0.8588235294117647,
+              0.5725490196078431,
+              0.25882352941176473
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  3.2685,
+                  -1.13
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true,
+            "PivotOffset": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  -0.6385000000000001,
+                  -0.07000000000000006
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "CabinMailbox_14_Handle",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Handle",
+            "Resource": "Metal",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://94887658383248",
+            "Size": [
+              0.42,
+              0.11,
+              0.16
+            ],
+            "InitialSize": [
+              0.42,
+              0.11,
+              0.16
+            ],
+            "Color": [
+              0.4117647058823529,
+              0.21176470588235294,
+              0.11372549019607843
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  2.965,
+                  -1.28
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "CabinMailbox_15_Gable",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Gable",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://107877307286568",
+            "Size": [
+              2.19599,
+              0.6588,
+              0.2
+            ],
+            "InitialSize": [
+              2.19599,
+              0.6588,
+              0.2
+            ],
+            "Color": [
+              0.8862745098039215,
+              0.6274509803921569,
+              0.30196078431372547
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  4.3994,
+                  -1.12
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "CabinMailbox_16_Gable",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Gable",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://132527578227618",
+            "Size": [
+              2.19599,
+              0.6588,
+              0.2
+            ],
+            "InitialSize": [
+              2.19599,
+              0.6588,
+              0.2
+            ],
+            "Color": [
+              0.8862745098039215,
+              0.6274509803921569,
+              0.30196078431372547
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  4.3994,
+                  1.12
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "CabinMailbox_17_RoofBoard",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "RoofBoard",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://126952967524962",
+            "Size": [
+              0.65,
+              0.61236,
+              2.76
+            ],
+            "InitialSize": [
+              0.65,
+              0.61236,
+              2.76
+            ],
+            "Color": [
+              0.4470588235294118,
+              0.25098039215686274,
+              0.16470588235294117
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.325,
+                  4.6635,
+                  -0.02
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "CabinMailbox_18_RoofBoard",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "RoofBoard",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://86897226765251",
+            "Size": [
+              0.65,
+              0.61236,
+              2.76
+            ],
+            "InitialSize": [
+              0.65,
+              0.61236,
+              2.76
+            ],
+            "Color": [
+              0.4117647058823529,
+              0.2196078431372549,
+              0.12156862745098039
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.975,
+                  4.2735,
+                  -0.02
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "CabinMailbox_19_RoofBoard",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "RoofBoard",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://100849149498532",
+            "Size": [
+              0.65,
+              0.61236,
+              2.76
+            ],
+            "InitialSize": [
+              0.65,
+              0.61236,
+              2.76
+            ],
+            "Color": [
+              0.4470588235294118,
+              0.25098039215686274,
+              0.16470588235294117
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.325,
+                  4.6635,
+                  -0.02
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "CabinMailbox_20_RoofBoard",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "RoofBoard",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://109297730755610",
+            "Size": [
+              0.65,
+              0.61236,
+              2.76
+            ],
+            "InitialSize": [
+              0.65,
+              0.61236,
+              2.76
+            ],
+            "Color": [
+              0.4117647058823529,
+              0.2196078431372549,
+              0.12156862745098039
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.975,
+                  4.2735,
+                  -0.02
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "CabinMailbox_21_Axle",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Axle",
+            "Resource": "Metal",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://127227511885497",
+            "Size": [
+              0.23,
+              0.248,
+              0.248
+            ],
+            "InitialSize": [
+              0.23,
+              0.248,
+              0.248
+            ],
+            "Color": [
+              0.403921568627451,
+              0.20784313725490197,
+              0.12549019607843137
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -1.225,
+                  3.47,
+                  -0.69
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "CabinMailbox_22_Flag",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Flag",
+            "Resource": "Metal",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://124893268498556",
+            "Size": [
+              0.095,
+              1.21,
+              0.64
+            ],
+            "InitialSize": [
+              0.095,
+              1.21,
+              0.64
+            ],
+            "Color": [
+              0.7686274509803922,
+              0.25882352941176473,
+              0.1803921568627451
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -1.3875,
+                  3.995,
+                  -0.44
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": false,
+            "PivotOffset": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  -0.5249999999999999,
+                  -0.24999999999999994
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "CabinMailbox_23_Button",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Button",
+            "Resource": "Metal",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://80437292073150",
+            "Size": [
+              0.085,
+              0.242,
+              0.242
+            ],
+            "InitialSize": [
+              0.085,
+              0.242,
+              0.242
+            ],
+            "Color": [
+              0.3843137254901961,
+              0.2,
+              0.11372549019607843
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -1.4775,
+                  3.47,
+                  -0.69
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        }
+      ]
+    }
+  ]
+}

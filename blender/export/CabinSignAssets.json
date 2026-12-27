@@ -1,0 +1,16 @@
+{
+ "model": "91599536451542",
+ "texture": "",
+ "meshes": {
+  "CabinSign_01_Post": "rbxassetid://140727476264481",
+  "CabinSign_02_Board": "rbxassetid://86396516236920",
+  "CabinSign_03_Bolt": "rbxassetid://109421920404182",
+  "CabinSign_04_Bolt": "rbxassetid://94686392209626",
+  "CabinSign_05_LetterV": "rbxassetid://125920564817302",
+  "CabinSign_06_LetterA": "rbxassetid://79371959180364",
+  "CabinSign_07_LetterC": "rbxassetid://98421118997803",
+  "CabinSign_08_LetterA": "rbxassetid://76734712432395",
+  "CabinSign_09_LetterN": "rbxassetid://136265435615270",
+  "CabinSign_10_LetterT": "rbxassetid://128409273461106"
+ }
+}

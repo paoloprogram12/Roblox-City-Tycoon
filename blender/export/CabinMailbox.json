@@ -1,0 +1,629 @@
+[
+ {
+  "name": "CabinMailbox_01_Post",
+  "kind": "Post",
+  "material": "Wood",
+  "color": "DB9647",
+  "center": [
+   0.0,
+   1.175,
+   -0.0
+  ],
+  "size": [
+   0.69,
+   2.35,
+   0.69
+  ],
+  "pivot": [
+   0.0,
+   1.175,
+   -0.0
+  ],
+  "contacts": [
+   "CabinMailbox_02_Floor"
+  ]
+ },
+ {
+  "name": "CabinMailbox_02_Floor",
+  "kind": "Floor",
+  "material": "Wood",
+  "color": "BD7837",
+  "center": [
+   0.0,
+   2.41,
+   -0.0
+  ],
+  "size": [
+   2.0,
+   0.12,
+   2.38
+  ],
+  "pivot": [
+   0.0,
+   2.41,
+   -0.0
+  ],
+  "contacts": [
+   "CabinMailbox_01_Post",
+   "CabinMailbox_03_Log",
+   "CabinMailbox_07_Log",
+   "CabinMailbox_11_Back",
+   "CabinMailbox_12_Frame"
+  ]
+ },
+ {
+  "name": "CabinMailbox_03_Log",
+  "kind": "Log",
+  "material": "Wood",
+  "color": "DB9041",
+  "center": [
+   -0.91,
+   2.67,
+   0.04
+  ],
+  "size": [
+   0.4,
+   0.4,
+   2.56
+  ],
+  "pivot": [
+   -0.91,
+   2.67,
+   0.04
+  ],
+  "contacts": [
+   "CabinMailbox_02_Floor",
+   "CabinMailbox_04_Log",
+   "CabinMailbox_11_Back",
+   "CabinMailbox_12_Frame"
+  ]
+ },
+ {
+  "name": "CabinMailbox_04_Log",
+  "kind": "Log",
+  "material": "Wood",
+  "color": "DF9849",
+  "center": [
+   -0.91,
+   3.07,
+   0.04
+  ],
+  "size": [
+   0.4,
+   0.4,
+   2.56
+  ],
+  "pivot": [
+   -0.91,
+   3.07,
+   0.04
+  ],
+  "contacts": [
+   "CabinMailbox_03_Log",
+   "CabinMailbox_05_Log",
+   "CabinMailbox_11_Back",
+   "CabinMailbox_12_Frame"
+  ]
+ },
+ {
+  "name": "CabinMailbox_05_Log",
+  "kind": "Log",
+  "material": "Wood",
+  "color": "DA9140",
+  "center": [
+   -0.91,
+   3.47,
+   0.04
+  ],
+  "size": [
+   0.4,
+   0.4,
+   2.56
+  ],
+  "pivot": [
+   -0.91,
+   3.47,
+   0.04
+  ],
+  "contacts": [
+   "CabinMailbox_04_Log",
+   "CabinMailbox_06_Log",
+   "CabinMailbox_11_Back",
+   "CabinMailbox_12_Frame"
+  ]
+ },
+ {
+  "name": "CabinMailbox_06_Log",
+  "kind": "Log",
+  "material": "Wood",
+  "color": "E19C4C",
+  "center": [
+   -0.91,
+   3.87,
+   0.04
+  ],
+  "size": [
+   0.4,
+   0.4,
+   2.56
+  ],
+  "pivot": [
+   -0.91,
+   3.87,
+   0.04
+  ],
+  "contacts": [
+   "CabinMailbox_05_Log",
+   "CabinMailbox_11_Back",
+   "CabinMailbox_12_Frame",
+   "CabinMailbox_15_Gable",
+   "CabinMailbox_16_Gable"
+  ]
+ },
+ {
+  "name": "CabinMailbox_07_Log",
+  "kind": "Log",
+  "material": "Wood",
+  "color": "DB9041",
+  "center": [
+   0.91,
+   2.67,
+   0.04
+  ],
+  "size": [
+   0.4,
+   0.4,
+   2.56
+  ],
+  "pivot": [
+   0.91,
+   2.67,
+   0.04
+  ],
+  "contacts": [
+   "CabinMailbox_02_Floor",
+   "CabinMailbox_08_Log",
+   "CabinMailbox_11_Back",
+   "CabinMailbox_12_Frame"
+  ]
+ },
+ {
+  "name": "CabinMailbox_08_Log",
+  "kind": "Log",
+  "material": "Wood",
+  "color": "DF9849",
+  "center": [
+   0.91,
+   3.07,
+   0.04
+  ],
+  "size": [
+   0.4,
+   0.4,
+   2.56
+  ],
+  "pivot": [
+   0.91,
+   3.07,
+   0.04
+  ],
+  "contacts": [
+   "CabinMailbox_07_Log",
+   "CabinMailbox_09_Log",
+   "CabinMailbox_11_Back",
+   "CabinMailbox_12_Frame"
+  ]
+ },
+ {
+  "name": "CabinMailbox_09_Log",
+  "kind": "Log",
+  "material": "Wood",
+  "color": "DA9140",
+  "center": [
+   0.91,
+   3.47,
+   0.04
+  ],
+  "size": [
+   0.4,
+   0.4,
+   2.56
+  ],
+  "pivot": [
+   0.91,
+   3.47,
+   0.04
+  ],
+  "contacts": [
+   "CabinMailbox_08_Log",
+   "CabinMailbox_10_Log",
+   "CabinMailbox_11_Back",
+   "CabinMailbox_12_Frame",
+   "CabinMailbox_21_Axle"
+  ]
+ },
+ {
+  "name": "CabinMailbox_10_Log",
+  "kind": "Log",
+  "material": "Wood",
+  "color": "E19C4C",
+  "center": [
+   0.91,
+   3.87,
+   0.04
+  ],
+  "size": [
+   0.4,
+   0.4,
+   2.56
+  ],
+  "pivot": [
+   0.91,
+   3.87,
+   0.04
+  ],
+  "contacts": [
+   "CabinMailbox_09_Log",
+   "CabinMailbox_11_Back",
+   "CabinMailbox_12_Frame",
+   "CabinMailbox_15_Gable",
+   "CabinMailbox_16_Gable"
+  ]
+ },
+ {
+  "name": "CabinMailbox_11_Back",
+  "kind": "Back",
+  "material": "Wood",
+  "color": "B67032",
+  "center": [
+   0.0,
+   3.27,
+   -1.105
+  ],
+  "size": [
+   1.42,
+   1.6,
+   0.17
+  ],
+  "pivot": [
+   0.0,
+   3.27,
+   -1.105
+  ],
+  "contacts": [
+   "CabinMailbox_02_Floor",
+   "CabinMailbox_03_Log",
+   "CabinMailbox_04_Log",
+   "CabinMailbox_05_Log",
+   "CabinMailbox_06_Log",
+   "CabinMailbox_07_Log",
+   "CabinMailbox_08_Log",
+   "CabinMailbox_09_Log",
+   "CabinMailbox_10_Log",
+   "CabinMailbox_16_Gable"
+  ]
+ },
+ {
+  "name": "CabinMailbox_12_Frame",
+  "kind": "Frame",
+  "material": "Wood",
+  "color": "E4A04D",
+  "center": [
+   0.0,
+   3.27,
+   1.13
+  ],
+  "size": [
+   1.42,
+   1.6,
+   0.18
+  ],
+  "pivot": [
+   0.0,
+   3.27,
+   1.13
+  ],
+  "contacts": [
+   "CabinMailbox_02_Floor",
+   "CabinMailbox_03_Log",
+   "CabinMailbox_04_Log",
+   "CabinMailbox_05_Log",
+   "CabinMailbox_06_Log",
+   "CabinMailbox_07_Log",
+   "CabinMailbox_08_Log",
+   "CabinMailbox_09_Log",
+   "CabinMailbox_10_Log",
+   "CabinMailbox_13_Door",
+   "CabinMailbox_15_Gable"
+  ]
+ },
+ {
+  "name": "CabinMailbox_13_Door",
+  "kind": "Door",
+  "material": "Wood",
+  "color": "DB9242",
+  "center": [
+   0.0,
+   3.2685,
+   1.13
+  ],
+  "size": [
+   1.136,
+   1.277,
+   0.14
+  ],
+  "pivot": [
+   0.0,
+   2.63,
+   1.2
+  ],
+  "contacts": [
+   "CabinMailbox_12_Frame",
+   "CabinMailbox_14_Handle"
+  ]
+ },
+ {
+  "name": "CabinMailbox_14_Handle",
+  "kind": "Handle",
+  "material": "Metal",
+  "color": "69361D",
+  "center": [
+   0.0,
+   2.965,
+   1.28
+  ],
+  "size": [
+   0.42,
+   0.11,
+   0.16
+  ],
+  "pivot": [
+   0.0,
+   2.965,
+   1.28
+  ],
+  "contacts": [
+   "CabinMailbox_13_Door"
+  ]
+ },
+ {
+  "name": "CabinMailbox_15_Gable",
+  "kind": "Gable",
+  "material": "Wood",
+  "color": "E2A04D",
+  "center": [
+   0.0,
+   4.3994,
+   1.12
+  ],
+  "size": [
+   2.19599,
+   0.6588,
+   0.2
+  ],
+  "pivot": [
+   0.0,
+   4.3994,
+   1.12
+  ],
+  "contacts": [
+   "CabinMailbox_06_Log",
+   "CabinMailbox_10_Log",
+   "CabinMailbox_12_Frame",
+   "CabinMailbox_17_RoofBoard",
+   "CabinMailbox_18_RoofBoard",
+   "CabinMailbox_19_RoofBoard",
+   "CabinMailbox_20_RoofBoard"
+  ]
+ },
+ {
+  "name": "CabinMailbox_16_Gable",
+  "kind": "Gable",
+  "material": "Wood",
+  "color": "E2A04D",
+  "center": [
+   0.0,
+   4.3994,
+   -1.12
+  ],
+  "size": [
+   2.19599,
+   0.6588,
+   0.2
+  ],
+  "pivot": [
+   0.0,
+   4.3994,
+   -1.12
+  ],
+  "contacts": [
+   "CabinMailbox_06_Log",
+   "CabinMailbox_10_Log",
+   "CabinMailbox_11_Back",
+   "CabinMailbox_17_RoofBoard",
+   "CabinMailbox_18_RoofBoard",
+   "CabinMailbox_19_RoofBoard",
+   "CabinMailbox_20_RoofBoard"
+  ]
+ },
+ {
+  "name": "CabinMailbox_17_RoofBoard",
+  "kind": "RoofBoard",
+  "material": "Wood",
+  "color": "72402A",
+  "center": [
+   -0.325,
+   4.6635,
+   0.02
+  ],
+  "size": [
+   0.65,
+   0.61236,
+   2.76
+  ],
+  "pivot": [
+   -0.325,
+   4.6635,
+   0.02
+  ],
+  "contacts": [
+   "CabinMailbox_15_Gable",
+   "CabinMailbox_16_Gable",
+   "CabinMailbox_18_RoofBoard",
+   "CabinMailbox_19_RoofBoard"
+  ]
+ },
+ {
+  "name": "CabinMailbox_18_RoofBoard",
+  "kind": "RoofBoard",
+  "material": "Wood",
+  "color": "69381F",
+  "center": [
+   -0.975,
+   4.2735,
+   0.02
+  ],
+  "size": [
+   0.65,
+   0.61236,
+   2.76
+  ],
+  "pivot": [
+   -0.975,
+   4.2735,
+   0.02
+  ],
+  "contacts": [
+   "CabinMailbox_15_Gable",
+   "CabinMailbox_16_Gable",
+   "CabinMailbox_17_RoofBoard"
+  ]
+ },
+ {
+  "name": "CabinMailbox_19_RoofBoard",
+  "kind": "RoofBoard",
+  "material": "Wood",
+  "color": "72402A",
+  "center": [
+   0.325,
+   4.6635,
+   0.02
+  ],
+  "size": [
+   0.65,
+   0.61236,
+   2.76
+  ],
+  "pivot": [
+   0.325,
+   4.6635,
+   0.02
+  ],
+  "contacts": [
+   "CabinMailbox_15_Gable",
+   "CabinMailbox_16_Gable",
+   "CabinMailbox_17_RoofBoard",
+   "CabinMailbox_20_RoofBoard"
+  ]
+ },
+ {
+  "name": "CabinMailbox_20_RoofBoard",
+  "kind": "RoofBoard",
+  "material": "Wood",
+  "color": "69381F",
+  "center": [
+   0.975,
+   4.2735,
+   0.02
+  ],
+  "size": [
+   0.65,
+   0.61236,
+   2.76
+  ],
+  "pivot": [
+   0.975,
+   4.2735,
+   0.02
+  ],
+  "contacts": [
+   "CabinMailbox_15_Gable",
+   "CabinMailbox_16_Gable",
+   "CabinMailbox_19_RoofBoard"
+  ]
+ },
+ {
+  "name": "CabinMailbox_21_Axle",
+  "kind": "Axle",
+  "material": "Metal",
+  "color": "673520",
+  "center": [
+   1.225,
+   3.47,
+   0.69
+  ],
+  "size": [
+   0.23,
+   0.248,
+   0.248
+  ],
+  "pivot": [
+   1.225,
+   3.47,
+   0.69
+  ],
+  "contacts": [
+   "CabinMailbox_09_Log",
+   "CabinMailbox_22_Flag"
+  ]
+ },
+ {
+  "name": "CabinMailbox_22_Flag",
+  "kind": "Flag",
+  "material": "Metal",
+  "color": "C4422E",
+  "center": [
+   1.3875,
+   3.995,
+   0.44
+  ],
+  "size": [
+   0.095,
+   1.21,
+   0.64
+  ],
+  "pivot": [
+   1.3875,
+   3.47,
+   0.69
+  ],
+  "contacts": [
+   "CabinMailbox_21_Axle",
+   "CabinMailbox_23_Button"
+  ]
+ },
+ {
+  "name": "CabinMailbox_23_Button",
+  "kind": "Button",
+  "material": "Metal",
+  "color": "62331D",
+  "center": [
+   1.4775,
+   3.47,
+   0.69
+  ],
+  "size": [
+   0.085,
+   0.242,
+   0.242
+  ],
+  "pivot": [
+   1.4775,
+   3.47,
+   0.69
+  ],
+  "contacts": [
+   "CabinMailbox_22_Flag"
+  ]
+ }
+]

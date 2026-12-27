@@ -1,0 +1,250 @@
+[
+ {
+  "name": "CabinSign_01_Post",
+  "kind": "Post",
+  "material": "Wood",
+  "color": "DB9647",
+  "center": [
+   0.0,
+   0.9,
+   -0.0
+  ],
+  "size": [
+   0.84,
+   1.8,
+   0.84
+  ],
+  "pivot": [
+   0.0,
+   0.9,
+   -0.0
+  ],
+  "contacts": [
+   "CabinSign_02_Board"
+  ]
+ },
+ {
+  "name": "CabinSign_02_Board",
+  "kind": "Board",
+  "material": "Wood",
+  "color": "673820",
+  "center": [
+   0.0,
+   2.86,
+   -0.0
+  ],
+  "size": [
+   4.64,
+   2.12,
+   0.72
+  ],
+  "pivot": [
+   0.0,
+   2.86,
+   -0.0
+  ],
+  "contacts": [
+   "CabinSign_01_Post",
+   "CabinSign_03_Bolt",
+   "CabinSign_04_Bolt",
+   "CabinSign_05_LetterV",
+   "CabinSign_06_LetterA",
+   "CabinSign_07_LetterC",
+   "CabinSign_08_LetterA",
+   "CabinSign_09_LetterN",
+   "CabinSign_10_LetterT"
+  ]
+ },
+ {
+  "name": "CabinSign_03_Bolt",
+  "kind": "Bolt",
+  "material": "Metal",
+  "color": "F5B447",
+  "center": [
+   -1.93,
+   3.56,
+   0.41
+  ],
+  "size": [
+   0.34,
+   0.34,
+   0.1
+  ],
+  "pivot": [
+   -1.93,
+   3.56,
+   0.41
+  ],
+  "contacts": [
+   "CabinSign_02_Board"
+  ]
+ },
+ {
+  "name": "CabinSign_04_Bolt",
+  "kind": "Bolt",
+  "material": "Metal",
+  "color": "F5B447",
+  "center": [
+   1.93,
+   3.56,
+   0.41
+  ],
+  "size": [
+   0.34,
+   0.34,
+   0.1
+  ],
+  "pivot": [
+   1.93,
+   3.56,
+   0.41
+  ],
+  "contacts": [
+   "CabinSign_02_Board"
+  ]
+ },
+ {
+  "name": "CabinSign_05_LetterV",
+  "kind": "LetterV",
+  "material": "Wood",
+  "color": "FFE8B2",
+  "center": [
+   -1.70998,
+   2.71,
+   0.389
+  ],
+  "size": [
+   0.67569,
+   0.84,
+   0.058
+  ],
+  "pivot": [
+   -1.70998,
+   2.71,
+   0.389
+  ],
+  "contacts": [
+   "CabinSign_02_Board"
+  ]
+ },
+ {
+  "name": "CabinSign_06_LetterA",
+  "kind": "LetterA",
+  "material": "Wood",
+  "color": "FFE8B2",
+  "center": [
+   -0.978,
+   2.71,
+   0.389
+  ],
+  "size": [
+   0.67569,
+   0.84,
+   0.058
+  ],
+  "pivot": [
+   -0.978,
+   2.71,
+   0.389
+  ],
+  "contacts": [
+   "CabinSign_02_Board"
+  ]
+ },
+ {
+  "name": "CabinSign_07_LetterC",
+  "kind": "LetterC",
+  "material": "Wood",
+  "color": "FFE8B2",
+  "center": [
+   -0.27688,
+   2.71,
+   0.389
+  ],
+  "size": [
+   0.61825,
+   0.84,
+   0.058
+  ],
+  "pivot": [
+   -0.27688,
+   2.71,
+   0.389
+  ],
+  "contacts": [
+   "CabinSign_02_Board"
+  ]
+ },
+ {
+  "name": "CabinSign_08_LetterA",
+  "kind": "LetterA",
+  "material": "Wood",
+  "color": "FFE8B2",
+  "center": [
+   0.426,
+   2.71,
+   0.389
+  ],
+  "size": [
+   0.67569,
+   0.84,
+   0.058
+  ],
+  "pivot": [
+   0.426,
+   2.71,
+   0.389
+  ],
+  "contacts": [
+   "CabinSign_02_Board"
+  ]
+ },
+ {
+  "name": "CabinSign_09_LetterN",
+  "kind": "LetterN",
+  "material": "Wood",
+  "color": "FFE8B2",
+  "center": [
+   1.128,
+   2.71,
+   0.389
+  ],
+  "size": [
+   0.62,
+   0.84,
+   0.058
+  ],
+  "pivot": [
+   1.128,
+   2.71,
+   0.389
+  ],
+  "contacts": [
+   "CabinSign_02_Board"
+  ]
+ },
+ {
+  "name": "CabinSign_10_LetterT",
+  "kind": "LetterT",
+  "material": "Wood",
+  "color": "FFE8B2",
+  "center": [
+   1.77,
+   2.71,
+   0.389
+  ],
+  "size": [
+   0.56,
+   0.84,
+   0.058
+  ],
+  "pivot": [
+   1.77,
+   2.71,
+   0.389
+  ],
+  "contacts": [
+   "CabinSign_02_Board"
+  ]
+ }
+]

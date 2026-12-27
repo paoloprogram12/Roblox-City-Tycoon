@@ -1,0 +1,599 @@
+{
+  "className": "Model",
+  "properties": {
+    "WorldPivot": {
+      "CFrame": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "orientation": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "children": [
+    {
+      "name": "Pieces",
+      "className": "Folder",
+      "children": [
+        {
+          "name": "CabinSign_01_Post",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Post",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://140727476264481",
+            "Size": [
+              0.84,
+              1.8,
+              0.84
+            ],
+            "InitialSize": [
+              0.84,
+              1.8,
+              0.84
+            ],
+            "Color": [
+              0.8588235294117647,
+              0.5882352941176471,
+              0.2784313725490196
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  0.9,
+                  0.0
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "CabinSign_02_Board",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Board",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://86396516236920",
+            "Size": [
+              4.64,
+              2.12,
+              0.72
+            ],
+            "InitialSize": [
+              4.64,
+              2.12,
+              0.72
+            ],
+            "Color": [
+              0.403921568627451,
+              0.2196078431372549,
+              0.12549019607843137
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  2.86,
+                  0.0
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "CabinSign_03_Bolt",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Bolt",
+            "Resource": "Metal",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://109421920404182",
+            "Size": [
+              0.34,
+              0.34,
+              0.1
+            ],
+            "InitialSize": [
+              0.34,
+              0.34,
+              0.1
+            ],
+            "Color": [
+              0.9607843137254902,
+              0.7058823529411765,
+              0.2784313725490196
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  1.93,
+                  3.56,
+                  -0.41
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "CabinSign_04_Bolt",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Bolt",
+            "Resource": "Metal",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://94686392209626",
+            "Size": [
+              0.34,
+              0.34,
+              0.1
+            ],
+            "InitialSize": [
+              0.34,
+              0.34,
+              0.1
+            ],
+            "Color": [
+              0.9607843137254902,
+              0.7058823529411765,
+              0.2784313725490196
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -1.93,
+                  3.56,
+                  -0.41
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "CabinSign_05_LetterV",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "LetterV",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://125920564817302",
+            "Size": [
+              0.67569,
+              0.84,
+              0.058
+            ],
+            "InitialSize": [
+              0.67569,
+              0.84,
+              0.058
+            ],
+            "Color": [
+              1.0,
+              0.9098039215686274,
+              0.6980392156862745
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  1.70998,
+                  2.71,
+                  -0.389
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "CabinSign_06_LetterA",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "LetterA",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://79371959180364",
+            "Size": [
+              0.67569,
+              0.84,
+              0.058
+            ],
+            "InitialSize": [
+              0.67569,
+              0.84,
+              0.058
+            ],
+            "Color": [
+              1.0,
+              0.9098039215686274,
+              0.6980392156862745
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.978,
+                  2.71,
+                  -0.389
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "CabinSign_07_LetterC",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "LetterC",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://98421118997803",
+            "Size": [
+              0.61825,
+              0.84,
+              0.058
+            ],
+            "InitialSize": [
+              0.61825,
+              0.84,
+              0.058
+            ],
+            "Color": [
+              1.0,
+              0.9098039215686274,
+              0.6980392156862745
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.27688,
+                  2.71,
+                  -0.389
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "CabinSign_08_LetterA",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "LetterA",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://76734712432395",
+            "Size": [
+              0.67569,
+              0.84,
+              0.058
+            ],
+            "InitialSize": [
+              0.67569,
+              0.84,
+              0.058
+            ],
+            "Color": [
+              1.0,
+              0.9098039215686274,
+              0.6980392156862745
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.426,
+                  2.71,
+                  -0.389
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "CabinSign_09_LetterN",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "LetterN",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://136265435615270",
+            "Size": [
+              0.62,
+              0.84,
+              0.058
+            ],
+            "InitialSize": [
+              0.62,
+              0.84,
+              0.058
+            ],
+            "Color": [
+              1.0,
+              0.9098039215686274,
+              0.6980392156862745
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -1.128,
+                  2.71,
+                  -0.389
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "CabinSign_10_LetterT",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "LetterT",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://128409273461106",
+            "Size": [
+              0.56,
+              0.84,
+              0.058
+            ],
+            "InitialSize": [
+              0.56,
+              0.84,
+              0.058
+            ],
+            "Color": [
+              1.0,
+              0.9098039215686274,
+              0.6980392156862745
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -1.77,
+                  2.71,
+                  -0.389
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        }
+      ]
+    }
+  ]
+}

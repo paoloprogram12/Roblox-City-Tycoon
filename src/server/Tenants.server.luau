@@ -41,9 +41,9 @@ local SETTLE_TIME = 1.5 -- wait for the construction props to pop away before th
 local REACH = 22 -- how close you have to be to use the menus
 -- Which sign and mailbox each kind of home gets.
 local signs = { vacant = "ShackSign", taken = "ShackMailbox" }
-local PROPS = { Shack = signs, Cabin = signs, House = signs }
+local PROPS = { Shack = signs, Cabin = { vacant = "CabinSign", taken = "CabinMailbox" }, House = signs }
 local NOT_SOLID = { Grass = true, Flyer = true, Flag = true } -- the flag swings up and down
-local BODY = { Floor = true, Side = true, Back = true, Tin = true, Board = true, Scrap = true } -- the wide part
+local BODY = { Log = true, RoofBoard = true, Floor = true, Side = true, Back = true, Tin = true, Board = true, Scrap = true } -- the wide part
 local CORE_GAP = 0.45 -- how far below the top the smooth core stops, so you stand on the real thing
 local PROP_HEALTH = 4 -- damage to break a sign or mailbox: three swings of the crowbar
 local SWING_COOLDOWN = 0.35
@@ -68,7 +68,10 @@ local function curbside(plot: Model): Folder
 end
 
 -- A free spot beside the building, facing the same way: out front if possible, else round the side.
-local function findSpot(model: Model, plot: Model): CFrame
+local function findSpot(model: Model, plot: Model, cabin: boolean): CFrame
+	-- Reserve the union of the vacancy board and the deeper log mailbox.
+	local clearance = if cabin then Vector3.new(4.7, 5, 2.9) else Vector3.new(4.2, 5, 2)
+	local margin = if cabin then 2.4 else 2
 	local ground = plot:FindFirstChild("Ground") :: BasePart
 	local top = ground.Position.Y + ground.Size.Y / 2
 	local box, size = model:GetBoundingBox()
@@ -95,11 +98,11 @@ local function findSpot(model: Model, plot: Model): CFrame
 		local spot = CFrame.new(point.X, top, point.Z) * box.Rotation
 		first = first or spot
 		local onPlot = ground.CFrame:PointToObjectSpace(spot.Position)
-		if math.abs(onPlot.X) > ground.Size.X / 2 - 2 or math.abs(onPlot.Z) > ground.Size.Z / 2 - 2 then
+		if math.abs(onPlot.X) > ground.Size.X / 2 - margin or math.abs(onPlot.Z) > ground.Size.Z / 2 - margin then
 			continue
 		end
 		local free = true
-		for _, hit in workspace:GetPartBoundsInBox(spot * CFrame.new(0, 3, 0), Vector3.new(4.2, 5, 2), params) do
+		for _, hit in workspace:GetPartBoundsInBox(spot * CFrame.new(0, 3, 0), clearance, params) do
 			if hit.CanCollide and not hit:IsDescendantOf(model) then
 				free = false
 				break
@@ -126,7 +129,8 @@ local function showRent(home)
 	if home.flag and home.flagUp ~= up then
 		home.flagUp = up
 		-- Down means folded back against the mailbox, turning on the bottom of its stick.
-		local hinge = home.flagRest * CFrame.new(0, -home.flag.Size.Y / 2 + 0.1, 0)
+		local offset = if home.entry.home == "Cabin" then home.flag.PivotOffset else CFrame.new(0, -home.flag.Size.Y / 2 + 0.1, 0)
+		local hinge = home.flagRest * offset
 		local target = if up then home.flagRest else hinge * CFrame.Angles(math.rad(82), 0, 0) * hinge:ToObjectSpace(home.flagRest)
 		TweenService:Create(home.flag, TweenInfo.new(0.35, Enum.EasingStyle.Back), { CFrame = target }):Play()
 	end
@@ -402,7 +406,7 @@ local function setUp(model: Model, plot: Model)
 		local ground = plot:FindFirstChild("Ground") :: BasePart
 		spot = ground.CFrame * CFrame.new(saved.spot[1], ground.Size.Y / 2, saved.spot[2]) * CFrame.Angles(0, saved.spot[3], 0)
 	else
-		spot = findSpot(model, plot)
+		spot = findSpot(model, plot, entry.home == "Cabin")
 	end
 	local anchor = Instance.new("Part")
 	anchor.Name = "TenantSpot"

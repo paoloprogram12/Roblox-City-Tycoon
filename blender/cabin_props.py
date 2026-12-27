@@ -109,7 +109,7 @@ def mail():
     piece('Back',box(-.71,.71,1.02,1.19,2.47,4.07),'B67032')
     piece('Frame',boolean(box(-.71,.71,-1.22,-1.04,2.47,4.07),
         box(-.59,.59,-1.3,-1,2.63,3.93)),'E4A04D',.016)
-    piece('Door',boolean(box(-.59,.59,-1.2,-1.06,2.63,3.93),
+    piece('Door',boolean(box(-.568,.568,-1.2,-1.06,2.63,3.907),
         box(-.414,.414,-1.28,-1,3.565,3.70)),'DB9242',.014,pivot=(0,-1.2,2.63))
     # A U-shaped grip, extruded vertically.
     grip=prism(2.91,3.02,[(-.21,-1.2),(-.21,-1.36),(.21,-1.36),(.21,-1.2),(.145,-1.2),(.145,-1.29),(-.145,-1.29),(-.145,-1.2)])
@@ -127,4 +127,95 @@ def mail():
     piece('Flag',prism(1.34,1.435,[(-.76,3.39),(-.62,3.39),(-.62,4.22),(-.12,4.22),(-.12,4.60),(-.76,4.60)]),
           'C4422E',.02,'Metal',pivot=(1.3875,-.69,3.47))
     piece('Button',rod(1.435,1.52,-.69,3.47,.121),'62331D',.012,'Metal')
+
+
+def verify():
+    bpy.context.view_layer.update()
+    meshes=[];bounds=[];trees=[]
+    for i,o in enumerate(objects):
+        m=o.data.copy();m.transform(o.matrix_world)
+        pts=np.array([v.co[:] for v in m.vertices])
+        low,high=pts.min(0),pts.max(0)
+        t=BVHTree.FromPolygons(pts.tolist(),[p.vertices[:] for p in m.polygons],epsilon=.00001)
+        for j,(l,h) in enumerate(bounds):
+            d=min(np.minimum(h,high)-np.maximum(l,low))
+            if d<-.00001:continue
+            if d>.00001:
+                overlap=boolean(m,meshes[j],'INTERSECT')
+                bm=bmesh.new();bm.from_mesh(overlap)
+                assert abs(bm.calc_volume(signed=True))<1e-7,(o.name,objects[j].name)
+                bm.free();bpy.data.meshes.remove(overlap)
+            if t.overlap(trees[j]) or any(trees[j].find_nearest(v.co,.00002)[0] is not None for v in m.vertices) or any(t.find_nearest(v.co,.00002)[0] is not None for v in meshes[j].vertices):
+                items[i]['contacts'].append(objects[j].name)
+                items[j]['contacts'].append(o.name)
+        meshes.append(m);trees.append(t);bounds.append((low,high))
+    supported={objects[0].name}
+    for _ in items:
+        supported.update(r['name'] for r in items if supported.intersection(r['contacts']))
+    assert len(supported)==len(items),[i['name'] for i in items if i['name'] not in supported]
+    for m in meshes:bpy.data.meshes.remove(m)
+    print('CHECK',name,len(items),sum(len(o.data.polygons) for o in objects),flush=True)
+
+def save():
+    verify()
+    for area in bpy.context.screen.areas:
+        if area.type=='VIEW_3D':
+            v=area.spaces.active;v.shading.color_type='MATERIAL'
+            v.region_3d.view_location=(0,0,2.3);v.region_3d.view_distance=7
+            v.region_3d.view_rotation=Vector((-.44,1,-.22)).to_track_quat('-Z','Y')
+    scene.render.engine='CYCLES';scene.cycles.samples=6;scene.cycles.use_denoising=True
+    scene.view_settings.view_transform='Standard'
+    scene.world=bpy.data.worlds.new('Day');scene.world.use_nodes=True
+    bg=scene.world.node_tree.nodes.get('Background');bg.inputs[0].default_value=(1,.95,.89,1);bg.inputs[1].default_value=.79
+    bpy.ops.wm.save_as_mainfile(filepath=str(root/(name+'.blend')))
+    (out/(name+'.json')).write_text(json.dumps(items,indent=1)+'\n')
+    path=out/(name+'.glb')
+    bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLB',export_extras=True)
+    raw=path.read_bytes();d=json.loads(raw[20:20+struct.unpack_from('<I',raw,12)[0]])
+    nodes={n['name']:n for n in d['nodes'] if 'mesh' in n}
+    assert len(nodes)==len(items)
+    for r in items:
+        n=nodes[r['name']]
+        acc=d['accessors'][d['meshes'][n['mesh']]['primitives'][0]['attributes']['POSITION']]
+        lo,hi=np.array(acc['min']),np.array(acc['max'])
+        assert np.allclose(hi-lo,r['size'],atol=.00001)
+        assert np.allclose((hi+lo)/2+n['translation'],r['center'],atol=.00001)
+    bpy.ops.mesh.primitive_plane_add(size=500,location=(0,0,-.001))
+    p=bpy.data.materials.new('Studio');p.use_nodes=True
+    p.node_tree.nodes.get('Principled BSDF').inputs[0].default_value=(.84,.73,.6,1)
+    bpy.context.object.data.materials.append(p)
+    bpy.ops.object.light_add(type='SUN')
+    sun=bpy.context.object;sun.data.energy=1.62;sun.data.angle=.42
+    sun.rotation_euler=Vector((.55,.8,-1)).to_track_quat('-Z','Y').to_euler()
+    bpy.ops.object.camera_add()
+    cam=bpy.context.object;scene.camera=cam;cam.data.type='ORTHO'
+    scene.render.resolution_x=scene.render.resolution_y=960
+    def render(suffix,span,target,vec):
+        cam.data.ortho_scale=span
+        cam.location=Vector(target)+Vector(vec)*45
+        cam.rotation_euler=(-Vector(vec)).to_track_quat('-Z','Y').to_euler()
+        scene.render.filepath=str(root/(name+suffix+'.png'))
+        bpy.ops.render.render(write_still=True)
+    sign=name=='CabinSign'
+    render('',5.7 if sign else 5.92,(0,0,2 if sign else 2.53),(.23,-1,.21) if sign else (.74,-1,.27))
+    for o,r in zip(objects,items):
+        k=r['kind'];x,h,z=r['center']
+        if k=='Post':continue
+        if sign:
+            o.location.z+=.72
+            if k=='Bolt':o.location.y-=.68;o.location.z+=.55
+            if k.startswith('Letter'):o.location+=Vector((x*.18,-1.85,-.62))
+        else:
+            o.location.z+=.42
+            if k=='Log':o.location+=Vector((x*.75,0,(h-2.67)*.68))
+            if k=='Gable':o.location.z+=1.05
+            if k=='RoofBoard':o.location+=Vector((x*.68,0,1.8+.25*(1-abs(x))))
+            if k=='Back':o.location.y+=1.2
+            if k=='Frame':o.location.y-=.72
+            if k=='Door':o.location.y-=2.24
+            if k=='Handle':o.location.y-=3.05
+            if k in ('Axle','Button','Flag'):o.location+=Vector(({'Axle':1,'Flag':1.48,'Button':1.97}[k],0,.58))
+    render('Exploded',6.9 if sign else 9.4,(0,-.64,2.5) if sign else (.32,-.65,3.6),(.65,-1,.53) if sign else (.94,-1,.53))
+for label,make in [('CabinSign',sign),('CabinMailbox',mail)]:
+    begin(label);make();save()
 

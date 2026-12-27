@@ -1,0 +1,29 @@
+{
+ "model": "109724497817380",
+ "texture": "",
+ "meshes": {
+  "CabinMailbox_01_Post": "rbxassetid://76174118035669",
+  "CabinMailbox_02_Floor": "rbxassetid://83859932805748",
+  "CabinMailbox_03_Log": "rbxassetid://115344377070587",
+  "CabinMailbox_04_Log": "rbxassetid://72117241887790",
+  "CabinMailbox_05_Log": "rbxassetid://118189334085027",
+  "CabinMailbox_06_Log": "rbxassetid://85501692463622",
+  "CabinMailbox_07_Log": "rbxassetid://132440518313568",
+  "CabinMailbox_08_Log": "rbxassetid://90539338977083",
+  "CabinMailbox_09_Log": "rbxassetid://116728808334507",
+  "CabinMailbox_10_Log": "rbxassetid://110822957436607",
+  "CabinMailbox_11_Back": "rbxassetid://82661008557792",
+  "CabinMailbox_12_Frame": "rbxassetid://91455879809314",
+  "CabinMailbox_13_Door": "rbxassetid://127601785708342",
+  "CabinMailbox_14_Handle": "rbxassetid://94887658383248",
+  "CabinMailbox_15_Gable": "rbxassetid://107877307286568",
+  "CabinMailbox_16_Gable": "rbxassetid://132527578227618",
+  "CabinMailbox_17_RoofBoard": "rbxassetid://126952967524962",
+  "CabinMailbox_18_RoofBoard": "rbxassetid://86897226765251",
+  "CabinMailbox_19_RoofBoard": "rbxassetid://100849149498532",
+  "CabinMailbox_20_RoofBoard": "rbxassetid://109297730755610",
+  "CabinMailbox_21_Axle": "rbxassetid://127227511885497",
+  "CabinMailbox_22_Flag": "rbxassetid://124893268498556",
+  "CabinMailbox_23_Button": "rbxassetid://80437292073150"
+ }
+}
