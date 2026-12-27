@@ -1,4 +1,4 @@
--- The Toolbox: the full inventory. Owned tools on the top-left tray, locked tools
+-- The Toolbox: the full inventory. Owned tools on the top-left tray, the next upgrades
 -- on the top-right tray, materials in the bottom drawer. Opens from the belt buckle or B.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -108,7 +108,7 @@ local function toolCard(entry: any, tool: Tool?, equipped: boolean): TextButton
 			BackgroundColor3 = Colors.Green,
 			Parent = card,
 		}, { UIStyle.corner(6), UIStyle.outline(2) })
-		UIStyle.text({ Text = UIStyle.formatMoney(entry.price), TextSize = 14, Stroke = 1.5, Size = UDim2.fromScale(1, 1), Parent = tag })
+		UIStyle.text({ Text = UIStyle.shortMoney(entry.price), TextSize = 14, Stroke = 1.5, Size = UDim2.fromScale(1, 1), Parent = tag })
 	end
 	return card
 end
@@ -138,15 +138,13 @@ local function refresh()
 		card.Parent = ownedList
 	end
 
-	for _, entry in ToolCatalog.list do
-		if not ToolInventory.ownsId(entry.id) then
-			local card = toolCard(entry, nil, false)
-			card.LayoutOrder = entry.order
-			card.Activated:Connect(function()
-				HUD.toast(entry.name .. ": " .. UIStyle.formatMoney(entry.price) .. " (shop coming soon)")
-			end)
-			card.Parent = lockedList
-		end
+	for index, entry in ToolCatalog.upcoming(player) do
+		local card = toolCard(entry, nil, false)
+		card.LayoutOrder = index
+		card.Activated:Connect(function()
+			HUD.toast(entry.name .. ": " .. UIStyle.shortMoney(entry.price) .. " at your shop")
+		end)
+		card.Parent = lockedList
 	end
 end
 
@@ -177,7 +175,7 @@ local function build()
 
 	-- Top trays
 	ownedList = tray(body, "Owned Tools", UDim2.fromOffset(24, 96), UDim2.new(0.6, -36, 0, 132))
-	lockedList = tray(body, "Locked", UDim2.new(0.6, 0, 0, 96), UDim2.new(0.4, -24, 0, 132))
+	lockedList = tray(body, "Upgrades", UDim2.new(0.6, 0, 0, 96), UDim2.new(0.4, -24, 0, 132))
 
 	-- Bottom drawer with materials
 	local drawer = create("Frame", {

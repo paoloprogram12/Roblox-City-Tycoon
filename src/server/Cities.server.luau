@@ -3,6 +3,8 @@
 --
 -- What's in a save (all places are counted from the plot's own corner, so it fits any plot):
 --   cash, materials   drops still lying on the ground count as picked up
+--   tools             your level in each tool line (ToolCatalog)
+--   built             whether you've finished a shack before: the first one is quicker
 --   field             the trees, rocks and ore that are left (ResourceField)
 --   buildings         each with its place, and: b  how far it's built, if it isn't finished
 --                                               d  which boards are missing, if you smashed some
@@ -11,7 +13,7 @@
 -- Rent goes on while you're away, until the mailbox is full.
 -- To save something new, add it to `pack` and `unpack`. Old saves won't have it, so allow for nil.
 --
--- Developers get two pads on the sidewalk in front of their plot (see DEVELOPERS).
+-- Developers get three pads on the sidewalk in front of their plot (see DEVELOPERS).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -21,6 +23,7 @@ local MapLayout = require(ReplicatedStorage.Shared.MapLayout)
 local RoadCatalog = require(ReplicatedStorage.Shared.RoadCatalog)
 local RoadGrid = require(ReplicatedStorage.Shared.RoadGrid)
 local TenantCatalog = require(ReplicatedStorage.Shared.TenantCatalog)
+local ToolCatalog = require(ReplicatedStorage.Shared.ToolCatalog)
 local Buildings = require(script.Parent.Buildings)
 local CityState = require(script.Parent.CityState)
 local Construction = require(script.Parent.Construction)
@@ -85,10 +88,14 @@ local function pack(session: Session)
 	local plot = session.plot
 	local city = {
 		version = VERSION, cash = cash.Value, materials = {},
+		tools = {}, built = session.player:GetAttribute("HasBuilt") or false,
 		field = ResourceField.save(plot), buildings = table.clone(session.strange), roads = {},
 	}
 	for _, value in materials:GetChildren() do
 		city.materials[value.Name] = (value :: IntValue).Value
+	end
+	for _, line in ToolCatalog.lines do
+		city.tools[line.id] = ToolCatalog.levelOf(session.player, line.id)
 	end
 	local drops = plot:FindFirstChild("Drops")
 	for _, part in if drops then drops:GetChildren() else {} do
@@ -186,6 +193,15 @@ local function unpack(session: Session, city: any)
 	for _, value in materials:GetChildren() do
 		(value :: IntValue).Value = if city then city.materials[value.Name] or 0 else 0
 	end
+	for _, line in ToolCatalog.lines do
+		local level = city and city.tools and city.tools[line.id] or 1
+		player:SetAttribute(ToolCatalog.attribute(line.id), math.clamp(level, 1, #line.entries))
+	end
+	local built = city ~= nil and city.built == true
+	for _, entry in if city then city.buildings or {} else {} do
+		built = built or (entry.id == "Shack" and not entry.b) -- saves from before this was kept
+	end
+	player:SetAttribute("HasBuilt", built)
 	session.strange = {}
 	local rent, now = 0, workspace:GetServerTimeNow()
 	for i, entry in if city then city.buildings or {} else {} do
@@ -337,6 +353,15 @@ local function addPads(session: Session)
 	end)
 	pad("ReloadSave", 24, "DEV: SAVE + RELOAD", "3FA7E0", function()
 		reload(session)
+	end)
+	-- To try every tool: each step gives you the next level of everything, and after the last it starts over.
+	pad("NextTools", 34, "DEV: ALL TOOLS +1 LEVEL", "F7C531", function()
+		local player = session.player
+		local level = ToolCatalog.levelOf(player, "Build") % #ToolCatalog.lineById.Build.entries + 1
+		for _, line in ToolCatalog.lines do
+			player:SetAttribute(ToolCatalog.attribute(line.id), math.min(level, #line.entries))
+		end
+		notice:FireClient(player, `All tools: level {level}`)
 	end)
 end
 

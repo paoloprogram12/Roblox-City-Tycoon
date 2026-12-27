@@ -114,7 +114,7 @@ function RoadWork.swing(): boolean
 	end
 	if ToolSwing.play() then
 		if current.reachable then
-			task.delay(ToolSwing.IMPACT, function()
+			task.delay(ToolSwing.impact(), function()
 				work:FireServer(current.plot, current.x, current.z)
 			end)
 		else

@@ -28,6 +28,7 @@ fx.Parent = remotes
 
 local Reach = require(ReplicatedStorage.Shared.Reach)
 local ToolCatalog = require(ReplicatedStorage.Shared.ToolCatalog)
+local Blast = require(script.Parent.Blast)
 local CityBuildings = require(script.Parent.CityBuildings)
 local CityParts = require(script.Parent.CityParts)
 local CityRoofs = require(script.Parent.CityRoofs)
@@ -35,6 +36,7 @@ local CollisionGroups = require(script.Parent.CollisionGroups)
 
 local FLOOR = CityBuildings.FLOOR
 local SWING_COOLDOWN = 0.35
+local BITS_AT_ONCE = 10 -- pieces that break into all their bits in one hit; past that, fewer each
 local HITS = { Panel = 5, Column = 30, Slab = 14, Stairs = 16, Ramp = 16, Railing = 4 } -- damage each kind can take
 local SMALL_HITS = 0.4 -- a small shop's columns and roof take this share of that
 local CRUSH_COLUMN = 10 -- damage a falling floor does to a column
@@ -797,7 +799,7 @@ smash.OnServerEvent:Connect(function(player: Player, part: any)
 	if now < (lastSwing[player] or 0) then
 		return
 	end
-	lastSwing[player] = now + SWING_COOLDOWN
+	lastSwing[player] = now + ToolCatalog.cooldown(entry, SWING_COOLDOWN)
 	local ok, why = Reach.check(root, part, Reach.DEMOLISH)
 	if not ok then
 		smash:FireClient(player, why)
@@ -809,14 +811,40 @@ smash.OnServerEvent:Connect(function(player: Player, part: any)
 		return
 	end
 	data.lastHit = now
-	-- Walls are only fastened to the floors, so a crowbar tears them off faster.
-	piece.left -= if piece.kind == "Panel" and entry.pry then entry.pry else entry.demolish
-	local health = math.max(piece.left / piece.hits, 0)
-	piece.part:SetAttribute("Health", health)
-	fx:FireAllClients("hit", part, player, health, root.Position, if piece.kind == "Panel" then data.chips else nil)
-	if piece.left <= 0 then
-		local away = (part.Position - root.Position) * Vector3.new(1, 0, 1)
-		shatter(data, piece, if away.Magnitude > 0.1 then away.Unit * 9 else Vector3.zero)
+	local from = root.Position
+	local struck, breaking = { [piece] = true }, 0
+	if entry.blast then
+		local at = Blast.wait(piece.part, root, entry)
+		for _, other in data.pieces do
+			if not other.gone and Blast.near(other.part, at, entry.blast) then
+				struck[other] = true
+			end
+		end
+	end
+	-- When a lot breaks at once, most of it turns to dust, or it would be too much for the game.
+	for other in struck do
+		if other.left <= (if other.kind == "Panel" then entry.wall else entry.demolish) + 0.001 then
+			breaking += 1
+		end
+	end
+	local share = math.clamp(BITS_AT_ONCE / math.max(breaking, 1), 0.08, 1)
+	for other in struck do
+		if data.finished then
+			return
+		elseif other.gone or not other.part.Parent then
+			continue
+		end
+		-- Walls are only fastened to the floors, so they come off faster than what holds it all up.
+		other.left -= if other.kind == "Panel" then entry.wall else entry.demolish
+		local health = math.max(other.left / other.hits, 0)
+		other.part:SetAttribute("Health", health)
+		if other == piece then
+			fx:FireAllClients("hit", part, player, health, from, if other.kind == "Panel" then data.chips else nil)
+		end
+		if other.left <= 0.001 then
+			local away = (other.part.Position - from) * Vector3.new(1, 0, 1)
+			shatter(data, other, if away.Magnitude > 0.1 then away.Unit * 9 else Vector3.zero, share)
+		end
 	end
 	settle(data)
 end)

@@ -7,9 +7,9 @@
 -- (Changing C0 or the shoulder attachment doesn't work with AnimationConstraint.)
 --
 -- ToolSwing.play() swings for the local player and tells the server, which relays it
--- so other players see the swing too. ToolSwing.IMPACT is when the hammer comes down,
+-- so other players see the swing too. ToolSwing.impact() is when the hammer comes down,
 -- which is when a hit should count. ToolSwing.play("Pry") hooks in and yanks back instead
--- (the crowbar), and counts at PRY_IMPACT.
+-- (the crowbar). Tools marked "Fast" (ToolCatalog) swing twice as fast.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -25,7 +25,7 @@ local KEYS = {
 	{ 0.22, -35 }, -- fast strike down
 	{ 0.42, 0 }, -- recover to the normal holding pose
 }
-ToolSwing.IMPACT = 0.22
+local IMPACT = 0.22
 
 local PRY_KEYS = {
 	{ 0, 0 },
@@ -35,9 +35,26 @@ local PRY_KEYS = {
 	{ 0.36, 50 }, -- yank
 	{ 0.52, 0 },
 }
-ToolSwing.PRY_IMPACT = 0.31
+local PRY_IMPACT = 0.31
+local FAST = 2
 
 local swinging: { [Model]: boolean } = {}
+
+local function speedOf(character: Model?): number
+	local tool = character and character:FindFirstChildOfClass("Tool")
+	return if tool and tool:GetAttribute("Fast") then FAST else 1
+end
+
+-- Seconds from the start of your swing until it hits.
+function ToolSwing.impact(style: string?): number
+	return (if style == "Pry" then PRY_IMPACT else IMPACT) / speedOf(player.Character)
+end
+
+-- Is a tool in your hand that keeps going while you hold the button?
+function ToolSwing.keepsGoing(): boolean
+	local tool = player.Character and player.Character:FindFirstChildOfClass("Tool")
+	return tool ~= nil and tool:GetAttribute("Auto") == true
+end
 
 -- In first person the arm rests here instead of following the walk animation (CameraView).
 ToolSwing.steady = nil :: CFrame?
@@ -80,7 +97,7 @@ function ToolSwing.animate(character: Model?, style: string?): boolean
 	end
 	swinging[character] = true
 	local keys = if style == "Pry" then PRY_KEYS else KEYS
-	local duration = keys[#keys][1]
+	local duration, speed = keys[#keys][1], speedOf(character)
 	-- R15 shoulders lift the arm around X; R6 shoulders around Z.
 	local isR6 = joint.Name == "Right Shoulder"
 
@@ -99,7 +116,7 @@ function ToolSwing.animate(character: Model?, style: string?): boolean
 		end
 	end
 	connection = RunService.PreSimulation:Connect(function()
-		local t = os.clock() - start
+		local t = (os.clock() - start) * speed
 		if t >= duration or not joint.Parent then
 			finish()
 			return

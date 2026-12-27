@@ -247,7 +247,7 @@ work.OnServerEvent:Connect(function(player: Player, which: any, patchX: any, pat
 	if now < (lastSwing[player] or 0) then
 		return
 	end
-	lastSwing[player] = now + SWING_COOLDOWN
+	lastSwing[player] = now + ToolCatalog.cooldown(entry, SWING_COOLDOWN)
 
 	local corner = PlotGrid.corner(plot:FindFirstChild("Ground") :: BasePart)
 	local size = PATCH * CELL
@@ -263,7 +263,7 @@ work.OnServerEvent:Connect(function(player: Player, which: any, patchX: any, pat
 	end
 
 	local need = RoadGrid.hits(step, #squares)
-	local hits = (patch:GetAttribute("Hits") or 0) + 1
+	local hits = (patch:GetAttribute("Hits") or 0) + entry.power * entry.count
 	local finished = hits >= need
 	local middle = corner:PointToWorldSpace(Vector3.new((patchX + 0.5) * size, 0, (patchZ + 0.5) * size))
 	if finished then

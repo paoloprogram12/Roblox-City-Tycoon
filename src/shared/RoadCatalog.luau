@@ -1,6 +1,6 @@
 -- The kinds of road you can paint on your plot, and the steps to build each one by hand.
---   steps   what you do to each patch, in order. `tool` is the tool's id; `any` lets every tool of
---           that side do it (a nail gun packs dirt as well as a hammer). `hits` is for a full patch.
+--   steps   what you do to each patch, in order. `tool` is a tool line (ToolCatalog):
+--           any level of it will do. `hits` is for a full patch.
 --   looks   how a patch looks before any step, after the first, and so on.
 --   first   how it's saved: one letter per square, starting here and moving on with every step.
 local RoadCatalog = {}
@@ -15,7 +15,7 @@ RoadCatalog.list = {
 		id = "Dirt", name = "Dirt", first = "a", unlocked = true, cost = "Free",
 		steps = {
 			{ verb = "dig", tool = "Pickaxe", hits = 5, need = "Take out your pickaxe to dig" },
-			{ verb = "pack it down", tool = "HammerAndNails", any = "Build", hits = 4, need = "Take out your hammer to pack it down" },
+			{ verb = "pack it down", tool = "Build", hits = 4, need = "Take out your building tool to pack it down" },
 		},
 		looks = {
 			PLAN,
@@ -57,7 +57,7 @@ end
 
 -- Can this tool (from ToolCatalog) do the step?
 function RoadCatalog.fits(step, entry): boolean
-	return entry ~= nil and (entry.id == step.tool or (step.any ~= nil and entry.side == step.any))
+	return entry ~= nil and entry.line == step.tool
 end
 
 return RoadCatalog

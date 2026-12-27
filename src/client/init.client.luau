@@ -22,6 +22,10 @@ local BuildMode = require(script.BuildMode)
 local RoadMode = require(script.RoadMode)
 local TenantUI = require(script.TenantUI)
 local ShopUI = require(script.ShopUI)
+task.spawn(function()
+	require(script.AreaEffects) -- rings from tools that hit several things at once
+	require(script.CartUI).start() -- your wheelbarrow
+end)
 require(script.CarryPose) -- arms-out pose for anyone carrying construction pieces
 require(script.SiteEffects) -- sounds, particles and animations for building
 require(script.HarvestEffects) -- trees falling, rocks bursting, materials flying to you

@@ -6,6 +6,7 @@ local Reach = require(Storage.Shared.Reach)
 local Kit = require(script.Parent.SiteKit)
 local Grid = require(Storage.Shared.PlotGrid)
 local HouseBuild = require(script.Parent.HouseBuild)
+local Blast = require(script.Parent.Blast)
 local Construction = {}
 local sites, carrying, lastAction = {}, {}, {}
 
@@ -40,6 +41,9 @@ local GHOST_LIFT = Vector3.new(0,.05,0)
 -- Pieces a player can carry per trip to the crate. Carrying more will be an upgrade:
 -- set the player's "CarryCapacity" attribute (on the server) to raise it, e.g. to 3.
 local DEFAULT_CARRY = 1
+-- The first shack someone builds is quicker, so new players get going: fewer hits, and more per trip.
+local FIRST_WORK, FIRST_CARRY = .5, 3
+local WORK = 4 -- a section takes this many hits with the first tool, times its Work in the model
 
 -- Drops everything the player is carrying (back into the crate).
 local function returnPiece(player)
@@ -117,10 +121,12 @@ local function waiting(item)
 	return false
 end
 
-local function take(player, data, material, humanoid, root)
+-- `most` is what's left in your wheelbarrow, if it comes from there.
+local function take(player, data, material, humanoid, root, most)
 	humanoid:UnequipTools()
 	local capacity = player:GetAttribute("CarryCapacity") or DEFAULT_CARRY
-	local count = math.clamp(openSlots(data,material),1,math.max(capacity,1))
+	local count = math.clamp(openSlots(data,material),1,math.max(capacity,if data.first then FIRST_CARRY else 1,1))
+	count = math.min(count,most or count)
 	local carry = {site=data.model, material=material, pieces=Kit.carry(root.Parent,material,count,supplyName(data))}
 	carrying[player] = carry
 	data.model:SetAttribute("Supplying",true)
@@ -216,6 +222,7 @@ local function advance(data)
 			if kit and kit.Parent then kit:Destroy() end
 		end)
 		site:SetAttribute("Finished",true)
+		if data.home == "Shack" then data.player:SetAttribute("HasBuilt",true) end
 		site:SetAttribute("Stage",nil)
 		sites[site] = nil
 		return true
@@ -238,6 +245,7 @@ end
 
 local function fasten(data,section,power,player,target)
 	section.work = math.min(section.goal,section.work+power)
+	if section.goal-section.work < .001 then section.work = section.goal end
 	section.folder:SetAttribute("Progress",section.work)
 	local alpha = section.work/section.goal
 	for _,part in section.parts do
@@ -251,7 +259,7 @@ local function fasten(data,section,power,player,target)
 		end
 	end
 	fx("hit", section.folder, section.work, section.goal, player, target, power)
-	if alpha < 1 then return string.format("Fastening  %d / %d",section.work,section.goal) end
+	if alpha < 1 then return string.format("Fastening  %d%%",math.round(alpha*100)) end
 	fx("section", section.folder)
 	section.done = true
 	data.finished += 1
@@ -264,7 +272,7 @@ end
 
 function Construction.interact(player,site,target)
 	local data = sites[site]
-	if not data or data.player ~= player or not site:IsDescendantOf(workspace) then return end
+	if not data or data.player ~= player or not site:IsDescendantOf(workspace) or player:GetAttribute("Pushing") then return end
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
@@ -284,7 +292,7 @@ function Construction.interact(player,site,target)
 			return "Returned to the crate"
 		end
 		local material = site:GetAttribute("NextSupply")
-		if not material then return "Equip your hammer to fasten" end
+		if not material then return "Take out your building tool to fasten" end
 		-- Effects go out first so clients can hide the piece the moment it reaches the hands.
 		fx("take", target, player, material)
 		take(player,data,material,humanoid,root)
@@ -298,12 +306,24 @@ function Construction.interact(player,site,target)
 		if carry then return "Place what you’re carrying first" end
 		local tool = character:FindFirstChildOfClass("Tool")
 		local entry = tool and Tools.byId[tool:GetAttribute("ToolId")]
-		if not entry or entry.side ~= "Build" then return "Equip your hammer" end
+		if not entry or entry.side ~= "Build" then return "Take out your building tool" end
 		-- You have to be right next to the section and facing it to hammer it.
 		local ok, why = Reach.check(root, section.parts, Reach.HAMMER)
 		if not ok then return why end
-		lastAction[player] = now+.4
-		return fasten(data,section,entry.power,player,target)
+		lastAction[player] = now+Tools.cooldown(entry,.4)
+		-- From level 8 one hit also reaches the other sections that are ready.
+		local stage, more = data.stage, {}
+		for _, other in if entry.count > 1 then data.sections else {} do
+			if other ~= section and other.stage == stage and not other.done and other.count == #other.parts and #more < entry.count-1 then
+				table.insert(more,other)
+			end
+		end
+		if entry.count > 1 then Blast.ring(target.Position,8+entry.count,entry) end
+		local said = fasten(data,section,entry.power,player,target)
+		for _, other in more do
+			if sites[site] and data.stage == stage then said = fasten(data,other,entry.power,player,other.parts[1]) end
+		end
+		return said
 	end
 	if target:GetAttribute("Set") then return "Fill the remaining slots" end
 	if not carry then return "Pick up supplies at the crate" end
@@ -324,8 +344,8 @@ function Construction.interact(player,site,target)
 	section.folder:SetAttribute("Placed",section.count)
 	if section.count == #section.parts then
 		section.folder:SetAttribute("Ready",true)
-		return if carrying[player] then "Section ready! Set your other pieces, then hammer it"
-			else "Section ready! Equip your hammer"
+		return if carrying[player] then "Section ready! Set your other pieces, then fasten it"
+			else "Section ready! Take out your building tool"
 	end
 	return string.format("%s  %d / %d",section.folder.Name,section.count,#section.parts)
 end
@@ -357,12 +377,14 @@ function Construction.start(player,plot,model,building,x,z,w,d)
 		startHouse(player,plot,model,building,x,z,w,d)
 		return
 	end
-	local data = {player=player,model=model,name=building.name,income=if building.home then nil else building.income,parts={},sections={},finished=0}
+	local first = building.home == "Shack" and not player:GetAttribute("HasBuilt")
+	local data = {player=player,model=model,home=building.home,first=first,name=building.name,income=if building.home then nil else building.income,parts={},sections={},finished=0}
 	for _,folder in model.Pieces:GetChildren() do
-		local section = {folder=folder,stage=folder:GetAttribute("Stage"),goal=folder:GetAttribute("Work") or 6,
+		local section = {folder=folder,stage=folder:GetAttribute("Stage"),goal=(folder:GetAttribute("Work") or 3)*WORK*(if first then FIRST_WORK else 1),
 			parts=folder:GetChildren(),work=0,count=0}
 		folder:SetAttribute("Placed",0)
 		folder:SetAttribute("Progress",0)
+		folder:SetAttribute("Work",section.goal)
 		section.saved = table.clone(section.parts) -- the order a save counts them in
 		table.sort(section.parts,function(a,b) return a.Name < b.Name end)
 		table.insert(data.sections,section)
@@ -391,6 +413,30 @@ function Construction.start(player,plot,model,building,x,z,w,d)
 	end)
 end
 
+-- Where a player's wheelbarrow can be filled: the crate or the pile of each building they're working on.
+function Construction.supplies(player)
+	local list = HouseBuild.supplies(player)
+	for model,data in sites do
+		if data.player == player and data.crate then table.insert(list,{site=model,position=data.crate.Position}) end
+	end
+	return list
+end
+
+-- Takes pieces for the building `site` out of the wheelbarrow, `most` at a time. Returns how many
+-- the player has in their hands now, or 0 and why not.
+function Construction.takeFrom(player,site,most)
+	if player:GetAttribute("Carrying") then return 0 end
+	local data = sites[site]
+	if not data then return HouseBuild.takeFrom(player,site,most) end
+	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+	local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+	if not root or not humanoid or humanoid.Health <= 0 then return 0 end
+	local material = site:GetAttribute("NextSupply")
+	if not material then return 0, "Fasten what's there first" end
+	take(player,data,material,humanoid,root,most)
+	return #carrying[player].pieces
+end
+
 -- How far an unfinished building is, for a save: for each section which pieces are set ("0110"),
 -- and how much it's been hammered.
 function Construction.progress(model)
@@ -401,7 +447,7 @@ function Construction.progress(model)
 		if section.count > 0 then
 			local set = {}
 			for i,part in section.saved do set[i] = if part:GetAttribute("Set") then "1" else "0" end
-			saved[section.folder.Name] = {set=table.concat(set),work=section.work}
+			saved[section.folder.Name] = {set=table.concat(set),part=section.work/section.goal}
 		end
 	end
 	return saved
@@ -422,7 +468,8 @@ function Construction.resume(model, saved)
 			section.folder:SetAttribute("Placed",section.count)
 			if section.count < #section.parts then continue end
 			section.folder:SetAttribute("Ready",true)
-			section.work = math.min(section.goal,was.work or 0)
+			-- Older saves counted hits, out of 3.
+			section.work = section.goal*math.min(was.part or (was.work or 0)/3,1)
 			section.folder:SetAttribute("Progress",section.work)
 			local alpha = section.work/section.goal
 			for _,part in section.parts do

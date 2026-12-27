@@ -9,6 +9,7 @@ local ToolCatalog = require(ReplicatedStorage.Shared.ToolCatalog)
 local ToolInventory = require(script.Parent.ToolInventory)
 local Art = require(script.Parent.Artwork)
 local Colors = UIStyle.Colors
+local player = game:GetService("Players").LocalPlayer
 local create = UIStyle.create
 
 local POUCH_COUNT = 5
@@ -55,7 +56,7 @@ local function setPouch(pouch: Pouch, state: string, tool: Tool?, entry: any, se
 			Art.icon(pouch.icon, id, UDim2.fromScale(0.5, 0.5), 66)
 		end
 	elseif state == "locked" then
-		pouch.priceLabel.Text = UIStyle.formatMoney(entry.price)
+		pouch.priceLabel.Text = UIStyle.shortMoney(entry.price)
 	end
 
 	-- Selected: orange outline, sparkles, and the pouch bounces up.
@@ -74,14 +75,8 @@ local function refresh()
 	local owned = ToolInventory.owned()
 	local equipped = ToolInventory.equipped()
 
-	-- The cheapest tool the player doesn't have yet is teased in the last pouch.
-	local nextLocked = nil
-	for _, entry in ToolCatalog.list do
-		if not ToolInventory.ownsId(entry.id) then
-			nextLocked = entry
-			break
-		end
-	end
+	-- The cheapest upgrade is teased in the last pouch.
+	local nextLocked = ToolCatalog.upcoming(player)[1]
 
 	for index, pouch in pouches do
 		local tool = owned[index]

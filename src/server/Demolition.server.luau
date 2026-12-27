@@ -21,6 +21,7 @@ local ToolCatalog = require(ReplicatedStorage.Shared.ToolCatalog)
 local Reach = require(ReplicatedStorage.Shared.Reach)
 local Structure = require(ReplicatedStorage.Shared.Structure)
 local CityState = require(script.Parent.CityState)
+local Blast = require(script.Parent.Blast)
 local CollisionGroups = require(script.Parent.CollisionGroups)
 
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
@@ -448,7 +449,7 @@ demolish.OnServerEvent:Connect(function(player: Player, part: any)
 	if now < (lastHit[player] or 0) then
 		return
 	end
-	lastHit[player] = now + SWING_COOLDOWN
+	lastHit[player] = now + ToolCatalog.cooldown(entry, SWING_COOLDOWN)
 	local ok, why = Reach.check(root, part, Reach.DEMOLISH)
 	if not ok then
 		demolish:FireClient(player, why)
@@ -460,16 +461,35 @@ demolish.OnServerEvent:Connect(function(player: Player, part: any)
 	if not piece or data.cleared then
 		return
 	end
-	local prying = entry.pry ~= nil and piece.pryable
-	piece.left -= if prying then entry.pry else entry.demolish
-	piece.health = math.max(piece.left / piece.hits, 0)
-	local away = (part.Position - root.Position) * Vector3.new(1, 0, 1)
-	away = if away.Magnitude > 0.01 then away.Unit else root.CFrame.LookVector
-	fx:FireAllClients("hit", part, player, piece.health, root.Position, entry.pry ~= nil)
-	if piece.left <= 0 then
-		-- A pried board comes off toward you; a smashed one flies away.
-		local push = if prying then away * -5 else away * (7 + math.min(entry.demolish, 20))
-		snap(data, piece, push + Vector3.new(0, 3, 0))
+	local from = root.Position
+	local struck = { [part] = piece }
+	if entry.blast then
+		local at = Blast.wait(part, root, entry)
+		for each, other in data.byPart do
+			if Blast.near(each, at, entry.blast) then
+				struck[each] = other
+			end
+		end
+	end
+	for each, other in struck do
+		if data.cleared or data.byPart[each] ~= other then
+			continue -- it fell already
+		end
+		other.left -= if other.pryable then entry.pry else entry.demolish
+		other.health = math.max(other.left / other.hits, 0)
+		local away = (each.Position - from) * Vector3.new(1, 0, 1)
+		away = if away.Magnitude > 0.01 then away.Unit else Vector3.zAxis
+		if each == part then
+			fx:FireAllClients("hit", each, player, other.health, from, entry.style == "Pry")
+		end
+		if other.left <= 0.001 then
+			-- A pried board comes off toward you; a smashed one flies away.
+			local push = if entry.style == "Pry" and other.pryable then away * -5 else away * (7 + math.min(entry.demolish * 3, 20))
+			snap(data, other, push + Vector3.new(0, 3, 0))
+		end
+	end
+	if data.cleared then
+		return
 	end
 	-- A damaged board can take less weight, so even a hit that doesn't break it can matter.
 	settle(data)

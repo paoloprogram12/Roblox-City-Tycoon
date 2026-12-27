@@ -48,6 +48,7 @@ local C = {
 	ghost = Color3.fromRGB(80, 170, 230),
 }
 
+local Blast = require(script.Parent.Blast)
 local HouseBuild = {}
 
 local remotes = ReplicatedStorage:FindFirstChild("Remotes") or Instance.new("Folder")
@@ -62,7 +63,7 @@ fx.Parent = remotes
 
 local sites: { [Model]: any } = {} -- by the HouseSite model
 local byHouse: { [Model]: any } = {} -- by the building
-local holding, body, take, drop = Carry.holding, Carry.body, Carry.take, Carry.drop
+local holding, body, take, drop, use = Carry.holding, Carry.body, Carry.take, Carry.drop, Carry.use
 local lastSwing: { [Player]: number } = {}
 local allowance: { [Player]: { left: number, at: number } } = {}
 
@@ -637,11 +638,12 @@ local function mayPlace(site, player: Player, box: any): any
 end
 
 local actions = {}
+local fromCart: number? = nil -- set while a player takes pieces out of their wheelbarrow: what's in it
 
 function actions.supply(player, site, step)
 	local root = body(player)
 	local prop = site.supply:FindFirstChild("Prop") :: BasePart?
-	if site.ending or not root or not prop or HouseCatalog.distance(root.Position, prop) > HouseCatalog.SUPPLY_REACH then
+	if site.ending or not root or not prop or (not fromCart and HouseCatalog.distance(root.Position, prop) > HouseCatalog.SUPPLY_REACH) then
 		return
 	end
 	if holding[player] then
@@ -649,6 +651,7 @@ function actions.supply(player, site, step)
 		return
 	end
 	local item, color = step.item, site.color
+	local count = math.min(player:GetAttribute("CarryCapacity") or 1, fromCart or math.huge) -- pieces, or how many times the usual load
 	if step.kind == "Fit" or step.kind == "Place" then
 		-- Only as many as there are empty spots, the big things first and the door last.
 		local need = {}
@@ -662,13 +665,13 @@ function actions.supply(player, site, step)
 		end
 		for _, held in holding do
 			if held.site == site and need[held.item] then
-				need[held.item] -= 1
+				need[held.item] -= held.count
 			end
 		end
 		item = nil
 		for _, each in { "Truss", "Board", "Corner", "Window", "Panel", "Door" } do
 			if not item and (need[each] or 0) > 0 then
-				item, color = each, need[each .. "Color"]
+				item, color, count = each, need[each .. "Color"], math.min(count, need[each])
 			end
 		end
 		if not item then
@@ -678,13 +681,17 @@ function actions.supply(player, site, step)
 	if step.kind == "Walls" then
 		local missing = if site.walls then WallRaise.missing(site.walls) else 0
 		for _, held in holding do
-			missing -= if held.site == site then 1 else 0
+			missing -= if held.site == site then held.count else 0
 		end
 		if missing <= 0 then
 			return "Finish this wall first"
 		end
+		count = math.min(count, missing)
+	elseif step.kind == "Pour" then
+		count = math.clamp(site.goal - site.done, 1, count)
 	end
-	take(player, site, item, step.load, if step.kind == "Pour" or step.id == "Smooth" or step.id == "Paint" then nil else color)
+	local load = step.load and step.load * count
+	take(player, site, item, load, if step.kind == "Pour" or step.id == "Smooth" or step.id == "Paint" then nil else color, if step.kind == "Sweep" then 1 else count)
 	fx:FireAllClients("take", prop, item)
 	return
 end
@@ -699,7 +706,7 @@ function actions.pour(player, site, step, point)
 	if math.abs(at.X) > WIDE / 2 + 1 or math.abs(at.Z) > DEEP / 2 + 1 or (root.Position - point).Magnitude > 18 then
 		return
 	end
-	drop(player)
+	use(player)
 	local level = SLAB * (site.done + 1) / site.goal
 	if site.done == 0 then
 		local start = concrete(site, 0.06)
@@ -715,7 +722,7 @@ function actions.place(player, site, step, box)
 	if step.kind == "Walls" then
 		local root = body(player)
 		if root and holding[player] and site.walls and typeof(box) == "Instance" and box:IsDescendantOf(site.walls) and HouseCatalog.inReach(root.Position, box) and WallRaise.lay(box) then
-			drop(player, true)
+			use(player, true)
 			fx:FireAllClients("place", box, player)
 		end
 		return
@@ -734,7 +741,7 @@ function actions.place(player, site, step, box)
 		show(site, where.piece)
 		where.piece.CFrame = site.info[where.piece].at + where.loose
 	end
-	drop(player, true)
+	use(player, true)
 	fx:FireAllClients("place", box, player)
 	return
 end
@@ -747,7 +754,7 @@ function actions.nail(player, site, step, box)
 	if step.kind ~= "Place" or not where or box:GetAttribute("State") ~= "Loose" or not entry or entry.side ~= "Build" or now < (lastSwing[player] or 0) then
 		return
 	end
-	lastSwing[player] = now + SWING_COOLDOWN
+	lastSwing[player] = now + ToolCatalog.cooldown(entry, SWING_COOLDOWN)
 	where.hits += entry.power
 	local alpha = math.min(where.hits / step.hits, 1)
 	fx:FireAllClients("nail", box.CFrame, box.Size, player, alpha == 1)
@@ -755,6 +762,26 @@ function actions.nail(player, site, step, box)
 		fasten(site, box, where)
 	else
 		where.piece.CFrame = site.info[where.piece].at + where.loose * (1 - alpha)
+	end
+	-- From level 8 one hit reaches the other loose pieces too.
+	local number, more = site.number, entry.count - 1
+	if more > 0 then
+		Blast.ring(box.Position, 8 + entry.count, entry)
+	end
+	for other, there in if more > 0 then table.clone(site.areas) else {} do
+		if more <= 0 or site.number ~= number or site.ending then
+			break
+		elseif other ~= box and other.Parent and other:GetAttribute("State") == "Loose" then
+			more -= 1
+			there.hits += entry.power
+			local done = math.min(there.hits / step.hits, 1)
+			fx:FireAllClients("nail", other.CFrame, other.Size, player, done == 1)
+			if done == 1 then
+				fasten(site, other, there)
+			else
+				there.piece.CFrame = site.info[there.piece].at + there.loose * (1 - done)
+			end
+		end
 	end
 	return
 end
@@ -829,7 +856,7 @@ end
 work.OnServerEvent:Connect(function(player: Player, action: any, model: any, ...)
 	local site = if typeof(model) == "Instance" then sites[model] else nil
 	local step = site and STEPS[site.number]
-	if not step or not actions[action] or (site.owner and site.owner ~= player) then
+	if not step or not actions[action] or (site.owner and site.owner ~= player) or player:GetAttribute("Pushing") then
 		return
 	end
 	local message = actions[action](player, site, step, ...)
@@ -903,6 +930,34 @@ function HouseBuild.start(house: Model, options: { owner: Player?, pile: CFrame?
 	end)
 	model.Parent = house
 	startStep(site, 1)
+end
+
+-- Where a player's wheelbarrow can be filled (see Construction.supplies).
+function HouseBuild.supplies(player: Player): { any }
+	local list = {}
+	for house, site in byHouse do
+		local prop = site.supply and site.supply:FindFirstChild("Prop")
+		if site.owner == player and prop then
+			table.insert(list, { site = house, position = prop.Position })
+		end
+	end
+	return list
+end
+
+function HouseBuild.takeFrom(player: Player, house: Model, most: number): (number, string?)
+	local site = byHouse[house]
+	local step = site and STEPS[site.number]
+	if not step or site.owner ~= player then
+		return 0
+	end
+	fromCart = most
+	local ok, message = pcall(actions.supply, player, site, step)
+	fromCart = nil
+	if not ok then
+		warn(message)
+		return 0
+	end
+	return if holding[player] then holding[player].count else 0, message
 end
 
 -- How far it is, for a save: the step, how far that is, and which pieces are there ("0110").

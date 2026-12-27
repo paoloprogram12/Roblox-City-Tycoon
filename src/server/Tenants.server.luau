@@ -582,14 +582,14 @@ demolish.OnServerEvent:Connect(function(player: Player, part: any)
 	if now < (lastHit[player] or 0) then
 		return
 	end
-	lastHit[player] = now + SWING_COOLDOWN
+	lastHit[player] = now + ToolCatalog.cooldown(entry, SWING_COOLDOWN)
 	local ok, why = Reach.check(root, part, Reach.DEMOLISH)
 	if not ok then
 		demolish:FireClient(player, why)
 		return
 	end
-	home.health -= entry.pry or entry.demolish
-	fx:FireAllClients("hit", part, player, math.max(home.health / PROP_HEALTH, 0), root.Position, entry.pry ~= nil)
+	home.health -= entry.pry
+	fx:FireAllClients("hit", part, player, math.max(home.health / PROP_HEALTH, 0), root.Position, entry.style == "Pry")
 	if home.health <= 0 then
 		fx:FireAllClients("snap", part.Position, part.Size)
 		local away = (home.spot.Position - root.Position) * Vector3.new(1, 0, 1)

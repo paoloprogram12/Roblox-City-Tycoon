@@ -34,6 +34,7 @@ end
 -- Some slots are hidden behind other pieces (roof battens, the ridge from the ground). The dot
 -- reaches an open slot this far behind whatever is in the way.
 local BEHIND = 12
+local CartUI = require(script.Parent.CartUI)
 local ConstructionUI = {}
 
 -- The build tool (hammer, nail gun...) in the player's hand, if any.
@@ -95,11 +96,12 @@ function ConstructionUI.start()
 	local function hammer(site, part)
 		if not buildTool() then return false end
 		if ToolSwing.play() and site and part then
-			task.delay(ToolSwing.IMPACT, function() remote:FireServer(site,part) end)
+			task.delay(ToolSwing.impact(), function() remote:FireServer(site,part) end)
 		end
 		return true
 	end
 	local function send()
+		if CartUI.wantsE() then return end -- E is for the wheelbarrow
 		if not bar.Visible or not target or BuildMode.isActive() then return end
 		if targetReady and hammer(current,target) then return end
 		remote:FireServer(current,target)
@@ -108,7 +110,7 @@ function ConstructionUI.start()
 	Input.InputBegan:Connect(function(input,processed)
 		if not processed and input.KeyCode == Enum.KeyCode.E then send() end
 	end)
-	local function click(pos)
+	local function click(pos,held)
 		if BuildMode.isActive() then return end
 		local part
 		if Aim.active then
@@ -124,7 +126,7 @@ function ConstructionUI.start()
 		local model = part and part:FindFirstAncestorOfClass("Model")
 		-- Swinging at a finished building demolishes it, unless there's a section to hammer.
 		if not targetReady and buildTool() and (WallWork.swing() or HouseWork.swing() or StoneWork.swing() or RoadWork.swing()) then return end
-		if not targetReady and DemolitionUI.click(part) then return end
+		if not targetReady and DemolitionUI.click(part,held) then return end
 		local onSite = model and model:GetAttribute("Stage") and model:GetAttribute("OwnerUserId")==player.UserId
 		-- With a hammer in hand every click is a swing. It hits the clicked section,
 		-- or the highlighted one if the click landed somewhere else.
@@ -144,8 +146,26 @@ function ConstructionUI.start()
 			remote:FireServer(model,part)
 		end
 	end
+	-- Fast tools keep going while you hold the button. Axes and pickaxes do that in HarvestUI.
+	local holding
 	Input.InputBegan:Connect(function(input,processed)
-		if not processed and input.UserInputType == Enum.UserInputType.MouseButton1 then click(input.Position) end
+		if not processed and input.UserInputType == Enum.UserInputType.MouseButton1 then
+			holding = player.Character and player.Character:FindFirstChildOfClass("Tool")
+			click(input.Position)
+		end
+	end)
+	Input.InputEnded:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton1 then holding = nil end
+	end)
+	RunService.Heartbeat:Connect(function()
+		local character = player.Character
+		if not holding then return end
+		local entry = Tools.byId[holding:GetAttribute("ToolId")]
+		if holding.Parent ~= character or not entry or entry.gathers then
+			holding = nil
+		elseif ToolSwing.keepsGoing() and not ToolSwing.isSwinging(character) then
+			click(Input:GetMouseLocation()-game:GetService("GuiService"):GetGuiInset(),true)
+		end
 	end)
 	Input.TouchTapInWorld:Connect(function(pos,processed)
 		if not processed then click(pos) end
@@ -155,7 +175,7 @@ function ConstructionUI.start()
 		local carry = player:GetAttribute("Carrying")
 		local closest = 32
 		current,target,targetReady = nil,nil,false
-		if root and not BuildMode.isActive() then
+		if root and not BuildMode.isActive() and not player:GetAttribute("Pushing") then
 			for _, plot in workspace.Plots:GetChildren() do
 				if plot:GetAttribute("OwnerUserId") ~= player.UserId then continue end
 				for _, site in plot.Buildings:GetChildren() do
@@ -219,7 +239,7 @@ function ConstructionUI.start()
 				if section:GetAttribute("Stage")==stage and section:GetAttribute("Ready") and not section:GetChildren()[1]:GetAttribute("Fastened") then anyReady = true end
 			end
 			caption.Text = "Look at " .. (if carry then "a glowing slot" elseif anyReady then "the loose " .. (if supply == "log" then "logs" else "boards") else "the crate")
-			details.Text = if carry then "Place your " .. supply .. " there" elseif anyReady then "Hammer them down" else "Grab a " .. supply
+			details.Text = if carry then "Place your " .. supply .. " there" elseif anyReady then "Fasten them" else "Grab a " .. supply
 			bar.Position = UDim2.new(.5,0,1,-18-108*scale.Scale)
 			return
 		end
@@ -228,7 +248,7 @@ function ConstructionUI.start()
 			verb = (if carry then "Return " else "Take ") .. supply
 		elseif ready then
 			targetReady = true
-			verb = "Hammer  " .. target.Parent:GetAttribute("Progress") .. " / " .. target.Parent:GetAttribute("Work")
+			verb = "Fasten  " .. math.round(100*target.Parent:GetAttribute("Progress")/target.Parent:GetAttribute("Work")) .. "%"
 		else
 			local left = player:GetAttribute("CarryCount") or 1
 			verb = "Set " .. supply .. (if left > 1 then "  (" .. left .. " left)" else "")
@@ -237,7 +257,7 @@ function ConstructionUI.start()
 		caption.Text = (if touch then "" else "[E]  ") .. verb
 		-- The hint matches what the server will say: move closer / face it, else what to do.
 		details.Text = if target==crate then (select(2, Reach.check(root, crate, Reach.CRATE)) or (if carry then "Press E to put it back" else "Press E to take"))
-			elseif ready and not buildTool() then "Equip a build tool"
+			elseif ready and not buildTool() then "Take out your building tool"
 			elseif ready then (select(2, Reach.check(root, target.Parent:GetChildren(), Reach.HAMMER)) or "Click or press E to swing")
 			else (select(2, Reach.check(root, target, Reach.PLACE)) or string.format("%s  %d/%d",target.Parent.Name:gsub("(%l)(%u)", "%1 %2"),target.Parent:GetAttribute("Placed"),#target.Parent:GetChildren()))
 		focus.Adornee = target

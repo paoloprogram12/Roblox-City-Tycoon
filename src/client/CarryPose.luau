@@ -44,7 +44,7 @@ local function refresh(player: Player)
 			end)
 		end
 	end
-	if player:GetAttribute("Carrying") and player.Character then
+	if (player:GetAttribute("Carrying") or player:GetAttribute("Pushing")) and player.Character then
 		posed[player] = jointsFor(player.Character)
 	end
 end
@@ -52,6 +52,15 @@ end
 local function watch(player: Player)
 	player:GetAttributeChangedSignal("Carrying"):Connect(function()
 		refresh(player)
+	end)
+	-- Pushing a wheelbarrow looks the same. (The number changes with how full it is.)
+	local pushing = false
+	player:GetAttributeChangedSignal("Pushing"):Connect(function()
+		local now = player:GetAttribute("Pushing") ~= nil
+		if now ~= pushing then
+			pushing = now
+			refresh(player)
+		end
 	end)
 	player.CharacterAdded:Connect(function()
 		task.defer(refresh, player)

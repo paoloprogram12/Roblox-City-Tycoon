@@ -1,17 +1,17 @@
--- What the shop sells, sorted into tabs. The tabs are empty for now: add entries to `items` when
--- there's something to sell (and draw them in client/ShopUI, where the "soon" text is now).
+-- What the shop sells, sorted into tabs.
 --   icon   a drawing from client/Artwork
---   soon   shown while the tab is empty
+--   lines  which lines of ToolCatalog are sold here, one level at a time
+--   packs  sells packs of materials (ToolCatalog.packs)
 local ShopCatalog = {}
 
 ShopCatalog.TABS = {
-	{ id = "Build", icon = "Hammer", soon = "Faster tools for putting buildings up", items = {} },
-	{ id = "Gather", icon = "Axe", soon = "Better axes and pickaxes for wood and stone", items = {} },
-	{ id = "Destroy", icon = "Sledgehammer", soon = "Bigger ways to knock buildings down", items = {} },
-	{ id = "Carry", icon = "Wood", soon = "Gear for carrying more pieces at once", items = {} },
-	{ id = "Supplies", icon = "Brick", soon = "Extra wood, stone and metal", items = {} },
-	{ id = "Extras", icon = "Wrench", soon = "Handy things for your city", items = {} },
-}
+	{ id = "Build", icon = "Hammer", lines = { "Build" } },
+	{ id = "Gather", icon = "Axe", lines = { "Axe", "Pickaxe" } },
+	{ id = "Destroy", icon = "Sledgehammer", lines = { "Destroy" } },
+	{ id = "Carry", icon = "Wood", lines = { "Carry" } },
+	{ id = "Supplies", icon = "Brick", packs = true },
+	{ id = "Extras", icon = "Shoes2", lines = { "Shoes" } },
+} :: { any }
 
 -- What the vendor says when you walk up.
 ShopCatalog.GREETINGS = {
@@ -20,7 +20,7 @@ ShopCatalog.GREETINGS = {
 	"You break it, you build it!",
 	"Everything must go! Someday!",
 	"Nice plot you've got there.",
-	"New stock coming soon!",
+	"Upgrade something, I've got bills!",
 }
 
 return ShopCatalog

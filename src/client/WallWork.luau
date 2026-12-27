@@ -123,7 +123,7 @@ function WallWork.swing(): boolean
 	end
 	if ToolSwing.play() then
 		if current.ready then
-			task.delay(ToolSwing.IMPACT, function()
+			task.delay(ToolSwing.impact(), function()
 				work:FireServer("hit", current.wall, current.board)
 			end)
 		else
@@ -392,7 +392,7 @@ local function makeHint()
 			end
 			local root = rootOf(player)
 			if not hammerInHand() then
-				text = "Take out your hammer"
+				text = "Take out your building tool"
 			elseif current.board and not current.ready and root then
 				text = select(2, Reach.check(root, current.board, WallShape.NAIL)) or text
 			end

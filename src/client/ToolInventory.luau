@@ -63,7 +63,7 @@ end
 
 -- Puts the tool in the player's hand, or puts it away if it's already there.
 function ToolInventory.toggle(tool: Tool)
-	if player:GetAttribute("Carrying") then return end
+	if player:GetAttribute("Carrying") or player:GetAttribute("Pushing") then return end
 	local character = player.Character
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	if not humanoid then
@@ -116,6 +116,11 @@ end
 player.CharacterAdded:Connect(watch)
 if player.Character then
 	watch(player.Character)
+end
+
+-- A new level counts as a change too.
+for _, line in ToolCatalog.lines do
+	player:GetAttributeChangedSignal(ToolCatalog.attribute(line.id)):Connect(fireChanged)
 end
 
 return ToolInventory

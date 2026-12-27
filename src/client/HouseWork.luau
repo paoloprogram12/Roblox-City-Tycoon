@@ -18,6 +18,7 @@ local Style = require(ReplicatedStorage.Shared.UIStyle)
 local Aim = require(script.Parent.Aim)
 local Art = require(script.Parent.Artwork)
 local BuildMode = require(script.Parent.BuildMode)
+local CartUI = require(script.Parent.CartUI)
 local EffectKit = require(script.Parent.EffectKit)
 local HUD = require(script.Parent.HUD)
 local ToolSwing = require(script.Parent.ToolSwing)
@@ -89,7 +90,7 @@ end
 local function scan()
 	target = nil
 	local root = rootOf(player)
-	if not root or BuildMode.isActive() then
+	if not root or BuildMode.isActive() or player:GetAttribute("Pushing") then
 		return
 	end
 	local site, near = nil, NOTICE
@@ -189,7 +190,7 @@ function HouseWork.swing(): boolean
 	end
 	if ToolSwing.play() then
 		if current.reachable then
-			task.delay(ToolSwing.IMPACT, function()
+			task.delay(ToolSwing.impact(), function()
 				work:FireServer("nail", current.site, current.part)
 			end)
 		else
@@ -621,7 +622,7 @@ local function makeHint()
 			alpha = if level then math.clamp(level.time / HouseCatalog.LEVEL_TIME, 0, 1) else 0
 		elseif what == "area" then
 			mark = current.part
-			text = if not hammerInHand() then "Take out your hammer" elseif not current.reachable then "Move closer" else (if touch then "Tap" else "Click") .. " to nail it"
+			text = if not hammerInHand() then "Take out your building tool" elseif not current.reachable then "Move closer" else (if touch then "Tap" else "Click") .. " to nail it"
 		elseif loose > 0 and empty == 0 then
 			text = if step.kind == "Fit" then "Look at the crooked one to level it" else "Nail the loose ones: look at one"
 		else
@@ -631,6 +632,10 @@ local function makeHint()
 			elseif step.kind == "Fit" and loose > 0 then
 				text = "Level the crooked one, or get the next"
 			end
+		end
+		local pieces = player:GetAttribute("CarryCount")
+		if carrying and pieces then
+			text ..= `   ({pieces} left)`
 		end
 		stepName.Text = (if step.optional then "Paint (optional)" else `Step {site:GetAttribute("Step")}/{HouseCatalog.NEEDED}:  {step.name}` .. (if step.kind == "Walls" then `, {missing} boards to go` else "")) .. (if step.id == "Paint" and carrying and not touch then "   (Q changes the color)" else "")
 		title.Text = text
@@ -662,7 +667,9 @@ function HouseWork.start()
 		if processed then
 			return
 		end
-		if input.KeyCode == Enum.KeyCode.E or input.KeyCode == Enum.KeyCode.ButtonX then
+		if input.KeyCode == Enum.KeyCode.E and CartUI.wantsE() then
+			return -- E is for the wheelbarrow
+		elseif input.KeyCode == Enum.KeyCode.E or input.KeyCode == Enum.KeyCode.ButtonX then
 			press()
 		elseif input.KeyCode == Enum.KeyCode.Q or input.KeyCode == Enum.KeyCode.ButtonY then
 			if player:GetAttribute("Carrying") == "Roller" then

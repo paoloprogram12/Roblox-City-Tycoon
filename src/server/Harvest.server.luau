@@ -18,6 +18,7 @@ local ToolCatalog = require(ReplicatedStorage.Shared.ToolCatalog)
 local Reach = require(ReplicatedStorage.Shared.Reach)
 local CollisionGroups = require(script.Parent.CollisionGroups)
 
+local Blast = require(script.Parent.Blast)
 local TreeFall = require(script.Parent.TreeFall)
 
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
@@ -30,6 +31,7 @@ fx.Parent = remotes
 
 local plotsFolder = workspace:WaitForChild("Plots")
 
+local AREA, AREA_EACH = 16, 1.6 -- how far a level 8+ tool reaches: studs, and more for each thing it can hit
 local SWING_COOLDOWN = 0.3 -- seconds between hits that count (the swing itself is ~0.42s)
 local DROP_LIMIT = 60 -- per player; past this the oldest drop is picked up automatically
 local SETTLE_TIME = 8 -- drops stop simulating physics after this long
@@ -253,6 +255,33 @@ local function solidParts(model: Model): { BasePart }
 	return list
 end
 
+-- One hit on a tree, rock or ore.
+local function strike(player: Player, plot: Model, target: Model, power: number, from: Vector3)
+	local kindName = target:GetAttribute("Kind")
+	local kind = ResourceCatalog.kinds[kindName]
+	local maxHealth = target:GetAttribute("MaxHealth") or kind.health
+	local health = (target:GetAttribute("Health") or kind.health) - power
+	if health > 0.001 then
+		target:SetAttribute("Health", health)
+		fx:FireAllClients("hit", target, player, health, maxHealth)
+		return
+	end
+
+	-- Mark it broken before releasing its parts so a second swing cannot double the yield.
+	target:SetAttribute("Health", 0)
+	target:SetAttribute("Broken", true)
+	if kindName == "Tree" then
+		TreeFall.start(target,plot,player,from,fx,function(part,velocity,spin)
+			drop(player,plot,kindName,part,velocity,spin)
+		end)
+		return
+	end
+	local box = target:GetBoundingBox()
+	releaseMinerals(player, plot, target, kindName)
+	fx:FireAllClients("break", target, player, box.Position)
+	retire(target)
+end
+
 harvest.OnServerEvent:Connect(function(player: Player, target: any)
 	if typeof(target) ~= "Instance" or not target:IsA("Model") or target:GetAttribute("Broken") then
 		return
@@ -286,35 +315,43 @@ harvest.OnServerEvent:Connect(function(player: Player, target: any)
 	if now < (lastHit[player] or 0) then
 		return
 	end
-	lastHit[player] = now + SWING_COOLDOWN
+	lastHit[player] = now + ToolCatalog.cooldown(entry, SWING_COOLDOWN)
 	local ok, why = Reach.check(root, solidParts(target), Reach.HARVEST)
 	if not ok then
 		harvest:FireClient(player, why)
 		return
 	end
 
-	local maxHealth = target:GetAttribute("MaxHealth") or kind.health
-	local health = (target:GetAttribute("Health") or kind.health) - entry.power
-	if health > 0 then
-		target:SetAttribute("Health", health)
-		fx:FireAllClients("hit", target, player, health, maxHealth)
+	task.spawn(strike, player, plot, target, entry.power, root.Position) -- a falling tree takes a while
+	if entry.count <= 1 then
 		return
 	end
-
-	-- Mark it broken before releasing its parts so a second swing cannot double the yield.
-	target:SetAttribute("Health", 0)
-	target:SetAttribute("Broken", true)
+	-- From level 8 the closest others are hit too, one right after the other.
+	local at = target:GetPivot().Position
+	local reach = AREA + entry.count * AREA_EACH
+	local others = {}
+	for _, other in plot.Resources:GetChildren() do
+		if other ~= target and entry.gathers[other:GetAttribute("Kind")] and not other:GetAttribute("Broken") then
+			local far = (other:GetPivot().Position - at).Magnitude
+			if far <= reach then
+				table.insert(others, { model = other, far = far })
+			end
+		end
+	end
+	table.sort(others, function(a, b)
+		return a.far < b.far
+	end)
+	Blast.ring(at, if others[1] then others[math.min(entry.count - 1, #others)].far + 4 else 6, entry)
 	local from = root.Position
-	if kindName == "Tree" then
-		TreeFall.start(target,plot,player,from,fx,function(part,velocity,spin)
-			drop(player,plot,kindName,part,velocity,spin)
-		end)
-		return
+	for i = 1, math.min(entry.count - 1, #others) do
+		local other = others[i].model
+		if other.Parent and not other:GetAttribute("Broken") then
+			task.spawn(strike, player, plot, other, entry.power, from)
+		end
+		if i % 2 == 0 then
+			task.wait()
+		end
 	end
-	local box = target:GetBoundingBox()
-	releaseMinerals(player, plot, target, kindName)
-	fx:FireAllClients("break", target, player, box.Position)
-	retire(target)
 end)
 
 Players.PlayerAdded:Connect(watchBackpack)

@@ -78,7 +78,7 @@ toolSwing.Parent = remotes
 local lastSwing: { [Player]: number } = {}
 toolSwing.OnServerEvent:Connect(function(player, style)
 	local now = os.clock()
-	if now - (lastSwing[player] or 0) < 0.35 then
+	if now - (lastSwing[player] or 0) < 0.16 then
 		return
 	end
 	lastSwing[player] = now

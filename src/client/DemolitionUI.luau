@@ -42,6 +42,7 @@ local COLORS = {
 local DemolitionUI = {}
 local warned: Model? = nil
 local warnedUntil = 0
+local agreed: Model? = nil -- the one you swung at again
 local hintedUntil = 0
 
 local function heldEntry()
@@ -50,11 +51,12 @@ local function heldEntry()
 end
 
 -- Called for every click in the world (see ConstructionUI). Returns true if the click was a
--- swing at one of your finished buildings, or at one in the city.
-function DemolitionUI.click(part: BasePart?): boolean
+-- swing at one of your finished buildings, or at one in the city. `held` is for the swings after the
+-- first while the button is held: those never count as saying yes to tearing a building down.
+function DemolitionUI.click(part: BasePart?, held: boolean?): boolean
 	local entry = heldEntry()
 	local model = part and part:FindFirstAncestorOfClass("Model")
-	local style = if entry and entry.pry then "Pry" else nil
+	local style = entry and entry.style
 	if entry and entry.demolish and CitySmashUI.click(part, style) then
 		return true
 	end
@@ -78,18 +80,21 @@ function DemolitionUI.click(part: BasePart?): boolean
 			and os.clock() > hintedUntil
 		then
 			hintedUntil = os.clock() + 6
-			HUD.toast("Use the crowbar to demolish")
+			HUD.toast("Use your " .. ToolCatalog.current(player, "Destroy").name:lower() .. " to demolish")
 		end
 		return false
+	end
+	if held and not model:GetAttribute("Demolished") and agreed ~= model then
+		return true
 	end
 	if not model:GetAttribute("Demolished") and (warned ~= model or os.clock() > warnedUntil) then
 		warned, warnedUntil = model, os.clock() + CONFIRM_TIME
 		HUD.toast("Swing again to demolish this")
 		return true
 	end
-	warnedUntil = os.clock() + CONFIRM_TIME
+	warnedUntil, agreed = os.clock() + CONFIRM_TIME, model
 	if ToolSwing.play(style) then
-		task.delay(if style then ToolSwing.PRY_IMPACT else ToolSwing.IMPACT, function()
+		task.delay(ToolSwing.impact(style), function()
 			if part.Parent then
 				remote:FireServer(part)
 			end

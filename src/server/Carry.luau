@@ -20,7 +20,7 @@ local C = {
 
 local Carry = {}
 
--- What everyone has in their hands: { site, item, model, load }. `site` is whatever it's for.
+-- What everyone has in their hands: { site, item, model, load, count }. `site` is whatever it's for.
 Carry.holding = {} :: { [Player]: any }
 local holding = Carry.holding
 
@@ -67,14 +67,31 @@ function Carry.drop(player: Player, again: boolean?)
 	held.model:Destroy()
 	player:SetAttribute("Carrying", nil)
 	player:SetAttribute("Load", nil)
+	player:SetAttribute("CarryCount", nil)
 	local _, humanoid = body(player)
 	if again and humanoid and held.tool and held.tool.Parent == player:FindFirstChild("Backpack") then
 		humanoid:EquipTool(held.tool)
 	end
 end
 
--- `color` is what it is made of, if that isn't the usual.
-function Carry.take(player: Player, site, item: string, load: number?, color: Color3?)
+-- Uses up one of the things in your hands.
+function Carry.use(player: Player, again: boolean?)
+	local held = holding[player]
+	if not held or held.count <= 1 then
+		Carry.drop(player, again)
+		return
+	end
+	for _, piece in held.model:GetChildren() do
+		if piece:GetAttribute("Number") == held.count then
+			piece:Destroy()
+		end
+	end
+	held.count -= 1
+	player:SetAttribute("CarryCount", held.count)
+end
+
+-- `color` is what it is made of, if that isn't the usual. `count` is how many of them.
+function Carry.take(player: Player, site, item: string, load: number?, color: Color3?, count: number?)
 	local root, humanoid = body(player)
 	if not root or not humanoid or player:GetAttribute("Carrying") then
 		return
@@ -83,9 +100,16 @@ function Carry.take(player: Player, site, item: string, load: number?, color: Co
 	humanoid:UnequipTools()
 	local model = Instance.new("Model")
 	model.Name = "CarriedItem"
-	for _, look in ITEMS[item] do
+	local looks = {}
+	for number = 1, count or 1 do
+		for _, look in ITEMS[item] do
+			table.insert(looks, { look[1], CFrame.new(0, (number - 1) * 0.22, -(number - 1) * 0.32) * look[2], look[3], look[4], number })
+		end
+	end
+	for _, look in looks do
 		local new = Instance.new("Part")
 		new.Name = "Piece"
+		new:SetAttribute("Number", look[5])
 		new.CanTouch = false
 		new.TopSurface, new.BottomSurface = Enum.SurfaceType.Smooth, Enum.SurfaceType.Smooth
 		new.Material = Enum.Material.SmoothPlastic
@@ -101,7 +125,7 @@ function Carry.take(player: Player, site, item: string, load: number?, color: Co
 	end
 	model.Parent = root.Parent
 	holding[player] = {
-		site = site, item = item, model = model, load = load, tool = tool,
+		site = site, item = item, model = model, load = load, count = count or 1, tool = tool,
 		connections = {
 			humanoid.Died:Connect(function()
 				Carry.drop(player)
@@ -114,6 +138,7 @@ function Carry.take(player: Player, site, item: string, load: number?, color: Co
 		},
 	}
 	player:SetAttribute("Load", load)
+	player:SetAttribute("CarryCount", if (count or 1) > 1 then count else nil)
 	player:SetAttribute("Carrying", item)
 end
 

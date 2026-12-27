@@ -223,13 +223,16 @@ local function swing()
 		return
 	end
 	if aimed then
-		task.delay(ToolSwing.IMPACT, function()
+		task.delay(ToolSwing.impact(), function()
 			if aimed.Parent then
 				harvestRemote:FireServer(aimed)
 			end
 		end)
 	end
 end
+
+-- Fast tools keep going while you hold the button.
+local holding: Tool? = nil
 
 -- Tools move between the Backpack and the character; connect each axe/pickaxe only once.
 local hooked: { [Tool]: boolean } = setmetatable({}, { __mode = "k" }) :: any
@@ -240,7 +243,13 @@ local function watchTool(tool: Instance)
 	local entry = ToolCatalog.byId[tool:GetAttribute("ToolId") or ""]
 	if entry and entry.gathers then
 		hooked[tool] = true
-		tool.Activated:Connect(swing)
+		tool.Activated:Connect(function()
+			holding = tool
+			swing()
+		end)
+		tool.Deactivated:Connect(function()
+			holding = nil
+		end)
 	end
 end
 
@@ -277,6 +286,12 @@ function HarvestUI.start()
 
 	local sinceScan = 0
 	RunService.Heartbeat:Connect(function(deltaTime)
+		local character = player.Character
+		if holding and holding.Parent ~= character then
+			holding = nil
+		elseif holding and character and ToolSwing.keepsGoing() and not ToolSwing.isSwinging(character) then
+			swing()
+		end
 		sinceScan += deltaTime
 		if sinceScan >= SCAN_EVERY then
 			sinceScan = 0

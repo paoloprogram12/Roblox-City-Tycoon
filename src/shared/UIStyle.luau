@@ -197,4 +197,14 @@ function UIStyle.formatMoney(amount: number): string
 	return "$" .. withCommas
 end
 
+-- Big prices in a small space: $30K, $1.5M.
+function UIStyle.shortMoney(amount: number): string
+	if amount >= 1000000 then
+		return "$" .. string.gsub(string.format("%.1f", amount / 1000000), "%.0$", "") .. "M"
+	elseif amount >= 10000 then
+		return "$" .. string.gsub(string.format("%.1f", amount / 1000), "%.0$", "") .. "K"
+	end
+	return UIStyle.formatMoney(amount)
+end
+
 return UIStyle

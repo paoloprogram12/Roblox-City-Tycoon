@@ -1,5 +1,6 @@
 -- Native UI illustrations, drawn on a 64-unit canvas. No uploaded assets required.
 local Style = require(game.ReplicatedStorage.Shared.UIStyle)
+local ToolShapes = require(game.ReplicatedStorage.Shared.ToolShapes)
 local Art = {}
 
 -- Keep the palette at the midpoint, with a soft falloff and no glossy band.
@@ -40,7 +41,16 @@ function Art.icon(parent, id, position, size)
 	end
 	local silver = "ACA9BA"
 	local honey = "D7842B"
-	if id == "Buildings" then
+	local shape = ToolShapes[id]
+	if shape then
+		-- Every outline first, then every fill, so no line crosses the tool.
+		root.Rotation = shape.turn
+		for _, stroke in {2.5, false} do
+			for _, look in ipairs(shape) do
+				draw(look[1],look[2],look[3],look[4],look[7],string.gsub(look[5],"*",""),stroke or nil,look[8])
+			end
+		end
+	elseif id == "Buildings" then
 		draw(32,39,42,36,4,"ECA355",3)
 		draw(32,28,36,17,3,"ECA355")
 		-- Both outlines first, then both fills, so no line crosses the top of the roof.

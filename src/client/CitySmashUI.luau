@@ -60,7 +60,7 @@ function CitySmashUI.click(part: BasePart?, style: string?): boolean
 		return false
 	end
 	if ToolSwing.play(style) then
-		task.delay(if style then ToolSwing.PRY_IMPACT else ToolSwing.IMPACT, function()
+		task.delay(ToolSwing.impact(style), function()
 			if part.Parent then
 				smash:FireServer(part)
 			end
@@ -132,6 +132,16 @@ function handlers.hit(part: BasePart, who: Player, health: number, from: Vector3
 	if who == player then
 		EffectKit.shake(0.7)
 	end
+end
+
+-- Dynamite going off.
+function handlers.blast(position: Vector3)
+	if distanceTo(position) > FAR then
+		return
+	end
+	EffectKit.play(SOUNDS.crash, position, 1.35)
+	cloud(position, 8, 14)
+	shake(position, 2, 0.5, 90)
 end
 
 handlers["break"] = function(position: Vector3, material: string, kind: string, chips: { Color3 }?)

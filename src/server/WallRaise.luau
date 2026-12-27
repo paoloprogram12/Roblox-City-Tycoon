@@ -16,8 +16,8 @@ local ToolCatalog = require(ReplicatedStorage.Shared.ToolCatalog)
 local WallShape = require(ReplicatedStorage.Shared.WallShape)
 
 -- How it feels. These are the numbers to play with.
-local BOARD_WORK = 1 -- hits per board with the free hammer
-local BRACE_WORK = 2 -- hits to nail a standing wall to the floor
+local BOARD_WORK = 3 -- hits per board with the first tool
+local BRACE_WORK = 4 -- hits to nail a standing wall to the floor
 local PUSH_SPEED = 48 -- degrees a second once the weight is off
 local HEAVY = 0.7 -- how much slower it is at the bottom (0 = the same all the way, 1 = won't move)
 local TEAMWORK = 0.8 -- two people are almost twice as fast (1 = exactly twice)
@@ -37,6 +37,7 @@ remotes.Parent = ReplicatedStorage
 local work = Instance.new("RemoteEvent")
 work.Name = "WallWork" -- to the server: "hit", wall, board / "push", wall / "release". Back: a message
 work.Parent = remotes
+local Blast = require(script.Parent.Blast)
 local fx = Instance.new("RemoteEvent")
 fx.Name = "WallFX"
 fx.Parent = remotes
@@ -250,23 +251,35 @@ local function hit(player: Player, wall: Wall, part: any)
 		work:FireClient(player, why)
 		return
 	end
-	lastSwing[player] = now + SWING_COOLDOWN
+	lastSwing[player] = now + ToolCatalog.cooldown(entry, SWING_COOLDOWN)
 
 	if state == "Nail" then
-		board.work = math.min(board.goal, board.work + entry.power)
-		local done = board.work >= board.goal
-		local offset = board.loose:Lerp(board.offset, board.work / board.goal)
-		part:SetAttribute("Offset", offset)
-		part.CFrame = wall.model:GetAttribute("Hinge") * WallShape.turn(0) * offset
-		if done then
-			part:SetAttribute("Loose", nil)
-			part.Color = board.item.color
-			wall.left -= 1
-			if wall.left == 0 then
-				setState(wall, "Raise")
+		local struck = { part }
+		for other, info in if entry.count > 1 then wall.boards else {} do
+			if other ~= part and #struck < entry.count and info.work < info.goal and not other:GetAttribute("Missing") then
+				table.insert(struck, other)
 			end
 		end
-		fx:FireAllClients("nail", wall.model, part, player, done)
+		if entry.count > 1 then
+			Blast.ring(part.Position, 8 + entry.count, entry)
+		end
+		for _, each in struck do
+			local info = wall.boards[each]
+			info.work = math.min(info.goal, info.work + entry.power)
+			local done = info.work >= info.goal
+			local offset = info.loose:Lerp(info.offset, info.work / info.goal)
+			each:SetAttribute("Offset", offset)
+			each.CFrame = wall.model:GetAttribute("Hinge") * WallShape.turn(0) * offset
+			if done then
+				each:SetAttribute("Loose", nil)
+				each.Color = info.item.color
+				wall.left -= 1
+				if wall.left == 0 then
+					setState(wall, "Raise")
+				end
+			end
+			fx:FireAllClients("nail", wall.model, each, player, done)
+		end
 	else
 		wall.hits = math.min(BRACE_WORK, wall.hits + entry.power)
 		wall.model:SetAttribute("Hits", wall.hits)

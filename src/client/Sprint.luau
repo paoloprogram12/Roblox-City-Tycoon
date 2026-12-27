@@ -7,10 +7,10 @@ local RunService = game:GetService("RunService")
 local StarterPlayer = game:GetService("StarterPlayer")
 local UserInputService = game:GetService("UserInputService")
 
+local ToolCatalog = require(game:GetService("ReplicatedStorage").Shared.ToolCatalog)
 local BuildMode = require(script.Parent.BuildMode)
 
 local WALK = StarterPlayer.CharacterWalkSpeed
-local SPRINT = 28 -- walking is 16
 local VIEW, SPRINT_VIEW = 70, 78 -- the camera widens a little, so it feels fast
 local EASE = 8 -- how quickly the camera widens and goes back
 local ACTION = "Sprint"
@@ -42,7 +42,11 @@ function Sprint.start()
 			toggled = false
 		end
 		local sprinting = held or toggled
-		local speed = if sprinting then SPRINT else WALK
+		local speed = if sprinting then ToolCatalog.current(player, "Shoes").stat else WALK -- 28 at first; walking is 16
+		local push = player:GetAttribute("Pushing") -- a share of your speed, or the speed of what you drive
+		if push then
+			speed = if push > 2 then push else speed * push
+		end
 		if humanoid.WalkSpeed ~= speed then
 			humanoid.WalkSpeed = speed
 		end

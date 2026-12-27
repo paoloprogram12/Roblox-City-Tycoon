@@ -213,14 +213,14 @@ function actions.tap(player, site, block, right)
 	if not StoneCatalog.near(root.Position, block, StoneCatalog.REACH) then
 		return "Move closer"
 	end
-	lastSwing[player] = now + SWING_COOLDOWN
+	lastSwing[player] = now + ToolCatalog.cooldown(entry, SWING_COOLDOWN)
 	local side = if right == true then "Right" else "Left"
 	local left = block:GetAttribute(side)
 	if left <= 0 then
 		fx:FireAllClients("tap", block, player, false, right == true)
 		return "That side is already down. Tap the other one"
 	end
-	block:SetAttribute(side, math.max(left - entry.power, 0))
+	block:SetAttribute(side, math.max(left - math.floor(entry.power), 0))
 	block.CFrame = at * StoneCatalog.seat(block.Size, block:GetAttribute("Left"), block:GetAttribute("Right"))
 	local level = block:GetAttribute("Left") == 0 and block:GetAttribute("Right") == 0
 	fx:FireAllClients("tap", block, player, level, right == true)

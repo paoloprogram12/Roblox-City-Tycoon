@@ -104,7 +104,7 @@ function StoneWork.swing(): boolean
 	end
 	if ToolSwing.play() then
 		if current.reachable then
-			task.delay(ToolSwing.IMPACT, function()
+			task.delay(ToolSwing.impact(), function()
 				work:FireServer("tap", current.site, current.part, current.right)
 			end)
 		else
@@ -261,7 +261,7 @@ function StoneWork.start()
 		elseif what == "block" then
 			local left, right = current.part:GetAttribute("Left"), current.part:GetAttribute("Right")
 			local high = if left > right then "left" else "right"
-			text = if not hammerInHand() then "Take out your hammer" elseif not current.reachable then "Move closer" else `Tap the high side until it's level`
+			text = if not hammerInHand() then "Take out your building tool" elseif not current.reachable then "Move closer" else `Tap the high side until it's level`
 			hint.show(`Row {site:GetAttribute("Row")}/{site:GetAttribute("Rows")}:  Blocks`, text, site:GetAttribute("Done") / site:GetAttribute("Goal"))
 			-- The bubble goes to the high side, whichever way round you're looking at the wall.
 			local flip = if (current.part.CFrame.RightVector):Dot(workspace.CurrentCamera.CFrame.RightVector) >= 0 then 1 else -1
@@ -271,7 +271,7 @@ function StoneWork.start()
 		elseif mortar then
 			text = "Take some mortar from the pile"
 		elseif loose > 0 and empty == 0 then
-			text = "Tap the crooked blocks level with your hammer"
+			text = "Tap the crooked blocks level with your building tool"
 		else
 			text = if loose > 0 then "Get another block, or tap the crooked ones" else "Take a stone block from the pile"
 		end

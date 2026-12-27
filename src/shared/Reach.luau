@@ -13,7 +13,7 @@ export type Rule = { reach: number, height: number, angle: number, far: string, 
 
 Reach.HAMMER = {
 	reach = 6, height = 16, angle = 70,
-	far = "Move closer to hammer", turn = "Face the section to hammer it",
+	far = "Move closer to fasten it", turn = "Face the section to fasten it",
 } :: Rule
 Reach.PLACE = {
 	reach = 10, height = 16, angle = 70, -- far enough to reach the ridge from beside the walls

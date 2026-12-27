@@ -18,9 +18,9 @@ export type Kind = {
 }
 
 ResourceCatalog.kinds = {
-	Tree = { folder = "Oaks", tool = "axe", material = "Wood", health = 6, drops = { 3, 4 }, verb = "chop", scale = { 0.8, 1.15 } },
-	Rock = { folder = "Stones", tool = "pickaxe", material = "Stone", health = 5, drops = { 2, 3 }, verb = "mine", scale = { 0.75, 1.25 } },
-	Ore = { folder = "IronOre", tool = "pickaxe", material = "Metal", health = 7, drops = { 2, 3 }, verb = "mine", scale = { 0.85, 1.15 } },
+	Tree = { folder = "Oaks", tool = "axe", material = "Wood", health = 12, drops = { 3, 4 }, verb = "chop", scale = { 0.8, 1.15 } },
+	Rock = { folder = "Stones", tool = "pickaxe", material = "Stone", health = 12, drops = { 2, 3 }, verb = "mine", scale = { 0.75, 1.25 } },
+	Ore = { folder = "IronOre", tool = "pickaxe", material = "Metal", health = 18, drops = { 2, 3 }, verb = "mine", scale = { 0.85, 1.15 } },
 } :: { [string]: Kind }
 
 -- How a plot gets covered. One resource per CELL x CELL square (some squares stay empty),
