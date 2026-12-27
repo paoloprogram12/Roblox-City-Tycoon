@@ -1,0 +1,314 @@
+[
+ {
+  "name": "HouseMailbox_01_Post",
+  "kind": "Post",
+  "material": "Wood",
+  "color": "F7F6F8",
+  "center": [
+   0.0,
+   1.24,
+   -0.0
+  ],
+  "size": [
+   0.6,
+   2.48,
+   0.6
+  ],
+  "pivot": [
+   0.0,
+   1.24,
+   -0.0
+  ],
+  "contacts": [
+   "HouseMailbox_02_Floor"
+  ]
+ },
+ {
+  "name": "HouseMailbox_02_Floor",
+  "kind": "Floor",
+  "material": "Metal",
+  "color": "F7F6F8",
+  "center": [
+   0.0,
+   2.54,
+   -0.04
+  ],
+  "size": [
+   2.0,
+   0.12,
+   2.48
+  ],
+  "pivot": [
+   0.0,
+   2.54,
+   -0.04
+  ],
+  "contacts": [
+   "HouseMailbox_01_Post",
+   "HouseMailbox_03_Side",
+   "HouseMailbox_04_Side",
+   "HouseMailbox_06_Back",
+   "HouseMailbox_07_Frame"
+  ]
+ },
+ {
+  "name": "HouseMailbox_03_Side",
+  "kind": "Side",
+  "material": "Metal",
+  "color": "F7F6F8",
+  "center": [
+   -0.94,
+   3.16,
+   -0.04
+  ],
+  "size": [
+   0.12,
+   1.12,
+   2.48
+  ],
+  "pivot": [
+   -0.94,
+   3.16,
+   -0.04
+  ],
+  "contacts": [
+   "HouseMailbox_02_Floor",
+   "HouseMailbox_05_Roof",
+   "HouseMailbox_06_Back",
+   "HouseMailbox_07_Frame"
+  ]
+ },
+ {
+  "name": "HouseMailbox_04_Side",
+  "kind": "Side",
+  "material": "Metal",
+  "color": "F7F6F8",
+  "center": [
+   0.94,
+   3.16,
+   -0.04
+  ],
+  "size": [
+   0.12,
+   1.12,
+   2.48
+  ],
+  "pivot": [
+   0.94,
+   3.16,
+   -0.04
+  ],
+  "contacts": [
+   "HouseMailbox_02_Floor",
+   "HouseMailbox_05_Roof",
+   "HouseMailbox_06_Back",
+   "HouseMailbox_07_Frame",
+   "HouseMailbox_10_Axle"
+  ]
+ },
+ {
+  "name": "HouseMailbox_05_Roof",
+  "kind": "Roof",
+  "material": "Metal",
+  "color": "F7F6F8",
+  "center": [
+   0.0,
+   4.22,
+   -0.04
+  ],
+  "size": [
+   1.99687,
+   1.0,
+   2.48
+  ],
+  "pivot": [
+   0.0,
+   4.22,
+   -0.04
+  ],
+  "contacts": [
+   "HouseMailbox_03_Side",
+   "HouseMailbox_04_Side",
+   "HouseMailbox_06_Back",
+   "HouseMailbox_07_Frame"
+  ]
+ },
+ {
+  "name": "HouseMailbox_06_Back",
+  "kind": "Back",
+  "material": "Metal",
+  "color": "F7F6F8",
+  "center": [
+   0.0,
+   3.6,
+   -1.34
+  ],
+  "size": [
+   2.0,
+   2.24,
+   0.12
+  ],
+  "pivot": [
+   0.0,
+   3.6,
+   -1.34
+  ],
+  "contacts": [
+   "HouseMailbox_02_Floor",
+   "HouseMailbox_03_Side",
+   "HouseMailbox_04_Side",
+   "HouseMailbox_05_Roof"
+  ]
+ },
+ {
+  "name": "HouseMailbox_07_Frame",
+  "kind": "Frame",
+  "material": "Metal",
+  "color": "F7F6F8",
+  "center": [
+   0.0,
+   3.6,
+   1.3
+  ],
+  "size": [
+   2.0,
+   2.24,
+   0.2
+  ],
+  "pivot": [
+   0.0,
+   3.6,
+   1.3
+  ],
+  "contacts": [
+   "HouseMailbox_02_Floor",
+   "HouseMailbox_03_Side",
+   "HouseMailbox_04_Side",
+   "HouseMailbox_05_Roof",
+   "HouseMailbox_08_Door"
+  ]
+ },
+ {
+  "name": "HouseMailbox_08_Door",
+  "kind": "Door",
+  "material": "Metal",
+  "color": "FDFBFA",
+  "center": [
+   0.0,
+   3.587,
+   1.268
+  ],
+  "size": [
+   1.508,
+   1.774,
+   0.116
+  ],
+  "pivot": [
+   0.0,
+   2.7,
+   1.326
+  ],
+  "contacts": [
+   "HouseMailbox_07_Frame",
+   "HouseMailbox_09_Handle"
+  ]
+ },
+ {
+  "name": "HouseMailbox_09_Handle",
+  "kind": "Handle",
+  "material": "Metal",
+  "color": "383638",
+  "center": [
+   0.0,
+   3.805,
+   1.4155
+  ],
+  "size": [
+   0.47,
+   0.23,
+   0.179
+  ],
+  "pivot": [
+   0.0,
+   3.805,
+   1.4155
+  ],
+  "contacts": [
+   "HouseMailbox_08_Door"
+  ]
+ },
+ {
+  "name": "HouseMailbox_10_Axle",
+  "kind": "Axle",
+  "material": "Metal",
+  "color": "E82E27",
+  "center": [
+   1.0325,
+   3.23,
+   0.62
+  ],
+  "size": [
+   0.065,
+   0.31,
+   0.31
+  ],
+  "pivot": [
+   1.0325,
+   3.23,
+   0.62
+  ],
+  "contacts": [
+   "HouseMailbox_04_Side",
+   "HouseMailbox_11_Flag"
+  ]
+ },
+ {
+  "name": "HouseMailbox_11_Flag",
+  "kind": "Flag",
+  "material": "Metal",
+  "color": "E82E27",
+  "center": [
+   1.1175,
+   3.79,
+   0.2325
+  ],
+  "size": [
+   0.105,
+   1.32,
+   0.945
+  ],
+  "pivot": [
+   1.1175,
+   3.23,
+   0.62
+  ],
+  "contacts": [
+   "HouseMailbox_10_Axle",
+   "HouseMailbox_12_Button"
+  ]
+ },
+ {
+  "name": "HouseMailbox_12_Button",
+  "kind": "Button",
+  "material": "Metal",
+  "color": "E82E27",
+  "center": [
+   1.2275,
+   3.23,
+   0.62
+  ],
+  "size": [
+   0.115,
+   0.43,
+   0.43
+  ],
+  "pivot": [
+   1.2275,
+   3.23,
+   0.62
+  ],
+  "contacts": [
+   "HouseMailbox_11_Flag"
+  ]
+ }
+]

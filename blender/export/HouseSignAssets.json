@@ -1,0 +1,18 @@
+{
+ "model": "90532540451520",
+ "texture": "",
+ "meshes": {
+  "HouseSign_01_Post": "rbxassetid://73978693285961",
+  "HouseSign_02_Rail": "rbxassetid://86625616709063",
+  "HouseSign_03_Rail": "rbxassetid://89457454162282",
+  "HouseSign_04_Stile": "rbxassetid://89692539347181",
+  "HouseSign_05_Stile": "rbxassetid://107074032019880",
+  "HouseSign_06_Board": "rbxassetid://120819525164718",
+  "HouseSign_07_LetterV": "rbxassetid://92031332998129",
+  "HouseSign_08_LetterA": "rbxassetid://77127986874712",
+  "HouseSign_09_LetterC": "rbxassetid://70655483838040",
+  "HouseSign_10_LetterA": "rbxassetid://90175462518612",
+  "HouseSign_11_LetterN": "rbxassetid://125113715674355",
+  "HouseSign_12_LetterT": "rbxassetid://71824605578408"
+ }
+}

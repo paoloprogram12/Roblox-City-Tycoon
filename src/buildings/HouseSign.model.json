@@ -1,0 +1,711 @@
+{
+  "className": "Model",
+  "properties": {
+    "WorldPivot": {
+      "CFrame": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "orientation": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "children": [
+    {
+      "name": "Pieces",
+      "className": "Folder",
+      "children": [
+        {
+          "name": "HouseSign_01_Post",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Post",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://73978693285961",
+            "Size": [
+              0.64,
+              2.45,
+              0.64
+            ],
+            "InitialSize": [
+              0.64,
+              2.45,
+              0.64
+            ],
+            "Color": [
+              0.9686274509803922,
+              0.9647058823529412,
+              0.9725490196078431
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  1.225,
+                  0.0
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "HouseSign_02_Rail",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Rail",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://86625616709063",
+            "Size": [
+              4.64,
+              0.25,
+              0.62
+            ],
+            "InitialSize": [
+              4.64,
+              0.25,
+              0.62
+            ],
+            "Color": [
+              0.9686274509803922,
+              0.9647058823529412,
+              0.9725490196078431
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  2.575,
+                  0.0
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "HouseSign_03_Rail",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Rail",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://89457454162282",
+            "Size": [
+              4.64,
+              0.25,
+              0.62
+            ],
+            "InitialSize": [
+              4.64,
+              0.25,
+              0.62
+            ],
+            "Color": [
+              0.9686274509803922,
+              0.9647058823529412,
+              0.9725490196078431
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  4.645,
+                  0.0
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "HouseSign_04_Stile",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Stile",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://89692539347181",
+            "Size": [
+              0.25,
+              1.82,
+              0.62
+            ],
+            "InitialSize": [
+              0.25,
+              1.82,
+              0.62
+            ],
+            "Color": [
+              0.9686274509803922,
+              0.9647058823529412,
+              0.9725490196078431
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  2.195,
+                  3.61,
+                  0.0
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "HouseSign_05_Stile",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Stile",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://107074032019880",
+            "Size": [
+              0.25,
+              1.82,
+              0.62
+            ],
+            "InitialSize": [
+              0.25,
+              1.82,
+              0.62
+            ],
+            "Color": [
+              0.9686274509803922,
+              0.9647058823529412,
+              0.9725490196078431
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -2.195,
+                  3.61,
+                  0.0
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "HouseSign_06_Board",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Board",
+            "Resource": "Metal",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://120819525164718",
+            "Size": [
+              4.14,
+              1.82,
+              0.45
+            ],
+            "InitialSize": [
+              4.14,
+              1.82,
+              0.45
+            ],
+            "Color": [
+              0.8509803921568627,
+              0.043137254901960784,
+              0.07450980392156863
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  3.61,
+                  0.0
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "HouseSign_07_LetterV",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "LetterV",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://92031332998129",
+            "Size": [
+              0.60125,
+              0.82,
+              0.045
+            ],
+            "InitialSize": [
+              0.60125,
+              0.82,
+              0.045
+            ],
+            "Color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  1.53618,
+                  3.61,
+                  -0.2475
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "HouseSign_08_LetterA",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "LetterA",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://77127986874712",
+            "Size": [
+              0.60125,
+              0.82,
+              0.045
+            ],
+            "InitialSize": [
+              0.60125,
+              0.82,
+              0.045
+            ],
+            "Color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.879,
+                  3.61,
+                  -0.2475
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "HouseSign_09_LetterC",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "LetterC",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://70655483838040",
+            "Size": [
+              0.5502,
+              0.82,
+              0.045
+            ],
+            "InitialSize": [
+              0.5502,
+              0.82,
+              0.045
+            ],
+            "Color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.2493,
+                  3.61,
+                  -0.2475
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "HouseSign_10_LetterA",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "LetterA",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://90175462518612",
+            "Size": [
+              0.60125,
+              0.82,
+              0.045
+            ],
+            "InitialSize": [
+              0.60125,
+              0.82,
+              0.045
+            ],
+            "Color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.382,
+                  3.61,
+                  -0.2475
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "HouseSign_11_LetterN",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "LetterN",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://125113715674355",
+            "Size": [
+              0.5518,
+              0.82,
+              0.045
+            ],
+            "InitialSize": [
+              0.5518,
+              0.82,
+              0.045
+            ],
+            "Color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -1.0125,
+                  3.61,
+                  -0.2475
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "HouseSign_12_LetterT",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "LetterT",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://71824605578408",
+            "Size": [
+              0.4984,
+              0.82,
+              0.045
+            ],
+            "InitialSize": [
+              0.4984,
+              0.82,
+              0.045
+            ],
+            "Color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -1.5896,
+                  3.61,
+                  -0.2475
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        }
+      ]
+    }
+  ]
+}

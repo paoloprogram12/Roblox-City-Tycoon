@@ -1,0 +1,308 @@
+[
+ {
+  "name": "HouseSign_01_Post",
+  "kind": "Post",
+  "material": "Wood",
+  "color": "F7F6F8",
+  "center": [
+   0.0,
+   1.225,
+   -0.0
+  ],
+  "size": [
+   0.64,
+   2.45,
+   0.64
+  ],
+  "pivot": [
+   0.0,
+   1.225,
+   -0.0
+  ],
+  "contacts": [
+   "HouseSign_02_Rail"
+  ]
+ },
+ {
+  "name": "HouseSign_02_Rail",
+  "kind": "Rail",
+  "material": "Wood",
+  "color": "F7F6F8",
+  "center": [
+   0.0,
+   2.575,
+   -0.0
+  ],
+  "size": [
+   4.64,
+   0.25,
+   0.62
+  ],
+  "pivot": [
+   0.0,
+   2.575,
+   -0.0
+  ],
+  "contacts": [
+   "HouseSign_01_Post",
+   "HouseSign_04_Stile",
+   "HouseSign_05_Stile",
+   "HouseSign_06_Board"
+  ]
+ },
+ {
+  "name": "HouseSign_03_Rail",
+  "kind": "Rail",
+  "material": "Wood",
+  "color": "F7F6F8",
+  "center": [
+   0.0,
+   4.645,
+   -0.0
+  ],
+  "size": [
+   4.64,
+   0.25,
+   0.62
+  ],
+  "pivot": [
+   0.0,
+   4.645,
+   -0.0
+  ],
+  "contacts": [
+   "HouseSign_04_Stile",
+   "HouseSign_05_Stile",
+   "HouseSign_06_Board"
+  ]
+ },
+ {
+  "name": "HouseSign_04_Stile",
+  "kind": "Stile",
+  "material": "Wood",
+  "color": "F7F6F8",
+  "center": [
+   -2.195,
+   3.61,
+   -0.0
+  ],
+  "size": [
+   0.25,
+   1.82,
+   0.62
+  ],
+  "pivot": [
+   -2.195,
+   3.61,
+   -0.0
+  ],
+  "contacts": [
+   "HouseSign_02_Rail",
+   "HouseSign_03_Rail",
+   "HouseSign_06_Board"
+  ]
+ },
+ {
+  "name": "HouseSign_05_Stile",
+  "kind": "Stile",
+  "material": "Wood",
+  "color": "F7F6F8",
+  "center": [
+   2.195,
+   3.61,
+   -0.0
+  ],
+  "size": [
+   0.25,
+   1.82,
+   0.62
+  ],
+  "pivot": [
+   2.195,
+   3.61,
+   -0.0
+  ],
+  "contacts": [
+   "HouseSign_02_Rail",
+   "HouseSign_03_Rail",
+   "HouseSign_06_Board"
+  ]
+ },
+ {
+  "name": "HouseSign_06_Board",
+  "kind": "Board",
+  "material": "Metal",
+  "color": "D90B13",
+  "center": [
+   0.0,
+   3.61,
+   -0.0
+  ],
+  "size": [
+   4.14,
+   1.82,
+   0.45
+  ],
+  "pivot": [
+   0.0,
+   3.61,
+   -0.0
+  ],
+  "contacts": [
+   "HouseSign_02_Rail",
+   "HouseSign_03_Rail",
+   "HouseSign_04_Stile",
+   "HouseSign_05_Stile",
+   "HouseSign_07_LetterV",
+   "HouseSign_08_LetterA",
+   "HouseSign_09_LetterC",
+   "HouseSign_10_LetterA",
+   "HouseSign_11_LetterN",
+   "HouseSign_12_LetterT"
+  ]
+ },
+ {
+  "name": "HouseSign_07_LetterV",
+  "kind": "LetterV",
+  "material": "Wood",
+  "color": "FFFFFF",
+  "center": [
+   -1.53618,
+   3.61,
+   0.2475
+  ],
+  "size": [
+   0.60125,
+   0.82,
+   0.045
+  ],
+  "pivot": [
+   -1.53618,
+   3.61,
+   0.2475
+  ],
+  "contacts": [
+   "HouseSign_06_Board"
+  ]
+ },
+ {
+  "name": "HouseSign_08_LetterA",
+  "kind": "LetterA",
+  "material": "Wood",
+  "color": "FFFFFF",
+  "center": [
+   -0.879,
+   3.61,
+   0.2475
+  ],
+  "size": [
+   0.60125,
+   0.82,
+   0.045
+  ],
+  "pivot": [
+   -0.879,
+   3.61,
+   0.2475
+  ],
+  "contacts": [
+   "HouseSign_06_Board"
+  ]
+ },
+ {
+  "name": "HouseSign_09_LetterC",
+  "kind": "LetterC",
+  "material": "Wood",
+  "color": "FFFFFF",
+  "center": [
+   -0.2493,
+   3.61,
+   0.2475
+  ],
+  "size": [
+   0.5502,
+   0.82,
+   0.045
+  ],
+  "pivot": [
+   -0.2493,
+   3.61,
+   0.2475
+  ],
+  "contacts": [
+   "HouseSign_06_Board"
+  ]
+ },
+ {
+  "name": "HouseSign_10_LetterA",
+  "kind": "LetterA",
+  "material": "Wood",
+  "color": "FFFFFF",
+  "center": [
+   0.382,
+   3.61,
+   0.2475
+  ],
+  "size": [
+   0.60125,
+   0.82,
+   0.045
+  ],
+  "pivot": [
+   0.382,
+   3.61,
+   0.2475
+  ],
+  "contacts": [
+   "HouseSign_06_Board"
+  ]
+ },
+ {
+  "name": "HouseSign_11_LetterN",
+  "kind": "LetterN",
+  "material": "Wood",
+  "color": "FFFFFF",
+  "center": [
+   1.0125,
+   3.61,
+   0.2475
+  ],
+  "size": [
+   0.5518,
+   0.82,
+   0.045
+  ],
+  "pivot": [
+   1.0125,
+   3.61,
+   0.2475
+  ],
+  "contacts": [
+   "HouseSign_06_Board"
+  ]
+ },
+ {
+  "name": "HouseSign_12_LetterT",
+  "kind": "LetterT",
+  "material": "Wood",
+  "color": "FFFFFF",
+  "center": [
+   1.5896,
+   3.61,
+   0.2475
+  ],
+  "size": [
+   0.4984,
+   0.82,
+   0.045
+  ],
+  "pivot": [
+   1.5896,
+   3.61,
+   0.2475
+  ],
+  "contacts": [
+   "HouseSign_06_Board"
+  ]
+ }
+]

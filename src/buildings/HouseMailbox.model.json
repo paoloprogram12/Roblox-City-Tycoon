@@ -1,0 +1,763 @@
+{
+  "className": "Model",
+  "properties": {
+    "WorldPivot": {
+      "CFrame": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "orientation": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "children": [
+    {
+      "name": "Pieces",
+      "className": "Folder",
+      "children": [
+        {
+          "name": "HouseMailbox_01_Post",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Post",
+            "Resource": "Wood",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://85299363215417",
+            "Size": [
+              0.6,
+              2.48,
+              0.6
+            ],
+            "InitialSize": [
+              0.6,
+              2.48,
+              0.6
+            ],
+            "Color": [
+              0.9686274509803922,
+              0.9647058823529412,
+              0.9725490196078431
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  1.24,
+                  0.0
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "HouseMailbox_02_Floor",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Floor",
+            "Resource": "Metal",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://124928095251174",
+            "Size": [
+              2.0,
+              0.12,
+              2.48
+            ],
+            "InitialSize": [
+              2.0,
+              0.12,
+              2.48
+            ],
+            "Color": [
+              0.9686274509803922,
+              0.9647058823529412,
+              0.9725490196078431
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  2.54,
+                  0.04
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "HouseMailbox_03_Side",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Side",
+            "Resource": "Metal",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://92983436892367",
+            "Size": [
+              0.12,
+              1.12,
+              2.48
+            ],
+            "InitialSize": [
+              0.12,
+              1.12,
+              2.48
+            ],
+            "Color": [
+              0.9686274509803922,
+              0.9647058823529412,
+              0.9725490196078431
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.94,
+                  3.16,
+                  0.04
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "HouseMailbox_04_Side",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Side",
+            "Resource": "Metal",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://92983436892367",
+            "Size": [
+              0.12,
+              1.12,
+              2.48
+            ],
+            "InitialSize": [
+              0.12,
+              1.12,
+              2.48
+            ],
+            "Color": [
+              0.9686274509803922,
+              0.9647058823529412,
+              0.9725490196078431
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.94,
+                  3.16,
+                  0.04
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "HouseMailbox_05_Roof",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Roof",
+            "Resource": "Metal",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://83098967886634",
+            "Size": [
+              1.99687,
+              1.0,
+              2.48
+            ],
+            "InitialSize": [
+              1.99687,
+              1.0,
+              2.48
+            ],
+            "Color": [
+              0.9686274509803922,
+              0.9647058823529412,
+              0.9725490196078431
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  4.22,
+                  0.04
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "HouseMailbox_06_Back",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Back",
+            "Resource": "Metal",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://102319265304560",
+            "Size": [
+              2.0,
+              2.24,
+              0.12
+            ],
+            "InitialSize": [
+              2.0,
+              2.24,
+              0.12
+            ],
+            "Color": [
+              0.9686274509803922,
+              0.9647058823529412,
+              0.9725490196078431
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  3.6,
+                  1.34
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "HouseMailbox_07_Frame",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Frame",
+            "Resource": "Metal",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://92898984831235",
+            "Size": [
+              2.0,
+              2.24,
+              0.2
+            ],
+            "InitialSize": [
+              2.0,
+              2.24,
+              0.2
+            ],
+            "Color": [
+              0.9686274509803922,
+              0.9647058823529412,
+              0.9725490196078431
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  3.6,
+                  -1.3
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "HouseMailbox_08_Door",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Door",
+            "Resource": "Metal",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://100234178599371",
+            "Size": [
+              1.508,
+              1.774,
+              0.116
+            ],
+            "InitialSize": [
+              1.508,
+              1.774,
+              0.116
+            ],
+            "Color": [
+              0.9921568627450981,
+              0.984313725490196,
+              0.9803921568627451
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  3.587,
+                  -1.268
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true,
+            "PivotOffset": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  -0.887,
+                  -0.05800000000000005
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "HouseMailbox_09_Handle",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Handle",
+            "Resource": "Metal",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://97544027926580",
+            "Size": [
+              0.47,
+              0.23,
+              0.179
+            ],
+            "InitialSize": [
+              0.47,
+              0.23,
+              0.179
+            ],
+            "Color": [
+              0.2196078431372549,
+              0.21176470588235294,
+              0.2196078431372549
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  3.805,
+                  -1.4155
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "HouseMailbox_10_Axle",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Axle",
+            "Resource": "Metal",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://111286567687891",
+            "Size": [
+              0.065,
+              0.31,
+              0.31
+            ],
+            "InitialSize": [
+              0.065,
+              0.31,
+              0.31
+            ],
+            "Color": [
+              0.9098039215686274,
+              0.1803921568627451,
+              0.15294117647058825
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -1.0325,
+                  3.23,
+                  -0.62
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        },
+        {
+          "name": "HouseMailbox_11_Flag",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Flag",
+            "Resource": "Metal",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://104862600701971",
+            "Size": [
+              0.105,
+              1.32,
+              0.945
+            ],
+            "InitialSize": [
+              0.105,
+              1.32,
+              0.945
+            ],
+            "Color": [
+              0.9098039215686274,
+              0.1803921568627451,
+              0.15294117647058825
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -1.1175,
+                  3.79,
+                  -0.2325
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": false,
+            "PivotOffset": {
+              "CFrame": {
+                "position": [
+                  -0.0,
+                  -0.56,
+                  -0.38749999999999996
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "HouseMailbox_12_Button",
+          "className": "MeshPart",
+          "attributes": {
+            "Kind": "Button",
+            "Resource": "Metal",
+            "Breakable": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://81628709123956",
+            "Size": [
+              0.115,
+              0.43,
+              0.43
+            ],
+            "InitialSize": [
+              0.115,
+              0.43,
+              0.43
+            ],
+            "Color": [
+              0.9098039215686274,
+              0.1803921568627451,
+              0.15294117647058825
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -1.2275,
+                  3.23,
+                  -0.62
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Anchored": true,
+            "CanTouch": false,
+            "CanCollide": true
+          }
+        }
+      ]
+    }
+  ]
+}

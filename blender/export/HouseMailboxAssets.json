@@ -1,0 +1,18 @@
+{
+ "model": "117061467399611",
+ "texture": "",
+ "meshes": {
+  "HouseMailbox_01_Post": "rbxassetid://85299363215417",
+  "HouseMailbox_02_Floor": "rbxassetid://124928095251174",
+  "HouseMailbox_03_Side": "rbxassetid://92983436892367",
+  "HouseMailbox_04_Side": "rbxassetid://92983436892367",
+  "HouseMailbox_05_Roof": "rbxassetid://83098967886634",
+  "HouseMailbox_06_Back": "rbxassetid://102319265304560",
+  "HouseMailbox_07_Frame": "rbxassetid://92898984831235",
+  "HouseMailbox_08_Door": "rbxassetid://100234178599371",
+  "HouseMailbox_09_Handle": "rbxassetid://97544027926580",
+  "HouseMailbox_10_Axle": "rbxassetid://111286567687891",
+  "HouseMailbox_11_Flag": "rbxassetid://104862600701971",
+  "HouseMailbox_12_Button": "rbxassetid://81628709123956"
+ }
+}
