@@ -9,6 +9,9 @@
 --     hire       dollars to hire them, once          pay    dollars a minute while they work
 --     speed      walking speed (you walk at 16)      boxes  how many mailboxes a rent collector looks after
 --     tool       which level of tool they work like you with
+--     swing      seconds between their hits; yours take about 0.4
+--     grab       a lumberjack or miner picks up everything within this many studs at once
+--     wreck      how much harder a wrecker hits than you with the same tool
 --     breakEvery, breakTime   rests this many seconds after this many mailboxes. A builder rests
 --                after HITS_PER_BREAK times as many hits.
 --     office     the level of hiring office they turn up at     chance   how often they do
@@ -50,7 +53,7 @@ HiringCatalog.JOBS = {
 		names = { "Rocky", "Opal", "Flint", "Jade", "Clay", "Pearl", "Dusty", "Gemma" },
 	},
 	WreckingCrew = {
-		title = "wrecker", hire = 1.5, pay = 1.5, ready = true, line = "Destroy",
+		title = "wrecker", hire = 2, pay = 2, ready = true, line = "Destroy",
 		area = { icon = "WreckingBall", things = "building", building = true, ask = "Which building should I tear down?" },
 		note = "Now pick a building to tear down.",
 		names = { "Bruno", "Rhonda", "Tank", "Maxine", "Boomer", "Stella", "Dozer", "Roxy" },
@@ -88,10 +91,10 @@ function HiringCatalog.isReady(id: any): boolean
 end
 
 HiringCatalog.TIERS = {
-	{ id = "Rookie", hire = 1500, pay = 20, speed = 8, boxes = 5, tool = 1, breakEvery = 4, breakTime = 20, office = 1, chance = 3, color = "8D6E5A" },
-	{ id = "Regular", hire = 5000, pay = 60, speed = 12, boxes = 15, tool = 3, breakEvery = 12, breakTime = 15, office = 1, chance = 2, color = "4E9A3B" },
-	{ id = "Pro", hire = 15000, pay = 150, speed = 16, boxes = 40, tool = 5, office = 2, chance = 2, color = "3B7FC4" },
-	{ id = "Expert", hire = 50000, pay = 400, speed = 22, boxes = math.huge, tool = 7, office = 3, chance = 1, color = "D69A1C" },
+	{ id = "Rookie", hire = 1500, pay = 20, speed = 8, boxes = 5, tool = 1, swing = 0.75, grab = 6, wreck = 3, breakEvery = 4, breakTime = 20, office = 1, chance = 3, color = "8D6E5A" },
+	{ id = "Regular", hire = 5000, pay = 60, speed = 12, boxes = 15, tool = 3, swing = 0.65, grab = 8, wreck = 2, breakEvery = 12, breakTime = 15, office = 1, chance = 2, color = "4E9A3B" },
+	{ id = "Pro", hire = 15000, pay = 150, speed = 16, boxes = 40, tool = 5, swing = 0.52, grab = 11, wreck = 1.5, office = 2, chance = 2, color = "3B7FC4" },
+	{ id = "Expert", hire = 50000, pay = 300, speed = 22, boxes = math.huge, tool = 7, swing = 0.43, grab = 15, wreck = 1, office = 3, chance = 1, color = "D69A1C" },
 } :: { any }
 
 HiringCatalog.tierById = {}

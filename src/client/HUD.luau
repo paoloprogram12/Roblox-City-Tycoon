@@ -138,7 +138,9 @@ local function buildCashPill(parent: GuiObject)
 		end
 	end)
 
+	local LOSING = Color3.fromHex("FF7A66") -- the workers cost more than the rent
 	local function renderIncome()
+		incomeLabel.TextColor3 = if income.Value < 0 then LOSING else Color3.fromHex("B1F52E")
 		incomeLabel.Text = (if income.Value < 0 then "-" else "+") .. UIStyle.formatMoney(income.Value) .. "/min"
 	end
 	income.Changed:Connect(renderIncome)

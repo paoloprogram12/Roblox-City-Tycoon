@@ -29,11 +29,11 @@ action.Parent = remotes
 local REACH = 22 -- how close to the office you have to be
 local TICK = 0.5
 local COLLECT_TIME = 0.7 -- seconds at each mailbox
-local HAMMER_TIME = 0.75 -- seconds between a builder's hits; yours take 0.4
+local FASTEST = 0.43 -- a swing takes this long to play
 local IMPACT = 0.22 -- seconds into a swing the hammer lands (client/ToolSwing)
 local ARM = 8 -- studs a builder reaches without walking on
 local WRECK_ARM, WRECK_HIGH = 7, 8 -- studs a wrecker reaches without walking on, and how high up
-local GRAB, GRAB_TIME = 6, 0.25 -- studs a lumberjack or miner reaches for a drop, and seconds to pick it up
+local GRAB_TIME = 0.25 -- seconds to pick up what fell
 local ROLL = 24 -- studs outside the area where its logs can end up
 -- Where workers wait: beside the office, out of the way of the door. X is from its side and Z from
 -- its middle; a negative X is the other side.
@@ -119,6 +119,12 @@ local function onBreak(worker, at, often: number, keepGoing: () -> boolean, here
 		at.done = 0
 	end
 	return true
+end
+
+-- Seconds between their hits. Someone quick for their tier also swings quicker.
+local function swingTime(worker): number
+	local tier = HiringCatalog.tierById[worker.tier]
+	return math.max(tier.swing * tier.speed / worker.speed, FASTEST)
 end
 
 local jobs = {}
@@ -310,7 +316,7 @@ function jobs.Builder(player: Player, office: BasePart, worker, at, keepGoing: (
 		end
 	end
 	-- A quick worker also hammers quicker.
-	local pause = HAMMER_TIME * tier.speed / worker.speed
+	local pause = swingTime(worker)
 	npc.face(bestPart.Position)
 	while keepGoing() and best.needed() do
 		npc.swing()
@@ -401,9 +407,13 @@ local function gather(player: Player, office: BasePart, worker, at, keepGoing: (
 	at.gathering, at.drop = nil, nil
 
 	-- Drops first. Trees fall outward, so logs can end up a bit outside the area.
+	local function mine(part: Instance): boolean
+		return part:IsA("BasePart") and materials[part:GetAttribute("Material") or ""] and part:GetAttribute("OwnerUserId") == player.UserId
+			and not part:GetAttribute("Taken") and inArea(plot, area, part.Position, ROLL)
+	end
 	local found, foundAway
 	for _, part in if area then plot.Drops:GetChildren() else {} do
-		if materials[part:GetAttribute("Material") or ""] and part:GetAttribute("OwnerUserId") == player.UserId and not part:GetAttribute("Taken") and inArea(plot, area, part.Position, ROLL) then
+		if mine(part) then
 			local away, free = (part.Position - here).Magnitude, true
 			for _, other in bodies do
 				free = free and (other == at or other.drop ~= part)
@@ -419,20 +429,23 @@ local function gather(player: Player, office: BasePart, worker, at, keepGoing: (
 		local function stillThere(): boolean
 			return wanted() and found.Parent ~= nil and not found:GetAttribute("Taken")
 		end
-		if ((found.Position - here) * Vector3.new(1, 0, 1)).Magnitude > GRAB then
-			local ground = (plot:FindFirstChild("Ground") :: BasePart)
-			local y = PlotGrid.corner(ground).Position.Y
+		if ((found.Position - here) * Vector3.new(1, 0, 1)).Magnitude > tier.grab then
+			local y = PlotGrid.corner(plot:FindFirstChild("Ground") :: BasePart).Position.Y
 			local spot = Vector3.new(found.Position.X, y, found.Position.Z)
 			local back = (here - spot) * Vector3.new(1, 0, 1)
-			local stand = spot + (if back.Magnitude > 0.1 then back.Unit else Vector3.zAxis) * (GRAB - 2)
+			local stand = spot + (if back.Magnitude > 0.1 then back.Unit else Vector3.zAxis) * (tier.grab - 2)
 			if not npc.goTo(CFrame.lookAt(stand, spot), stillThere) then
 				return
 			end
 		end
 		npc.face(found.Position)
 		task.wait(GRAB_TIME)
-		if stillThere() then
-			harvest.pickUp(player, found, npc.body)
+		-- Everything they can reach from here.
+		local center = npc.position()
+		for _, part in if wanted() then plot.Drops:GetChildren() else {} do
+			if mine(part) and ((part.Position - center) * Vector3.new(1, 0, 1)).Magnitude <= tier.grab + 0.5 then
+				harvest.pickUp(player, part, npc.body)
+			end
 		end
 		return
 	end
@@ -477,7 +490,7 @@ local function gather(player: Player, office: BasePart, worker, at, keepGoing: (
 	if not npc.goTo(besideTarget(plot, target, here), standing) then
 		return
 	end
-	local pause = HAMMER_TIME * tier.speed / worker.speed
+	local pause = swingTime(worker)
 	npc.face(target:GetPivot().Position)
 	while standing() do
 		npc.swing()
@@ -538,6 +551,9 @@ function jobs.WreckingCrew(player: Player, office: BasePart, worker, at, keepGoi
 	end
 	at.doing = `Tearing it down: {math.floor((model:GetAttribute("Demolished") or 0) * 100)}%`
 	local entry = ToolCatalog.lineById.Destroy.entries[tier.tool]
+	local force = table.clone(entry) -- it's their job, so they hit harder than you
+	force.demolish *= tier.wreck
+	force.pry *= tier.wreck
 	local here = npc.position()
 	local ground = PlotGrid.corner(plot:FindFirstChild("Ground") :: BasePart).Position.Y
 
@@ -587,7 +603,7 @@ function jobs.WreckingCrew(player: Player, office: BasePart, worker, at, keepGoi
 	end
 	at.target = Blast.nearest(best, npc.position())
 	at.wrecking = model
-	local pause = math.max(HAMMER_TIME * tier.speed / worker.speed, ToolCatalog.cooldown(entry, 0))
+	local pause = math.max(swingTime(worker), ToolCatalog.cooldown(entry, 0))
 	npc.face(at.target)
 	while wanted() do
 		npc.swing(entry.style)
@@ -595,7 +611,7 @@ function jobs.WreckingCrew(player: Player, office: BasePart, worker, at, keepGoi
 		if not wanted() then
 			break
 		end
-		wreck.hit(player, model, best, entry, npc.body)
+		wreck.hit(player, model, best, force, npc.body)
 		at.done += 1
 		at.doing = `Tearing it down: {math.floor((model:GetAttribute("Demolished") or 0) * 100)}%`
 		task.wait(pause - IMPACT)

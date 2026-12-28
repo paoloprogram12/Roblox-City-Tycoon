@@ -24,6 +24,7 @@ def mesh(key,vertices,faces,tiles):
         normal=np.array(p.normal)
         axis=np.argmax(abs(normal))
         u,v=[(1,2),(0,2),(0,1)][axis]
+        if t in ('icing','pizza','bowling_ball'):u,v=0,2
         if t=='glass' and axis!=1: t=3
         raised=t=='return'
         if raised:t='brick'
@@ -31,6 +32,7 @@ def mesh(key,vertices,faces,tiles):
         for li in p.loop_indices:
             co=coords[m.loops[li].vertex_index]
             s,r=co[u],co[v]
+            if key in ('DonutLeft','SliceLeft') and t in ('icing','pizza'):s=1-s
             if t=='glass' and normal[1]>0: s=1-s
             if name in ('Warehouse','FireStation') and t==0:
                 x,y,z=xyz[m.loops[li].vertex_index]
@@ -179,6 +181,12 @@ def validate():
         for j in graph[todo.pop()]-reached:
             todo.append(j); reached.add(j)
     assert len(reached)==len(rows),[rows[i]['name'] for i in range(len(rows)) if i not in reached][:10]
+    if name in NEW_VENUES:
+        for i,r in enumerate(rows):
+            if r['kind']!='Decor':continue
+            supports=[rows[j] for j in graph[i]
+                      if rows[j]['kind'] in ('Panel','Slab') and not rows[j]['parent']]
+            assert len(supports)==1,(r['name'],[s['name'] for s in supports])
     def clear(lo,hi):
         for r,A in zip(rows,boxes):
             if r['parent']: continue
@@ -264,6 +272,41 @@ def atlas(variants):
             for v in (34,62,90):
                 a[v:v+2,:256,:3]*=.84
                 a[v+2,:256,:3]=np.minimum(1,a[v+2,:256,:3]*1.09)
+        if name=='DonutShop':
+            # Bake the sprinkles into the front icing so neither half sheds tiny loose parts.
+            regions['icing']=(8,136,222,112)
+            regions[4]=(238,136,10,112)
+            sy,sx=np.mgrid[0:112,0:222]
+            for x,y,angle,color in [(.17,.85,.65,'FFF3CB'),(.44,.82,-.6,'80D5CD'),
+                                    (.76,.68,.85,'FFF3CB'),(.82,.47,-.6,'F8BE68'),
+                                    (.72,.29,.55,'9D568B'),(.45,.15,-.7,'80D5CD'),
+                                    (.18,.13,.35,'FFF3CB')]:
+                dx=(sx-x*222)/222
+                dy=(sy-y*112)/112
+                along=dx*math.cos(angle)+dy*math.sin(angle)
+                across=-dx*math.sin(angle)+dy*math.cos(angle)
+                sprinkle=np.hypot(along-np.clip(along,-.045,.045),across)<.019
+                a[136:248,8:230,:3][sprinkle]=[int(color[j:j+2],16)/255 for j in (0,2,4)]
+        if name=='PizzaPlace':
+            regions['pizza']=(520,136,222,112)
+            regions[6]=(750,136,10,112)
+            sy,sx=np.mgrid[0:112,0:222]
+            px=(sx+.5)/222
+            pz=(sy+.5)/112
+            face=a[136:248,520:742,:3]
+            face[:]=[1,.77,.29]
+            crust=(pz>.91-.12*px)|(px>1.055*pz+.075)|(pz<.045)
+            face[crust]=[.79,.39,.14]
+            for x,z in [(.24,.30),(.37,.55),(.68,.74),(.15,.79)]:
+                topping=((px-x)*4.6)**2+((pz-z)*8.8)**2<.51**2
+                face[topping & ~crust]=[.76,.15,.12]
+        if name=='BowlingAlley':
+            regions['bowling_ball']=(520,8,222,112)
+            regions[2]=(750,8,10,112)
+            sy,sx=np.mgrid[0:112,0:222]
+            for x,z in [(.40,.68),(.61,.68),(.51,.51)]:
+                hole=((sx/222-x)*5.9)**2+((sy/112-z)*5.77)**2<.29**2
+                a[8:120,520:742,:3][hole]=[.045,.034,.11]
         if first is None:first=a.copy()
         else:
             diff=(a!=first).any(2)
@@ -667,9 +710,10 @@ SHOPS['FireStation']=(fire_station,[
 
 
 # Single-storey shops use the Diner's wall grid and sliding helpers.
-VENUES=('Bank','MovieTheater','Arcade')
+NEW_VENUES=('PoliceStation','DonutShop','PizzaPlace','BowlingAlley')
+VENUES=('Bank','MovieTheater','Arcade')+NEW_VENUES
 
-def venue_shell(rim_tile,base_tile,glazed=False):
+def venue_shell(rim_tile,base_tile,glazed=False,split_trim=False):
     box('Column',1)
     box('Slab',7)
     box('Pane','glass')
@@ -695,9 +739,15 @@ def venue_shell(rim_tile,base_tile,glazed=False):
         put('Plain','Panel',(7.5*s,14.5,6),(15,1,12),2)
         for y in (-7,7):
             put('Plain','Panel',(14.5*s,y,6),(14,1,12),1 if s>0 else 3)
-        put('Rim','Rim',(0,s*14.3,12.7),(30,1.4,1.4),decor=True)
-        put('Rim','Rim',(s*14.3,0,12.7),(27.2,1.4,1.4),1,decor=True)
-        put('Base','Base',(s*15.14,0,.55),(30,.28,1.1),1,decor=True)
+        if split_trim:
+            for half in (-1,1):
+                put('Rim','Rim',(half*7,s*13.35,12.7),(14,1.3,1.4),decor=True)
+                put('Rim','Rim',(s*13.35,half*6.35,12.7),(12.7,1.3,1.4),1,decor=True)
+                put('Base','Base',(s*15.14,half*7,.55),(14,.28,1.1),1,decor=True)
+        else:
+            put('Rim','Rim',(0,s*14.3,12.7),(30,1.4,1.4),decor=True)
+            put('Rim','Rim',(s*14.3,0,12.7),(27.2,1.4,1.4),1,decor=True)
+            put('Base','Base',(s*15.14,0,.55),(30,.28,1.1),1,decor=True)
         put('Base','Base',(s*7.5,15.14,.55),(15,.28,1.1),decor=True)
         put('Base','Base',(s*11.25,-15.14,.55),(7.5,.28,1.1),decor=True)
     door=put('Door','Door',(0,-14.5,6),(10,1,12))
@@ -738,7 +788,7 @@ def bank():
     check_store(decor_count=16)
 
 
-def turned_detail(key,profile,tile,front=False):
+def turned_detail(key,profile,tile,front=False,front_tile=None):
     verts=[]
     n=16
     for radius,z in profile:
@@ -747,13 +797,16 @@ def turned_detail(key,profile,tile,front=False):
             y=radius*math.sin(math.tau*i/n)
             verts.append((x,-z,y) if front else (x,y,z))
     faces=[tuple(reversed(range(n)))]
+    tiles=[tile]
     for j in range(len(profile)-1):
         for i in range(n):
             a=j*n+i
             b=j*n+(i+1)%n
             faces.append((a,b,b+n,a+n))
+            tiles.append(front_tile if front_tile and math.sin(math.tau*(i+.5)/n)<-.35 else tile)
     faces.append(tuple(range(len(verts)-n,len(verts))))
-    mesh(key,verts,faces,[tile]*len(faces))
+    tiles.append(tile)
+    mesh(key,verts,faces,tiles)
 
 
 def movie_theater():
@@ -795,13 +848,166 @@ def venue_palettes(options):
             for suffix,wall,accent,secondary in options]
 
 
+def police_station():
+    venue_shell(4,4,glazed=True,split_trim=True)
+    box('Sign',5)
+    put('Sign','Sign',(0,-15.28,10.8),(9.6,.56,1.8),decor=True)
+    for key,tile in [('SirenRed',6),('SirenBlue',3)]:
+        solid(key,[(0,4.7,0,3.25,0,.62,2),(.27,4.43,.22,3.03,.62,2.32,tile),
+                   (.43,4.27,.38,2.87,2.32,2.48,tile)])
+    for index,x in enumerate((-8.4,-2.8,2.8,8.4)):
+        key='SirenRed' if index%2==0 else 'SirenBlue'
+        put(key,'Siren',(x,-4.8,13.24),decor=True)
+    check_store(decor_count=21)
+
+
+def police_palettes():
+    return [(suffix,[wall,'CBCCD2','313B4C','3486E3',accent,'FAF9F0','F24743','414A58'])
+            for suffix,wall,accent in [('', '233B63','F4F0E6'),
+                                       ('Slate','45546D','E3EBF4'),
+                                       ('Midnight','17263E','B7CBDF')]]
+
+
+def donut_half(key,side):
+    # Each capped piece has a flat foot on its own half of the roof.
+    arcs,sides=16,12
+    vertices=[]
+    for i in range(arcs+1):
+        angle=math.pi*i/arcs
+        for j in range(sides):
+            turn=math.tau*j/sides
+            radius=3.24+1.18*math.cos(turn)
+            vertices.append((side*radius*math.sin(angle),1.14*math.sin(turn),
+                             max(-4,radius*math.cos(angle))))
+    faces=[tuple(range(sides))]
+    tiles=[5]
+    for i,j in product(range(arcs),range(sides)):
+        a=i*sides+j
+        b=i*sides+(j+1)%sides
+        faces.append((a,a+sides,b+sides,b))
+        tiles.append('icing' if j>=sides//2 else 5)
+    faces.append(tuple(range(len(vertices)-1,len(vertices)-sides-1,-1)))
+    tiles.append(5)
+    if side<0:faces=[face[::-1] for face in faces]
+    mesh(key,vertices,faces,tiles)
+
+
+def donut_shop():
+    venue_shell(4,4,glazed=True,split_trim=True)
+    box('Sign',4)
+    put('Sign','Sign',(0,-15.29,10.87),(9.6,.58,1.9),decor=True)
+    for side,key in [(-1,'DonutLeft'),(1,'DonutRight')]:
+        donut_half(key,side)
+        put(key,'Donut',(side*sizes[key][0]/2,-4.7,12+sizes[key][2]/2),decor=True)
+    check_store(decor_count=19)
+
+
+def canvas_awning(key,width,tiles):
+    # A sloping canopy and short straight valance form a single closed solid.
+    profile=[(0,0),(-1.8,-.2),(-1.8,.36),(0,.79)]
+    vertices=[(width*i/len(tiles),y,z)
+              for i in range(len(tiles)+1) for y,z in profile]
+    faces=[(0,1,2,3)]
+    colors=[tiles[0]]
+    for i,tile in enumerate(tiles):
+        for j in range(4):
+            a=4*i+j
+            b=4*i+(j+1)%4
+            faces.append((b,a,a+4,b+4))
+            colors.append(tile)
+    faces.append(tuple(range(len(vertices)-1,len(vertices)-5,-1)))
+    colors.append(tiles[-1])
+    mesh(key,vertices,faces,colors)
+
+
+def pizza_slice_half(key,side):
+    # Both solids have a small flat tip against the roof. The toppings are baked.
+    outline=[(0,0),(.62,0),(4.6,7.76),(3.18,8.36),(1.65,8.68),(0,8.8)]
+    vertices=[(side*x,y,z) for y in (-.75,.75) for x,z in outline]
+    n=len(outline)
+    faces=[tuple(range(n)),tuple(reversed(range(n,2*n)))]
+    for i in range(n):
+        j=(i+1)%n
+        faces.append((i,i+n,j+n,j))
+    if side<0:faces=[face[::-1] for face in faces]
+    mesh(key,vertices,faces,['pizza']+[6]*(len(faces)-1))
+
+
+def pizza_place():
+    venue_shell(5,5,glazed=True,split_trim=True)
+    box('Sign',1)
+    put('Sign','Sign',(0,-15.28,11.15),(9.4,.56,1.3),decor=True)
+    canvas_awning('Awning',9.96,(4,1,5,1))
+    for x in (-10,0,10):
+        put('Awning','Awning',(x,-15.9,9.855),decor=True)
+    for side,key in [(-1,'SliceLeft'),(1,'SliceRight')]:
+        pizza_slice_half(key,side)
+        put(key,'Slice',(side*2.3,-4.8,16.4),decor=True)
+    check_store(decor_count=22)
+
+
+def pizza_palettes():
+    return [(suffix,[wall,'FFF4DD','3B4050','26445C',red,green,'DF8F3E','555A58'])
+            for suffix,wall,red,green in [('', 'D64E42','E53E36','39834E'),
+                ('Cream','F4E5C7','C63C32','42794F'),('Green','A9C19A','DB5145','306944')]]
+
+
+def bowling_pin_half(key,side):
+    profile=[(1.25,0),(1.78,.4),(2.14,1.4),(2.19,2.45),(1.91,3.48),
+             (1.33,4.62),(.79,5.65),(.73,6.23),(.83,6.82),
+             (1.16,7.48),(1.14,8.15),(.85,8.56),(.37,8.72)]
+    count=9
+    vertices=[]
+    for radius,z in profile:
+        for i in range(count):
+            angle=math.pi*i/(count-1)
+            vertices.append((side*radius*math.sin(angle),radius*math.cos(angle),z))
+    faces=[tuple(range(count))]
+    tiles=[6]
+    for i,j in product(range(len(profile)-1),range(count-1)):
+        a=i*count+j
+        faces.append((a,a+count,a+count+1,a+1))
+        tiles.append(4 if i in (6,8) else 6)
+    faces.append(tuple(range(len(vertices)-1,len(vertices)-count-1,-1)))
+    faces.append(tuple(range(len(vertices)-count,-1,-count))+
+                 tuple(range(count-1,len(vertices),count)))
+    tiles.extend([6,6])
+    if side<0:faces=[face[::-1] for face in faces]
+    mesh(key,vertices,faces,tiles)
+
+
+def bowling_alley():
+    venue_shell(4,4,glazed=True,split_trim=True)
+    box('Sign',4)
+    put('Sign','Sign',(0,-15.29,10.85),(9.6,.58,1.9),decor=True)
+    for side,key in [(-1,'PinLeft'),(1,'PinRight')]:
+        bowling_pin_half(key,side)
+        put(key,'Pin',(-4.8+side*sizes[key][0]/2,-5.3,12+sizes[key][2]/2),decor=True)
+    turned_detail('Ball',[(1.50,0),(2.25,.44),(2.75,1.4),(2.94,2.6),
+                          (2.78,3.93),(2.17,4.95),(1.23,5.59),(.45,5.77)],2,
+                  front_tile='bowling_ball')
+    put('Ball','Ball',(4.3,-5.4,12+sizes['Ball'][2]/2),decor=True)
+    check_store(decor_count=20)
+
+
+def bowling_palettes():
+    return [(suffix,[wall,'E7E6E6','453E73','26445C',accent,'FFF0CC','FFF3DF','555968'])
+            for suffix,wall,accent in [('', '32BCB9','FF8544'),
+                ('Mint','64CEC4','EC713A'),('Lagoon','278D9E','FAB362')]]
+
+
 SHOPS.update({
     'Bank':(bank,venue_palettes([('','EACFA8','285843','F7E2BC'),
         ('Navy','D2D5D9','283E65','E7E7E3'),('Burgundy','E2B797','742D42','F3D6B0')])),
     'MovieTheater':(movie_theater,venue_palettes([('','8D2332','E8AE40','701625'),
         ('Indigo','392D60','EEC469','221D44'),('Teal','136365','F4B757','12404B')])),
     'Arcade':(arcade,venue_palettes([('','512758','FF328F','0BE0CD'),
-        ('Blue','202E68','26BDFF','FFE249'),('Plum','40213E','FF6B39','BD7BFF')]))
+        ('Blue','202E68','26BDFF','FFE249'),('Plum','40213E','FF6B39','BD7BFF')])),
+    'PoliceStation':(police_station,police_palettes()),
+    'DonutShop':(donut_shop,venue_palettes([('','FFE8CB','F26FA7','D89850'),
+        ('Berry','FFE6E8','D95390','B98557'),('Peach','FFF2D9','F792B7','CF9052')])),
+    'PizzaPlace':(pizza_place,pizza_palettes()),
+    'BowlingAlley':(bowling_alley,bowling_palettes())
 })
 
 
@@ -905,6 +1111,15 @@ def render_views():
             elif detail in ('Console','Stick','Button','Joystick'):
                 lift={'Console':16,'Stick':19,'Button':19,'Joystick':22}[detail]
                 o.location+=Vector((x*.4,0,lift))
+            elif detail=='Siren':
+                o.location+=Vector((x*.25,0,17))
+            elif detail in ('Donut','Slice'):
+                o.location+=Vector((math.copysign(4,x),0,17))
+            elif detail in ('Pin','Ball'):
+                spread={'PinLeft':-7,'PinRight':-1,'Ball':7}[r['mesh']]
+                o.location+=Vector((spread,0,17))
+            elif detail=='Awning':
+                o.location+=Vector((x*.35,-18,3))
             else:
                 distance={'Poster':17,'Pilaster':18,'Bulb':21,'Pediment':12}.get(detail,16)
                 o.location+=Vector((x*.45,-distance,10 if detail=='Pediment' else 4))
