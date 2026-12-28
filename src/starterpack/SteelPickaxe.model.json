@@ -1,0 +1,67 @@
+{
+  "className": "Tool",
+  "attributes": {
+    "ToolId": "SteelPickaxe"
+  },
+  "properties": {
+    "RequiresHandle": true,
+    "CanBeDropped": false,
+    "ToolTip": "Steel pickaxe",
+    "Grip": {
+      "CFrame": {
+        "position": [
+          0,
+          -0.86,
+          0
+        ],
+        "orientation": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "children": [
+    {
+      "name": "Handle",
+      "className": "MeshPart",
+      "properties": {
+        "MeshId": "rbxassetid://97812456313253",
+        "TextureID": "rbxassetid://118826566874242",
+        "Size": [
+          2.73,
+          3.15,
+          0.62
+        ],
+        "InitialSize": [
+          2.73,
+          3.15,
+          0.62
+        ],
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Massless": true,
+        "Anchored": false,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false
+      }
+    }
+  ]
+}

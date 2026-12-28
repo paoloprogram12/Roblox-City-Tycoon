@@ -1,0 +1,67 @@
+{
+  "className": "Tool",
+  "attributes": {
+    "ToolId": "SteelCrowbar"
+  },
+  "properties": {
+    "RequiresHandle": true,
+    "CanBeDropped": false,
+    "ToolTip": "Steel crowbar",
+    "Grip": {
+      "CFrame": {
+        "position": [
+          0.4425,
+          -0.374793,
+          0
+        ],
+        "orientation": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "children": [
+    {
+      "name": "Handle",
+      "className": "MeshPart",
+      "properties": {
+        "MeshId": "rbxassetid://133041365618057",
+        "TextureID": "rbxassetid://78938133803766",
+        "Size": [
+          1.315,
+          3.109586,
+          0.55
+        ],
+        "InitialSize": [
+          1.315,
+          3.109586,
+          0.55
+        ],
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Massless": true,
+        "Anchored": false,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false
+      }
+    }
+  ]
+}

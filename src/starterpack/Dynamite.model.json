@@ -1,0 +1,67 @@
+{
+  "className": "Tool",
+  "attributes": {
+    "ToolId": "Dynamite"
+  },
+  "properties": {
+    "RequiresHandle": true,
+    "CanBeDropped": false,
+    "ToolTip": "Dynamite",
+    "Grip": {
+      "CFrame": {
+        "position": [
+          0,
+          -0.235,
+          0
+        ],
+        "orientation": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "children": [
+    {
+      "name": "Handle",
+      "className": "MeshPart",
+      "properties": {
+        "MeshId": "rbxassetid://126507680145960",
+        "TextureID": "rbxassetid://108175272086816",
+        "Size": [
+          0.96,
+          1.61,
+          0.41
+        ],
+        "InitialSize": [
+          0.96,
+          1.61,
+          0.41
+        ],
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Massless": true,
+        "Anchored": false,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false
+      }
+    }
+  ]
+}

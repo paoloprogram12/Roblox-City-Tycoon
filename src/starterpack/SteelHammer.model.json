@@ -1,0 +1,67 @@
+{
+  "className": "Tool",
+  "attributes": {
+    "ToolId": "SteelHammer"
+  },
+  "properties": {
+    "RequiresHandle": true,
+    "CanBeDropped": false,
+    "ToolTip": "Steel hammer",
+    "Grip": {
+      "CFrame": {
+        "position": [
+          0.005,
+          -0.885,
+          0
+        ],
+        "orientation": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "children": [
+    {
+      "name": "Handle",
+      "className": "MeshPart",
+      "properties": {
+        "MeshId": "rbxassetid://123276511098616",
+        "TextureID": "rbxassetid://118826566874242",
+        "Size": [
+          2.37,
+          3.2,
+          0.7
+        ],
+        "InitialSize": [
+          2.37,
+          3.2,
+          0.7
+        ],
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Massless": true,
+        "Anchored": false,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "className": "Tool",
+  "attributes": {
+    "ToolId": "Jackhammer"
+  },
+  "properties": {
+    "RequiresHandle": true,
+    "CanBeDropped": false,
+    "ToolTip": "Jackhammer",
+    "Grip": {
+      "CFrame": {
+        "position": [
+          -1.03,
+          1.8275,
+          0
+        ],
+        "orientation": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "children": [
+    {
+      "name": "Handle",
+      "className": "MeshPart",
+      "properties": {
+        "MeshId": "rbxassetid://107292232560306",
+        "TextureID": "rbxassetid://135752299086459",
+        "Size": [
+          3.46,
+          4.165,
+          1.02
+        ],
+        "InitialSize": [
+          3.46,
+          4.165,
+          1.02
+        ],
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Massless": true,
+        "Anchored": false,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false
+      }
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 -- Testing only: an extra plot with a finished vendor stand, a hiring office, all three shacks and a
 -- cabin on it, to build on and tear down. It is only made in Studio, so it never appears in the published game.
 --   * The blue pad next to spawn takes you there, and another one brings you back.
+--   * There are a few trees in the far corner for a lumberjack, and rocks in a front corner for a miner.
 --   * The green pad on the plot puts everything back and tops up your materials.
 -- It belongs to whoever stepped on the blue pad last. It works like your own plot while you're
 -- standing on it (see PlotGrid.plotOf); you keep your own plot too.
@@ -12,6 +13,7 @@ local BuildingCatalog = require(ReplicatedStorage.Shared.BuildingCatalog)
 local MapLayout = require(ReplicatedStorage.Shared.MapLayout)
 local PlotGrid = require(ReplicatedStorage.Shared.PlotGrid)
 local HouseDoor = require(script.Parent.HouseDoor)
+local ResourceField = require(script.Parent.ResourceField)
 local StepPad = require(script.Parent.StepPad)
 
 if not RunService:IsStudio() then
@@ -85,6 +87,25 @@ local function fill(player: Player)
 	end
 end
 
+-- A few trees in the far corner for a lumberjack, and rocks and ore in a front corner for a miner.
+local TREES = { x = 30, z = 30, every = 3, rows = 3 } -- grid cells
+local ROCKS = { x = 2, z = 2, every = 3, wide = 4, deep = 2 }
+local function plant()
+	plot.Resources:ClearAllChildren()
+	for x = 0, TREES.rows - 1 do
+		for z = 0, TREES.rows - 1 do
+			local spot = PlotGrid.center(ground, TREES.x + x * TREES.every, TREES.z + z * TREES.every, 1, 1)
+			ResourceField.spawn(plot.Resources, "Tree", spot, Random.new())
+		end
+	end
+	for x = 0, ROCKS.wide - 1 do
+		for z = 0, ROCKS.deep - 1 do
+			local spot = PlotGrid.center(ground, ROCKS.x + x * ROCKS.every, ROCKS.z + z * ROCKS.every, 1, 1)
+			ResourceField.spawn(plot.Resources, if (x + z) % 2 == 0 then "Rock" else "Ore", spot, Random.new())
+		end
+	end
+end
+
 local function send(player: Player, position: Vector3, lookAt: Vector3)
 	local character = player.Character
 	if character then
@@ -99,6 +120,7 @@ local arrival = top + Vector3.new(0, 4, -SIZE / 2 + 26)
 StepPad.new("ToTestPlot", PAD_AT_SPAWN, "TEST PLOT", "3FA7E0", function(player)
 	if plot:GetAttribute("OwnerUserId") ~= player.UserId then
 		fill(player)
+		plant()
 	end
 	send(player, arrival, CENTER)
 end)
@@ -107,6 +129,7 @@ StepPad.new("FromTestPlot", top + Vector3.new(-14, 0, -SIZE / 2 + 16), "BACK TO 
 end)
 StepPad.new("ResetTestPlot", top + Vector3.new(14, 0, -SIZE / 2 + 16), "RESET + materials", "6FBF2A", function(player)
 	fill(player)
+	plant()
 	local materials = player:FindFirstChild("Materials")
 	for _, value in if materials then materials:GetChildren() else {} do
 		if value:IsA("IntValue") then
@@ -118,6 +141,7 @@ end)
 Players.PlayerRemoving:Connect(function(player)
 	if plot:GetAttribute("OwnerUserId") == player.UserId then
 		plot.Buildings:ClearAllChildren()
+		plot.Resources:ClearAllChildren()
 		plot:SetAttribute("OwnerUserId", -1)
 	end
 end)

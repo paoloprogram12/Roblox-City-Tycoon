@@ -1,6 +1,7 @@
--- Native UI illustrations, drawn on a 64-unit canvas. No uploaded assets required.
+-- Native illustrations and static tool previews share a 64-unit canvas.
 local Style = require(game.ReplicatedStorage.Shared.UIStyle)
 local ToolShapes = require(game.ReplicatedStorage.Shared.ToolShapes)
+local ToolIcons = game.ReplicatedStorage.Shared:WaitForChild("ToolIcons")
 local Art = {}
 
 -- Keep the palette at the midpoint, with a soft falloff and no glossy band.
@@ -31,6 +32,23 @@ local function piece(parent, x, y, w, h, radius, color, stroke, angle)
 	return part
 end
 
+local function previewTool(root, source)
+	-- The focus and distance fit the projected mesh vertices at this angle and 12° FOV.
+	local view = Style.create("ViewportFrame", {
+		Name = "ToolPreview", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1),
+		Ambient = Color3.fromRGB(201, 201, 210), LightColor = Color3.fromRGB(255, 248, 229),
+		LightDirection = Vector3.new(0.5, -1, -0.8), Parent = root,
+	})
+	local mesh = source:Clone()
+	mesh.CFrame = CFrame.Angles(0, 0, -math.rad(source:GetAttribute("Turn")))
+		* CFrame.Angles(math.rad(9), math.rad(-10), 0) * CFrame.Angles(0, math.pi, 0)
+	mesh.Parent = view
+	view.CurrentCamera = Style.create("Camera", {
+		FieldOfView = 12, Parent = view,
+		CFrame = CFrame.new(source:GetAttribute("FocusX"), source:GetAttribute("FocusY"), source:GetAttribute("Distance")),
+	})
+end
+
 function Art.icon(parent, id, position, size)
 	local root = Style.create("Frame", {
 		Name = id, BackgroundTransparency = 1, Position = position,
@@ -42,7 +60,10 @@ function Art.icon(parent, id, position, size)
 	local silver = "ACA9BA"
 	local honey = "D7842B"
 	local shape = ToolShapes[id]
-	if shape then
+	local source = ToolIcons:FindFirstChild(id)
+	if source then
+		previewTool(root, source)
+	elseif shape then
 		-- Every outline first, then every fill, so no line crosses the tool.
 		root.Rotation = shape.turn
 		for _, stroke in {2.5, false} do
@@ -237,6 +258,13 @@ function Art.icon(parent, id, position, size)
 		draw(32,13,9,24,4,silver,2)
 		draw(32,38,44,44,22, "686377",3)
 		draw(23,29,11,6,3,silver,nil,-36)
+	elseif id == "Mailbox" then
+		draw(30,50,9,24,2,"D7842B",3)
+		draw(33,29,50,28,10,"D9D9E2",3)
+		draw(19,30,20,25,9,"B4B4C2",2)
+		draw(18,30,10,3,1,"6E6C7C")
+		draw(42,18,4,24,1,"C9402E",2.5)
+		draw(48,9,16,11,2,"E63F2B",2.5)
 	elseif id == "Wrench" then
 		draw(32,37,10,43,5, "F8C4A3")
 		draw(32,16,25,25,13, "F8C4A3")

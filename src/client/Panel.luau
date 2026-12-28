@@ -32,8 +32,9 @@ local function bolt(parent: GuiObject, position: UDim2)
 	}, { UIStyle.corner(7), UIStyle.outline(2) })
 end
 
--- `size` is the case in pixels, if it should be something else than the usual.
-function Panel.create(name: string, title: string, onClose: () -> (), emblem: string?, header: ((Frame) -> ())?, size: Vector2?)
+-- `size` is the case in pixels, if it should be something else than the usual. With `bare` there's no
+-- red metal case: `header` draws the whole thing.
+function Panel.create(name: string, title: string, onClose: () -> (), emblem: string?, header: ((Frame) -> ())?, size: Vector2?, bare: boolean?)
 	local case = size or Vector2.new(640, 396)
 	local screen = UIStyle.screen(name, 10)
 	local outer = create("Frame", {
@@ -79,31 +80,35 @@ function Panel.create(name: string, title: string, onClose: () -> (), emblem: st
 		BackgroundColor3 = Colors.Red,
 		Parent = inner,
 	}, { UIStyle.corner(20), UIStyle.outline(4) })
-	create("Frame", {
-		Name = "Lid",
-		Size = UDim2.new(1, 0, 0, 76),
-		BackgroundColor3 = Colors.RedDark,
-		Parent = body,
-	}, { UIStyle.corner(20) })
-	create("Frame", {
-		Position = UDim2.fromOffset(0, 56),
-		Size = UDim2.new(1, 0, 0, 20),
-		BackgroundColor3 = Colors.RedDark,
-		BorderSizePixel = 0,
-		Parent = body,
-	})
-	for _, position in {
-		UDim2.fromOffset(18, 18),
-		UDim2.new(1, -18, 0, 18),
-		UDim2.new(0, 18, 1, -18),
-		UDim2.new(1, -18, 1, -18),
-	} do
-		bolt(body, position)
+	if not bare then
+		create("Frame", {
+			Name = "Lid",
+			Size = UDim2.new(1, 0, 0, 76),
+			BackgroundColor3 = Colors.RedDark,
+			Parent = body,
+		}, { UIStyle.corner(20) })
+		create("Frame", {
+			Position = UDim2.fromOffset(0, 56),
+			Size = UDim2.new(1, 0, 0, 20),
+			BackgroundColor3 = Colors.RedDark,
+			BorderSizePixel = 0,
+			Parent = body,
+		})
+		for _, position in {
+			UDim2.fromOffset(18, 18),
+			UDim2.new(1, -18, 0, 18),
+			UDim2.new(0, 18, 1, -18),
+			UDim2.new(1, -18, 1, -18),
+		} do
+			bolt(body, position)
+		end
 	end
 
 	Art.fill(handle, "B7B5BF")
-	Art.fill(body, "D93B2B")
-	Art.fill(body.Lid, "A82518")
+	if not bare then
+		Art.fill(body, "D93B2B")
+		Art.fill(body.Lid, "A82518")
+	end
 	if header then
 		handle.Visible = false
 		header(body)

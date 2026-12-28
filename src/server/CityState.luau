@@ -12,6 +12,18 @@ CityState.collectRent = nil :: ((model: Model) -> number)? -- Tenants: empties o
 
 CityState.toolModel = nil :: ((id: string) -> Tool)? -- ToolKit: a copy of any tool, for workers
 
+-- Harvest: what a lumberjack does with a tree and its logs. `body` is the worker's.
+CityState.harvest = nil :: {
+	strike: (owner: Player, plot: Model, target: Model, power: number, body: Model) -> (), -- waits for a tree to land
+	pickUp: (owner: Player, part: BasePart, body: Model) -> (),
+}?
+
+-- Demolition: how the wrecking crew hits a finished building, one board at a time.
+CityState.wreck = nil :: {
+	boards: (owner: Player, model: Model) -> { any }, -- still standing: { part, skin }
+	hit: (owner: Player, model: Model, part: BasePart, entry: any, body: Model) -> (), -- waits for what falls
+}?
+
 -- Everyone's hired workers: Workers uses the list, Cities saves it and puts it back.
 CityState.workers = {} :: { [Player]: { any } }
 

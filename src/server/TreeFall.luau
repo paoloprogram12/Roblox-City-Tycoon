@@ -37,7 +37,8 @@ local function shed(part, axis, away)
 	Debris:AddItem(part,.6)
 end
 
-function TreeFall.start(tree, plot, player, from, fx, release)
+-- `by` is who chopped it: the player, or the body of someone working for them.
+function TreeFall.start(tree, plot, player, from, fx, release, by)
 	local base = tree:GetPivot()
 	local logs, crowns = {}, {}
 	local length = 0
@@ -71,7 +72,7 @@ function TreeFall.start(tree, plot, player, from, fx, release)
 			firstContact = part
 		end
 	end
-	fx:FireAllClients("fell",tree,player,away)
+	fx:FireAllClients("fell",tree,by,away)
 	local height = tree:GetExtentsSize().Y
 	local angle, speed = 0,.44
 	while angle < impact do
@@ -88,7 +89,7 @@ function TreeFall.start(tree, plot, player, from, fx, release)
 
 	local center = if firstContact then firstContact.Position else tree:GetPivot().Position + away*length
 	local hit = Vector3.new(center.X,base.Y,center.Z)
-	fx:FireAllClients("land",hit,player,base.Position)
+	fx:FireAllClients("land",hit,by,base.Position)
 	for _,part in crowns do shed(part,axis,away) end
 	tree.PrimaryPart = nil
 	for _,part in logs do

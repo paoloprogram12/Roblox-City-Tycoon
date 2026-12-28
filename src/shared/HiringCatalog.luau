@@ -1,7 +1,10 @@
 -- Everyone you can hire at the hiring office, and what they cost.
 --
 --   JOBS   what a worker does. `hire` and `pay` multiply the tier's prices, so harder jobs cost more.
---          `ready` = false hides a job until server/Workers can do it. `note` is in the worker's menu.
+--          `ready` = false hides a job until server/Workers can do it. `note` shows when you hire one.
+--          `line` is the kind of tool they use (ToolCatalog). `area`: you pick where they work, and
+--          these are the words for it: what they clear, and what they say. With `building` = true
+--          you pick one of your buildings instead.
 --   TIERS  how good they are, worst first.
 --     hire       dollars to hire them, once          pay    dollars a minute while they work
 --     speed      walking speed (you walk at 16)      boxes  how many mailboxes a rent collector looks after
@@ -13,7 +16,7 @@
 -- What they wear is in NPCLooks, under the job's id.
 local HiringCatalog = {}
 
-HiringCatalog.OFFERS = 3 -- people to choose from
+HiringCatalog.OFFERS = 3 -- people to choose from, for every job
 HiringCatalog.REFILL_TIME = 60 -- seconds before a passed person's place has someone new
 HiringCatalog.PAY_TIME = 60 -- seconds between paydays
 HiringCatalog.SLOTS = { 1, 3, 5 } -- how many workers you can have, by office level
@@ -30,11 +33,59 @@ HiringCatalog.JOBS = {
 		names = { "Rosa", "Tyrell", "Mei", "Omar", "Janelle", "Pete", "Lupe", "Hana" },
 	},
 	Builder = {
-		title = "builder", hire = 1.5, pay = 1.5, ready = true,
+		title = "builder", hire = 1.5, pay = 1.5, ready = true, line = "Build",
 		note = "You place the pieces, they hammer them.",
 		names = { "Diego", "Bea", "Marcus", "Ines", "Kofi", "Pam", "Ravi", "Tess" },
 	},
+	Lumberjack = {
+		title = "lumberjack", hire = 1, pay = 1, ready = true, line = "Axe",
+		area = { icon = "Axe", things = "trees", ask = "Which trees should I cut?", work = "Chopping", collect = "Picking up logs", left = "Trees left", done = "Cut so far" },
+		note = "Now pick which trees to clear.",
+		names = { "Jack", "Hazel", "Bjorn", "Willow", "Ash", "Olive", "Forrest", "Juniper" },
+	},
+	Miner = {
+		title = "miner", hire = 1.25, pay = 1.25, ready = true, line = "Pickaxe",
+		area = { icon = "Pickaxe", things = "rocks", ask = "Which rocks should I mine?", work = "Mining", collect = "Picking up pieces", left = "Rocks left", done = "Mined so far" },
+		note = "Now pick which rocks to clear.",
+		names = { "Rocky", "Opal", "Flint", "Jade", "Clay", "Pearl", "Dusty", "Gemma" },
+	},
+	WreckingCrew = {
+		title = "wrecker", hire = 1.5, pay = 1.5, ready = true, line = "Destroy",
+		area = { icon = "WreckingBall", things = "building", building = true, ask = "Which building should I tear down?" },
+		note = "Now pick a building to tear down.",
+		names = { "Bruno", "Rhonda", "Tank", "Maxine", "Boomer", "Stella", "Dozer", "Roxy" },
+	},
 } :: { [string]: any }
+
+-- The buttons in the menu, top to bottom. A job that isn't ready yet says "soon".
+HiringCatalog.LIST = {
+	{ id = "RentCollector", label = "RENT\nCOLLECTOR", icon = "Mailbox" },
+	{ id = "Builder", label = "BUILDER", icon = "Hammer" },
+	{ id = "Lumberjack", label = "LUMBERJACK", icon = "Axe" },
+	{ id = "Miner", label = "MINER", icon = "Pickaxe" },
+	{ id = "WreckingCrew", label = "WRECKING\nCREW", icon = "WreckingBall" },
+}
+
+-- How big an area can be: the length of a side in PlotGrid squares.
+HiringCatalog.AREAS = { 10, 16, 24, 40 }
+
+-- "5 rocks and 2 ore", from how many there are of each kind of resource.
+local NAMES = { { "Tree", "tree", "trees" }, { "Rock", "rock", "rocks" }, { "Ore", "ore", "ore" } }
+function HiringCatalog.countText(counts: { [string]: number }): string
+	local list = {}
+	for _, name in NAMES do
+		local count = counts[name[1]] or 0
+		if count > 0 then
+			table.insert(list, `{count} {if count == 1 then name[2] else name[3]}`)
+		end
+	end
+	return table.concat(list, " and ")
+end
+
+function HiringCatalog.isReady(id: any): boolean
+	local job = HiringCatalog.JOBS[id]
+	return job ~= nil and job.ready == true
+end
 
 HiringCatalog.TIERS = {
 	{ id = "Rookie", hire = 1500, pay = 20, speed = 8, boxes = 5, tool = 1, breakEvery = 4, breakTime = 20, office = 1, chance = 3, color = "8D6E5A" },
@@ -61,20 +112,8 @@ local function around(rng: Random, value: number, spread: number): number
 	return value * rng:NextNumber(1 - spread, 1 + spread)
 end
 
--- Someone looking for work. `taken` holds names already in use, and `looking` how many people there
--- already are for each job, so there's always a mix. `only` picks the tier.
-function HiringCatalog.roll(office: number, taken: { [string]: boolean }, looking: { [string]: number }, rng: Random, only: string?)
-	local jobs, fewest = {}, math.huge
-	for id, job in HiringCatalog.JOBS do
-		local count = looking[id] or 0
-		if job.ready and count <= fewest then
-			if count < fewest then
-				jobs, fewest = {}, count
-			end
-			table.insert(jobs, id)
-		end
-	end
-	local jobId = jobs[rng:NextInteger(1, #jobs)]
+-- Someone looking for work as a `jobId`. `taken` holds names already in use. `only` picks the tier.
+function HiringCatalog.roll(office: number, jobId: string, taken: { [string]: boolean }, rng: Random, only: string?)
 	local job = HiringCatalog.JOBS[jobId]
 	local free = {}
 	for _, name in job.names do

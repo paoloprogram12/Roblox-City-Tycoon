@@ -449,6 +449,57 @@ local function buildingOf(part: Instance): (Model?, Model?)
 	return nil, nil
 end
 
+-- One hit on a board. `root` is who hits it, and `by` the player or a hired worker's body.
+local function strike(player: Player, model: Model, part: BasePart, entry: any, root: BasePart, by: Instance)
+	local data = buildings[model] or setUp(model, player)
+	local piece = data.byPart[part]
+	if not piece or data.cleared then
+		return
+	end
+	local from = root.Position
+	local struck = { [part] = piece }
+	if entry.blast then
+		local at = Blast.wait(part, root, entry)
+		for each, other in data.byPart do
+			if Blast.near(each, at, entry.blast) then
+				struck[each] = other
+			end
+		end
+	end
+	for each, other in struck do
+		if data.cleared or data.byPart[each] ~= other then
+			continue -- it fell already
+		end
+		other.left -= if other.pryable then entry.pry else entry.demolish
+		other.health = math.max(other.left / other.hits, 0)
+		local away = (each.Position - from) * Vector3.new(1, 0, 1)
+		away = if away.Magnitude > 0.01 then away.Unit else Vector3.zAxis
+		if each == part then
+			fx:FireAllClients("hit", each, by, other.health, from, entry.style == "Pry")
+		end
+		if other.left <= 0.001 then
+			-- A pried board comes off toward you; a smashed one flies away.
+			local push = if entry.style == "Pry" and other.pryable then away * -5 else away * (7 + math.min(entry.demolish * 3, 20))
+			snap(data, other, push + Vector3.new(0, 3, 0))
+		end
+	end
+	if data.cleared then
+		return
+	end
+	-- A damaged board can take less weight, so even a hit that doesn't break it can matter.
+	settle(data)
+end
+
+CityState.wreck = {
+	boards = function(owner: Player, model: Model)
+		local data = buildings[model] or setUp(model, owner)
+		return if data.cleared then {} else standing(data)
+	end,
+	hit = function(owner: Player, model: Model, part: BasePart, entry: any, body: Model)
+		strike(owner, model, part, entry, body:FindFirstChild("HumanoidRootPart") :: BasePart, body)
+	end,
+}
+
 demolish.OnServerEvent:Connect(function(player: Player, part: any)
 	if typeof(part) ~= "Instance" or not part:IsA("BasePart") then
 		return
@@ -476,43 +527,7 @@ demolish.OnServerEvent:Connect(function(player: Player, part: any)
 		return
 	end
 
-	local data = buildings[model] or setUp(model, player)
-	local piece = data.byPart[part]
-	if not piece or data.cleared then
-		return
-	end
-	local from = root.Position
-	local struck = { [part] = piece }
-	if entry.blast then
-		local at = Blast.wait(part, root, entry)
-		for each, other in data.byPart do
-			if Blast.near(each, at, entry.blast) then
-				struck[each] = other
-			end
-		end
-	end
-	for each, other in struck do
-		if data.cleared or data.byPart[each] ~= other then
-			continue -- it fell already
-		end
-		other.left -= if other.pryable then entry.pry else entry.demolish
-		other.health = math.max(other.left / other.hits, 0)
-		local away = (each.Position - from) * Vector3.new(1, 0, 1)
-		away = if away.Magnitude > 0.01 then away.Unit else Vector3.zAxis
-		if each == part then
-			fx:FireAllClients("hit", each, player, other.health, from, entry.style == "Pry")
-		end
-		if other.left <= 0.001 then
-			-- A pried board comes off toward you; a smashed one flies away.
-			local push = if entry.style == "Pry" and other.pryable then away * -5 else away * (7 + math.min(entry.demolish * 3, 20))
-			snap(data, other, push + Vector3.new(0, 3, 0))
-		end
-	end
-	if data.cleared then
-		return
-	end
-	-- A damaged board can take less weight, so even a hit that doesn't break it can matter.
-	settle(data)
+	strike(player, model, part, entry, root, player)
 end)
 
 Players.PlayerRemoving:Connect(function(player)

@@ -59,6 +59,45 @@ NPCLooks.Builder = {
 	Tess = { skin = LIGHT, face = "SquintGrin", uniform = VEST, gear = "Builder", Hair = 122117226947549 },
 }
 
+-- Lumberjacks wear a red shirt, jeans and suspenders.
+local FLANNEL = { top = Color3.fromRGB(186, 54, 44), legs = Color3.fromRGB(56, 74, 108) }
+NPCLooks.Lumberjack = {
+	Jack = { skin = LIGHT, face = "BigGrin", uniform = FLANNEL, gear = "Lumberjack", Hat = 16728044187, Face = 134050595089533 },
+	Hazel = { skin = TAN, face = "Cheerful", uniform = FLANNEL, gear = "Lumberjack", Hair = 90847158093148 },
+	Bjorn = { skin = LIGHT, face = "Stern", uniform = FLANNEL, gear = "Lumberjack", Hat = 74692490588869, Face = 90919239001891 },
+	Willow = { skin = BROWN, face = "Chill", uniform = FLANNEL, gear = "Lumberjack", Hair = 120836523862952 },
+	Ash = { skin = DARK, face = "Friendly", uniform = FLANNEL, gear = "Lumberjack", Hat = 16728048088, Face = 96842327519524 },
+	Olive = { skin = DARK, face = "Laughing", uniform = FLANNEL, gear = "Lumberjack", Hair = 6983883787 },
+	Forrest = { skin = TAN, face = "SquintGrin", uniform = FLANNEL, gear = "Lumberjack", Hat = 122618864966877, Face = 103395143072346 },
+	Juniper = { skin = LIGHT, face = "Wink", uniform = FLANNEL, gear = "Lumberjack", Hair = 122117226947549 },
+}
+
+-- Miners wear a green shirt, brown overalls and a helmet with a lamp.
+local OVERALLS = { top = Color3.fromRGB(112, 134, 84), legs = Color3.fromRGB(92, 66, 46) }
+NPCLooks.Miner = {
+	Rocky = { skin = TAN, face = "Stern", uniform = OVERALLS, gear = "Miner", Face = 96842327519524 },
+	Opal = { skin = DARK, face = "Cheerful", uniform = OVERALLS, gear = "Miner", Hair = 13324683117 },
+	Flint = { skin = LIGHT, face = "Smirk", uniform = OVERALLS, gear = "Miner", Face = 13597777419 },
+	Jade = { skin = LIGHT, face = "Wink", uniform = OVERALLS, gear = "Miner", Hair = 120836523862952 },
+	Clay = { skin = BROWN, face = "BigGrin", uniform = OVERALLS, gear = "Miner", Face = 103395143072346 },
+	Pearl = { skin = TAN, face = "Chill", uniform = OVERALLS, gear = "Miner", Hair = 122117226947549 },
+	Dusty = { skin = DARK, face = "Laughing", uniform = OVERALLS, gear = "Miner", Face = 117521306481515 },
+	Gemma = { skin = LIGHT, face = "SquintGrin", uniform = OVERALLS, gear = "Miner", Hair = 90847158093148 },
+}
+
+-- The wrecking crew wears black with yellow stripes, a hard hat and goggles.
+local WRECKER = { top = Color3.fromRGB(56, 56, 64), legs = Color3.fromRGB(126, 104, 74) }
+NPCLooks.WreckingCrew = {
+	Bruno = { skin = LIGHT, face = "Stern", uniform = WRECKER, gear = "Wrecker", Face = 96842327519524 },
+	Rhonda = { skin = DARK, face = "BigGrin", uniform = WRECKER, gear = "Wrecker", Hair = 13324683117 },
+	Tank = { skin = BROWN, face = "Annoyed", uniform = WRECKER, gear = "Wrecker", Face = 103395143072346 },
+	Maxine = { skin = LIGHT, face = "Smirk", uniform = WRECKER, gear = "Wrecker", Hair = 90847158093148 },
+	Boomer = { skin = TAN, face = "Laughing", uniform = WRECKER, gear = "Wrecker", Face = 117521306481515 },
+	Stella = { skin = TAN, face = "Wink", uniform = WRECKER, gear = "Wrecker", Hair = 122117226947549 },
+	Dozer = { skin = DARK, face = "Tired", uniform = WRECKER, gear = "Wrecker", Face = 13597777419 },
+	Roxy = { skin = BROWN, face = "SquintGrin", uniform = WRECKER, gear = "Wrecker", Hair = 120836523862952 },
+}
+
 -- Worn-out clothes, warm hats and scarves.
 NPCLooks.Drifter = {
 	Earl = { skin = LIGHT, face = "Nervous", shirt = 15781447471, pants = 3076821914, Hat = 74692490588869, Face = 90919239001891 },

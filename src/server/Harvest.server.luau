@@ -16,6 +16,7 @@ local StarterPack = game:GetService("StarterPack")
 local ResourceCatalog = require(ReplicatedStorage.Shared.ResourceCatalog)
 local ToolCatalog = require(ReplicatedStorage.Shared.ToolCatalog)
 local Reach = require(ReplicatedStorage.Shared.Reach)
+local CityState = require(script.Parent.CityState)
 local CollisionGroups = require(script.Parent.CollisionGroups)
 
 local Blast = require(script.Parent.Blast)
@@ -126,7 +127,8 @@ local function removeFromList(player: Player, part: BasePart)
 	end
 end
 
-local function pickUp(player: Player, part: BasePart)
+-- `by` is whoever it flies to, if that's not the player: the body of a hired worker.
+local function pickUp(player: Player, part: BasePart, by: Model?)
 	if part:GetAttribute("Taken") or not part.Parent then
 		return
 	end
@@ -134,7 +136,7 @@ local function pickUp(player: Player, part: BasePart)
 	removeFromList(player, part)
 	local material = part:GetAttribute("Material") :: string
 	credit(player, material, 1)
-	fx:FireAllClients("pickup", part, player, material) -- clients fly a copy to the player
+	fx:FireAllClients("pickup", part, by or player, material) -- clients fly a copy to the player
 	retire(part)
 end
 
@@ -255,15 +257,19 @@ local function solidParts(model: Model): { BasePart }
 	return list
 end
 
--- One hit on a tree, rock or ore.
-local function strike(player: Player, plot: Model, target: Model, power: number, from: Vector3)
+-- One hit on a tree, rock or ore. `worker` is the body of who does it, if it's not the player.
+local function strike(player: Player, plot: Model, target: Model, power: number, from: Vector3, worker: Model?)
+	if target:GetAttribute("Broken") then
+		return
+	end
+	local by = worker or player
 	local kindName = target:GetAttribute("Kind")
 	local kind = ResourceCatalog.kinds[kindName]
 	local maxHealth = target:GetAttribute("MaxHealth") or kind.health
 	local health = (target:GetAttribute("Health") or kind.health) - power
 	if health > 0.001 then
 		target:SetAttribute("Health", health)
-		fx:FireAllClients("hit", target, player, health, maxHealth)
+		fx:FireAllClients("hit", target, by, health, maxHealth)
 		return
 	end
 
@@ -273,14 +279,21 @@ local function strike(player: Player, plot: Model, target: Model, power: number,
 	if kindName == "Tree" then
 		TreeFall.start(target,plot,player,from,fx,function(part,velocity,spin)
 			drop(player,plot,kindName,part,velocity,spin)
-		end)
+		end,by)
 		return
 	end
 	local box = target:GetBoundingBox()
 	releaseMinerals(player, plot, target, kindName)
-	fx:FireAllClients("break", target, player, box.Position)
+	fx:FireAllClients("break", target, by, box.Position)
 	retire(target)
 end
+
+CityState.harvest = {
+	strike = function(owner: Player, plot: Model, target: Model, power: number, body: Model)
+		strike(owner, plot, target, power, body:GetPivot().Position, body)
+	end,
+	pickUp = pickUp,
+}
 
 harvest.OnServerEvent:Connect(function(player: Player, target: any)
 	if typeof(target) ~= "Instance" or not target:IsA("Model") or target:GetAttribute("Broken") then

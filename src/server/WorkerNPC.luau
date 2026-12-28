@@ -191,10 +191,10 @@ function WorkerNPC.new(worker, title: string, at: CFrame, folder: Instance)
 	end
 
 	-- Everyone's screen plays the swing (client/ToolSwing).
-	function npc.swing()
+	function npc.swing(style: string?)
 		local remote = ReplicatedStorage.Remotes:FindFirstChild("ToolSwing") :: RemoteEvent?
 		if remote then
-			remote:FireAllClients(body)
+			remote:FireAllClients(body, style)
 		end
 	end
 

@@ -40,8 +40,9 @@ local MATERIAL_COLORS = {
 -- mid-sway (another hit, or it breaking) use the true position.
 local resting: { [Model]: CFrame } = {}
 
-local function rootOf(who: Player?): BasePart?
-	local character = who and who.Character
+-- `who` is a player, or the body of someone they hired.
+local function rootOf(who: Instance?): BasePart?
+	local character = if who and who:IsA("Player") then who.Character else who
 	return character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
 end
 

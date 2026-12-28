@@ -233,17 +233,22 @@ end
 function HUD.start(onBuild: () -> ()): Frame
 	local screen = UIStyle.screen("HUD", 1)
 
-	-- Cash and messages share one column at the top center.
-	local top = create("Frame", {
-		Name = "TopCenter",
-		BackgroundTransparency = 1,
-		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.new(0.5, 0, 0, 6),
-		Size = UDim2.fromOffset(320, 140),
-		Parent = screen,
-	})
-	UIStyle.autoScale(top)
-	buildToast(top)
+	-- Cash and messages share one column at the top center. Messages go over the menus, or a menu
+	-- would hide what it just told you.
+	local function column(parent: ScreenGui): Frame
+		local top = create("Frame", {
+			Name = "TopCenter",
+			BackgroundTransparency = 1,
+			AnchorPoint = Vector2.new(0.5, 0),
+			Position = UDim2.new(0.5, 0, 0, 6),
+			Size = UDim2.fromOffset(320, 140),
+			Parent = parent,
+		})
+		UIStyle.autoScale(top)
+		return top
+	end
+	local top = column(screen)
+	buildToast(column(UIStyle.screen("Messages", 15)))
 	local buildButton = buildBuildButton(screen, onBuild)
 	task.spawn(buildCashPill, top) -- waits for leaderstats, so run it on its own
 	return buildButton
