@@ -222,6 +222,8 @@ local function fade(part: BasePart)
 	for _, label in part:GetDescendants() do
 		if label:IsA("TextLabel") then
 			TweenService:Create(label, info, { TextTransparency = 1 }):Play()
+		elseif label:IsA("ImageLabel") then
+			TweenService:Create(label, info, { ImageTransparency = 1 }):Play()
 		end
 	end
 	Debris:AddItem(part, wait + FADE_TIME + 0.2)

@@ -109,6 +109,14 @@ local KITS = {
 	},
 	MovieTheater = {
 		sign = { word = "MOVIES", low = 0.72 }, -- under the bulbs
+		posters = { -- the pictures are in blender/posters
+			"rbxassetid://126948862516243", -- Rent Is Due
+			"rbxassetid://102334530964193", -- Crowbar 2
+			"rbxassetid://84124147525389", -- Love at First Hammer
+			"rbxassetid://138647940069090", -- Attack of the Giant Wheelbarrow
+			"rbxassetid://137880239034634", -- My Landlord Is a Raccoon
+			"rbxassetid://119228515007508", -- The Last Brick
+		},
 		glass = Color3.fromRGB(38, 122, 170), shine = Color3.fromRGB(86, 176, 214),
 		looks = {
 			{ sheet = "rbxassetid://116161900266739", chips = { "8D2332", "E8AE40" } }, -- red
@@ -598,6 +606,38 @@ local function write(board: BasePart, sign: any)
 			text.TextColor3 = sign.color or text.TextColor3
 		end
 		text.Parent = gui
+	end
+end
+
+-- What's showing at the movies: a different poster in every frame. A rebuilt theater gets new ones.
+-- They're drawn from a shuffled pile, so every movie shows up about as often.
+local pile: { string } = {}
+function CityParts.hangPosters(model: Model)
+	local kit = KITS[model.Name]
+	local last = nil
+	for _, frame in if kit and kit.posters then model.Decor:GetChildren() else {} do
+		if not frame.Name:find("^Poster_") then
+			continue
+		end
+		if #pile < 2 then
+			for _, picture in kit.posters do
+				table.insert(pile, math.random(#pile + 1), picture)
+			end
+		end
+		last = table.remove(pile, if pile[1] == last then 2 else 1)
+		-- On the back too, for when the frame lands on its face.
+		for _, face in { Enum.NormalId.Front, Enum.NormalId.Back } do
+			local gui = Instance.new("SurfaceGui")
+			gui.Face, gui.SizingMode, gui.PixelsPerStud = face, Enum.SurfaceGuiSizingMode.PixelsPerStud, 80
+			gui.LightInfluence, gui.MaxDistance = 1, 500
+			local picture = Instance.new("ImageLabel")
+			picture.BackgroundTransparency = 1
+			picture.AnchorPoint, picture.Position = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5)
+			picture.Size = UDim2.fromScale(0.848, 0.872) -- inside the gold edge
+			picture.Image = last :: string
+			picture.Parent = gui
+			gui.Parent = frame
+		end
 	end
 end
 

@@ -290,6 +290,7 @@ function CityBuildings.make(name: string, floors: number, place: CFrame, look: n
 	if not kind.kit then
 		CityRoofs.add(model, most - out, roof[1], roof[2])
 	end
+	CityParts.hangPosters(model)
 	model:SetAttribute("City", true)
 	model:SetAttribute("Floors", most - out)
 	model:PivotTo(place)
