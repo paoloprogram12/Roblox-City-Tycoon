@@ -60,7 +60,7 @@ function Art.icon(parent, id, position, size)
 	local silver = "ACA9BA"
 	local honey = "D7842B"
 	local shape = ToolShapes[id]
-	local source = ToolIcons:FindFirstChild(id)
+	local source = ToolIcons:FindFirstChild(if id == "Hammer" then "HammerAndNails" else id)
 	if source then
 		previewTool(root, source)
 	elseif shape then
