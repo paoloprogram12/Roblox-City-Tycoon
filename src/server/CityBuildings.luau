@@ -30,6 +30,10 @@ CityBuildings.TYPES = {
 	{ name = "CornerStore", kit = true, small = true, floors = 1, least = 1, every = 1, material = "Concrete", pancake = true, colors = { Color3.fromRGB(255, 176, 58), Color3.fromRGB(217, 58, 58) } },
 	{ name = "Diner", kit = true, small = true, floors = 1, least = 1, every = 1, material = "Concrete", pancake = true, colors = { Color3.fromRGB(255, 229, 188), Color3.fromRGB(0, 153, 159) } },
 	{ name = "Warehouse", kit = true, small = true, floors = 1, least = 1, every = 1, material = "Concrete", pancake = true, colors = { Color3.fromRGB(197, 105, 68), Color3.fromRGB(119, 123, 132) } },
+	{ name = "FireStation", kit = true, small = true, floors = 1, least = 1, every = 1, material = "Concrete", pancake = true, colors = { Color3.fromRGB(190, 54, 56), Color3.fromRGB(245, 241, 236) } },
+	{ name = "Bank", kit = true, small = true, floors = 1, least = 1, every = 1, material = "Concrete", pancake = true, colors = { Color3.fromRGB(234, 207, 168), Color3.fromRGB(40, 88, 67) } },
+	{ name = "MovieTheater", kit = true, small = true, floors = 1, least = 1, every = 1, material = "Concrete", pancake = true, colors = { Color3.fromRGB(141, 35, 50), Color3.fromRGB(232, 174, 64) } },
+	{ name = "Arcade", kit = true, small = true, floors = 1, least = 1, every = 1, material = "Concrete", pancake = true, colors = { Color3.fromRGB(81, 39, 88), Color3.fromRGB(255, 50, 143) } },
 	{ name = "BrickApartments", kit = true, small = true, floors = 3, least = 3, every = 1, material = "Concrete", colors = { Color3.fromRGB(197, 82, 53), Color3.fromRGB(136, 137, 147) } },
 }
 CityBuildings.byName = {}

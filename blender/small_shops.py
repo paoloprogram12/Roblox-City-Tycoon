@@ -32,7 +32,7 @@ def mesh(key,vertices,faces,tiles):
             co=coords[m.loops[li].vertex_index]
             s,r=co[u],co[v]
             if t=='glass' and normal[1]>0: s=1-s
-            if name=='Warehouse' and t==0:
+            if name in ('Warehouse','FireStation') and t==0:
                 x,y,z=xyz[m.loops[li].vertex_index]
                 if axis==0:
                     along=y if normal[0]>0 else 1-y
@@ -187,7 +187,7 @@ def validate():
 
     if name=='BrickApartments':return boxes,clear
     assert np.all(low[:,:2]>=-18.00001) and np.all(high[:,:2]<=18.00001)
-    assert abs(low[:,2].min())<1e-5 and high[:,2].max()<=(18 if name in ('Diner','Warehouse') else 14)
+    assert abs(low[:,2].min())<1e-5 and high[:,2].max()<=(21 if name in VENUES else 20 if name=='FireStation' else 18 if name in ('Diner','Warehouse') else 14)
     return boxes,clear
 
 def check_store(decor_count=11):
@@ -229,9 +229,9 @@ def atlas(variants):
         a[256:,:,:3]=np.array([.055,.31,.50])+t[:,:,None]*[.11,.38,.39]+glow[:,:,None]*[.12,.09,.06]
         a[256:,:,3]=np.where(glow,.84,.68)
         regions['glass']=(8,264,1008,752)
-        if name in ('BrickApartments','Warehouse'):
+        if name in ('BrickApartments','Warehouse','FireStation'):
             # One texel scale for every facade. Three complete running-bond pairs per floor.
-            warehouse_sheet=name=='Warehouse'
+            warehouse_sheet=name in ('Warehouse','FireStation')
             height,width,scale=(576,640,30) if warehouse_sheet else (480,672,36)
             yy,xx=np.mgrid[:height,:width]
             u=(xx-16+.5)/scale;v=(yy-16+.5)/scale
@@ -256,13 +256,18 @@ def atlas(variants):
             a[736:,:,:3]=np.array([.05,.43,.68])+(1-sy/288)[:,:,None]*[.11,.25,.22]+band[:,:,None]*[.115,.09,.07]
             a[736:,:,3]=np.where(band,.84,.71)
             regions['glass']=(8,752,1008,264)
-        if name=='Warehouse':
+        if name in ('Warehouse','FireStation'):
             regions[0]=(16,272,480,540)
             regions['glass']=(656,272,352,736)
+        if name=='Bank':
+            # Fine courses of dressed stone in the wall swatch.
+            for v in (34,62,90):
+                a[v:v+2,:256,:3]*=.84
+                a[v+2,:256,:3]=np.minimum(1,a[v+2,:256,:3]*1.09)
         if first is None:first=a.copy()
         else:
             diff=(a!=first).any(2)
-            if name=='Warehouse':diff[256:832,:640]=False
+            if name in ('Warehouse','FireStation'):diff[256:832,:640]=False
             if name=='BrickApartments':
                 diff[256:736,:672]=False
                 diff[:128,:256]=False
@@ -274,7 +279,7 @@ def atlas(variants):
             a[y:y+6,x:x+6]=(142/255,138/255,132/255,1)
         im.pixels.foreach_set(a.ravel());im.update()
         im.filepath_raw=str(OUT/(name+suffix+'.png'));im.file_format='PNG';im.save();im.pack()
-        if name in ('Diner','Warehouse'):im.use_fake_user=True
+        if name in VENUES or name in ('Diner','Warehouse','FireStation'):im.use_fake_user=True
         images.append(im)
     m=bpy.data.materials.new(name);m.use_nodes=True
     tree=m.node_tree;tex=tree.nodes.new('ShaderNodeTexImage');tex.image=images[0]
@@ -584,8 +589,225 @@ SHOPS['Warehouse']=(warehouse,[(suffix,[wall,'777B84','505562','282D37','434955'
     for suffix,wall in [('', 'C56944'),('Green','59816A'),('Red','AB4338')]])
 
 
+def station_bell():
+    """Turn a flared brass bell and its hanging lug as one sealed piece."""
+    profile=[(.23,0),(.34,.14),(.34,.42),(1.48,.42),(1.48,.66),
+             (1.28,.78),(1.02,1.38),(.94,2.12),(.75,2.48),(.3,2.7),(.3,3)]
+    count=20
+    verts=[(radius*math.cos(i*math.tau/count),radius*math.sin(i*math.tau/count),z)
+           for radius,z in profile for i in range(count)]
+    faces=[list(reversed(range(count)))]
+    for row in range(len(profile)-1):
+        for i in range(count):
+            a=row*count+i
+            b=row*count+(i+1)%count
+            faces.append([a,b,b+count,a+count])
+    faces.append(list(range(len(verts)-count,len(verts))))
+    mesh('Bell',verts,faces,[5]*len(faces))
+
+
+def fire_station():
+    box('Column',6)
+    box('Slab',7)
+    box('Pane','glass')
+    store_door_meshes()
+    # Recess the masonry within each panel. Keep both bearing strips flush.
+    for key,width in [('Side',14),('Back',15)]:
+        side=key=='Side'
+        cells=[(0,width,0,1,0,1.25,0),(0,width,.2,.8 if side else 1,1.25,12,0)]
+        # Opposite side-wall turns expose both faces of the shared panel.
+        for x,course in [(2.5,1),(5,2),(7.5,3),(5,4)]:
+            left=x+.1-int(side)
+            bottom=2*course+.1
+            for low,high in ([(0,.2),(.8,1)] if side else [(0,.2)]):
+                cells.append((left,round(left+4.8,3),low,high,bottom,bottom+1.8,0))
+        solid(key,cells)
+    # Nine solid steel slats with inset dark joints.
+    bay=[(0,1,0,1,0,9,0),(9,10,0,1,0,9,0),(0,10,0,1,9,12,0)]
+    for i in range(9):
+        bay.extend([(1,9,.24,1,i,i+.075,2),(1,9,.14,1,i+.075,i+1,7)])
+    solid('Bay',bay)
+    # The lintel seats against the facade above the sliding door tracks.
+    solid('BayTrim',[(0,.48,0,.26,0,9,1),(8.52,9,0,.26,0,9,1),
+                     (0,9,0,.26,9,9.68,1),(0,9,.26,.7,9.26,9.68,1)])
+    solid('Rim',[(0,15.4,14,15.4,0,1.25,1),(14,15.4,0,14,0,1.25,1)])
+    box('Sign',1)
+    box('BellFrame',4)
+    solid('Base',[(0,1,0,.32,0,.68,7),(0,1,0,.32,.68,1.1,1)])
+    station_bell()
+    for x,y in product((-12,12),repeat=2):
+        put('Column','Column',(x,y,5.5),(2.4,2.4,11))
+    for x,y in product((-7,7),repeat=2):
+        put('Slab','Slab',(x,y,11.5),(14,14,1))
+    for s in (-1,1):
+        put('Back','Panel',(7.5*s,14.5,6),(15,1,12),2)
+        put('Base','Trim',(7.5*s,15.16,.55),(15,.32,1.1),decor=True)
+        for y in (-7,7):
+            put('Side','Panel',(14.5*s,y,6),(14,1,12),1 if y<0 else 3)
+            put('Base','Trim',(15.16*s,y,.55),(14,.32,1.1),1,decor=True)
+        put('Bay','Panel',(10*s,-14.5,6),(10,1,12))
+        put('BayTrim','Trim',(10*s,-15.35,4.84),decor=True)
+    door=put('Door','Door',(0,-14.5,6),(10,1,12))
+    for s in (-1,1):
+        put('DoorFrame' if s<0 else 'RightFrame','DoorFrame',(s*1.875,-15.185,4.625),material='Metal',parent=door,slide=-s*3.75)
+        put('Pane','DoorGlass',(s*1.875,-15.10,4.625),(3.15,.08,8.57),material='Glass',parent=door,slide=-s*3.75)
+    for turn,(sx,sy) in enumerate(((1,1),(-1,1),(-1,-1),(1,-1))):
+        put('Rim','Rim',(sx*7.7,sy*7.7,12.625),turn=turn,decor=True)
+    put('Sign','Sign',(0,-15.24,10.82),(10.8,.48,2.04),decor=True)
+    for s in (-1,1):
+        put('BellFrame','BellPost',(4.1*s,0,14.95),(1.55,1.9,5.9),decor=True)
+    put('BellFrame','Cap',(0,0,18.55),(10.8,2.4,1.3),decor=True)
+    put('Bell','Bell',(0,0,15.45),(4.8,4.8,4.9),material='Metal',decor=True)
+    check_store(decor_count=17)
+
+
+SHOPS['FireStation']=(fire_station,[
+    (suffix,[brick,'F5F1EC','393A43','23303B',paint,'FFC033','969497','686871'])
+    for suffix,brick,paint in [('', 'BE3638','AE242E'),('Tan','CE8752','982434'),('Slate','687788','DE3425')]])
+
+
+# Single-storey shops use the Diner's wall grid and sliding helpers.
+VENUES=('Bank','MovieTheater','Arcade')
+
+def venue_shell(rim_tile,base_tile,glazed=False):
+    box('Column',1)
+    box('Slab',7)
+    box('Pane','glass')
+    box('Plain',0)
+    box('Base',base_tile)
+    box('Rim',rim_tile)
+    store_door_meshes()
+    if glazed:
+        solid('Window',[(0,10,0,1,0,1.6,0),(0,10,0,1,8.4,12,0),
+                        (0,.55,0,1,1.6,8.4,0),(9.45,10,0,1,1.6,8.4,0),
+                        (.55,9.45,0,1,1.6,2.05,2),(.55,9.45,0,1,7.95,8.4,2),
+                        (.55,1,0,1,2.05,7.95,2),(9,9.45,0,1,2.05,7.95,2)])
+    for x,y in product((-12,12),repeat=2):
+        put('Column','Column',(x,y,5.5),(2.4,2.4,11))
+    for x,y in product((-7,7),repeat=2):
+        put('Slab','Slab',(x,y,11.5),(14,14,1))
+    for s in (-1,1):
+        if glazed:
+            wall=put('Window','Window',(10*s,-14.5,6),(10,1,12))
+            put('Pane','Pane',(10*s,-14.8,5),(8,.1,5.9),material='Glass',parent=wall)
+        else:
+            put('Plain','Panel',(10*s,-14.5,6),(10,1,12))
+        put('Plain','Panel',(7.5*s,14.5,6),(15,1,12),2)
+        for y in (-7,7):
+            put('Plain','Panel',(14.5*s,y,6),(14,1,12),1 if s>0 else 3)
+        put('Rim','Rim',(0,s*14.3,12.7),(30,1.4,1.4),decor=True)
+        put('Rim','Rim',(s*14.3,0,12.7),(27.2,1.4,1.4),1,decor=True)
+        put('Base','Base',(s*15.14,0,.55),(30,.28,1.1),1,decor=True)
+        put('Base','Base',(s*7.5,15.14,.55),(15,.28,1.1),decor=True)
+        put('Base','Base',(s*11.25,-15.14,.55),(7.5,.28,1.1),decor=True)
+    door=put('Door','Door',(0,-14.5,6),(10,1,12))
+    for s in (-1,1):
+        put('DoorFrame' if s<0 else 'RightFrame','DoorFrame',(s*1.875,-15.185,4.625),material='Metal',parent=door,slide=-s*3.75)
+        put('Pane','DoorGlass',(s*1.875,-15.10,4.625),(3.15,.08,8.57),material='Glass',parent=door,slide=-s*3.75)
+
+
+def framed_panel(key,w,h,border,face):
+    # Recess the blank face inside a raised surround, welded at the corners.
+    solid(key,[(0,w,0,.6,0,border,4),(0,w,0,.6,h-border,h,4),
+               (0,border,0,.6,border,h-border,4),(w-border,w,0,.6,border,h-border,4),
+               (border,w-border,.14,.6,border,h-border,face)])
+
+
+def bank():
+    venue_shell(4,1)
+    box('Sign',4)
+    # A projecting capital and plinth, all one breakable pilaster.
+    solid('Pilaster',[(0,3.45,0,1.7,0,.62,1),(0,3.45,0,1.7,.62,1.7,6),
+                      (.46,2.99,.18,1.7,1.7,11.72,5),(0,3.45,0,2.1,11.72,12.95,6)])
+    for x in (-13,-6.35,6.35,13):
+        put('Pilaster','Pilaster',(x,-16.05,6.475),decor=True)
+    put('Sign','Sign',(0,-15.22,10.78),(8.5,.44,1.84),decor=True)
+    # Outer gable, green lip and inset triangular stone face.
+    verts=[]
+    for y,w,b,t in [(0,9,0,4.35),(-2.3,9,0,4.35),(-2.3,6.85,.64,3.52),(-2.1,6.85,.64,3.52)]:
+        verts.extend([(-w,y,b),(w,y,b),(0,y,t)])
+    faces=[(2,1,0)]
+    for row in range(3):
+        for i in range(3):
+            a=3*row+i
+            b=3*row+(i+1)%3
+            faces.append((a,b,b+3,a+3))
+    faces.append((9,10,11))
+    mesh('Pediment',verts,faces,[4]*10+[6])
+    put('Pediment','Pediment',(0,-16.15,15.125),decor=True)
+    check_store(decor_count=16)
+
+
+def turned_detail(key,profile,tile,front=False):
+    verts=[]
+    n=16
+    for radius,z in profile:
+        for i in range(n):
+            x=radius*math.cos(math.tau*i/n)
+            y=radius*math.sin(math.tau*i/n)
+            verts.append((x,-z,y) if front else (x,y,z))
+    faces=[tuple(reversed(range(n)))]
+    for j in range(len(profile)-1):
+        for i in range(n):
+            a=j*n+i
+            b=j*n+(i+1)%n
+            faces.append((a,b,b+n,a+n))
+    faces.append(tuple(range(len(verts)-n,len(verts))))
+    mesh(key,verts,faces,[tile]*len(faces))
+
+
+def movie_theater():
+    venue_shell(4,4)
+    framed_panel('Poster',6.45,7.65,.49,6)
+    framed_panel('Marquee',21.4,5.25,.52,5)
+    turned_detail('Bulb',[(.42,0),(.52,.16),(.51,.36),(.39,.57),(.17,.7)],6,True)
+    for s in (-1,1):
+        put('Poster','Poster',(s*10.85,-15.3,5.42),decor=True)
+    put('Marquee','Sign',(0,-15.69,12.05),(21.4,1.38,5.25),decor=True)
+    for i in range(6):
+        put('Bulb','Bulb',((i-2.5)*3.25,-16.408,13.22),material='Metal',decor=True)
+    check_store(decor_count=19)
+
+
+def arcade():
+    venue_shell(0,1,True)
+    framed_panel('Sign',15,3.95,.45,0)
+    put('Sign','Sign',(0,-15.3,11.28),decor=True)
+    for key,tile,z in [('Pink',4,10.97),('Aqua',5,9.12)]:
+        box(key,tile)
+        for s in (-1,1):
+            put(key,'Stripe',(s*11.25,-15.2,z),(7.5,.4,1.09),decor=True)
+            put(key,'Stripe',(s*15.2,0,z),(30.8,.4,1.09),1,decor=True)
+            put(key,'Stripe',(s*7.5,15.2,z),(15,.4,1.09),decor=True)
+    box('Console',2)
+    turned_detail('Button',[(1.72,0),(1.72,.55),(1.58,.7)],5)
+    turned_detail('Ball',[(.72,0),(1.39,.36),(1.92,1.08),(2.12,1.94),
+                          (1.96,2.78),(1.51,3.45),(.83,3.9),(.32,4.02)],4)
+    put('Console','Console',(0,0,12.78),(12,6.8,1.56),decor=True)
+    put('Base','Stick',(-2.95,0,14.98),(1,1,2.84),material='Metal',decor=True)
+    put('Ball','Joystick',(-2.95,0,18.41),decor=True)
+    put('Button','Button',(2.85,0,13.91),decor=True)
+    check_store(decor_count=27)
+
+
+def venue_palettes(options):
+    return [(suffix,[wall,'747680','3B4050','26445C',accent,secondary,'FFF1CE','686875'])
+            for suffix,wall,accent,secondary in options]
+
+
+SHOPS.update({
+    'Bank':(bank,venue_palettes([('','EACFA8','285843','F7E2BC'),
+        ('Navy','D2D5D9','283E65','E7E7E3'),('Burgundy','E2B797','742D42','F3D6B0')])),
+    'MovieTheater':(movie_theater,venue_palettes([('','8D2332','E8AE40','701625'),
+        ('Indigo','392D60','EEC469','221D44'),('Teal','136365','F4B757','12404B')])),
+    'Arcade':(arcade,venue_palettes([('','512758','FF328F','0BE0CD'),
+        ('Blue','202E68','26BDFF','FFE249'),('Plum','40213E','FF6B39','BD7BFF')]))
+})
+
+
 def render_views():
     scene.render.engine='CYCLES';scene.cycles.samples=8;scene.cycles.use_denoising=True
+    if name in VENUES:scene.cycles.samples=4
     scene.render.resolution_percentage=100
     scene.render.resolution_x=1200;scene.render.resolution_y=960
     scene.view_settings.view_transform='Standard'
@@ -630,7 +852,7 @@ def render_views():
                 else:o.location+=Vector((14 if r['mesh']=='Stairs' else 10,0,5 if r['mesh']=='Stairs' else 0))
         render('Exploded',119,(4,0,35),(.53,-1,.46))
         return
-    if name in ('Diner','Warehouse'):
+    if name in VENUES or name in ('Diner','Warehouse','FireStation'):
         view=(.38,-1,.22)
         across=Vector((1,.38,0)).normalized()
         previews=[]
@@ -676,6 +898,24 @@ def render_views():
                 spread=14 if name=='Diner' and r['parent'] else 9
                 o.location+=Vector((math.copysign(spread,x),y*.28,0))
         elif r['mesh']=='Rim':o.location+=Vector((x*.35,y*.35,14))
+        elif name in VENUES and k=='Decor':
+            detail=r['name'].split('_')[0]
+            if detail in ('Base','Stripe'):
+                o.location+=Vector((x*.9,y*.88,2 if detail=='Stripe' else 0))
+            elif detail in ('Console','Stick','Button','Joystick'):
+                lift={'Console':16,'Stick':19,'Button':19,'Joystick':22}[detail]
+                o.location+=Vector((x*.4,0,lift))
+            else:
+                distance={'Poster':17,'Pilaster':18,'Bulb':21,'Pediment':12}.get(detail,16)
+                o.location+=Vector((x*.45,-distance,10 if detail=='Pediment' else 4))
+        elif name=='FireStation' and k=='Decor':
+            if r['mesh']=='Base':
+                o.location+=Vector((x*.85,y*.85,0))
+            elif r['mesh']=='BayTrim':
+                o.location+=Vector((x*.42,-17,0))
+            else:
+                lift={'Bell':18,'BellPost':18,'Cap':23,'Sign':6}[r['name'].split('_')[0]]
+                o.location+=Vector((x*.55,-18 if r['mesh']=='Sign' else 2,lift))
         elif name=='Warehouse' and k=='Decor':
             shift,lift={'Belt':(1.4,4),'Gable':(.52,14),'RoofSheet':(.7,21)}[r['mesh']]
             o.location+=Vector((x*shift,y*shift,lift))
@@ -684,7 +924,7 @@ def render_views():
                      'SignPost':(x*.55,-.5,22),'Sign':(0,-.5,26)}
             o.location+=Vector(offsets[r['name'].split('_')[0]])
         elif k=='Decor':o.location+=Vector((x*.45,-11,8))
-    if name in ('Warehouse','Diner'):
+    if name in VENUES or name in ('Warehouse','Diner','FireStation'):
         # The exploded render has a lowered backdrop for the detached base trim.
         bpy.data.objects['Plane'].location.z=-2.01
         render('Exploded',88,(0,-4,16),(.47,-1,.61))

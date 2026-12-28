@@ -89,6 +89,42 @@ local KITS = {
 			{ sheet = "rbxassetid://139981003074353", chips = { "AB4338", "505562" } }, -- red
 		},
 	},
+	FireStation = {
+		sign = { word = "FIRE STATION", color = Color3.fromRGB(174, 36, 46) },
+		glass = Color3.fromRGB(38, 122, 170), shine = Color3.fromRGB(86, 176, 214),
+		looks = {
+			{ sheet = "rbxassetid://124575018525322", chips = { "BE3638", "F5F1EC" } }, -- red
+			{ sheet = "rbxassetid://116043918405952", chips = { "CE8752", "F5F1EC" } }, -- tan
+			{ sheet = "rbxassetid://124951373695558", chips = { "687788", "F5F1EC" } }, -- slate
+		},
+	},
+	Bank = {
+		sign = { word = "BANK" },
+		glass = Color3.fromRGB(38, 122, 170), shine = Color3.fromRGB(86, 176, 214),
+		looks = {
+			{ sheet = "rbxassetid://137717984071813", chips = { "EACFA8", "285843" } }, -- green
+			{ sheet = "rbxassetid://93367413040412", chips = { "D2D5D9", "283E65" } }, -- navy
+			{ sheet = "rbxassetid://100232712055115", chips = { "E2B797", "742D42" } }, -- burgundy
+		},
+	},
+	MovieTheater = {
+		sign = { word = "MOVIES", low = 0.72 }, -- under the bulbs
+		glass = Color3.fromRGB(38, 122, 170), shine = Color3.fromRGB(86, 176, 214),
+		looks = {
+			{ sheet = "rbxassetid://116161900266739", chips = { "8D2332", "E8AE40" } }, -- red
+			{ sheet = "rbxassetid://99960381469755", chips = { "392D60", "EEC469" } }, -- indigo
+			{ sheet = "rbxassetid://101265418038902", chips = { "136365", "F4B757" } }, -- teal
+		},
+	},
+	Arcade = {
+		sign = { word = "ARCADE" },
+		glass = Color3.fromRGB(38, 122, 170), shine = Color3.fromRGB(86, 176, 214),
+		looks = {
+			{ sheet = "rbxassetid://118138251702455", chips = { "512758", "FF328F" } }, -- purple
+			{ sheet = "rbxassetid://97541172699293", chips = { "202E68", "26BDFF" } }, -- blue
+			{ sheet = "rbxassetid://87554301027358", chips = { "40213E", "FF6B39" } }, -- plum
+		},
+	},
 	-- The stairs go in the back corner, between the walls and the column.
 	BrickApartments = {
 		stairs = Vector3.new(-8.3, 0, -12), last = 3,
@@ -542,9 +578,11 @@ local function addStairs(model: Model, shift: Vector3, last: number)
 	end
 end
 
--- Puts a word on both sides of a roof sign.
-local function write(board: BasePart, word: string)
-	for _, face in { Enum.NormalId.Front, Enum.NormalId.Back } do
+-- Puts a word on both sides of a roof sign, or on the front of a sign on a wall. That one can have
+-- a color, and `low` says how far down the middle of the word is (0 is the top, 1 the bottom).
+local function write(board: BasePart, sign: any)
+	local wall = type(sign) == "table"
+	for _, face in if wall then { Enum.NormalId.Front } else { Enum.NormalId.Front, Enum.NormalId.Back } do
 		local gui = Instance.new("SurfaceGui")
 		gui.Face, gui.SizingMode, gui.PixelsPerStud = face, Enum.SurfaceGuiSizingMode.PixelsPerStud, 28
 		gui.LightInfluence, gui.MaxDistance = 1, 1000 -- or it's only there up close
@@ -552,7 +590,13 @@ local function write(board: BasePart, word: string)
 		local text = Instance.new("TextLabel")
 		text.BackgroundTransparency, text.Size = 1, UDim2.fromScale(1, 1)
 		text.Font, text.TextSize, text.TextColor3 = Enum.Font.FredokaOne, 95, Color3.fromRGB(255, 244, 222)
-		text.Text = word
+		text.Text = if wall then sign.word else sign
+		if wall then -- as big as fits
+			local low = sign.low or 0.5
+			text.AnchorPoint, text.Position = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, low)
+			text.Size, text.TextScaled = UDim2.fromScale(0.86, 1.5 * (1 - low)), true
+			text.TextColor3 = sign.color or text.TextColor3
+		end
 		text.Parent = gui
 	end
 end
@@ -578,7 +622,7 @@ function CityParts.addToKit(model: Model, number: number?)
 		if part:FindFirstAncestor("Decor") then
 			-- Meshes only get a plain box here: a fire escape's would be a big invisible block.
 			-- So would trim that goes round a corner, but a sloping roof has its own shape.
-			if (not part:GetAttribute("FixedTo") or part:GetAttribute("Sloped")) and not part.Name:find("^Marking") and not part.Name:find("^Platform") and not part.Name:find("^Stairs") then
+			if (not (part:GetAttribute("FixedTo") or part:GetAttribute("Corner")) or part:GetAttribute("Sloped")) and not part.Name:find("^Marking") and not part.Name:find("^Platform") and not part.Name:find("^Stairs") then
 				part.CanCollide = true
 			end
 			if kit.sign and part.Name:find("^Sign_") then

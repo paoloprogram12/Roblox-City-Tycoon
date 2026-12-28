@@ -49,6 +49,11 @@ def colliders(part, item):
         add([8,y,math.copysign(30,z)],[12,1,16])
 
 
+def prepare(name, items):
+    """Another script can change the pieces before they're written (see sync_small_shops.py)."""
+    return items
+
+
 def generate(name):
     def read(suffix):
         return json.loads((ROOT/'export'/(name+suffix+'.json')).read_text())
@@ -57,7 +62,7 @@ def generate(name):
     pieces,decor=folder('Pieces'),folder('Decor')
     floors={}; parents={}
     counts=Counter()
-    for item in manifest['items']:
+    for item in prepare(name,manifest['items']):
         key=item['mesh']; label=item['name']; floor=item['floor']
         x,y,z=item['center']; w,d,h=item['size']
         center=[-x,z,y]

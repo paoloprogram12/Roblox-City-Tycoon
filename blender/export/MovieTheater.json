@@ -1,0 +1,828 @@
+{
+  "colors": [
+    "8D2332",
+    "747680",
+    "3B4050",
+    "26445C",
+    "E8AE40",
+    "701625",
+    "FFF1CE",
+    "686875"
+  ],
+  "triangles": {
+    "Column": 12,
+    "Slab": 12,
+    "Pane": 12,
+    "Plain": 12,
+    "Base": 12,
+    "Rim": 12,
+    "Door": 116,
+    "DoorFrame": 104,
+    "RightFrame": 104,
+    "Poster": 92,
+    "Marquee": 92,
+    "Bulb": 156
+  },
+  "items": [
+    {
+      "name": "Column_000",
+      "mesh": "Column",
+      "kind": "Column",
+      "floor": 1,
+      "center": [
+        -12,
+        -12,
+        5.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11
+      ],
+      "turn": 0,
+      "material": "Concrete",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Column_001",
+      "mesh": "Column",
+      "kind": "Column",
+      "floor": 1,
+      "center": [
+        -12,
+        12,
+        5.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11
+      ],
+      "turn": 0,
+      "material": "Concrete",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Column_002",
+      "mesh": "Column",
+      "kind": "Column",
+      "floor": 1,
+      "center": [
+        12,
+        -12,
+        5.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11
+      ],
+      "turn": 0,
+      "material": "Concrete",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Column_003",
+      "mesh": "Column",
+      "kind": "Column",
+      "floor": 1,
+      "center": [
+        12,
+        12,
+        5.5
+      ],
+      "size": [
+        2.4,
+        2.4,
+        11
+      ],
+      "turn": 0,
+      "material": "Concrete",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Slab_004",
+      "mesh": "Slab",
+      "kind": "Slab",
+      "floor": 1,
+      "center": [
+        -7,
+        -7,
+        11.5
+      ],
+      "size": [
+        14,
+        14,
+        1
+      ],
+      "turn": 0,
+      "material": "Concrete",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Slab_005",
+      "mesh": "Slab",
+      "kind": "Slab",
+      "floor": 1,
+      "center": [
+        -7,
+        7,
+        11.5
+      ],
+      "size": [
+        14,
+        14,
+        1
+      ],
+      "turn": 0,
+      "material": "Concrete",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Slab_006",
+      "mesh": "Slab",
+      "kind": "Slab",
+      "floor": 1,
+      "center": [
+        7,
+        -7,
+        11.5
+      ],
+      "size": [
+        14,
+        14,
+        1
+      ],
+      "turn": 0,
+      "material": "Concrete",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Slab_007",
+      "mesh": "Slab",
+      "kind": "Slab",
+      "floor": 1,
+      "center": [
+        7,
+        7,
+        11.5
+      ],
+      "size": [
+        14,
+        14,
+        1
+      ],
+      "turn": 0,
+      "material": "Concrete",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Panel_008",
+      "mesh": "Plain",
+      "kind": "Panel",
+      "floor": 1,
+      "center": [
+        -10,
+        -14.5,
+        6
+      ],
+      "size": [
+        10,
+        1,
+        12
+      ],
+      "turn": 0,
+      "material": "Concrete",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Panel_009",
+      "mesh": "Plain",
+      "kind": "Panel",
+      "floor": 1,
+      "center": [
+        -7.5,
+        14.5,
+        6
+      ],
+      "size": [
+        15,
+        1,
+        12
+      ],
+      "turn": 2,
+      "material": "Concrete",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Panel_010",
+      "mesh": "Plain",
+      "kind": "Panel",
+      "floor": 1,
+      "center": [
+        -14.5,
+        -7,
+        6
+      ],
+      "size": [
+        14,
+        1,
+        12
+      ],
+      "turn": 3,
+      "material": "Concrete",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Panel_011",
+      "mesh": "Plain",
+      "kind": "Panel",
+      "floor": 1,
+      "center": [
+        -14.5,
+        7,
+        6
+      ],
+      "size": [
+        14,
+        1,
+        12
+      ],
+      "turn": 3,
+      "material": "Concrete",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Rim_012",
+      "mesh": "Rim",
+      "kind": "Decor",
+      "floor": 1,
+      "center": [
+        0,
+        -14.3,
+        12.7
+      ],
+      "size": [
+        30,
+        1.4,
+        1.4
+      ],
+      "turn": 0,
+      "material": "Concrete",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Rim_013",
+      "mesh": "Rim",
+      "kind": "Decor",
+      "floor": 1,
+      "center": [
+        -14.3,
+        0,
+        12.7
+      ],
+      "size": [
+        27.2,
+        1.4,
+        1.4
+      ],
+      "turn": 1,
+      "material": "Concrete",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Base_014",
+      "mesh": "Base",
+      "kind": "Decor",
+      "floor": 1,
+      "center": [
+        -15.14,
+        0,
+        0.55
+      ],
+      "size": [
+        30,
+        0.28,
+        1.1
+      ],
+      "turn": 1,
+      "material": "Concrete",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Base_015",
+      "mesh": "Base",
+      "kind": "Decor",
+      "floor": 1,
+      "center": [
+        -7.5,
+        15.14,
+        0.55
+      ],
+      "size": [
+        15,
+        0.28,
+        1.1
+      ],
+      "turn": 0,
+      "material": "Concrete",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Base_016",
+      "mesh": "Base",
+      "kind": "Decor",
+      "floor": 1,
+      "center": [
+        -11.25,
+        -15.14,
+        0.55
+      ],
+      "size": [
+        7.5,
+        0.28,
+        1.1
+      ],
+      "turn": 0,
+      "material": "Concrete",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Panel_017",
+      "mesh": "Plain",
+      "kind": "Panel",
+      "floor": 1,
+      "center": [
+        10,
+        -14.5,
+        6
+      ],
+      "size": [
+        10,
+        1,
+        12
+      ],
+      "turn": 0,
+      "material": "Concrete",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Panel_018",
+      "mesh": "Plain",
+      "kind": "Panel",
+      "floor": 1,
+      "center": [
+        7.5,
+        14.5,
+        6
+      ],
+      "size": [
+        15,
+        1,
+        12
+      ],
+      "turn": 2,
+      "material": "Concrete",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Panel_019",
+      "mesh": "Plain",
+      "kind": "Panel",
+      "floor": 1,
+      "center": [
+        14.5,
+        -7,
+        6
+      ],
+      "size": [
+        14,
+        1,
+        12
+      ],
+      "turn": 1,
+      "material": "Concrete",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Panel_020",
+      "mesh": "Plain",
+      "kind": "Panel",
+      "floor": 1,
+      "center": [
+        14.5,
+        7,
+        6
+      ],
+      "size": [
+        14,
+        1,
+        12
+      ],
+      "turn": 1,
+      "material": "Concrete",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Rim_021",
+      "mesh": "Rim",
+      "kind": "Decor",
+      "floor": 1,
+      "center": [
+        0,
+        14.3,
+        12.7
+      ],
+      "size": [
+        30,
+        1.4,
+        1.4
+      ],
+      "turn": 0,
+      "material": "Concrete",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Rim_022",
+      "mesh": "Rim",
+      "kind": "Decor",
+      "floor": 1,
+      "center": [
+        14.3,
+        0,
+        12.7
+      ],
+      "size": [
+        27.2,
+        1.4,
+        1.4
+      ],
+      "turn": 1,
+      "material": "Concrete",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Base_023",
+      "mesh": "Base",
+      "kind": "Decor",
+      "floor": 1,
+      "center": [
+        15.14,
+        0,
+        0.55
+      ],
+      "size": [
+        30,
+        0.28,
+        1.1
+      ],
+      "turn": 1,
+      "material": "Concrete",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Base_024",
+      "mesh": "Base",
+      "kind": "Decor",
+      "floor": 1,
+      "center": [
+        7.5,
+        15.14,
+        0.55
+      ],
+      "size": [
+        15,
+        0.28,
+        1.1
+      ],
+      "turn": 0,
+      "material": "Concrete",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Base_025",
+      "mesh": "Base",
+      "kind": "Decor",
+      "floor": 1,
+      "center": [
+        11.25,
+        -15.14,
+        0.55
+      ],
+      "size": [
+        7.5,
+        0.28,
+        1.1
+      ],
+      "turn": 0,
+      "material": "Concrete",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Door_026",
+      "mesh": "Door",
+      "kind": "Panel",
+      "floor": 1,
+      "center": [
+        0,
+        -14.5,
+        6
+      ],
+      "size": [
+        10,
+        1,
+        12
+      ],
+      "turn": 0,
+      "material": "Concrete",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "DoorFrame",
+      "mesh": "DoorFrame",
+      "kind": "Panel",
+      "floor": 1,
+      "center": [
+        -1.875,
+        -15.185,
+        4.625
+      ],
+      "size": [
+        3.75,
+        0.37,
+        9.25
+      ],
+      "turn": 0,
+      "material": "Metal",
+      "parent": "Door_026",
+      "slide": 3.75
+    },
+    {
+      "name": "DoorGlass",
+      "mesh": "Pane",
+      "kind": "Panel",
+      "floor": 1,
+      "center": [
+        -1.875,
+        -15.1,
+        4.625
+      ],
+      "size": [
+        3.15,
+        0.08,
+        8.57
+      ],
+      "turn": 0,
+      "material": "Glass",
+      "parent": "Door_026",
+      "slide": 3.75
+    },
+    {
+      "name": "DoorFrame",
+      "mesh": "RightFrame",
+      "kind": "Panel",
+      "floor": 1,
+      "center": [
+        1.875,
+        -15.185,
+        4.625
+      ],
+      "size": [
+        3.75,
+        0.37,
+        9.25
+      ],
+      "turn": 0,
+      "material": "Metal",
+      "parent": "Door_026",
+      "slide": -3.75
+    },
+    {
+      "name": "DoorGlass",
+      "mesh": "Pane",
+      "kind": "Panel",
+      "floor": 1,
+      "center": [
+        1.875,
+        -15.1,
+        4.625
+      ],
+      "size": [
+        3.15,
+        0.08,
+        8.57
+      ],
+      "turn": 0,
+      "material": "Glass",
+      "parent": "Door_026",
+      "slide": -3.75
+    },
+    {
+      "name": "Poster_031",
+      "mesh": "Poster",
+      "kind": "Decor",
+      "floor": 1,
+      "center": [
+        -10.85,
+        -15.3,
+        5.42
+      ],
+      "size": [
+        6.45,
+        0.6,
+        7.65
+      ],
+      "turn": 0,
+      "material": "Concrete",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Poster_032",
+      "mesh": "Poster",
+      "kind": "Decor",
+      "floor": 1,
+      "center": [
+        10.85,
+        -15.3,
+        5.42
+      ],
+      "size": [
+        6.45,
+        0.6,
+        7.65
+      ],
+      "turn": 0,
+      "material": "Concrete",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Sign_033",
+      "mesh": "Marquee",
+      "kind": "Decor",
+      "floor": 1,
+      "center": [
+        0,
+        -15.69,
+        12.05
+      ],
+      "size": [
+        21.4,
+        1.38,
+        5.25
+      ],
+      "turn": 0,
+      "material": "Concrete",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Bulb_034",
+      "mesh": "Bulb",
+      "kind": "Decor",
+      "floor": 1,
+      "center": [
+        -8.125,
+        -16.408,
+        13.22
+      ],
+      "size": [
+        1.04,
+        0.7,
+        1.04
+      ],
+      "turn": 0,
+      "material": "Metal",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Bulb_035",
+      "mesh": "Bulb",
+      "kind": "Decor",
+      "floor": 1,
+      "center": [
+        -4.875,
+        -16.408,
+        13.22
+      ],
+      "size": [
+        1.04,
+        0.7,
+        1.04
+      ],
+      "turn": 0,
+      "material": "Metal",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Bulb_036",
+      "mesh": "Bulb",
+      "kind": "Decor",
+      "floor": 1,
+      "center": [
+        -1.625,
+        -16.408,
+        13.22
+      ],
+      "size": [
+        1.04,
+        0.7,
+        1.04
+      ],
+      "turn": 0,
+      "material": "Metal",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Bulb_037",
+      "mesh": "Bulb",
+      "kind": "Decor",
+      "floor": 1,
+      "center": [
+        1.625,
+        -16.408,
+        13.22
+      ],
+      "size": [
+        1.04,
+        0.7,
+        1.04
+      ],
+      "turn": 0,
+      "material": "Metal",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Bulb_038",
+      "mesh": "Bulb",
+      "kind": "Decor",
+      "floor": 1,
+      "center": [
+        4.875,
+        -16.408,
+        13.22
+      ],
+      "size": [
+        1.04,
+        0.7,
+        1.04
+      ],
+      "turn": 0,
+      "material": "Metal",
+      "parent": null,
+      "slide": 0
+    },
+    {
+      "name": "Bulb_039",
+      "mesh": "Bulb",
+      "kind": "Decor",
+      "floor": 1,
+      "center": [
+        8.125,
+        -16.408,
+        13.22
+      ],
+      "size": [
+        1.04,
+        0.7,
+        1.04
+      ],
+      "turn": 0,
+      "material": "Metal",
+      "parent": null,
+      "slide": 0
+    }
+  ]
+}

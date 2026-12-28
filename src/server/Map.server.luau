@@ -87,7 +87,7 @@ local STYLES = {
 	{ upTo = 0.25, across = 1, floors = { 7, 10, 14, 8, 11, 6 }, towers = { "OfficeTowerGlass", "SteppedTower", "OfficeTowerConcrete", "BrickTower", "OfficeTowerConcrete", "OfficeTowerGlass", "BrickTower" }, height = { 95, 160 }, colors = DOWNTOWN, material = Enum.Material.Concrete },
 	{ upTo = 0.5, across = 1, floors = { 5, 8, 4, 6, 7 }, towers = { "OfficeTowerConcrete", "ParkingGarage", "OfficeTowerGlass", "BrickTower", "OfficeTowerConcrete", "OfficeTowerGlass" }, height = { 50, 90 }, colors = DOWNTOWN, material = Enum.Material.Concrete },
 	{ upTo = 0.7, across = 2, height = { 24, 46 }, colors = MIDTOWN, material = Enum.Material.Brick, shops = { "BrickApartments" }, each = 2, rng = Random.new(23) },
-	{ upTo = 1, across = 2, height = { 12, 24 }, colors = OLD_TOWN, material = Enum.Material.Brick, shops = { "CornerStore", "Diner", "Warehouse" }, each = 1, rng = Random.new(19) },
+	{ upTo = 1, across = 2, height = { 12, 24 }, colors = OLD_TOWN, material = Enum.Material.Brick, shops = { "CornerStore", "Bank", "Diner", "FireStation", "Warehouse", "Arcade", "MovieTheater" }, each = 1, rng = Random.new(19) },
 }
 
 -- Greenery and street furniture wait until the trees are ready (see the end).

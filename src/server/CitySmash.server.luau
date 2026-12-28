@@ -145,6 +145,18 @@ local function setUp(model: Model)
 			trim.on = {}
 			-- Some trim covers a whole corner. Only that corner's walls, roof or both hold it.
 			local corner = trim.part:GetAttribute("FixedTo")
+			-- The newer shops name what each one falls with.
+			local names = trim.part:GetAttribute("HeldBy")
+			if names then
+				for _, kind in { "Panel", "Slab" } do
+					for _, piece in floor[kind] do
+						if table.find(string.split(names, " "), piece.part.Name) then
+							table.insert(trim.on, piece)
+						end
+					end
+				end
+				continue
+			end
 			for _, kind in if corner and corner ~= "Both" then { corner } else { "Panel", "Slab" } do
 				for _, piece in floor[kind] do
 					if corner then
