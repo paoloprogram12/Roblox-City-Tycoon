@@ -133,6 +133,42 @@ local KITS = {
 			{ sheet = "rbxassetid://87554301027358", chips = { "40213E", "FF6B39" } }, -- plum
 		},
 	},
+	PoliceStation = {
+		sign = { word = "POLICE", color = Color3.fromRGB(35, 59, 99) },
+		glass = Color3.fromRGB(38, 122, 170), shine = Color3.fromRGB(86, 176, 214),
+		looks = {
+			{ sheet = "rbxassetid://128627580892181", chips = { "233B63", "F4F0E6" } }, -- navy
+			{ sheet = "rbxassetid://114640786428812", chips = { "45546D", "E3EBF4" } }, -- slate
+			{ sheet = "rbxassetid://89016211901679", chips = { "17263E", "B7CBDF" } }, -- midnight
+		},
+	},
+	DonutShop = {
+		sign = { word = "DONUTS" },
+		glass = Color3.fromRGB(38, 122, 170), shine = Color3.fromRGB(86, 176, 214),
+		looks = {
+			{ sheet = "rbxassetid://113032244371510", chips = { "FFE8CB", "F26FA7" } }, -- pink
+			{ sheet = "rbxassetid://82780591206913", chips = { "FFE6E8", "D95390" } }, -- berry
+			{ sheet = "rbxassetid://135144106944721", chips = { "FFF2D9", "F792B7" } }, -- peach
+		},
+	},
+	PizzaPlace = {
+		sign = { word = "PIZZA", color = Color3.fromRGB(190, 48, 42) },
+		glass = Color3.fromRGB(38, 122, 170), shine = Color3.fromRGB(86, 176, 214),
+		looks = {
+			{ sheet = "rbxassetid://83388329109638", chips = { "D64E42", "39834E" } }, -- red
+			{ sheet = "rbxassetid://101066011788838", chips = { "F4E5C7", "42794F" } }, -- cream
+			{ sheet = "rbxassetid://135976326793027", chips = { "A9C19A", "306944" } }, -- green
+		},
+	},
+	BowlingAlley = {
+		sign = { word = "BOWLING" },
+		glass = Color3.fromRGB(38, 122, 170), shine = Color3.fromRGB(86, 176, 214),
+		looks = {
+			{ sheet = "rbxassetid://89096639819482", chips = { "32BCB9", "FF8544" } }, -- turquoise
+			{ sheet = "rbxassetid://77844398931019", chips = { "64CEC4", "EC713A" } }, -- mint
+			{ sheet = "rbxassetid://84819961701398", chips = { "278D9E", "FAB362" } }, -- lagoon
+		},
+	},
 	-- The stairs go in the back corner, between the walls and the column.
 	BrickApartments = {
 		stairs = Vector3.new(-8.3, 0, -12), last = 3,
@@ -141,6 +177,129 @@ local KITS = {
 			{ sheet = "rbxassetid://97329623790837", chips = { "C55235", "888993" } }, -- red
 			{ sheet = "rbxassetid://137203452507115", chips = { "D4A26E", "888993" } }, -- tan
 			{ sheet = "rbxassetid://70528026392829", chips = { "744330", "888993" } }, -- brown
+		},
+	},
+	-- Two tall signs, one on each upper floor.
+	Hotel = {
+		stairs = Vector3.new(-8.3, 0, -12), last = 3,
+		sign = { down = { [3] = "GRAND", [2] = "HOTEL" } },
+		glass = Color3.fromRGB(38, 122, 170), shine = Color3.fromRGB(86, 176, 214),
+		looks = {
+			{ sheet = "rbxassetid://74436311004072", chips = { "F0DFC1", "A43C55" } }, -- red
+			{ sheet = "rbxassetid://137550619639126", chips = { "F6EAD0", "52765E" } }, -- sage
+			{ sheet = "rbxassetid://113536584370446", chips = { "E8D7B6", "385A84" } }, -- blue
+		},
+	},
+	Hospital = {
+		stairs = Vector3.new(-8.3, 0, -12), last = 3,
+		sign = { word = "HOSPITAL" },
+		glass = Color3.fromRGB(38, 122, 170), shine = Color3.fromRGB(86, 176, 214),
+		looks = {
+			{ sheet = "rbxassetid://135347629783676", chips = { "F2F6F8", "347CB8" } }, -- blue
+			{ sheet = "rbxassetid://70916760289080", chips = { "E8F3FD", "4D91D3" } }, -- glacier
+			{ sheet = "rbxassetid://120407334634011", chips = { "FCF9F1", "3B849B" } }, -- ivory
+		},
+	},
+	School = {
+		stairs = Vector3.new(-8.3, 0, -12), last = 3,
+		sign = { word = "SCHOOL", color = Color3.fromHex("8C403B") },
+		glass = Color3.fromRGB(38, 122, 170), shine = Color3.fromRGB(86, 176, 214),
+		looks = {
+			{ sheet = "rbxassetid://124166412774111", chips = { "AB4B3F", "F0D7A4" } }, -- brick
+			{ sheet = "rbxassetid://137108056115379", chips = { "C1664D", "F6E5C6" } }, -- clay
+			{ sheet = "rbxassetid://105181530741282", chips = { "8C403B", "EAD0A8" } }, -- russet
+		},
+	},
+	Library = {
+		stairs = Vector3.new(-8.3, 0, -12), last = 3,
+		sign = { word = "LIBRARY" },
+		glass = Color3.fromRGB(38, 122, 170), shine = Color3.fromRGB(86, 176, 214),
+		looks = {
+			{ sheet = "rbxassetid://76500306527677", chips = { "E8DBC0", "2F5D57" } }, -- green
+			{ sheet = "rbxassetid://134496239481162", chips = { "DFE3DF", "405879" } }, -- pearl
+			{ sheet = "rbxassetid://98300254442778", chips = { "DDCAA7", "74515B" } }, -- limestone
+		},
+	},
+	TownHouses = {
+		stairs = Vector3.new(-8.3, 0, -12), last = 3,
+		sign = { word = "TOWN HOUSES" },
+		glass = Color3.fromRGB(38, 122, 170), shine = Color3.fromRGB(86, 176, 214),
+		looks = {
+			{ sheet = "rbxassetid://119852105047189", chips = { "B2CDB9", "E7B398" } }, -- sage and peach
+			{ sheet = "rbxassetid://121653685623461", chips = { "AFC7E1", "E7CD94" } }, -- blue and yellow
+			{ sheet = "rbxassetid://77707124239746", chips = { "E1B3C1", "B9CCD8" } }, -- pink and gray
+		},
+	},
+	GasStation = {
+		sign = { word = "GAS" },
+		glass = Color3.fromRGB(38, 122, 170), shine = Color3.fromRGB(86, 176, 214),
+		looks = {
+			{ sheet = "rbxassetid://89309149747924", chips = { "E7E6DA", "E86D37" } }, -- orange
+			{ sheet = "rbxassetid://70897707812265", chips = { "F0DBB6", "338968" } }, -- sand
+			{ sheet = "rbxassetid://129181661333673", chips = { "D9E5EA", "287A9B" } }, -- harbor
+		},
+	},
+	BurgerPlace = {
+		sign = { word = "BURGERS" },
+		glass = Color3.fromRGB(38, 122, 170), shine = Color3.fromRGB(86, 176, 214),
+		looks = {
+			{ sheet = "rbxassetid://130029745535280", chips = { "F5C66B", "B94745" } }, -- yellow
+			{ sheet = "rbxassetid://74636188255850", chips = { "F8E5BB", "A64D35" } }, -- vanilla
+			{ sheet = "rbxassetid://123038042305921", chips = { "E6A879", "902E45" } }, -- sunset
+		},
+	},
+	IceCreamShop = {
+		sign = { word = "ICE CREAM" },
+		glass = Color3.fromRGB(38, 122, 170), shine = Color3.fromRGB(86, 176, 214),
+		looks = {
+			{ sheet = "rbxassetid://83589119734558", chips = { "C5DDF4", "7053AA" } }, -- blue
+			{ sheet = "rbxassetid://131163308906377", chips = { "CEECD9", "A75281" } }, -- mint
+			{ sheet = "rbxassetid://70612527715510", chips = { "F4DEC8", "D27353" } }, -- creamsicle
+		},
+	},
+	PetStore = {
+		sign = { word = "PETS" },
+		glass = Color3.fromRGB(38, 122, 170), shine = Color3.fromRGB(86, 176, 214),
+		looks = {
+			{ sheet = "rbxassetid://87831313606230", chips = { "8CB76E", "EBCB64" } }, -- green
+			{ sheet = "rbxassetid://92732536717500", chips = { "74B8AC", "F0BD75" } }, -- lagoon
+			{ sheet = "rbxassetid://93613840023930", chips = { "C3AFE0", "F0CC79" } }, -- lilac
+		},
+	},
+	ToyStore = {
+		sign = { word = "TOYS" },
+		glass = Color3.fromRGB(38, 122, 170), shine = Color3.fromRGB(86, 176, 214),
+		looks = {
+			{ sheet = "rbxassetid://85777751805250", chips = { "EF8D7D", "3B64A4" } }, -- coral
+			{ sheet = "rbxassetid://93452911693045", chips = { "F0BED0", "7658AD" } }, -- bubblegum
+			{ sheet = "rbxassetid://80872053464792", chips = { "F3DA7B", "3E927E" } }, -- lemon
+		},
+	},
+	Gym = {
+		sign = { word = "GYM", color = Color3.fromHex("2C3136") },
+		glass = Color3.fromRGB(38, 122, 170), shine = Color3.fromRGB(86, 176, 214),
+		looks = {
+			{ sheet = "rbxassetid://135144188431280", chips = { "2C3136", "B5E04D" } }, -- lime
+			{ sheet = "rbxassetid://110554856832035", chips = { "293B56", "F6A54D" } }, -- navy
+			{ sheet = "rbxassetid://101357469929240", chips = { "4D5054", "45CAA5" } }, -- iron
+		},
+	},
+	Laundromat = {
+		sign = { word = "LAUNDRY", color = Color3.fromHex("24486D") },
+		glass = Color3.fromRGB(38, 122, 170), shine = Color3.fromRGB(86, 176, 214),
+		looks = {
+			{ sheet = "rbxassetid://76074774969692", chips = { "A9D8D7", "3275A5" } }, -- aqua
+			{ sheet = "rbxassetid://133661389170267", chips = { "D5DDE6", "635B9C" } }, -- pearl
+			{ sheet = "rbxassetid://76596661618444", chips = { "E8E2C7", "4B9C7B" } }, -- fresh
+		},
+	},
+	CarWash = {
+		sign = { word = "CAR WASH", color = Color3.fromHex("263447") },
+		glass = Color3.fromRGB(38, 122, 170), shine = Color3.fromRGB(86, 176, 214),
+		looks = {
+			{ sheet = "rbxassetid://136908273426755", chips = { "399FD0", "F4F5EE" } }, -- blue
+			{ sheet = "rbxassetid://75979587286124", chips = { "42BBAF", "F4F5EE" } }, -- aqua
+			{ sheet = "rbxassetid://133587441066015", chips = { "9290CB", "F4F5EE" } }, -- lilac
 		},
 	},
 }
@@ -586,7 +745,8 @@ local function addStairs(model: Model, shift: Vector3, last: number)
 	end
 end
 
--- Puts a word on both sides of a roof sign, or on the front of a sign on a wall. That one can have
+-- Puts a word on both sides of a roof sign, or on the front of a sign on a wall. With `down` it has a
+-- word for each floor, written from top to bottom. That one can have
 -- a color, and `low` says how far down the middle of the word is (0 is the top, 1 the bottom).
 local function write(board: BasePart, sign: any)
 	local wall = type(sign) == "table"
@@ -598,8 +758,11 @@ local function write(board: BasePart, sign: any)
 		local text = Instance.new("TextLabel")
 		text.BackgroundTransparency, text.Size = 1, UDim2.fromScale(1, 1)
 		text.Font, text.TextSize, text.TextColor3 = Enum.Font.FredokaOne, 95, Color3.fromRGB(255, 244, 222)
-		text.Text = if wall then sign.word else sign
-		if wall then -- as big as fits
+		local down = wall and sign.down and sign.down[board:GetAttribute("Floor")]
+		text.Text = if down then table.concat(string.split(down, ""), "\n") elseif wall then sign.word else sign
+		if down then
+			text.TextSize = 53 -- five letters down the board, with a gap between the two words
+		elseif wall then -- as big as fits
 			local low = sign.low or 0.5
 			text.AnchorPoint, text.Position = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, low)
 			text.Size, text.TextScaled = UDim2.fromScale(0.86, 1.5 * (1 - low)), true

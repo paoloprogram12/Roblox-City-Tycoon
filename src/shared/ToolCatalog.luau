@@ -8,6 +8,7 @@
 --   demolish  damage to columns, floors and posts      wall   damage to a wall in the city
 --   pry       damage to the boards of your own buildings
 --   style     "Pry" hooks in and pulls back instead of smashing
+--   move      how a power tool moves instead of swinging (client/ToolWork)
 --   auto      keeps going while you hold the button
 --   fast      swings twice as fast
 --   blast     hits everything this many studs around it       fuse   goes off a moment later
@@ -27,6 +28,13 @@ local BLAST = { [7] = 8, [8] = 7, [9] = 9, [10] = 11, [11] = 13, [12] = 16, [13]
 local PRY = { 1.5, 1.7, 2, 2.5, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 50 }
 local GLOW = { [7] = "FFB43A", [8] = "FFFFFF", [9] = "FFFFFF", [10] = "FF8A1E", [11] = "39D5FF", [12] = "FF3B4E", [13] = "9FE8C0", [14] = "9B5CFF", [15] = "FFD84A" }
 local AUTO_FROM = 5
+local MOVES = {
+	Nail = { "NailGun", "AutoNailer", "DoubleNailGun", "TurboNailer", "LaserNailer", "GravityCannon" },
+	Drill = { "PowerDrill", "RobotArm", "RockDrill", "TurboDrill", "LaserDrill", "RobotDrill", "DemolitionHammer", "DoubleDemo", "LaserCutter", "RobotFist" },
+	Saw = { "Chainsaw", "BigChainsaw", "DoubleChainsaw", "TurboSaw", "LaserSaw", "RobotSaw", "ConcreteSaw" },
+	Jack = { "Jackhammer", "DoubleJackhammer" },
+	Throw = { "Dynamite" },
+}
 
 ToolCatalog.lines = {
 	{
@@ -97,6 +105,11 @@ for lineNumber, line in ToolCatalog.lines do
 			ToolCatalog.byId[entry.id] = entry
 		end
 		line.entries[level] = entry
+	end
+end
+for move, ids in MOVES do
+	for _, id in ids do
+		ToolCatalog.byId[id].move = move
 	end
 end
 local dynamite = ToolCatalog.byId.Dynamite

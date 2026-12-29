@@ -1,0 +1,3487 @@
+{
+  "className": "Model",
+  "properties": {
+    "WorldPivot": {
+      "CFrame": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "orientation": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "attributes": {
+    "Rojo_Target_PrimaryPart": "CarWashOrigin"
+  },
+  "children": [
+    {
+      "name": "Pieces",
+      "className": "Folder",
+      "children": [
+        {
+          "name": "Floor01",
+          "className": "Folder",
+          "children": [
+            {
+              "className": "MeshPart",
+              "name": "Column_000",
+              "properties": {
+                "Anchored": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CanCollide": true,
+                "Size": [
+                  2.4,
+                  11,
+                  2.4
+                ],
+                "InitialSize": [
+                  1.0000001192092896,
+                  1,
+                  1.0000001192092896
+                ],
+                "MeshId": "rbxassetid://86249949572769",
+                "TextureID": "rbxassetid://136908273426755",
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      12,
+                      5.5,
+                      -12
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "PivotOffset": {
+                  "CFrame": {
+                    "position": [
+                      -12,
+                      -5.5,
+                      12
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              },
+              "attributes": {
+                "Floor": 1,
+                "Kind": "Column",
+                "Material": "Concrete",
+                "Rojo_Id": "CarWashOrigin"
+              }
+            },
+            {
+              "className": "MeshPart",
+              "name": "Column_001",
+              "properties": {
+                "Anchored": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CanCollide": true,
+                "Size": [
+                  2.4,
+                  11,
+                  2.4
+                ],
+                "InitialSize": [
+                  1.0000001192092896,
+                  1,
+                  1.0000001192092896
+                ],
+                "MeshId": "rbxassetid://86249949572769",
+                "TextureID": "rbxassetid://136908273426755",
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      12,
+                      5.5,
+                      12
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              },
+              "attributes": {
+                "Floor": 1,
+                "Kind": "Column",
+                "Material": "Concrete"
+              }
+            },
+            {
+              "className": "MeshPart",
+              "name": "Column_002",
+              "properties": {
+                "Anchored": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CanCollide": true,
+                "Size": [
+                  2.4,
+                  11,
+                  2.4
+                ],
+                "InitialSize": [
+                  1.0000001192092896,
+                  1,
+                  1.0000001192092896
+                ],
+                "MeshId": "rbxassetid://86249949572769",
+                "TextureID": "rbxassetid://136908273426755",
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -12,
+                      5.5,
+                      -12
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              },
+              "attributes": {
+                "Floor": 1,
+                "Kind": "Column",
+                "Material": "Concrete"
+              }
+            },
+            {
+              "className": "MeshPart",
+              "name": "Column_003",
+              "properties": {
+                "Anchored": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CanCollide": true,
+                "Size": [
+                  2.4,
+                  11,
+                  2.4
+                ],
+                "InitialSize": [
+                  1.0000001192092896,
+                  1,
+                  1.0000001192092896
+                ],
+                "MeshId": "rbxassetid://86249949572769",
+                "TextureID": "rbxassetid://136908273426755",
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -12,
+                      5.5,
+                      12
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              },
+              "attributes": {
+                "Floor": 1,
+                "Kind": "Column",
+                "Material": "Concrete"
+              }
+            },
+            {
+              "className": "MeshPart",
+              "name": "Slab_004",
+              "properties": {
+                "Anchored": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CanCollide": true,
+                "Size": [
+                  14,
+                  1,
+                  14
+                ],
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "MeshId": "rbxassetid://114310648475680",
+                "TextureID": "rbxassetid://136908273426755",
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      7,
+                      11.5,
+                      -7
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              },
+              "attributes": {
+                "Floor": 1,
+                "Kind": "Slab",
+                "Material": "Concrete"
+              }
+            },
+            {
+              "className": "MeshPart",
+              "name": "Slab_005",
+              "properties": {
+                "Anchored": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CanCollide": true,
+                "Size": [
+                  14,
+                  1,
+                  14
+                ],
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "MeshId": "rbxassetid://114310648475680",
+                "TextureID": "rbxassetid://136908273426755",
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      7,
+                      11.5,
+                      7
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              },
+              "attributes": {
+                "Floor": 1,
+                "Kind": "Slab",
+                "Material": "Concrete"
+              }
+            },
+            {
+              "className": "MeshPart",
+              "name": "Slab_006",
+              "properties": {
+                "Anchored": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CanCollide": true,
+                "Size": [
+                  14,
+                  1,
+                  14
+                ],
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "MeshId": "rbxassetid://114310648475680",
+                "TextureID": "rbxassetid://136908273426755",
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -7,
+                      11.5,
+                      -7
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              },
+              "attributes": {
+                "Floor": 1,
+                "Kind": "Slab",
+                "Material": "Concrete"
+              }
+            },
+            {
+              "className": "MeshPart",
+              "name": "Slab_007",
+              "properties": {
+                "Anchored": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CanCollide": true,
+                "Size": [
+                  14,
+                  1,
+                  14
+                ],
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "MeshId": "rbxassetid://114310648475680",
+                "TextureID": "rbxassetid://136908273426755",
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -7,
+                      11.5,
+                      7
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              },
+              "attributes": {
+                "Floor": 1,
+                "Kind": "Slab",
+                "Material": "Concrete"
+              }
+            },
+            {
+              "className": "MeshPart",
+              "name": "Window_008",
+              "properties": {
+                "Anchored": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CanCollide": true,
+                "Size": [
+                  10,
+                  12,
+                  1
+                ],
+                "InitialSize": [
+                  9.999998092651367,
+                  12,
+                  1
+                ],
+                "MeshId": "rbxassetid://70385703644194",
+                "TextureID": "rbxassetid://136908273426755",
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      10,
+                      6,
+                      -14.5
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              },
+              "attributes": {
+                "Floor": 1,
+                "Kind": "Panel",
+                "Material": "Concrete"
+              },
+              "children": [
+                {
+                  "className": "MeshPart",
+                  "name": "Pane",
+                  "properties": {
+                    "Anchored": true,
+                    "CanTouch": false,
+                    "CanQuery": false,
+                    "CanCollide": false,
+                    "Size": [
+                      8,
+                      4.05,
+                      0.1
+                    ],
+                    "InitialSize": [
+                      1,
+                      1,
+                      1.0000001192092896
+                    ],
+                    "MeshId": "rbxassetid://94930608782513",
+                    "TextureID": "",
+                    "Color": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "CFrame": {
+                      "CFrame": {
+                        "position": [
+                          10,
+                          5.925,
+                          -14.8
+                        ],
+                        "orientation": [
+                          [
+                            1,
+                            0,
+                            0
+                          ],
+                          [
+                            0,
+                            1,
+                            0
+                          ],
+                          [
+                            0,
+                            0,
+                            1
+                          ]
+                        ]
+                      }
+                    },
+                    "Transparency": 0.02,
+                    "CastShadow": false,
+                    "DoubleSided": false
+                  },
+                  "attributes": {
+                    "Floor": 1,
+                    "Kind": "Panel",
+                    "Material": "Glass",
+                    "Helper": true
+                  },
+                  "children": [
+                    {
+                      "name": "WindowFinish",
+                      "className": "SurfaceAppearance",
+                      "properties": {
+                        "ColorMap": "rbxassetid://136908273426755",
+                        "AlphaMode": "Transparency"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "className": "MeshPart",
+              "name": "Panel_010",
+              "properties": {
+                "Anchored": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CanCollide": true,
+                "Size": [
+                  15,
+                  12,
+                  1
+                ],
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "MeshId": "rbxassetid://74186943909962",
+                "TextureID": "rbxassetid://136908273426755",
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      7.5,
+                      6,
+                      14.5
+                    ],
+                    "orientation": [
+                      [
+                        -1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        -1
+                      ]
+                    ]
+                  }
+                }
+              },
+              "attributes": {
+                "Floor": 1,
+                "Kind": "Panel",
+                "Material": "Concrete"
+              }
+            },
+            {
+              "className": "MeshPart",
+              "name": "Panel_011",
+              "properties": {
+                "Anchored": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CanCollide": true,
+                "Size": [
+                  14,
+                  12,
+                  1
+                ],
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "MeshId": "rbxassetid://74186943909962",
+                "TextureID": "rbxassetid://136908273426755",
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      14.5,
+                      6,
+                      -7
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        -1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              },
+              "attributes": {
+                "Floor": 1,
+                "Kind": "Panel",
+                "Material": "Concrete"
+              }
+            },
+            {
+              "className": "MeshPart",
+              "name": "Panel_012",
+              "properties": {
+                "Anchored": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CanCollide": true,
+                "Size": [
+                  14,
+                  12,
+                  1
+                ],
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "MeshId": "rbxassetid://74186943909962",
+                "TextureID": "rbxassetid://136908273426755",
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      14.5,
+                      6,
+                      7
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        -1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              },
+              "attributes": {
+                "Floor": 1,
+                "Kind": "Panel",
+                "Material": "Concrete"
+              }
+            },
+            {
+              "className": "MeshPart",
+              "name": "Window_021",
+              "properties": {
+                "Anchored": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CanCollide": true,
+                "Size": [
+                  10,
+                  12,
+                  1
+                ],
+                "InitialSize": [
+                  9.999998092651367,
+                  12,
+                  1
+                ],
+                "MeshId": "rbxassetid://70385703644194",
+                "TextureID": "rbxassetid://136908273426755",
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -10,
+                      6,
+                      -14.5
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              },
+              "attributes": {
+                "Floor": 1,
+                "Kind": "Panel",
+                "Material": "Concrete"
+              },
+              "children": [
+                {
+                  "className": "MeshPart",
+                  "name": "Pane",
+                  "properties": {
+                    "Anchored": true,
+                    "CanTouch": false,
+                    "CanQuery": false,
+                    "CanCollide": false,
+                    "Size": [
+                      8,
+                      4.05,
+                      0.1
+                    ],
+                    "InitialSize": [
+                      1,
+                      1,
+                      1.0000001192092896
+                    ],
+                    "MeshId": "rbxassetid://94930608782513",
+                    "TextureID": "",
+                    "Color": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "CFrame": {
+                      "CFrame": {
+                        "position": [
+                          -10,
+                          5.925,
+                          -14.8
+                        ],
+                        "orientation": [
+                          [
+                            1,
+                            0,
+                            0
+                          ],
+                          [
+                            0,
+                            1,
+                            0
+                          ],
+                          [
+                            0,
+                            0,
+                            1
+                          ]
+                        ]
+                      }
+                    },
+                    "Transparency": 0.02,
+                    "CastShadow": false,
+                    "DoubleSided": false
+                  },
+                  "attributes": {
+                    "Floor": 1,
+                    "Kind": "Panel",
+                    "Material": "Glass",
+                    "Helper": true
+                  },
+                  "children": [
+                    {
+                      "name": "WindowFinish",
+                      "className": "SurfaceAppearance",
+                      "properties": {
+                        "ColorMap": "rbxassetid://136908273426755",
+                        "AlphaMode": "Transparency"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "className": "MeshPart",
+              "name": "Panel_023",
+              "properties": {
+                "Anchored": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CanCollide": true,
+                "Size": [
+                  15,
+                  12,
+                  1
+                ],
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "MeshId": "rbxassetid://74186943909962",
+                "TextureID": "rbxassetid://136908273426755",
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -7.5,
+                      6,
+                      14.5
+                    ],
+                    "orientation": [
+                      [
+                        -1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        -1
+                      ]
+                    ]
+                  }
+                }
+              },
+              "attributes": {
+                "Floor": 1,
+                "Kind": "Panel",
+                "Material": "Concrete"
+              }
+            },
+            {
+              "className": "MeshPart",
+              "name": "Panel_024",
+              "properties": {
+                "Anchored": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CanCollide": true,
+                "Size": [
+                  14,
+                  12,
+                  1
+                ],
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "MeshId": "rbxassetid://74186943909962",
+                "TextureID": "rbxassetid://136908273426755",
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -14.5,
+                      6,
+                      -7
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        -1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              },
+              "attributes": {
+                "Floor": 1,
+                "Kind": "Panel",
+                "Material": "Concrete"
+              }
+            },
+            {
+              "className": "MeshPart",
+              "name": "Panel_025",
+              "properties": {
+                "Anchored": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CanCollide": true,
+                "Size": [
+                  14,
+                  12,
+                  1
+                ],
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "MeshId": "rbxassetid://74186943909962",
+                "TextureID": "rbxassetid://136908273426755",
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -14.5,
+                      6,
+                      7
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        -1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              },
+              "attributes": {
+                "Floor": 1,
+                "Kind": "Panel",
+                "Material": "Concrete"
+              }
+            },
+            {
+              "className": "MeshPart",
+              "name": "Door_034",
+              "properties": {
+                "Anchored": true,
+                "CanTouch": false,
+                "CanQuery": false,
+                "CanCollide": false,
+                "Size": [
+                  10,
+                  12,
+                  1
+                ],
+                "InitialSize": [
+                  10.000003814697266,
+                  12,
+                  1
+                ],
+                "MeshId": "rbxassetid://95903572303856",
+                "TextureID": "rbxassetid://136908273426755",
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      0,
+                      6,
+                      -14.5
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              },
+              "attributes": {
+                "Floor": 1,
+                "Kind": "Panel",
+                "Material": "Concrete"
+              },
+              "children": [
+                {
+                  "name": "Collider_1",
+                  "className": "Part",
+                  "attributes": {
+                    "Floor": 1,
+                    "Kind": "Panel",
+                    "Material": "Concrete",
+                    "Helper": true
+                  },
+                  "properties": {
+                    "Anchored": true,
+                    "CanTouch": false,
+                    "CanCollide": true,
+                    "CanQuery": true,
+                    "Transparency": 1,
+                    "CastShadow": false,
+                    "CFrame": {
+                      "CFrame": {
+                        "position": [
+                          -4.375,
+                          4.625,
+                          -14.5
+                        ],
+                        "orientation": [
+                          [
+                            1,
+                            0,
+                            0
+                          ],
+                          [
+                            0,
+                            1,
+                            0
+                          ],
+                          [
+                            0,
+                            0,
+                            1
+                          ]
+                        ]
+                      }
+                    },
+                    "Size": [
+                      1.25,
+                      9.25,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "name": "Collider_2",
+                  "className": "Part",
+                  "attributes": {
+                    "Floor": 1,
+                    "Kind": "Panel",
+                    "Material": "Concrete",
+                    "Helper": true
+                  },
+                  "properties": {
+                    "Anchored": true,
+                    "CanTouch": false,
+                    "CanCollide": true,
+                    "CanQuery": true,
+                    "Transparency": 1,
+                    "CastShadow": false,
+                    "CFrame": {
+                      "CFrame": {
+                        "position": [
+                          4.375,
+                          4.625,
+                          -14.5
+                        ],
+                        "orientation": [
+                          [
+                            1,
+                            0,
+                            0
+                          ],
+                          [
+                            0,
+                            1,
+                            0
+                          ],
+                          [
+                            0,
+                            0,
+                            1
+                          ]
+                        ]
+                      }
+                    },
+                    "Size": [
+                      1.25,
+                      9.25,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "name": "Collider_3",
+                  "className": "Part",
+                  "attributes": {
+                    "Floor": 1,
+                    "Kind": "Panel",
+                    "Material": "Concrete",
+                    "Helper": true
+                  },
+                  "properties": {
+                    "Anchored": true,
+                    "CanTouch": false,
+                    "CanCollide": true,
+                    "CanQuery": true,
+                    "Transparency": 1,
+                    "CastShadow": false,
+                    "CFrame": {
+                      "CFrame": {
+                        "position": [
+                          0,
+                          10.625,
+                          -14.5
+                        ],
+                        "orientation": [
+                          [
+                            1,
+                            0,
+                            0
+                          ],
+                          [
+                            0,
+                            1,
+                            0
+                          ],
+                          [
+                            0,
+                            0,
+                            1
+                          ]
+                        ]
+                      }
+                    },
+                    "Size": [
+                      10,
+                      2.75,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "className": "MeshPart",
+                  "name": "DoorFrame",
+                  "properties": {
+                    "Anchored": true,
+                    "CanTouch": false,
+                    "CanQuery": false,
+                    "CanCollide": false,
+                    "Size": [
+                      3.75,
+                      9.25,
+                      0.37
+                    ],
+                    "InitialSize": [
+                      3.75,
+                      9.25,
+                      0.37000083923339844
+                    ],
+                    "MeshId": "rbxassetid://95114769420231",
+                    "TextureID": "rbxassetid://136908273426755",
+                    "Color": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "CFrame": {
+                      "CFrame": {
+                        "position": [
+                          1.875,
+                          4.625,
+                          -15.185
+                        ],
+                        "orientation": [
+                          [
+                            1,
+                            0,
+                            0
+                          ],
+                          [
+                            0,
+                            1,
+                            0
+                          ],
+                          [
+                            0,
+                            0,
+                            1
+                          ]
+                        ]
+                      }
+                    },
+                    "Tags": {
+                      "Tags": [
+                        "CityDoor"
+                      ]
+                    }
+                  },
+                  "attributes": {
+                    "Floor": 1,
+                    "Kind": "Panel",
+                    "Material": "Metal",
+                    "Helper": true,
+                    "Slide": 3.75
+                  }
+                },
+                {
+                  "className": "MeshPart",
+                  "name": "DoorGlass",
+                  "properties": {
+                    "Anchored": true,
+                    "CanTouch": false,
+                    "CanQuery": false,
+                    "CanCollide": true,
+                    "Size": [
+                      3.15,
+                      8.57,
+                      0.08
+                    ],
+                    "InitialSize": [
+                      1,
+                      1,
+                      1.0000001192092896
+                    ],
+                    "MeshId": "rbxassetid://94930608782513",
+                    "TextureID": "",
+                    "Color": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "CFrame": {
+                      "CFrame": {
+                        "position": [
+                          1.875,
+                          4.625,
+                          -15.1
+                        ],
+                        "orientation": [
+                          [
+                            1,
+                            0,
+                            0
+                          ],
+                          [
+                            0,
+                            1,
+                            0
+                          ],
+                          [
+                            0,
+                            0,
+                            1
+                          ]
+                        ]
+                      }
+                    },
+                    "Tags": {
+                      "Tags": [
+                        "CityDoor"
+                      ]
+                    },
+                    "Transparency": 0.02,
+                    "CastShadow": false,
+                    "DoubleSided": false
+                  },
+                  "attributes": {
+                    "Floor": 1,
+                    "Kind": "Panel",
+                    "Material": "Glass",
+                    "Helper": true,
+                    "Slide": 3.75
+                  },
+                  "children": [
+                    {
+                      "name": "WindowFinish",
+                      "className": "SurfaceAppearance",
+                      "properties": {
+                        "ColorMap": "rbxassetid://136908273426755",
+                        "AlphaMode": "Transparency"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "className": "MeshPart",
+                  "name": "DoorFrame",
+                  "properties": {
+                    "Anchored": true,
+                    "CanTouch": false,
+                    "CanQuery": false,
+                    "CanCollide": false,
+                    "Size": [
+                      3.75,
+                      9.25,
+                      0.37
+                    ],
+                    "InitialSize": [
+                      3.75,
+                      9.25,
+                      0.3699989318847656
+                    ],
+                    "MeshId": "rbxassetid://135998238592704",
+                    "TextureID": "rbxassetid://136908273426755",
+                    "Color": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "CFrame": {
+                      "CFrame": {
+                        "position": [
+                          -1.875,
+                          4.625,
+                          -15.185
+                        ],
+                        "orientation": [
+                          [
+                            1,
+                            0,
+                            0
+                          ],
+                          [
+                            0,
+                            1,
+                            0
+                          ],
+                          [
+                            0,
+                            0,
+                            1
+                          ]
+                        ]
+                      }
+                    },
+                    "Tags": {
+                      "Tags": [
+                        "CityDoor"
+                      ]
+                    }
+                  },
+                  "attributes": {
+                    "Floor": 1,
+                    "Kind": "Panel",
+                    "Material": "Metal",
+                    "Helper": true,
+                    "Slide": -3.75
+                  }
+                },
+                {
+                  "className": "MeshPart",
+                  "name": "DoorGlass",
+                  "properties": {
+                    "Anchored": true,
+                    "CanTouch": false,
+                    "CanQuery": false,
+                    "CanCollide": true,
+                    "Size": [
+                      3.15,
+                      8.57,
+                      0.08
+                    ],
+                    "InitialSize": [
+                      1,
+                      1,
+                      1.0000001192092896
+                    ],
+                    "MeshId": "rbxassetid://94930608782513",
+                    "TextureID": "",
+                    "Color": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "CFrame": {
+                      "CFrame": {
+                        "position": [
+                          -1.875,
+                          4.625,
+                          -15.1
+                        ],
+                        "orientation": [
+                          [
+                            1,
+                            0,
+                            0
+                          ],
+                          [
+                            0,
+                            1,
+                            0
+                          ],
+                          [
+                            0,
+                            0,
+                            1
+                          ]
+                        ]
+                      }
+                    },
+                    "Tags": {
+                      "Tags": [
+                        "CityDoor"
+                      ]
+                    },
+                    "Transparency": 0.02,
+                    "CastShadow": false,
+                    "DoubleSided": false
+                  },
+                  "attributes": {
+                    "Floor": 1,
+                    "Kind": "Panel",
+                    "Material": "Glass",
+                    "Helper": true,
+                    "Slide": -3.75
+                  },
+                  "children": [
+                    {
+                      "name": "WindowFinish",
+                      "className": "SurfaceAppearance",
+                      "properties": {
+                        "ColorMap": "rbxassetid://136908273426755",
+                        "AlphaMode": "Transparency"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Decor",
+      "className": "Folder",
+      "children": [
+        {
+          "className": "MeshPart",
+          "name": "Rim_013",
+          "properties": {
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "Size": [
+              14,
+              1.4,
+              1.3
+            ],
+            "InitialSize": [
+              1.0000019073486328,
+              1,
+              1
+            ],
+            "MeshId": "rbxassetid://113479361966057",
+            "TextureID": "rbxassetid://136908273426755",
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  7,
+                  12.7,
+                  -13.35
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "Floor": 1,
+            "Kind": "Decor",
+            "Material": "Concrete",
+            "HeldBy": "Slab_004"
+          }
+        },
+        {
+          "className": "MeshPart",
+          "name": "Rim_014",
+          "properties": {
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "Size": [
+              12.7,
+              1.4,
+              1.3
+            ],
+            "InitialSize": [
+              1.0000019073486328,
+              1,
+              1
+            ],
+            "MeshId": "rbxassetid://113479361966057",
+            "TextureID": "rbxassetid://136908273426755",
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  13.35,
+                  12.7,
+                  -6.35
+                ],
+                "orientation": [
+                  [
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -1,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "Floor": 1,
+            "Kind": "Decor",
+            "Material": "Concrete",
+            "HeldBy": "Slab_004"
+          }
+        },
+        {
+          "className": "MeshPart",
+          "name": "Base_015",
+          "properties": {
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "Size": [
+              14,
+              1.1,
+              0.28
+            ],
+            "InitialSize": [
+              1.0000001192092896,
+              1,
+              1
+            ],
+            "MeshId": "rbxassetid://131064455011542",
+            "TextureID": "rbxassetid://136908273426755",
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  15.14,
+                  0.55,
+                  -7
+                ],
+                "orientation": [
+                  [
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -1,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "Floor": 1,
+            "Kind": "Decor",
+            "Material": "Concrete",
+            "HeldBy": "Panel_011"
+          }
+        },
+        {
+          "className": "MeshPart",
+          "name": "Rim_016",
+          "properties": {
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "Size": [
+              14,
+              1.4,
+              1.3
+            ],
+            "InitialSize": [
+              1.0000019073486328,
+              1,
+              1
+            ],
+            "MeshId": "rbxassetid://113479361966057",
+            "TextureID": "rbxassetid://136908273426755",
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -7,
+                  12.7,
+                  -13.35
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "Floor": 1,
+            "Kind": "Decor",
+            "Material": "Concrete",
+            "HeldBy": "Slab_006"
+          }
+        },
+        {
+          "className": "MeshPart",
+          "name": "Rim_017",
+          "properties": {
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "Size": [
+              12.7,
+              1.4,
+              1.3
+            ],
+            "InitialSize": [
+              1.0000019073486328,
+              1,
+              1
+            ],
+            "MeshId": "rbxassetid://113479361966057",
+            "TextureID": "rbxassetid://136908273426755",
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  13.35,
+                  12.7,
+                  6.35
+                ],
+                "orientation": [
+                  [
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -1,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "Floor": 1,
+            "Kind": "Decor",
+            "Material": "Concrete",
+            "HeldBy": "Slab_005"
+          }
+        },
+        {
+          "className": "MeshPart",
+          "name": "Base_018",
+          "properties": {
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "Size": [
+              14,
+              1.1,
+              0.28
+            ],
+            "InitialSize": [
+              1.0000001192092896,
+              1,
+              1
+            ],
+            "MeshId": "rbxassetid://131064455011542",
+            "TextureID": "rbxassetid://136908273426755",
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  15.14,
+                  0.55,
+                  7
+                ],
+                "orientation": [
+                  [
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -1,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "Floor": 1,
+            "Kind": "Decor",
+            "Material": "Concrete",
+            "HeldBy": "Panel_012"
+          }
+        },
+        {
+          "className": "MeshPart",
+          "name": "Base_019",
+          "properties": {
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "Size": [
+              15,
+              1.1,
+              0.28
+            ],
+            "InitialSize": [
+              1.0000001192092896,
+              1,
+              1
+            ],
+            "MeshId": "rbxassetid://131064455011542",
+            "TextureID": "rbxassetid://136908273426755",
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  7.5,
+                  0.55,
+                  15.14
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "Floor": 1,
+            "Kind": "Decor",
+            "Material": "Concrete",
+            "HeldBy": "Panel_010"
+          }
+        },
+        {
+          "className": "MeshPart",
+          "name": "Base_020",
+          "properties": {
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "Size": [
+              7.5,
+              1.1,
+              0.28
+            ],
+            "InitialSize": [
+              1.0000001192092896,
+              1,
+              1
+            ],
+            "MeshId": "rbxassetid://131064455011542",
+            "TextureID": "rbxassetid://136908273426755",
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  11.25,
+                  0.55,
+                  -15.14
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "Floor": 1,
+            "Kind": "Decor",
+            "Material": "Concrete",
+            "HeldBy": "Window_008"
+          }
+        },
+        {
+          "className": "MeshPart",
+          "name": "Rim_026",
+          "properties": {
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "Size": [
+              14,
+              1.4,
+              1.3
+            ],
+            "InitialSize": [
+              1.0000019073486328,
+              1,
+              1
+            ],
+            "MeshId": "rbxassetid://113479361966057",
+            "TextureID": "rbxassetid://136908273426755",
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  7,
+                  12.7,
+                  13.35
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "Floor": 1,
+            "Kind": "Decor",
+            "Material": "Concrete",
+            "HeldBy": "Slab_005"
+          }
+        },
+        {
+          "className": "MeshPart",
+          "name": "Rim_027",
+          "properties": {
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "Size": [
+              12.7,
+              1.4,
+              1.3
+            ],
+            "InitialSize": [
+              1.0000019073486328,
+              1,
+              1
+            ],
+            "MeshId": "rbxassetid://113479361966057",
+            "TextureID": "rbxassetid://136908273426755",
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -13.35,
+                  12.7,
+                  -6.35
+                ],
+                "orientation": [
+                  [
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -1,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "Floor": 1,
+            "Kind": "Decor",
+            "Material": "Concrete",
+            "HeldBy": "Slab_006"
+          }
+        },
+        {
+          "className": "MeshPart",
+          "name": "Base_028",
+          "properties": {
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "Size": [
+              14,
+              1.1,
+              0.28
+            ],
+            "InitialSize": [
+              1.0000001192092896,
+              1,
+              1
+            ],
+            "MeshId": "rbxassetid://131064455011542",
+            "TextureID": "rbxassetid://136908273426755",
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -15.14,
+                  0.55,
+                  -7
+                ],
+                "orientation": [
+                  [
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -1,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "Floor": 1,
+            "Kind": "Decor",
+            "Material": "Concrete",
+            "HeldBy": "Panel_024"
+          }
+        },
+        {
+          "className": "MeshPart",
+          "name": "Rim_029",
+          "properties": {
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "Size": [
+              14,
+              1.4,
+              1.3
+            ],
+            "InitialSize": [
+              1.0000019073486328,
+              1,
+              1
+            ],
+            "MeshId": "rbxassetid://113479361966057",
+            "TextureID": "rbxassetid://136908273426755",
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -7,
+                  12.7,
+                  13.35
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "Floor": 1,
+            "Kind": "Decor",
+            "Material": "Concrete",
+            "HeldBy": "Slab_007"
+          }
+        },
+        {
+          "className": "MeshPart",
+          "name": "Rim_030",
+          "properties": {
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "Size": [
+              12.7,
+              1.4,
+              1.3
+            ],
+            "InitialSize": [
+              1.0000019073486328,
+              1,
+              1
+            ],
+            "MeshId": "rbxassetid://113479361966057",
+            "TextureID": "rbxassetid://136908273426755",
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -13.35,
+                  12.7,
+                  6.35
+                ],
+                "orientation": [
+                  [
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -1,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "Floor": 1,
+            "Kind": "Decor",
+            "Material": "Concrete",
+            "HeldBy": "Slab_007"
+          }
+        },
+        {
+          "className": "MeshPart",
+          "name": "Base_031",
+          "properties": {
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "Size": [
+              14,
+              1.1,
+              0.28
+            ],
+            "InitialSize": [
+              1.0000001192092896,
+              1,
+              1
+            ],
+            "MeshId": "rbxassetid://131064455011542",
+            "TextureID": "rbxassetid://136908273426755",
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -15.14,
+                  0.55,
+                  7
+                ],
+                "orientation": [
+                  [
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -1,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "Floor": 1,
+            "Kind": "Decor",
+            "Material": "Concrete",
+            "HeldBy": "Panel_025"
+          }
+        },
+        {
+          "className": "MeshPart",
+          "name": "Base_032",
+          "properties": {
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "Size": [
+              15,
+              1.1,
+              0.28
+            ],
+            "InitialSize": [
+              1.0000001192092896,
+              1,
+              1
+            ],
+            "MeshId": "rbxassetid://131064455011542",
+            "TextureID": "rbxassetid://136908273426755",
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -7.5,
+                  0.55,
+                  15.14
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "Floor": 1,
+            "Kind": "Decor",
+            "Material": "Concrete",
+            "HeldBy": "Panel_023"
+          }
+        },
+        {
+          "className": "MeshPart",
+          "name": "Base_033",
+          "properties": {
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "Size": [
+              7.5,
+              1.1,
+              0.28
+            ],
+            "InitialSize": [
+              1.0000001192092896,
+              1,
+              1
+            ],
+            "MeshId": "rbxassetid://131064455011542",
+            "TextureID": "rbxassetid://136908273426755",
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -11.25,
+                  0.55,
+                  -15.14
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "Floor": 1,
+            "Kind": "Decor",
+            "Material": "Concrete",
+            "HeldBy": "Window_021"
+          }
+        },
+        {
+          "className": "MeshPart",
+          "name": "Sign_039",
+          "properties": {
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "Size": [
+              9.65,
+              2.45,
+              0.6
+            ],
+            "InitialSize": [
+              9.650001525878906,
+              2.450000047683716,
+              0.6000022888183594
+            ],
+            "MeshId": "rbxassetid://94532246338431",
+            "TextureID": "rbxassetid://136908273426755",
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0,
+                  10.675,
+                  -15.3
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "Floor": 1,
+            "Kind": "Decor",
+            "Material": "Concrete",
+            "HeldBy": "Door_034"
+          }
+        },
+        {
+          "className": "MeshPart",
+          "name": "Stripe_040",
+          "properties": {
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "Size": [
+              9.9,
+              1.15,
+              0.32
+            ],
+            "InitialSize": [
+              1.0000001192092896,
+              1,
+              1
+            ],
+            "MeshId": "rbxassetid://131064455011542",
+            "TextureID": "rbxassetid://136908273426755",
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  10,
+                  10.34,
+                  -15.16
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "Floor": 1,
+            "Kind": "Decor",
+            "Material": "Concrete",
+            "HeldBy": "Window_008"
+          }
+        },
+        {
+          "className": "MeshPart",
+          "name": "Stripe_041",
+          "properties": {
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "Size": [
+              14,
+              1.15,
+              0.32
+            ],
+            "InitialSize": [
+              1.0000001192092896,
+              1,
+              1
+            ],
+            "MeshId": "rbxassetid://131064455011542",
+            "TextureID": "rbxassetid://136908273426755",
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  15.16,
+                  10.34,
+                  -7
+                ],
+                "orientation": [
+                  [
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -1,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "Floor": 1,
+            "Kind": "Decor",
+            "Material": "Concrete",
+            "HeldBy": "Panel_011"
+          }
+        },
+        {
+          "className": "MeshPart",
+          "name": "Stripe_042",
+          "properties": {
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "Size": [
+              14,
+              1.15,
+              0.32
+            ],
+            "InitialSize": [
+              1.0000001192092896,
+              1,
+              1
+            ],
+            "MeshId": "rbxassetid://131064455011542",
+            "TextureID": "rbxassetid://136908273426755",
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  15.16,
+                  10.34,
+                  7
+                ],
+                "orientation": [
+                  [
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -1,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "Floor": 1,
+            "Kind": "Decor",
+            "Material": "Concrete",
+            "HeldBy": "Panel_012"
+          }
+        },
+        {
+          "className": "MeshPart",
+          "name": "Stripe_043",
+          "properties": {
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "Size": [
+              9.9,
+              1.15,
+              0.32
+            ],
+            "InitialSize": [
+              1.0000001192092896,
+              1,
+              1
+            ],
+            "MeshId": "rbxassetid://131064455011542",
+            "TextureID": "rbxassetid://136908273426755",
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -10,
+                  10.34,
+                  -15.16
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "Floor": 1,
+            "Kind": "Decor",
+            "Material": "Concrete",
+            "HeldBy": "Window_021"
+          }
+        },
+        {
+          "className": "MeshPart",
+          "name": "Stripe_044",
+          "properties": {
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "Size": [
+              14,
+              1.15,
+              0.32
+            ],
+            "InitialSize": [
+              1.0000001192092896,
+              1,
+              1
+            ],
+            "MeshId": "rbxassetid://131064455011542",
+            "TextureID": "rbxassetid://136908273426755",
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -15.16,
+                  10.34,
+                  -7
+                ],
+                "orientation": [
+                  [
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -1,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "Floor": 1,
+            "Kind": "Decor",
+            "Material": "Concrete",
+            "HeldBy": "Panel_024"
+          }
+        },
+        {
+          "className": "MeshPart",
+          "name": "Stripe_045",
+          "properties": {
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "Size": [
+              14,
+              1.15,
+              0.32
+            ],
+            "InitialSize": [
+              1.0000001192092896,
+              1,
+              1
+            ],
+            "MeshId": "rbxassetid://131064455011542",
+            "TextureID": "rbxassetid://136908273426755",
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -15.16,
+                  10.34,
+                  7
+                ],
+                "orientation": [
+                  [
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -1,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "Floor": 1,
+            "Kind": "Decor",
+            "Material": "Concrete",
+            "HeldBy": "Panel_025"
+          }
+        },
+        {
+          "className": "MeshPart",
+          "name": "Car_046",
+          "properties": {
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "Size": [
+              12.2,
+              5.1,
+              3.72
+            ],
+            "InitialSize": [
+              12.199996948242188,
+              5.099999904632568,
+              3.720001220703125
+            ],
+            "MeshId": "rbxassetid://112822416415816",
+            "TextureID": "rbxassetid://136908273426755",
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -6.25,
+                  14.55,
+                  -6.55
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "Floor": 1,
+            "Kind": "Decor",
+            "Material": "Concrete",
+            "HeldBy": "Slab_006",
+            "Sloped": true
+          }
+        },
+        {
+          "className": "MeshPart",
+          "name": "Wheel_047",
+          "properties": {
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "Size": [
+              2.68527379708361,
+              2.6852737970836102,
+              0.64
+            ],
+            "InitialSize": [
+              2.6852738857269287,
+              2.6852738857269287,
+              0.6399993896484375
+            ],
+            "MeshId": "rbxassetid://113663466211246",
+            "TextureID": "rbxassetid://136908273426755",
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -3.32,
+                  13.342636898541805,
+                  -8.73
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "Floor": 1,
+            "Kind": "Decor",
+            "Material": "Concrete",
+            "HeldBy": "Slab_006",
+            "Sloped": true
+          }
+        },
+        {
+          "className": "MeshPart",
+          "name": "Wheel_048",
+          "properties": {
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "Size": [
+              2.68527379708361,
+              2.6852737970836102,
+              0.64
+            ],
+            "InitialSize": [
+              2.6852738857269287,
+              2.6852738857269287,
+              0.6399993896484375
+            ],
+            "MeshId": "rbxassetid://113663466211246",
+            "TextureID": "rbxassetid://136908273426755",
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -3.32,
+                  13.342636898541805,
+                  -4.369999999999999
+                ],
+                "orientation": [
+                  [
+                    -1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    -1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "Floor": 1,
+            "Kind": "Decor",
+            "Material": "Concrete",
+            "HeldBy": "Slab_006",
+            "Sloped": true
+          }
+        },
+        {
+          "className": "MeshPart",
+          "name": "Wheel_049",
+          "properties": {
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "Size": [
+              2.68527379708361,
+              2.6852737970836102,
+              0.64
+            ],
+            "InitialSize": [
+              2.6852738857269287,
+              2.6852738857269287,
+              0.6399993896484375
+            ],
+            "MeshId": "rbxassetid://113663466211246",
+            "TextureID": "rbxassetid://136908273426755",
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -9.23,
+                  13.342636898541805,
+                  -8.73
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "Floor": 1,
+            "Kind": "Decor",
+            "Material": "Concrete",
+            "HeldBy": "Slab_006",
+            "Sloped": true
+          }
+        },
+        {
+          "className": "MeshPart",
+          "name": "Wheel_050",
+          "properties": {
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "Size": [
+              2.68527379708361,
+              2.6852737970836102,
+              0.64
+            ],
+            "InitialSize": [
+              2.6852738857269287,
+              2.6852738857269287,
+              0.6399993896484375
+            ],
+            "MeshId": "rbxassetid://113663466211246",
+            "TextureID": "rbxassetid://136908273426755",
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -9.23,
+                  13.342636898541805,
+                  -4.369999999999999
+                ],
+                "orientation": [
+                  [
+                    -1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    -1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "Floor": 1,
+            "Kind": "Decor",
+            "Material": "Concrete",
+            "HeldBy": "Slab_006",
+            "Sloped": true
+          }
+        },
+        {
+          "className": "MeshPart",
+          "name": "Bubble_051",
+          "properties": {
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "Size": [
+              4.997999999999999,
+              5.1,
+              4.997999999999999
+            ],
+            "InitialSize": [
+              2,
+              1.6399999856948853,
+              2
+            ],
+            "MeshId": "rbxassetid://138741746851383",
+            "TextureID": "rbxassetid://136908273426755",
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  5.15,
+                  14.55,
+                  -5.5
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "Floor": 1,
+            "Kind": "Decor",
+            "Material": "Concrete",
+            "HeldBy": "Slab_004",
+            "Sloped": true
+          }
+        },
+        {
+          "className": "MeshPart",
+          "name": "Bubble_052",
+          "properties": {
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "Size": [
+              3.6456,
+              3.72,
+              3.6456
+            ],
+            "InitialSize": [
+              2,
+              1.6399999856948853,
+              2
+            ],
+            "MeshId": "rbxassetid://138741746851383",
+            "TextureID": "rbxassetid://136908273426755",
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  9.94,
+                  13.86,
+                  -5.95
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "Floor": 1,
+            "Kind": "Decor",
+            "Material": "Concrete",
+            "HeldBy": "Slab_004",
+            "Sloped": true
+          }
+        },
+        {
+          "className": "MeshPart",
+          "name": "Bubble_053",
+          "properties": {
+            "Anchored": true,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CanCollide": false,
+            "Size": [
+              2.695,
+              2.75,
+              2.695
+            ],
+            "InitialSize": [
+              2,
+              1.6399999856948853,
+              2
+            ],
+            "MeshId": "rbxassetid://138741746851383",
+            "TextureID": "rbxassetid://136908273426755",
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  1.92,
+                  13.375,
+                  -9.55
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "attributes": {
+            "Floor": 1,
+            "Kind": "Decor",
+            "Material": "Concrete",
+            "HeldBy": "Slab_004",
+            "Sloped": true
+          }
+        }
+      ]
+    }
+  ]
+}

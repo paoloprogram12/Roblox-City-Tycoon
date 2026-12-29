@@ -5,8 +5,13 @@ import sync_city_blocks as city
 
 DOORWAY = (7.5, 9.25)  # how wide and high the hole in the door wall is
 EDGES = dict(Canopy=2.83, Rim=1.4)  # how wide the L-shaped roof edges are
-VENUES = ['FireStation', 'Bank', 'MovieTheater', 'Arcade']
-HULLS = ('Pediment', 'Bell', 'Ball')  # trim that needs its own shape, not a box
+VENUES = ['FireStation', 'Bank', 'MovieTheater', 'Arcade', 'PoliceStation', 'DonutShop', 'PizzaPlace', 'BowlingAlley',
+          'GasStation', 'BurgerPlace', 'IceCreamShop', 'PetStore', 'ToyStore', 'Gym', 'Laundromat', 'CarWash']
+TALL = ['Hotel', 'Hospital', 'School', 'Library', 'TownHouses']  # 3 floors, built like the brick apartments
+HULLS = ('Pediment', 'Bell', 'Ball', 'SirenRed', 'SirenBlue', 'DonutLeft', 'DonutRight', 'SliceLeft', 'SliceRight',
+         'PinLeft', 'PinRight', 'Awning', 'Clock', 'Pump', 'Hose', 'BurgerLeft', 'BurgerRight', 'ConeLeft', 'ConeRight',
+         'BoneLeft', 'BoneRight', 'ToyBlocksLeft', 'ToyBlocksRight', 'DumbbellLeft', 'DumbbellRight',
+         'WasherLeft', 'WasherRight', 'Car', 'Wheel', 'Bubble')  # trim that needs its own shape, not a box
 ON_DOOR = ('Sign', 'Marquee', 'Pediment', 'Bulb')  # comes down with the door wall
 STRIPS = ('Rim', 'Base', 'Pink', 'Aqua')  # plain boxes, so they can be cut
 held_by = {}  # trim -> the walls or roof pieces it falls with
@@ -15,10 +20,28 @@ FIXED_TO = dict(Canopy='Both', BaseTrim='Panel', BaseTrimLeft='Panel', BaseTrimR
                 Belt='Panel', Gable='Slab', RoofSheet='Slab')
 
 
+def away(a, b):
+    """How far a's middle is from b's box."""
+    w, d = b['size'][:2] if b['turn'] % 2 == 0 else b['size'][1::-1]
+    return max(abs(a['center'][0] - b['center'][0]) - w / 2, 0) + max(abs(a['center'][1] - b['center'][1]) - d / 2, 0)
+
+
+def tall(items):
+    """Like the brick apartments, but every strip, sign, awning and thing on the roof falls with what it's on."""
+    for item in items:
+        if item['mesh'] in ('Rim', 'Sign', 'Awning', 'Pilaster', 'Clock'):
+            kind = 'Slab' if item['center'][2] > 36 else 'Panel'
+            on = [i for i in items if i['kind'] == kind and i['floor'] == item['floor'] and not i['parent']]
+            held_by[item['name']] = min(on, key=lambda i: away(item, i))['name']
+    return items
+
+
 def prepare(name, items):
     """The newer shops say exactly what every bit of trim is fixed to. A strip along a whole side is
     cut in half, one for each wall, so it doesn't hang across the hole when one of them is gone."""
     held_by.clear()
+    if name in TALL:
+        return tall(items)
     if name not in VENUES:
         return items
     halves = []
@@ -34,10 +57,6 @@ def prepare(name, items):
     walls = [i for i in items if i['kind'] == 'Panel' and not i['parent']]
     slabs = [i for i in items if i['kind'] == 'Slab']
     door = next(i for i in walls if i['mesh'] == 'Door')
-
-    def away(a, b):  # how far a's middle is from b's box
-        w, d = b['size'][:2] if b['turn'] % 2 == 0 else b['size'][1::-1]
-        return max(abs(a['center'][0] - b['center'][0]) - w / 2, 0) + max(abs(a['center'][1] - b['center'][1]) - d / 2, 0)
 
     for item in halves:
         if item['kind'] != 'Decor':
@@ -98,5 +117,5 @@ def colliders(part, item):
 
 if __name__ == '__main__':
     city.colliders, city.prepare = colliders, prepare
-    for name in ['CornerStore', 'BrickApartments', 'Diner', 'Warehouse'] + VENUES:
+    for name in ['CornerStore', 'BrickApartments', 'Diner', 'Warehouse'] + TALL + VENUES:
         city.generate(name)

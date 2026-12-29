@@ -58,7 +58,7 @@ def generate(name):
     def read(suffix):
         return json.loads((ROOT/'export'/(name+suffix+'.json')).read_text())
     manifest,kit=read(''),read('Assets')
-    assert set(kit['meshes'])==set(manifest['triangles']) and len(kit['meshes'])<=16
+    assert set(kit['meshes'])==set(manifest['triangles']) and len(kit['meshes'])<=17
     pieces,decor=folder('Pieces'),folder('Decor')
     floors={}; parents={}
     counts=Counter()

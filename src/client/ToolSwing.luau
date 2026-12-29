@@ -9,10 +9,14 @@
 -- ToolSwing.play() swings for the local player and tells the server, which relays it
 -- so other players see the swing too. ToolSwing.impact() is when the hammer comes down,
 -- which is when a hit should count. ToolSwing.play("Pry") hooks in and yanks back instead
--- (the crowbar). Tools marked "Fast" (ToolCatalog) swing twice as fast.
+-- (the crowbar). Tools marked "Fast" (ToolCatalog) swing twice as fast. Power tools don't swing:
+-- ToolWork moves them.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+
+local ToolCatalog = require(ReplicatedStorage.Shared.ToolCatalog)
+local ToolWork = require(script.Parent.ToolWork)
 
 local player = Players.LocalPlayer
 
@@ -95,9 +99,23 @@ function ToolSwing.animate(character: Model?, style: string?): boolean
 	if not joint then
 		return false
 	end
-	swinging[character] = true
 	local keys = if style == "Pry" then PRY_KEYS else KEYS
 	local duration, speed = keys[#keys][1], speedOf(character)
+	local tool = character:FindFirstChildOfClass("Tool")
+	local entry = tool and ToolCatalog.byId[tool:GetAttribute("ToolId") or ""]
+	if entry and entry.move and ToolWork.play(character, entry.move, duration / speed, function(name)
+		if not ToolSwing.steady or character ~= player.Character or string.find(name, "Other") then
+			return nil
+		end
+		return if name == "Shoulder" then ToolSwing.steady else CFrame.identity
+	end) then
+		swinging[character] = true
+		task.delay(duration / speed, function()
+			swinging[character] = nil
+		end)
+		return true
+	end
+	swinging[character] = true
 	-- R15 shoulders lift the arm around X; R6 shoulders around Z.
 	local isR6 = joint.Name == "Right Shoulder"
 

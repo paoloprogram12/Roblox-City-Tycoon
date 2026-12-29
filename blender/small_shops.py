@@ -10,6 +10,8 @@ from collections import Counter
 ROOT=Path(__file__).resolve().parent
 OUT=ROOT/'export'
 OUT.mkdir(exist_ok=True)
+APARTMENT_DERIVATIVES=('Hotel','Hospital','School','Library','TownHouses','BrickApartments2','Hotel2')
+TOY_FACE_SWATCHES={'toy_circle':3,'toy_square':6,'toy_star':1}
 
 # Same welded boundary construction and manifest convention as city_blocks.py.
 def mesh(key,vertices,faces,tiles):
@@ -24,15 +26,29 @@ def mesh(key,vertices,faces,tiles):
         normal=np.array(p.normal)
         axis=np.argmax(abs(normal))
         u,v=[(1,2),(0,2),(0,1)][axis]
-        if t in ('icing','pizza','bowling_ball'):u,v=0,2
+        if t in ('icing','pizza','bowling_ball','waffle'):u,v=0,2
         if t=='glass' and axis!=1: t=3
+        if t in TOY_FACE_SWATCHES and normal[1]>-.5:t=TOY_FACE_SWATCHES[t]
         raised=t=='return'
         if raised:t='brick'
+        if name=='TownHouses' and t==0:
+            if key=='Door' and xyz[list(p.vertices),0].mean()>5:
+                t=4
+            elif key in ('Window','Lobby','SideA','BaseSideA','BaseBack') and normal[1]>.5:
+                t=4
         a,b,w,h=regions[t]
         for li in p.loop_indices:
             co=coords[m.loops[li].vertex_index]
             s,r=co[u],co[v]
+            if t in TOY_FACE_SWATCHES:
+                x,_,z=xyz[m.loops[li].vertex_index]
+                if t=='toy_star':s,r=.5+x/4.64,(z-4.35)/4.15
+                else:s,r=(x-low[0])/5.20,z/4.15
+            if t in ('washer_panel','washer_glass'):
+                x,_,z=xyz[m.loops[li].vertex_index]
+                s,r=.5+x/8.60,z/7.80
             if key in ('DonutLeft','SliceLeft') and t in ('icing','pizza'):s=1-s
+            if key=='ConeLeft' and t=='waffle':s=1-s
             if t=='glass' and normal[1]>0: s=1-s
             if name in ('Warehouse','FireStation') and t==0:
                 x,y,z=xyz[m.loops[li].vertex_index]
@@ -64,7 +80,7 @@ def mesh(key,vertices,faces,tiles):
                 s,r=u0/16,z/12
             uv.data[li].uv=((a+s*w)/1024,(b+r*h)/1024)
     bm=bmesh.new(); bm.from_mesh(m)
-    if name=='Warehouse':
+    if name in ('Warehouse','BrickApartments2','Hotel2','Library','Hospital','School','TownHouses') or name in NEW_VENUES:
         assert all(len(e.link_faces)==2 and e.calc_length()>1e-6 for e in bm.edges),key
         assert all(f.calc_area()>1e-9 for f in bm.faces),key
     assert all(e.is_manifold and e.is_contiguous for e in bm.edges),key
@@ -126,7 +142,7 @@ def export(suffix,selection=False):
     doc=json.loads(raw[20:20+struct.unpack_from('<I',raw,12)[0]])
     assert len(doc['images'])==1 and len(doc['materials'])==1
     if selection:
-        assert len(doc['meshes'])==len(bpy.context.selected_objects)<=16
+        assert len(doc['meshes'])==len(bpy.context.selected_objects)<=(17 if name in APARTMENT_DERIVATIVES else 16)
         if suffix=='Walls':assert {n['name'] for n in doc['nodes']}==set(RELIEF)
 
 def validate():
@@ -181,9 +197,10 @@ def validate():
         for j in graph[todo.pop()]-reached:
             todo.append(j); reached.add(j)
     assert len(reached)==len(rows),[rows[i]['name'] for i in range(len(rows)) if i not in reached][:10]
-    if name in NEW_VENUES:
+    if name in NEW_VENUES or name in APARTMENT_DERIVATIVES:
         for i,r in enumerate(rows):
             if r['kind']!='Decor':continue
+            if r['mesh'] in ('Stairs','LowerLanding','UpperLanding'):continue
             supports=[rows[j] for j in graph[i]
                       if rows[j]['kind'] in ('Panel','Slab') and not rows[j]['parent']]
             assert len(supports)==1,(r['name'],[s['name'] for s in supports])
@@ -193,7 +210,7 @@ def validate():
             d=np.minimum(A[:,:,1],hi)-np.maximum(A[:,:,0],lo)
             assert not (d.min(axis=1)>1e-5).any(),r
 
-    if name=='BrickApartments':return boxes,clear
+    if name=='BrickApartments' or name in APARTMENT_DERIVATIVES:return boxes,clear
     assert np.all(low[:,:2]>=-18.00001) and np.all(high[:,:2]<=18.00001)
     assert abs(low[:,2].min())<1e-5 and high[:,2].max()<=(21 if name in VENUES else 20 if name=='FireStation' else 18 if name in ('Diner','Warehouse') else 14)
     return boxes,clear
@@ -212,16 +229,22 @@ def check_store(decor_count=11):
         if r['kind']=='Panel' and not r['parent']:
             assert r['size'][1:]==(1,12) and np.max(abs(A[:,:2,:]))==15
         if r['slide']:
-            # Studio +X is Blender -X. Check the full swept volume against stationary geometry.
             assert abs(r['slide'])==3.75 and r['slide']*r['center'][0]<0
-            swept=A.copy()
-            swept[:,0,0]-=max(0,r['slide']);swept[:,0,1]-=min(0,r['slide'])
-            for q,B in zip(rows,boxes):
-                if q['slide']:continue
-                d=np.minimum(swept[:,None,:,1],B[None,:,:,1])-np.maximum(swept[:,None,:,0],B[None,:,:,0])
-                assert not (d.min(2)>1e-5).any(),q
+            check_slide_sweep(r,A,boxes)
             assert abs(r['center'][0]-r['slide'])-r['size'][0]/2>=3.75
     print('Checked 30 x 30 shell, supported parts, 7.5 x 9.25 clear entry and door sweep',flush=True)
+
+
+def check_slide_sweep(row,bounds,boxes):
+    # Studio +X is Blender -X. Check the full swept volume against stationary geometry.
+    swept=bounds.copy()
+    swept[:,0,0]-=max(0,row['slide'])
+    swept[:,0,1]-=min(0,row['slide'])
+    for other,stationary in zip(rows,boxes):
+        if other['slide']:continue
+        overlap=np.minimum(swept[:,None,:,1],stationary[None,:,:,1])-np.maximum(swept[:,None,:,0],stationary[None,:,:,0])
+        assert not (overlap.min(2)>1e-5).any(),other
+
 
 def atlas(variants):
     images=[];first=None
@@ -237,7 +260,7 @@ def atlas(variants):
         a[256:,:,:3]=np.array([.055,.31,.50])+t[:,:,None]*[.11,.38,.39]+glow[:,:,None]*[.12,.09,.06]
         a[256:,:,3]=np.where(glow,.84,.68)
         regions['glass']=(8,264,1008,752)
-        if name in ('BrickApartments','Warehouse','FireStation'):
+        if name in ('BrickApartments','Warehouse','FireStation') or name in APARTMENT_DERIVATIVES:
             # One texel scale for every facade. Three complete running-bond pairs per floor.
             warehouse_sheet=name in ('Warehouse','FireStation')
             height,width,scale=(576,640,30) if warehouse_sheet else (480,672,36)
@@ -255,9 +278,13 @@ def atlas(variants):
             brightness=shades[course%6,column%4]
             base=np.array([int(colors[0][i:i+2],16)/255 for i in (0,2,4)])
             mortar=base*.42+np.array([.96,.90,.81])*.58
+            if name in ('Hotel','Hospital','Library'):
+                # Light dressed masonry on the apartment shell's original UV layout.
+                mortar=base*{'Hotel':.83,'Hospital':.93,'Library':.88}[name]
+                brightness=.8+.2*brightness
             a[256:256+height,:width,:3]=np.where(joint[:,:,None],mortar,brightness[:,:,None]*base)
             a[256:256+height,:width,3]=1
-        if name=='BrickApartments':
+        if name=='BrickApartments' or name in APARTMENT_DERIVATIVES:
             regions['brick']=(16,272,576,432)
             sy,sx=np.mgrid[:288,:1024]
             band=((sx-2.4*sy)%960<165)
@@ -272,6 +299,38 @@ def atlas(variants):
             for v in (34,62,90):
                 a[v:v+2,:256,:3]*=.84
                 a[v+2,:256,:3]=np.minimum(1,a[v+2,:256,:3]*1.09)
+        if name=='CornerStore2':
+            # Broad horizontal siding courses, with the same swatch on each wall.
+            for v in (28,48,68,88,108):
+                a[v:v+2,:256,:3]*=.85
+        if name=='School':
+            # The dial is baked onto the front of the clock tower.
+            regions['clock']=(520,136,222,112)
+            regions[6]=(750,136,10,112)
+            sy,sx=np.mgrid[0:112,0:222]
+            x=((sx+.5)/222-.5)*5.4/1.38
+            height=(sy+.5)/112*6.4
+            z=(height-2.95)/1.38
+            radius=np.hypot(x,z)
+            face=a[136:248,520:742,:3]
+            face[:]=a[32,380,:3]
+            dark=a[164,33,:3]
+            face[(height>=4.56)|(height<=.55)|(radius<=1)]=dark
+            face[radius<=.89]=[1,.97,.87]
+            marks=(radius>.67)&(radius<.79)&((abs(x)<.064)|(abs(z)<.064))
+            for end_x,end_z in [(-.43,.30),(.37,.52)]:
+                fraction=np.clip((x*end_x+z*end_z)/(end_x**2+end_z**2),0,1)
+                marks|=np.hypot(x-end_x*fraction,z-end_z*fraction)<.062
+            face[marks]=dark
+        if name=='Library':
+            # Reserve the plain swatch for the sign face and paint the reverse as a book spine.
+            regions['book_spine']=(264,136,222,112)
+            regions[5]=(494,136,10,112)
+            spine=a[136:248,264:486,:3]
+            spine[:, :13]*=.82
+            spine[:, -13:]*=.82
+            for start,width in ((14,5),(24,2),(88,2),(95,5)):
+                spine[start:start+width,15:-15]=[.88,.73,.43]
         if name=='DonutShop':
             # Bake the sprinkles into the front icing so neither half sheds tiny loose parts.
             regions['icing']=(8,136,222,112)
@@ -287,6 +346,66 @@ def atlas(variants):
                 across=-dx*math.sin(angle)+dy*math.cos(angle)
                 sprinkle=np.hypot(along-np.clip(along,-.045,.045),across)<.019
                 a[136:248,8:230,:3][sprinkle]=[int(color[j:j+2],16)/255 for j in (0,2,4)]
+        if name=='BurgerPlace':
+            regions['burger_check']=(8,136,222,112)
+            regions[4]=(238,136,10,112)
+            y,x=np.mgrid[0:112,0:222]
+            light=((x*8//222+y*2//112)%2)==0
+            a[136:248,8:230,:3][light]=[1,.93,.77]
+        if name=='IceCreamShop':
+            regions['waffle']=(776,8,222,112)
+            regions[3]=(1006,8,10,112)
+            y,x=np.mgrid[0:112,0:222]
+            sx=(x+.5)/222*4
+            sy=(y+.5)/112*10
+            rising=np.minimum((sx+sy)%1,1-(sx+sy)%1)
+            falling=np.minimum((sx-sy)%1,1-(sx-sy)%1)
+            groove=(rising<.064)|(falling<.064)
+            a[8:120,776:998,:3][groove]*=.77
+        if name=='ToyStore':
+            y,x=np.mgrid[0:112,0:222]
+            x=(x+.5)/222*2-1
+            y=(y+.5)/112*2-1
+            star=np.zeros(x.shape,dtype=bool)
+            points=[(r*math.cos(angle),r*math.sin(angle))
+                    for i in range(10)
+                    for angle,r in [(math.pi/2+i*math.pi/5,.66 if i%2==0 else .30)]]
+            for (ax,ay),(bx,by) in zip(points,points[1:]+points[:1]):
+                if abs(by-ay)>1e-7:
+                    star^=((ay>y)!=(by>y))&(x<(bx-ax)*(y-ay)/(by-ay)+ax)
+            silhouettes={'toy_circle':np.hypot(x,y)<.52,
+                         'toy_square':(abs(x)<.47)&(abs(y)<.47),'toy_star':star}
+            for key,tile in TOY_FACE_SWATCHES.items():
+                u=tile%4*256
+                v=tile//4*128
+                regions[key]=(u+8,v+8,222,112)
+                regions[tile]=(u+238,v+8,10,112)
+                face=a[v+8:v+120,u+8:u+230,:3]
+                border=(abs(x)>.84)|(abs(y)>.84)
+                face[border]*=.78
+                face[silhouettes[key]]=[1,.96,.85]
+        if name=='Laundromat':
+            # Large ceramic courses on the storefront, plus the washer's two face swatches.
+            a[8:43,:256,:3]=.68*a[8:43,:256,:3]+.32*np.array([.97,.98,.95])
+            for start in (8,25):
+                a[start:start+2,:256,:3]*=.82
+                for column in range(32 if start==25 else 56,256,56):
+                    a[start+2:start+17,column:column+2,:3]*=.82
+            a[42:44,:256,:3]*=.78
+            regions['washer_panel']=(264,8,222,112)
+            regions[1]=(494,8,10,112)
+            regions['washer_glass']=(776,8,222,112)
+            regions[3]=(1006,8,10,112)
+            y,x=np.mgrid[0:112,0:222]
+            x=((x+.5)/222-.5)*8.60
+            z=(y+.5)/112*7.80
+            controls=a[8:120,264:486,:3]
+            controls[(abs(x+1.9)<.77)&(abs(z-6.93)<.22)]=[.27,.48,.56]
+            for center in (1.50,2.37):
+                controls[np.hypot(x-center,z-6.93)<.19]=[.43,.56,.63]
+            glass_face=a[8:120,776:998,:3]
+            glass_face[:]=[.12,.38,.57]
+            glass_face[abs(x-.82*(z-3.5)-.45)<.35]=[.37,.67,.81]
         if name=='PizzaPlace':
             regions['pizza']=(520,136,222,112)
             regions[6]=(750,136,10,112)
@@ -311,10 +430,11 @@ def atlas(variants):
         else:
             diff=(a!=first).any(2)
             if name in ('Warehouse','FireStation'):diff[256:832,:640]=False
-            if name=='BrickApartments':
+            if name=='BrickApartments' or name in APARTMENT_DERIVATIVES:
                 diff[256:736,:672]=False
                 diff[:128,:256]=False
-                assert not diff.any()
+                if name=='BrickApartments':assert not diff.any()
+            if name=='CarWash':diff[128:256,512:768]=False  # Roof car paint swatch.
             assert not diff[256:].any() and not diff[:128,256:].any() and not diff[128:256,512:].any()
         im=bpy.data.images.new(name+suffix,width=1024,height=1024,alpha=True)
         # Fracture faces sample UV corners. Keep the final fill inside the 8 px gutter.
@@ -322,7 +442,7 @@ def atlas(variants):
             a[y:y+6,x:x+6]=(142/255,138/255,132/255,1)
         im.pixels.foreach_set(a.ravel());im.update()
         im.filepath_raw=str(OUT/(name+suffix+'.png'));im.file_format='PNG';im.save();im.pack()
-        if name in VENUES or name in ('Diner','Warehouse','FireStation'):im.use_fake_user=True
+        if name in VENUES or name in ('Diner','Warehouse','FireStation') or name in APARTMENT_DERIVATIVES:im.use_fake_user=True
         images.append(im)
     m=bpy.data.materials.new(name);m.use_nodes=True
     tree=m.node_tree;tex=tree.nodes.new('ShaderNodeTexImage');tex.image=images[0]
@@ -710,10 +830,15 @@ SHOPS['FireStation']=(fire_station,[
 
 
 # Single-storey shops use the Diner's wall grid and sliding helpers.
-NEW_VENUES=('PoliceStation','DonutShop','PizzaPlace','BowlingAlley')
+NEW_VENUES=('PoliceStation','DonutShop','PizzaPlace','BowlingAlley','CornerStore2','GasStation','BurgerPlace','IceCreamShop','PetStore','ToyStore','Gym','Laundromat','CarWash')
 VENUES=('Bank','MovieTheater','Arcade')+NEW_VENUES
 
-def venue_shell(rim_tile,base_tile,glazed=False,split_trim=False):
+def half_rim(side,half,top):
+    put('Rim','Rim',(half*7,side*13.35,top+.7),(14,1.3,1.4),decor=True)
+    put('Rim','Rim',(side*13.35,half*6.35,top+.7),(12.7,1.3,1.4),1,decor=True)
+
+
+def venue_shell(rim_tile,base_tile,glazed=False,split_trim=False,window_base=1.6,side_glazed=False):
     box('Column',1)
     box('Slab',7)
     box('Pane','glass')
@@ -722,10 +847,13 @@ def venue_shell(rim_tile,base_tile,glazed=False,split_trim=False):
     box('Rim',rim_tile)
     store_door_meshes()
     if glazed:
-        solid('Window',[(0,10,0,1,0,1.6,0),(0,10,0,1,8.4,12,0),
-                        (0,.55,0,1,1.6,8.4,0),(9.45,10,0,1,1.6,8.4,0),
-                        (.55,9.45,0,1,1.6,2.05,2),(.55,9.45,0,1,7.95,8.4,2),
-                        (.55,1,0,1,2.05,7.95,2),(9,9.45,0,1,2.05,7.95,2)])
+        sill=round(window_base+.45,3)
+        pane_center=round((sill+7.95)/2,3)
+        pane_height=round(7.95-sill,3)
+        solid('Window',[(0,10,0,1,0,window_base,0),(0,10,0,1,8.4,12,0),
+                        (0,.55,0,1,window_base,8.4,0),(9.45,10,0,1,window_base,8.4,0),
+                        (.55,9.45,0,1,window_base,sill,2),(.55,9.45,0,1,7.95,8.4,2),
+                        (.55,1,0,1,sill,7.95,2),(9,9.45,0,1,sill,7.95,2)])
     for x,y in product((-12,12),repeat=2):
         put('Column','Column',(x,y,5.5),(2.4,2.4,11))
     for x,y in product((-7,7),repeat=2):
@@ -733,16 +861,20 @@ def venue_shell(rim_tile,base_tile,glazed=False,split_trim=False):
     for s in (-1,1):
         if glazed:
             wall=put('Window','Window',(10*s,-14.5,6),(10,1,12))
-            put('Pane','Pane',(10*s,-14.8,5),(8,.1,5.9),material='Glass',parent=wall)
+            put('Pane','Pane',(10*s,-14.8,pane_center),(8,.1,pane_height),material='Glass',parent=wall)
         else:
             put('Plain','Panel',(10*s,-14.5,6),(10,1,12))
         put('Plain','Panel',(7.5*s,14.5,6),(15,1,12),2)
+        turn=1 if s>0 else 3
         for y in (-7,7):
-            put('Plain','Panel',(14.5*s,y,6),(14,1,12),1 if s>0 else 3)
+            if side_glazed and y<0:
+                wall=put('Window','Window',(14.5*s,y,6),(14,1,12),turn)
+                put('Pane','Pane',(14.8*s,y,pane_center),(11.2,.1,pane_height),turn,'Glass',wall)
+            else:
+                put('Plain','Panel',(14.5*s,y,6),(14,1,12),turn)
         if split_trim:
             for half in (-1,1):
-                put('Rim','Rim',(half*7,s*13.35,12.7),(14,1.3,1.4),decor=True)
-                put('Rim','Rim',(s*13.35,half*6.35,12.7),(12.7,1.3,1.4),1,decor=True)
+                half_rim(s,half,12)
                 put('Base','Base',(s*15.14,half*7,.55),(14,.28,1.1),1,decor=True)
         else:
             put('Rim','Rim',(0,s*14.3,12.7),(30,1.4,1.4),decor=True)
@@ -952,10 +1084,7 @@ def pizza_palettes():
                 ('Cream','F4E5C7','C63C32','42794F'),('Green','A9C19A','DB5145','306944')]]
 
 
-def bowling_pin_half(key,side):
-    profile=[(1.25,0),(1.78,.4),(2.14,1.4),(2.19,2.45),(1.91,3.48),
-             (1.33,4.62),(.79,5.65),(.73,6.23),(.83,6.82),
-             (1.16,7.48),(1.14,8.15),(.85,8.56),(.37,8.72)]
+def rounded_half(key,side,profile,bands,cap_tile):
     count=9
     vertices=[]
     for radius,z in profile:
@@ -963,17 +1092,24 @@ def bowling_pin_half(key,side):
             angle=math.pi*i/(count-1)
             vertices.append((side*radius*math.sin(angle),radius*math.cos(angle),z))
     faces=[tuple(range(count))]
-    tiles=[6]
+    tiles=[cap_tile]
     for i,j in product(range(len(profile)-1),range(count-1)):
         a=i*count+j
         faces.append((a,a+count,a+count+1,a+1))
-        tiles.append(4 if i in (6,8) else 6)
+        tiles.append(bands[i])
     faces.append(tuple(range(len(vertices)-1,len(vertices)-count-1,-1)))
     faces.append(tuple(range(len(vertices)-count,-1,-count))+
                  tuple(range(count-1,len(vertices),count)))
-    tiles.extend([6,6])
+    tiles.extend([cap_tile,cap_tile])
     if side<0:faces=[face[::-1] for face in faces]
     mesh(key,vertices,faces,tiles)
+
+
+def bowling_pin_half(key,side):
+    profile=[(1.25,0),(1.78,.4),(2.14,1.4),(2.19,2.45),(1.91,3.48),
+             (1.33,4.62),(.79,5.65),(.73,6.23),(.83,6.82),
+             (1.16,7.48),(1.14,8.15),(.85,8.56),(.37,8.72)]
+    rounded_half(key,side,profile,[4 if i in (6,8) else 6 for i in range(len(profile)-1)],6)
 
 
 def bowling_alley():
@@ -996,6 +1132,346 @@ def bowling_palettes():
                 ('Mint','64CEC4','EC713A'),('Lagoon','278D9E','FAB362')]]
 
 
+def corner_store2():
+    venue_shell(4,4,glazed=True,split_trim=True,window_base=3.35)
+    solid('Awning',[(0,1,0,2.55,0,.24,4),(0,1,0,2.55,.24,.72,5),
+                    (0,1,0,2.55,.72,.91,4)])
+    box('Sign',4)
+    put('Sign','Sign',(0,-15.28,11.18),(9.2,.56,1.36),decor=True)
+    for x in (-10,0,10):
+        put('Awning','Awning',(x,-16.275,9.91),(9.96,2.55,.91),decor=True)
+    # The fruit and the crate are one welded piece with a broad back against the wall.
+    display=[(0,7.6,0,2.65,0,.30,4),(0,7.6,0,2.65,.30,.86,5),
+             (0,7.6,2.26,2.65,.86,1.23,4)]
+    for i,tile in enumerate((6,3,6,3,6)):
+        x=.32+1.48*i
+        display.extend([(round(x,3),round(x+1.30,3),.30,2.10,.86,1.51,tile),
+                        (round(x+.15,3),round(x+1.15,3),.52,1.88,1.51,1.82,tile)])
+    solid('FruitCrate',display)
+    for x in (-11.25,11.25):
+        put('FruitCrate','FruitCrate',(x,-16.325,2.16),(7.4,2.65,1.82),decor=True)
+    check_store(decor_count=22)
+
+
+def corner_store2_palettes():
+    return [(suffix,[wall,'B59B76','594435','D94539',wood,'E1B47D','F3A33C','61645D'])
+            for suffix,wall,wood in [('', '91AC70','89583B'),
+                ('Buttermilk','EDCD8A','745038'),('SeaGlass','85AEA5','A16945')]]
+
+
+def gas_station():
+    venue_shell(2,2,glazed=True,split_trim=True,window_base=2.45)
+    solid('Awning',[(0,1,0,2.9,0,.19,2),(0,1,0,2.9,.19,.38,5),
+                    (0,1,0,2.9,.38,1.19,4),(0,1,0,2.9,1.19,1.36,5)])
+    for x in (-10,0,10):
+        put('Awning','Awning',(x,-16.45,10.04),(9.96,2.9,1.36),decor=True)
+    box('Sign',2)
+    put('Sign','Sign',(0,-15.28,11.35),(9.3,.56,1.1),decor=True)
+    # The wide feet of the pump and hose are separate fixtures on the same slab.
+    solid('Pump',[(0,4.95,0,3.95,0,.60,2),(.28,4.67,.28,3.67,.60,6.95,4),
+                  (.08,4.87,.15,3.80,6.95,7.55,5),
+                  (.76,4.19,.11,.28,3.60,6.35,2),
+                  (1.15,3.80,.02,.11,4.14,5.92,6)])
+    put('Pump','Pump',(4.6,-5.35,15.775),decor=True)
+    solid('Hose',[(0,1.95,0,1.70,0,.55,2),(1.26,1.88,.48,1.22,.55,4.95,2),
+                  (.30,1.88,.48,1.22,4.95,5.59,2),
+                  (.30,.99,.40,1.30,5.59,6.57,4),
+                  (0,.99,.46,1.24,6.57,7.02,2)])
+    put('Hose','Hose',(8.05,-6.15,15.51),decor=True)
+    check_store(decor_count=22)
+
+
+def gas_station_palettes():
+    return [(suffix,[wall,'C4C5BE','30445F','244562',accent,'FFF3DA','C8DCD5','626A74'])
+            for suffix,wall,accent in [('', 'E7E6DA','E86D37'),
+                ('Sand','F0DBB6','338968'),('Harbor','D9E5EA','287A9B')]]
+
+
+def burger_place():
+    venue_shell(4,4,glazed=True,split_trim=True,window_base=3.35)
+    canvas_awning('Awning',9.8,(4,))
+    for x in (-10,10):
+        put('Awning','Awning',(x,-15.9,9.855),decor=True)
+    box('Sign',4)
+    put('Sign','Sign',(0,-15.28,10.88),(9.3,.56,1.85),decor=True)
+    box('CheckerBand','burger_check')
+    for side in (-1,1):
+        put('CheckerBand','Stripe',(side*11.25,-15.17,2.30),(7.4,.34,1.55),decor=True)
+        for y in (-7,7):
+            put('CheckerBand','Stripe',(side*15.17,y,2.30),(14,.34,1.55),1,decor=True)
+    profile=[(3.35,0),(4.2,.38),(4.43,.94),(4.48,1.27),(4.36,1.45),
+             (4.67,1.66),(4.68,2.25),(4.39,2.52),(4.82,2.64),(4.78,2.94),
+             (4.79,3.14),(4.47,3.39),(4.74,3.60),(4.64,4.19),(4.32,4.81),
+             (3.55,5.52),(2.45,6.04),(1.16,6.28),(.30,6.34)]
+    bands=[6,6,6,6,3,3,3,2,2,5,4,4,6,6,6,6,6,6]
+    for side,key in [(-1,'BurgerLeft'),(1,'BurgerRight')]:
+        rounded_half(key,side,profile,bands,6)
+        put(key,'Burger',(side*sizes[key][0]/2,-6.15,12+sizes[key][2]/2),decor=True)
+    check_store(decor_count=27)
+
+
+def burger_palettes():
+    return [(suffix,[wall,'F3DDAE','42663E','663B2B',accent,'FFD16B','EBA347','666064'])
+            for suffix,wall,accent in [('', 'F5C66B','B94745'),
+                ('Vanilla','F8E5BB','A64D35'),('Sunset','E6A879','902E45')]]
+
+
+def ice_cream_shop():
+    venue_shell(4,4,glazed=True,split_trim=True)
+    stripe('Awning',4)
+    for x in (-10,0,10):
+        put('Awning','Awning',(x,-15.75,10.11),(9.92,1.5,1.34),decor=True)
+    box('Sign',4)
+    put('Sign','Sign',(0,-15.27,11.38),(9.25,.54,1.10),decor=True)
+    # The two cone halves share a silhouette, but each has its own flat roof contact.
+    profile=[(.47,0),(.81,.35),(1.12,.95),(1.54,1.72),(2,2.55),(2.55,3.70),(2.62,3.93),
+             (2.97,4.12),(3.22,4.45),(3.32,4.92),(3.13,5.42),(2.65,5.85),
+             (2.67,6.05),(2.88,6.36),(2.91,6.85),(2.64,7.48),(2.10,8.06),(1.29,8.46),(.36,8.68)]
+    bands=['waffle']*6+[1]*5+[6]*7
+    for side,key in [(-1,'ConeLeft'),(1,'ConeRight')]:
+        rounded_half(key,side,profile,bands,6)
+        put(key,'Cone',(side*sizes[key][0]/2,-5.30,12+sizes[key][2]/2),decor=True)
+    check_store(decor_count=22)
+
+
+def ice_cream_palettes():
+    return [(suffix,[wall,'FCE8BF','4A4966','D9A05C',accent,'FFF4DD','F38EB1','66657D'])
+            for suffix,wall,accent in [('', 'C5DDF4','7053AA'),
+                ('Mint','CEECD9','A75281'),('Creamsicle','F4DEC8','D27353')]]
+
+
+def pet_store():
+    venue_shell(4,4,glazed=True,split_trim=True,side_glazed=True)
+    box('Sign',2)
+    put('Sign','Sign',(0,-15.27,10.36),(8.7,.54,1.50),decor=True)
+    for x in (-10,0,10):
+        put('Base','Stripe',(x,-15.16,11.58),(9.96,.32,.65),decor=True)
+    for side,y in product((-1,1),(-7,7)):
+        put('Base','Stripe',(side*15.16,y,11.58),(14,.32,.65),1,decor=True)
+    # Each rounded end bears on its own slab. The halves meet at the middle of the shaft.
+    outline=[(0,1.55),(4.30,1.55),(4.90,.92),(5.55,.28),(6.12,0),(6.82,0),
+             (7.44,.37),(7.71,1.06),(7.49,1.85),(7.06,2.42),(7.48,2.91),
+             (7.72,3.57),(7.52,4.27),(6.94,4.84),(6.31,4.93),(5.60,4.63),
+             (5.02,4.14),(4.43,3.42),(0,3.42)]
+    n=len(outline)
+    for side,key in [(-1,'BoneLeft'),(1,'BoneRight')]:
+        vertices=[(side*x,y,z) for y in (-1.4,1.4) for x,z in outline]
+        faces=[tuple(range(n)),tuple(reversed(range(n,2*n)))]
+        for i in range(n):
+            j=(i+1)%n
+            faces.append((i,i+n,j+n,j))
+        if side<0:faces=[face[::-1] for face in faces]
+        mesh(key,vertices,faces,[6,6]+[1]*n)
+        put(key,'Bone',(side*3.86,-6.7,14.72),(7.72,2.8,5.44),decor=True)
+    check_store(decor_count=26)
+
+
+def pet_store_palettes():
+    return [(suffix,[wall,'EEE1B9','395749','315C55',accent,'FFF2CB','FFF0CD','60666A'])
+            for suffix,wall,accent in [('', '8CB76E','EBCB64'),
+                ('Lagoon','74B8AC','F0BD75'),('Lilac','C3AFE0','F0CC79')]]
+
+
+def toy_store():
+    venue_shell(4,2,glazed=True,split_trim=True)
+    box('Sign',4)
+    put('Sign','Sign',(0,-15.28,10.88),(9.2,.56,1.72),decor=True)
+    solid('BlockBand',[(0,1,0,.54,0,1.75,3),(1,2,0,.54,0,1.75,6),
+                       (2,3,0,.54,0,1.75,1)])
+    for x in (-10,10):
+        put('BlockBand','BlockBand',(x,-15.27,10.65),(9.0,.54,1.75),decor=True)
+    # The star block splits over the seam. Each half is welded to its own lower block.
+    for side,key,face,color in [(-1,'ToyBlocksLeft','toy_circle',3),(1,'ToyBlocksRight','toy_square',6)]:
+        forms=[(0,5.2,-2.50,-2.30,0,4.15,face),(0,5.2,-2.30,2.50,0,4.15,color),
+               (0,2.12,-1.94,1.94,4.15,4.35,2),
+               (0,2.32,-2.10,-1.90,4.35,8.50,'toy_star'),(0,2.32,-1.90,2.10,4.35,8.50,1)]
+        if side<0:forms=[(-high,-low,*rest) for low,high,*rest in forms]
+        solid(key,forms)
+        put(key,'ToyBlocks',(side*2.6,-6.1,16.25),decor=True)
+    check_store(decor_count=21)
+
+
+def toy_store_palettes():
+    return [(suffix,[wall,'F5C454','38496B','4AA9BF',accent,'FFF1C7','E2685D','676B83'])
+            for suffix,wall,accent in [('', 'EF8D7D','3B64A4'),
+                ('Bubblegum','F0BED0','7658AD'),('Lemon','F3DA7B','3E927E')]]
+
+
+def gym():
+    venue_shell(4,4,glazed=True,split_trim=True,window_base=4.05)
+    box('Sign',4)
+    put('Sign','Sign',(0,-15.28,10.94),(9.25,.56,1.82),decor=True)
+    for side in (-1,1):
+        put('Base','Stripe',(side*14.57,-15.225,5.95),(.74,.45,9.15),decor=True)
+        for y in (-7,7):
+            put('Base','Stripe',(side*15.15,y,8.35),(14,.30,1.18),1,decor=True)
+    # Flat sides on the hexagonal weights support each half of the raised handle.
+    profile=[(0,.62),(3.12,.62),(3.44,.88),(3.52,2.63),(3.92,3.03),
+             (6.25,3.03),(6.46,3.03),(7.02,3.03),(7.42,2.63)]
+    bands=[1,1,2,2,2,4,2,2]
+    count=6
+    for side,key in [(-1,'DumbbellLeft'),(1,'DumbbellRight')]:
+        vertices=[(side*x,radius*math.cos(angle),radius*math.sin(angle))
+                  for x,radius in profile for i in range(count) for angle in (math.tau*i/count,)]
+        faces=[tuple(reversed(range(count)))]
+        tiles=[1]
+        for row,i in product(range(len(profile)-1),range(count)):
+            a=row*count+i
+            b=row*count+(i+1)%count
+            faces.append((a,b,b+count,a+count))
+            tiles.append(bands[row])
+        faces.append(tuple(range(len(vertices)-count,len(vertices))))
+        tiles.append(2)
+        if side<0:faces=[face[::-1] for face in faces]
+        mesh(key,vertices,faces,tiles)
+        put(key,'Dumbbell',(side*3.71,-5.9,12+sizes[key][2]/2),decor=True)
+    check_store(decor_count=25)
+
+
+def gym_palettes():
+    return [(suffix,[wall,'BDC2C8','363C46','314A5D',accent,'E5E6DD','AAB2BD','505667'])
+            for suffix,wall,accent in [('', '2C3136','B5E04D'),
+                ('Navy','293B56','F6A54D'),('Iron','4D5054','45CAA5')]]
+
+
+def washer_half(key,side):
+    # Closed housing, door rim, and inset blue porthole. The plane through the center caps each half.
+    count=17
+    rings=[(2.60,None),(-2.10,None),(-2.10,3.02),(-2.55,2.85),(-2.65,2.38),(-2.57,2.20)]
+    vertices=[]
+    for y,radius in rings:
+        for i in range(count):
+            theta=math.pi*i/(count-1)
+            dx=0 if i in (0,count-1) else math.sin(theta)
+            dz=math.cos(theta)
+            if radius is None:
+                horizontal=4.3/dx if dx>0 else math.inf
+                vertical=(4.3/dz if dz>0 else -3.5/dz) if abs(dz)>1e-8 else math.inf
+                scale=min(horizontal,vertical)
+            else:
+                scale=radius
+            vertices.append((side*dx*scale,y,3.5+dz*scale))
+    faces=[tuple(range(count))]
+    tiles=[1]
+    for row,tile in enumerate((1,'washer_panel',4,2,2)):
+        for i in range(count-1):
+            a=row*count+i
+            faces.append((a,a+count,a+count+1,a+1))
+            tiles.append(tile)
+    faces.append(tuple(range(len(vertices)-1,len(vertices)-count-1,-1)))
+    faces.append(tuple(range(len(vertices)-count,-1,-count))+
+                 tuple(range(count-1,len(vertices),count)))
+    tiles.extend(['washer_glass',1])
+    if side<0:faces=[face[::-1] for face in faces]
+    mesh(key,vertices,faces,tiles)
+
+
+def laundromat():
+    venue_shell(4,4,glazed=True,split_trim=True,window_base=2.65)
+    framed_panel('Sign',9.18,1.9,.24,5)
+    put('Sign','Sign',(0,-15.3,10.91),decor=True)
+    for side,y in product((-1,1),(-7,7)):
+        put('Base','Stripe',(side*15.15,y,9.05),(14,.3,.70),1,decor=True)
+    for side,key in [(-1,'WasherLeft'),(1,'WasherRight')]:
+        washer_half(key,side)
+        put(key,'Washer',(side*sizes[key][0]/2,-5.9,12+sizes[key][2]/2),decor=True)
+    check_store(decor_count=23)
+
+
+def laundromat_palettes():
+    return [(suffix,[wall,'EEF4EE','435A6F','24486D',accent,'F6F4E8','6EAEC3','68727D'])
+            for suffix,wall,accent in [('', 'A9D8D7','3275A5'),
+                ('Pearl','D5DDE6','635B9C'),('Fresh','E8E2C7','4B9C7B')]]
+
+
+def wash_car_body():
+    # The lower sill is a flat foot. The upper side faces frame flush blue windows.
+    outline=[(0,1.1),(2,1.1),(2,0),(10,0),(10,1.1),(12.2,1.1),(12.2,2.1),
+             (11.7,3.05),(8.8,3.05),(7.05,5.1),(3.85,5.1),(2.25,3.05),
+             (.55,3.05),(0,2.55)]
+    window=[(8.05,3.35),(6.79,4.78),(4.03,4.78),(2.97,3.35)]
+    profile=outline+window
+    count=len(profile)
+    vertices=[(x,y,z) for y in (-1.86,1.86) for x,z in profile]
+    panels=[(0,1,2,3,4,5,6,7,8,11,12,13),
+            (8,9,15,14),(9,10,16,15),(10,11,17,16),(11,8,14,17),
+            (14,15,16,17)]
+    faces=panels+[tuple(i+count for i in face[::-1]) for face in panels]
+    tiles=[6,6,6,6,6,3]*2
+    for i in range(len(outline)):
+        j=(i+1)%len(outline)
+        faces.append((i,i+count,j+count,j))
+        tiles.append({2:2,5:1,8:3,10:3,13:1}.get(i,6))
+    mesh('Car',vertices,faces,tiles)
+
+
+def wash_car_wheel():
+    # A shallow bevel and a painted hub keep each tire a single solid.
+    count=12
+    rings=[(-.64,.64),(-.64,1.19),(-.43,1.39),(0,1.39)]
+    vertices=[(radius*math.cos(angle),y,radius*math.sin(angle))
+              for y,radius in rings for i in range(count)
+              for angle in (math.tau*(i+.5)/count,)]
+    faces=[tuple(range(count))]
+    tiles=[1]
+    for row,i in product(range(len(rings)-1),range(count)):
+        a=row*count+i
+        b=row*count+(i+1)%count
+        faces.append((a,a+count,b+count,b))
+        tiles.append(2)
+    faces.append(tuple(reversed(range(len(vertices)-count,len(vertices)))))
+    tiles.append(2)
+    mesh('Wheel',vertices,faces,tiles)
+
+
+def wash_bubble():
+    # The bubbles flatten into disks at the roof, like blobs of suds.
+    count=12
+    rings=[(0,.46),(.26,.82),(.68,1),(1.14,.89),(1.49,.57)]
+    vertices=[(radius*math.cos(angle),radius*math.sin(angle),z)
+              for z,radius in rings for i in range(count) for angle in (math.tau*i/count,)]
+    vertices.append((0,0,1.64))
+    faces=[tuple(reversed(range(count)))]
+    tiles=[3]
+    for row,i in product(range(len(rings)-1),range(count)):
+        a=row*count+i
+        b=row*count+(i+1)%count
+        faces.append((a,b,b+count,a+count))
+        tiles.append(3 if row<2 else 5)
+    tip=len(vertices)-1
+    for i in range(count):
+        faces.append((tip-count+i,tip-count+(i+1)%count,tip))
+        tiles.append(5)
+    mesh('Bubble',vertices,faces,tiles)
+
+
+def car_wash():
+    venue_shell(4,4,glazed=True,split_trim=True,window_base=3.45)
+    framed_panel('Sign',9.65,2.45,.40,5)
+    put('Sign','Sign',(0,-15.30,10.675),decor=True)
+    for side in (-1,1):
+        put('Base','Stripe',(side*10,-15.16,10.34),(9.9,.32,1.15),decor=True)
+        for y in (-7,7):
+            put('Base','Stripe',(side*15.16,y,10.34),(14,.32,1.15),1,decor=True)
+
+    wash_car_body()
+    wash_car_wheel()
+    put('Car','Car',(6.25,-6.55,12+sizes['Car'][2]/2),decor=True)
+    for x,side in product((3.32,9.23),(-1,1)):
+        put('Wheel','Wheel',(x,-6.55+side*2.18,12+sizes['Wheel'][2]/2),
+            turn=0 if side<0 else 2,decor=True)
+    wash_bubble()
+    for x,y,size in [(-5.15,-5.50,5.1),(-9.94,-5.95,3.72),(-1.92,-9.55,2.75)]:
+        put('Bubble','Bubble',(x,y,12+size/2),(size*.98,size*.98,size),decor=True)
+    check_store(decor_count=31)
+
+
+def car_wash_palettes():
+    return [(suffix,[wall,'F4F5EE','263447','78C7EB','F4F5EE','D8F1FC',car,'4A6179'])
+            for suffix,wall,car in [('', '399FD0','F37560'),
+                ('Aqua','42BBAF','F5A741'),('Lilac','9290CB','E86A80')]]
+
+
 SHOPS.update({
     'Bank':(bank,venue_palettes([('','EACFA8','285843','F7E2BC'),
         ('Navy','D2D5D9','283E65','E7E7E3'),('Burgundy','E2B797','742D42','F3D6B0')])),
@@ -1007,13 +1483,22 @@ SHOPS.update({
     'DonutShop':(donut_shop,venue_palettes([('','FFE8CB','F26FA7','D89850'),
         ('Berry','FFE6E8','D95390','B98557'),('Peach','FFF2D9','F792B7','CF9052')])),
     'PizzaPlace':(pizza_place,pizza_palettes()),
-    'BowlingAlley':(bowling_alley,bowling_palettes())
+    'BowlingAlley':(bowling_alley,bowling_palettes()),
+    'CornerStore2':(corner_store2,corner_store2_palettes()),
+    'GasStation':(gas_station,gas_station_palettes()),
+    'BurgerPlace':(burger_place,burger_palettes()),
+    'IceCreamShop':(ice_cream_shop,ice_cream_palettes()),
+    'PetStore':(pet_store,pet_store_palettes()),
+    'ToyStore':(toy_store,toy_store_palettes()),
+    'Gym':(gym,gym_palettes()),
+    'Laundromat':(laundromat,laundromat_palettes()),
+    'CarWash':(car_wash,car_wash_palettes())
 })
 
 
 def render_views():
     scene.render.engine='CYCLES';scene.cycles.samples=8;scene.cycles.use_denoising=True
-    if name in VENUES:scene.cycles.samples=4
+    if name in VENUES or name in APARTMENT_DERIVATIVES:scene.cycles.samples=4
     scene.render.resolution_percentage=100
     scene.render.resolution_x=1200;scene.render.resolution_y=960
     scene.view_settings.view_transform='Standard'
@@ -1035,32 +1520,8 @@ def render_views():
         cam.rotation_euler=(-Vector(vec)).to_track_quat('-Z','Y').to_euler()
         scene.render.filepath=str(ROOT/(name+suffix+'.png'))
         bpy.ops.render.render(write_still=True)
-    if name=='BrickApartments':
-        tex=next(n for n in mat.node_tree.nodes if n.type=='TEX_IMAGE')
-        original=tex.image
-        sun.rotation_euler=Vector((-.84,.55,-1)).to_track_quat('-Z','Y').to_euler()
-        for suffix in ('','Tan','Brown'):
-            tex.image=bpy.data.images[name+suffix]
-            render(suffix+'Front',54,(0,0,18),(.055,-1,.065))
-            render(suffix+'Wall',18,(-7.5,-14.9,18),(.46,-1,.23))
-        tex.image=original
-        render('',69,(1,0,18),(.56,-1,.26))
-        for o,r in zip(assembled,rows):
-            k=r['kind'];x,y,z=r['center'];f=r['floor']
-            o.location.z+=(f-1)*13
-            if k=='Slab':o.location+=Vector((.28*x,.28*y,6))
-            elif k=='Panel':
-                if abs(y)>=14:
-                    o.location+=Vector((x*.25,math.copysign(7 if not r['parent'] else 11 if r['name']!='DoorGlass' else 14,y),0))
-                else:o.location+=Vector((math.copysign(7,x),y*.25,0))
-            elif k=='Decor':
-                if r['mesh']=='Rim':o.location+=Vector((x*.29,y*.29,11))
-                else:o.location+=Vector((14 if r['mesh']=='Stairs' else 10,0,5 if r['mesh']=='Stairs' else 0))
-        render('Exploded',119,(4,0,35),(.53,-1,.46))
-        return
-    if name in VENUES or name in ('Diner','Warehouse','FireStation'):
-        view=(.38,-1,.22)
-        across=Vector((1,.38,0)).normalized()
+    def render_palette_lineup(view,spacing,scale,focus,height):
+        across=Vector((1,view[0],0)).normalized()
         previews=[]
         for index,suffix in [(-1,''),(1,SHOPS[name][1][2][0])]:
             # Use the same meshes with only the packed atlas swapped.
@@ -1076,19 +1537,54 @@ def render_views():
                         copies[o.data].materials[0]=preview_mat
                     clone.data=copies[o.data]
                 scene.collection.objects.link(clone)
-                clone.location+=across*index*40
+                clone.location+=across*index*spacing
                 previews.append(clone)
-        # Give the center model its own material assignment for the teal preview.
-        teal=mat.copy()
-        next(n for n in teal.node_tree.nodes if n.type=='TEX_IMAGE').image=bpy.data.images[name+SHOPS[name][1][1][0]]
+        middle=mat.copy()
+        next(n for n in middle.node_tree.nodes if n.type=='TEX_IMAGE').image=bpy.data.images[name+SHOPS[name][1][1][0]]
         for o in assembled:
             o.material_slots[0].link='OBJECT'
-            o.material_slots[0].material=teal
-        scene.render.resolution_x=2200; scene.render.resolution_y=800
-        render('',124,(0,0,8.2),view)
+            o.material_slots[0].material=middle
+        scene.render.resolution_x=2200; scene.render.resolution_y=height
+        render('',scale,focus,view)
         for o in previews:bpy.data.objects.remove(o,do_unlink=True)
         for o in assembled:o.material_slots[0].link='DATA'
         scene.render.resolution_x=1400; scene.render.resolution_y=1100
+    if name=='BrickApartments' or name in APARTMENT_DERIVATIVES:
+        if name in APARTMENT_DERIVATIVES:
+            render_palette_lineup((.44,-1,.20),44,137,(0,0,18),1080)
+        else:
+            tex=next(n for n in mat.node_tree.nodes if n.type=='TEX_IMAGE')
+            original=tex.image
+            sun.rotation_euler=Vector((-.84,.55,-1)).to_track_quat('-Z','Y').to_euler()
+            for suffix in ('','Tan','Brown'):
+                tex.image=bpy.data.images[name+suffix]
+                render(suffix+'Front',54,(0,0,18),(.055,-1,.065))
+                render(suffix+'Wall',18,(-7.5,-14.9,18),(.46,-1,.23))
+            tex.image=original
+            render('',69,(1,0,18),(.56,-1,.26))
+        for o,r in zip(assembled,rows):
+            k=r['kind'];x,y,z=r['center'];f=r['floor']
+            o.location.z+=(f-1)*13
+            if k=='Slab':o.location+=Vector((.28*x,.28*y,6))
+            elif k=='Panel':
+                if abs(y)>=14:
+                    o.location+=Vector((x*.25,math.copysign(7 if not r['parent'] else 11 if r['name']!='DoorGlass' else 14,y),0))
+                else:o.location+=Vector((math.copysign(7,x),y*.25,0))
+            elif k=='Decor':
+                if r['mesh']=='Rim':o.location+=Vector((x*.29,y*.29,11))
+                elif r['name'].startswith('Book_'):o.location+=Vector((x*.57,-2,7))
+                elif r['name'].startswith('Gable_'):o.location+=Vector((x*.55,-3,8))
+                elif r['mesh'] in ('Awning','Sign'):
+                    lift=5 if name in ('Hospital','BrickApartments2') and r['mesh']=='Sign' else 2
+                    o.location+=Vector((x*.34,-16,lift))
+                elif r['mesh']=='Balcony':o.location+=Vector((x*.32,-14,2))
+                elif r['mesh']=='Pilaster':o.location+=Vector((x*.34,-16,0))
+                elif r['mesh']=='Clock':o.location+=Vector((5,-2,7))
+                else:o.location+=Vector((14 if r['mesh']=='Stairs' else 10,0,5 if r['mesh']=='Stairs' else 0))
+        render('Exploded',119,(4,0,35),(.53,-1,.46))
+        return
+    if name in VENUES or name in ('Diner','Warehouse','FireStation'):
+        render_palette_lineup((.38,-1,.22),40,124,(0,0,8.2),800)
     else:
         render('',49,(0,-1,6.4),(.43,-1,.27))
 
@@ -1101,7 +1597,7 @@ def render_views():
                 o.location+=Vector((x*.28,-distance,0))
             elif y>14:o.location+=Vector((x*.28,9,0))
             else:
-                spread=14 if name=='Diner' and r['parent'] else 9
+                spread=14 if name in ('Diner','PetStore') and r['parent'] else 9
                 o.location+=Vector((math.copysign(spread,x),y*.28,0))
         elif r['mesh']=='Rim':o.location+=Vector((x*.35,y*.35,14))
         elif name in VENUES and k=='Decor':
@@ -1113,13 +1609,17 @@ def render_views():
                 o.location+=Vector((x*.4,0,lift))
             elif detail=='Siren':
                 o.location+=Vector((x*.25,0,17))
-            elif detail in ('Donut','Slice'):
+            elif detail in ('Donut','Slice','Burger','Cone','Bone','ToyBlocks','Dumbbell','Washer'):
                 o.location+=Vector((math.copysign(4,x),0,17))
             elif detail in ('Pin','Ball'):
                 spread={'PinLeft':-7,'PinRight':-1,'Ball':7}[r['mesh']]
                 o.location+=Vector((spread,0,17))
             elif detail=='Awning':
                 o.location+=Vector((x*.35,-18,3))
+            elif detail=='FruitCrate':
+                o.location+=Vector((x*.54,-16,0))
+            elif detail in ('Pump','Hose'):
+                o.location+=Vector((2 if detail=='Pump' else 7,0,17))
             else:
                 distance={'Poster':17,'Pilaster':18,'Bulb':21,'Pediment':12}.get(detail,16)
                 o.location+=Vector((x*.45,-distance,10 if detail=='Pediment' else 4))
@@ -1166,7 +1666,8 @@ def build(label,builder,variants):
     for area in bpy.context.screen.areas:
         if area.type=='VIEW_3D':
             v=area.spaces.active;v.shading.color_type='TEXTURE'
-            v.region_3d.view_distance=55;v.region_3d.view_location=(0,0,18 if name=="BrickApartments" else 6)
+            apartment=name=='BrickApartments' or name in APARTMENT_DERIVATIVES
+            v.region_3d.view_distance=55;v.region_3d.view_location=(0,0,18 if apartment else 6)
             v.region_3d.view_rotation=Vector((-.43,1,-.27)).to_track_quat('-Z','Y')
     bpy.context.view_layer.update()
     bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/(name+'.blend')))
@@ -1195,6 +1696,9 @@ RELIEF={
 }
 
 def brick_wall(key,shape):
+    if name in ('BrickApartments2','TownHouses'):
+        solid(key,[(*bounds,0 if tile=='brick' else tile) for *bounds,tile in shape])
+        return
     # Opposite turns expose opposite faces of the very same side-wall asset.
     # The four brick positions there are through-bricks proud on both faces.
     side=key in ('SideA','BaseSideA')
@@ -1233,10 +1737,15 @@ def apartment_windows(key,width,ground):
     for z,Z in [(2.38,b),(t,9.82)]:rect(l-1,r+1,z,Z,1)
     # Mullions in front of the same continuous pane.
     shape.extend([(l,r,.06,.27,5.85,6.22,2),(mid-.14,mid+.14,.06,.27,6.22,t,2)])
+    if name=='TownHouses':
+        # The two front colors use the same mesh with opposite facing sides.
+        shape.extend([(l,r,.73,.94,5.85,6.22,2),(mid-.14,mid+.14,.73,.94,6.22,t,2)])
     brick_wall(key,shape)
 
 def apartment_entry():
     shape=[(0,10,0,1,9.78,12,'brick'),(.72,9.28,0,1,9.25,9.78,1)]
+    if name=='TownHouses':
+        shape[:1]=[(0,5,0,1,9.78,12,'brick'),(5,10,0,1,9.78,12,'brick')]
     for a,b,c,d in [(0,.72,.72,1.25),(9.28,10,8.75,9.28)]:
         shape.extend([(a,b,0,1,0,1.45,1),(a,b,0,1,1.45,9.78,'brick'),(c,d,0,1,0,9.25,1)])
     brick_wall('Door',shape)
@@ -1245,36 +1754,44 @@ def apartment_entry():
             (0,.61,0,.2,5.75,8.33,2),(3.14,3.75,0,.2,5.75,8.33,2),
             (x,x+.48,-.17,0,3.4,4.78,1)])
 
-def escape_meshes():
+def escape_meshes(tile=4):
     # Railings close the outer edges and leave the end facing the flight open.
     for key,y in [('LowerLanding',0),('UpperLanding',7.66)]:
-        platform=[(0,4,0,8,0,.52,4),(3.66,4,0,8,3.28,3.58,4)]
+        platform=[(0,4,0,8,0,.52,tile),(3.66,4,0,8,3.28,3.58,tile)]
         for v in (0,1.92,3.83,5.74,7.66):
-            platform.append((3.66,4,v,v+.34,.52,3.28,4))
+            platform.append((3.66,4,v,v+.34,.52,3.28,tile))
         for u in (0,1.83):
-            platform.append((u,u+.34,y,y+.34,.52,3.28,4))
-        platform.append((0,3.66,y,y+.34,3.28,3.58,4))
+            platform.append((u,u+.34,y,y+.34,.52,3.28,tile))
+        platform.append((0,3.66,y,y+.34,3.28,3.58,tile))
         solid(key,platform)
     flight=[]
     for i in range(12):
         # Overlapping heights on successive runs join the two stair stringers.
         for a,b in [(0,.33),(3.17,3.5)]:
-            flight.append((a,b,i,i+1,i,i+1.52,4))
-        flight.append((.33,3.17,i,i+1,i+1.28,i+1.52,4))
+            flight.append((a,b,i,i+1,i,i+1.52,tile))
+        flight.append((.33,3.17,i,i+1,i+1.28,i+1.52,tile))
     solid('Stairs',flight)
 
-def brick_apartments():
+def brick_apartments(exterior_escape=True):
     global level,folder
-    box('Column',6);box('Slab',7);box('Pane','glass');box('Rim',3)
+    box('Column',6);box('Slab',7);box('Pane','glass')
+    if name=='Hotel2':
+        # Each slab supports its own section of the stepped cornice.
+        solid('Rim',[(0,1,0,1.3,0,.28,1),(0,1,.20,1.10,.28,1.06,5),
+                     (0,1,0,1.3,1.06,1.4,1)])
+    else:
+        box('Rim',5 if name in APARTMENT_DERIVATIVES else 3)
     for k,w in [('SideA',14),('Back',15)]:
         brick_wall('Base'+k,[(0,w,0,1,0,1.45,1),(0,w,0,1,1.45,12,'brick')])
         if k!='Back':brick_wall(k,[(0,w,0,1,0,12,'brick')])
     apartment_windows('Lobby',10,True)
     apartment_windows('Window',15,False)
-    apartment_entry();escape_meshes()
+    apartment_entry()
+    if exterior_escape:escape_meshes(3 if name=='TownHouses' else 4)
     def glazed(x,y,width):
         k='Lobby' if level==1 else 'Window'
         turn=0 if y<0 else 2
+        if name=='TownHouses' and x>0:turn=2-turn
         wall=put(k,k,(x,y,z+6),(width,1,12),turn)
         put('Pane','Pane',(x,y+(.19 if y<0 else -.19),z+6.1),(5.6,.08,6),turn,'Glass',wall)
     for level in range(1,4):
@@ -1290,10 +1807,11 @@ def brick_apartments():
             # Mirror the second half around the 15-stud joint. The 5-stud
             # repeating bond is symmetric there, including its staggered courses.
             for j in range(2):
-                put(('Base' if level==1 else '')+'SideA','Panel',(14.5*s,s*(14*j-7),z+6),(14,1,12),1 if s*(1-2*j)>0 else 3)
+                turn=3 if name=='TownHouses' else (1 if s*(1-2*j)>0 else 3)
+                put(('Base' if level==1 else '')+'SideA','Panel',(14.5*s,s*(14*j-7),z+6),(14,1,12),turn)
             if level==1:
                 glazed(s*10,-14.5,10)
-                put('BaseBack','Panel',(7.5*s,14.5,6),(15,1,12),2)
+                put('BaseBack','Panel',(7.5*s,14.5,6),(15,1,12),0 if name=='TownHouses' and s>0 else 2)
             else:
                 for y in (-14.5,14.5):glazed(7.5*s,y,15)
         if level==1:
@@ -1301,16 +1819,22 @@ def brick_apartments():
             for s in (-1,1):
                 put('DoorFrame' if s<0 else 'RightFrame','DoorFrame',(s*1.875,-15.185,4.625),material='Metal',parent=wall,slide=-s*3.75)
                 put('Pane','DoorGlass',(s*1.875,-15.10,7.04),(2.53,.08,2.58),material='Glass',parent=wall,slide=-s*3.75)
-        else:
+        elif exterior_escape:
             put('LowerLanding' if level==2 else 'UpperLanding','Platform',(17,-10 if level==2 else 10,z+1.79),material='Metal',decor=True)
             if level==2:put('Stairs','Stairs',(16.75,0,18.26),material='Metal',decor=True)
     for s in (-1,1):
-        put('Rim','Rim',(0,s*14.5,36.9),(30.8,1.8,1.8),decor=True)
-        put('Rim','Rim',(s*14.5,0,36.9),(27.2,1.8,1.8),1,decor=True)
-    verify_apartments()
+        if name in APARTMENT_DERIVATIVES:
+            half_rim(s,-1,36)
+        else:
+            put('Rim','Rim',(0,s*14.5,36.9),(30.8,1.8,1.8),decor=True)
+            put('Rim','Rim',(s*14.5,0,36.9),(27.2,1.8,1.8),1,decor=True)
+    if name in APARTMENT_DERIVATIVES:
+        for s in (-1,1):half_rim(s,1,36)
+    else:
+        verify_apartments()
 
 
-def verify_apartments():
+def verify_apartments(decor=(0,2,5),check_door_sweep=False):
     boxes,clear=validate()
     # Test actual raised brick bounds, separate from attachment points on the mortar.
     for r,A in zip(rows,boxes):
@@ -1328,7 +1852,7 @@ def verify_apartments():
     for f in (1,2,3):
         z=(f-1)*12
         structural=[r for r in rows if r['floor']==f and not r['parent']]
-        assert Counter(r['kind'] for r in structural)==+Counter(Column=4,Slab=4,Panel=9 if f==1 else 8,Decor=(0,2,5)[f-1])
+        assert Counter(r['kind'] for r in structural)==+Counter(Column=4,Slab=4,Panel=9 if f==1 else 8,Decor=decor[f-1])
         for r in structural:
             x,y,h=r['center'];w,d,t=r['size']
             if r['kind']=='Column':assert (abs(x),abs(y),h,w,d,t)==(12,12,z+5.5,2.4,2.4,11)
@@ -1344,6 +1868,7 @@ def verify_apartments():
             assert r['floor']==1 and abs(r['slide'])==3.75 and r['slide']*r['center'][0]<0
             assert abs(r['center'][0]-r['slide'])-r['size'][0]/2>=3.75
             assert A[:,1,1].max()<=-15+1e-6
+            if check_door_sweep:check_slide_sweep(r,A,boxes)
         if r['mesh']=='Rim':assert r['floor']==3 and A[:,2,0].min()==36 and A[:,2,1].max()<=38
         if r['mesh'] in ('Stairs','LowerLanding','UpperLanding'):
             assert A[:,0,1].max()<=19 and A[:,0,0].min()==15
@@ -1354,6 +1879,179 @@ def verify_apartments():
 
 SHOPS['BrickApartments']=(brick_apartments,[(suffix,[brick,'888993','434B59','3A404D','252A33','B5B2A8','979593','585D67'])
     for suffix,brick in [('', 'C55235'),('Tan','D4A26E'),('Brown','744330')]])
+
+
+def hotel():
+    global level
+    brick_apartments()
+    level=1
+    canvas_awning('Awning',9.68,(5,))
+    put('Awning','Awning',(0,-15.9,9.855),decor=True)
+    box('Sign',5)
+    # The two sign sections meet at the floor seam, with one wall supporting each.
+    for level,z in [(2,18.65),(3,29.35)]:
+        put('Sign','Sign',(-12.8,-15.27,z),(2.55,.54,10.7),decor=True)
+    verify_apartments(decor=(1,3,10))
+
+
+SHOPS['Hotel']=(hotel,[(suffix,[wall,'C7BCA8','434B59','3A404D','252A33',accent,'979593','585D67'])
+    for suffix,wall,accent in [('', 'F0DFC1','A43C55'),('Sage','F6EAD0','52765E'),
+                               ('Blue','E8D7B6','385A84')]])
+
+
+def hospital():
+    global level
+    brick_apartments()
+    level=1
+    solid('Awning',[(0,9.6,0,2.9,0,.21,1),(0,9.6,0,2.9,.21,1.20,5),
+                    (0,9.6,0,2.9,1.20,1.46,1)])
+    put('Awning','Awning',(0,-16.45,10.18),decor=True)
+    box('Sign',5)
+    put('Sign','Sign',(0,-15.27,11.45),(8.6,.54,.96),decor=True)
+    level=3
+    # The crossbar splits at the wall seam, so each half of the H has its own support.
+    for side in (-1,1):
+        put('Sign','MedicalMark',(side*1.65,-15.225,30.1),(.70,.85,4.60),decor=True)
+        put('Sign','MedicalMark',(side*.65,-15.225,30.1),(1.30,.85,.80),decor=True)
+    verify_apartments(decor=(2,2,13),check_door_sweep=True)
+
+
+SHOPS['Hospital']=(hospital,[(suffix,[wall,'BBD9EC','41617D','4E7188','344A60',accent,'C1C9CE','616D7B'])
+    for suffix,wall,accent in [('', 'F2F6F8','347CB8'),('Glacier','E8F3FD','4D91D3'),
+                               ('Ivory','FCF9F1','3B849B')]])
+
+
+def school():
+    global level
+    brick_apartments()
+    box('Sign',5)
+    level=1
+    put('Sign','Sign',(0,-15.27,11.12),(9.1,.54,1.52),decor=True)
+    for level in (2,3):
+        z=12*(level-1)+1.02
+        for x in (-7.5,7.5):
+            put('Sign','Belt',(x,-15.19,z),(14.6,.38,.48),decor=True)
+    # One solid, gabled clock tower sits fully inside a single roof slab.
+    outline=[(-2.7,0),(2.7,0),(2.7,.55),(2.24,.55),(2.24,4.56),(2.7,4.56),
+             (0,6.4),(-2.7,4.56),(-2.24,4.56),(-2.24,.55),(-2.7,.55)]
+    vertices=[(x,y,z) for y in (-1.8,1.8) for x,z in outline]
+    n=len(outline)
+    faces=[tuple(range(n)),tuple(reversed(range(n,2*n)))]
+    for i in range(n):
+        j=(i+1)%n
+        faces.append((i,i+n,j+n,j))
+    mesh('Clock',vertices,faces,['clock',1]+[4 if i in (0,1,5,6,10) else 1 for i in range(n)])
+    put('Clock','Clock',(6,-5.4,39.2),decor=True)
+    verify_apartments(decor=(1,4,12),check_door_sweep=True)
+
+
+SHOPS['School']=(school,[(suffix,[wall,'EAD5B0','494A51','444A56','363842',accent,'A29C8B','61636B'])
+    for suffix,wall,accent in [('', 'AB4B3F','F0D7A4'),('Clay','C1664D','F6E5C6'),
+                               ('Russet','8C403B','EAD0A8')]])
+
+
+def library():
+    global level
+    brick_apartments()
+    level=1
+    # The upper capital anchors to one window wall. The shaft leaves room behind it for the sliding leaf.
+    solid('Pilaster',[(0,1.2,0,.85,0,.55,1),(.16,1.04,.10,.76,.55,9.55,1),
+                      (0,1.2,0,.90,9.55,9.88,1),(0,1.2,0,1.45,9.88,10.75,1)])
+    for side in (-1,1):
+        put('Pilaster','Pilaster',(side*5.82,-15.525,5.375),decor=True)
+    vertices=[(x,y,z) for z in (0,1) for x,y in ((0,0),(1,0),(1,1),(0,1))]
+    faces=[(3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]
+    mesh('Sign',vertices,faces,[5,1,5,5,'book_spine',1])
+    put('Sign','Sign',(0,-15.27,11.12),(9.1,.54,1.52),decor=True)
+    level=3
+    # Reversing the sign mesh exposes the spine and keeps all volumes on one slab.
+    for x,width,height in ((2.25,2.85,4.75),(5.55,3.15,6.4),(8.63,2.64,5.4)):
+        put('Sign','Book',(x,-5.6,36+height/2),(width,5,height),2,decor=True)
+    verify_apartments(decor=(3,2,12),check_door_sweep=True)
+
+
+SHOPS['Library']=(library,[(suffix,[wall,'F5EBD6','464F55','394650','394149',accent,'B3AB9C','61676D'])
+    for suffix,wall,accent in [('', 'E8DBC0','2F5D57'),('Pearl','DFE3DF','405879'),
+                               ('Limestone','DDCAA7','74515B')]])
+
+
+def town_houses():
+    global level
+    brick_apartments()
+    # Ground hoods and roof pediments share one closed gable mesh with two painted faces.
+    outline=[(-4,0),(4,0),(4,.24),(0,1.65),(-4,.24)]
+    vertices=[(x,y,z) for y in (-.9,.9) for x,z in outline]
+    n=len(outline)
+    faces=[tuple(range(n)),tuple(reversed(range(n,2*n)))]
+    for i in range(n):
+        j=(i+1)%n
+        faces.append((i,i+n,j+n,j))
+    mesh('Awning',vertices,faces,[0,4,1,5,5,5,5])
+    level=1
+    for side in (-1,1):
+        put('Awning','Awning',(side*10,-15.9,10.80),(7.8,1.8,1.65),
+            0 if side<0 else 2,decor=True)
+    box('Sign',5)
+    put('Sign','Sign',(0,-15.27,11.12),(8.4,.54,1.42),decor=True)
+    level=3
+    for side in (-1,1):
+        put('Awning','Gable',(side*7,-6,37.7),(10.8,4.2,3.4),
+            0 if side<0 else 2,decor=True)
+    verify_apartments(decor=(3,2,11),check_door_sweep=True)
+
+
+SHOPS['TownHouses']=(town_houses,[(suffix,[left,'F5E9D5','4F545D','3C434E',right,accent,'AAA397','5E6573'])
+    for suffix,left,right,accent in [('', 'B2CDB9','E7B398','4F566C'),
+        ('Harbor','AFC7E1','E7CD94','3F6070'),('Berry','E1B3C1','B9CCD8','66566D')]])
+
+
+def brick_apartments2():
+    global level
+    brick_apartments(exterior_escape=False)
+    # Low railings keep the balcony completely below the existing window opening.
+    railing=[(0,7.4,0,2.2,0,.42,5),(0,7.4,0,.3,1.54,1.81,4)]
+    for x in (0,2.35,4.75,7.1):
+        railing.append((x,round(x+.3,3),0,.3,.42,1.54,4))
+    for x in (0,7.1):
+        end=round(x+.3,3)
+        railing.extend([(x,end,1.8,2.1,.42,1.54,4),
+                        (x,end,.3,2.1,1.54,1.81,4)])
+    solid('Balcony',railing)
+    for level in (2,3):
+        floor_height=12*(level-1)
+        for x in (-7.5,7.5):
+            put('Balcony','Balcony',(x,-16.1,floor_height+1),decor=True)
+    level=1
+    canvas_awning('Awning',9.68,(5,))
+    put('Awning','Awning',(0,-15.9,9.855),decor=True)
+    box('Sign',5)
+    put('Sign','Sign',(0,-15.27,11.18),(8.4,.54,1.38),decor=True)
+    verify_apartments(decor=(2,2,10))
+
+
+SHOPS['BrickApartments2']=(brick_apartments2,[(suffix,[wall,'E7E1D1','45434D','45434D','344854',accent,'A8A5A0','60636B'])
+    for suffix,wall,accent in [('', 'B2D2C0','497F79'),('Periwinkle','C4C7E6','646999'),
+                               ('Peach','F1C8AF','A65D57')]])
+
+
+def hotel2():
+    global level
+    brick_apartments()
+    canvas_awning('Awning',8,(5,1,5,1,5))
+    for level in (1,2,3):
+        x=10 if level==1 else 7.5
+        z=12*(level-1)+10.4
+        for side in (-1,1):
+            put('Awning','Awning',(side*x,-15.9,z),decor=True)
+    level=1
+    box('Sign',5)
+    put('Sign','Sign',(0,-15.27,10.86),(9.1,.54,1.64),decor=True)
+    verify_apartments(decor=(3,4,11))
+
+
+SHOPS['Hotel2']=(hotel2,[(suffix,[wall,'F5E1BD','47404A','40394D','302B36',accent,'9F9489','615B63'])
+    for suffix,wall,accent in [('', 'C49169','783E62'),('Terracotta','BD806D','3F6275'),
+                               ('Sandstone','DCB783','955143')]])
 
 if __name__=='__main__':
     import sys

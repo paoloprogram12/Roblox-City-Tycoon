@@ -1,6 +1,5 @@
 -- A first draft of the map in plain shapes, to walk around and get the sizes right: the hub, the
 -- city's blocks and the roads. The sizes are in shared/MapLayout.
--- The boxes in the city are stand-ins. They can't be smashed yet.
 -- What the trees, benches and lamps look like is in MapDecor.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -81,13 +80,13 @@ end
 
 -- How the buildings change on the way out. `across` is how many stand side by side on a block.
 -- With `floors` (the heights to pick from) and `towers` (which kinds) it's a real building you can smash: CitySmash puts it on the spot marked here.
--- `shops` are small ones you can smash: `each` of them on every block (1, or 2 in opposite corners),
--- in place of the plain buildings. `rng` picks where, the same every time.
+-- `shops` are small ones you can smash: `each` of them on every block (1, 2 in opposite corners, or 4
+-- to fill it), in place of plain boxes you can't. `rng` picks where, the same every time.
 local STYLES = {
 	{ upTo = 0.25, across = 1, floors = { 7, 10, 14, 8, 11, 6 }, towers = { "OfficeTowerGlass", "SteppedTower", "OfficeTowerConcrete", "BrickTower", "OfficeTowerConcrete", "OfficeTowerGlass", "BrickTower" }, height = { 95, 160 }, colors = DOWNTOWN, material = Enum.Material.Concrete },
 	{ upTo = 0.5, across = 1, floors = { 5, 8, 4, 6, 7 }, towers = { "OfficeTowerConcrete", "ParkingGarage", "OfficeTowerGlass", "BrickTower", "OfficeTowerConcrete", "OfficeTowerGlass" }, height = { 50, 90 }, colors = DOWNTOWN, material = Enum.Material.Concrete },
-	{ upTo = 0.7, across = 2, height = { 24, 46 }, colors = MIDTOWN, material = Enum.Material.Brick, shops = { "BrickApartments" }, each = 2, rng = Random.new(23) },
-	{ upTo = 1, across = 2, height = { 12, 24 }, colors = OLD_TOWN, material = Enum.Material.Brick, shops = { "CornerStore", "Bank", "Diner", "FireStation", "Warehouse", "Arcade", "MovieTheater" }, each = 1, rng = Random.new(19) },
+	{ upTo = 0.7, across = 2, height = { 24, 46 }, colors = MIDTOWN, material = Enum.Material.Brick, shops = { "BrickApartments", "Hospital", "TownHouses", "Hotel", "School", "Library" }, each = 4, rng = Random.new(23) },
+	{ upTo = 1, across = 2, height = { 12, 24 }, colors = OLD_TOWN, material = Enum.Material.Brick, shops = { "CornerStore", "Bank", "Diner", "FireStation", "Warehouse", "Arcade", "MovieTheater", "PoliceStation", "DonutShop", "BowlingAlley", "PizzaPlace", "GasStation", "PetStore", "Gym", "IceCreamShop", "CarWash", "BurgerPlace", "Laundromat", "ToyStore" }, each = 4, rng = Random.new(19) },
 }
 
 -- Greenery and street furniture wait until the trees are ready (see the end).
@@ -166,7 +165,7 @@ for _, x in spans do
 				local color = style.colors[rng:NextInteger(1, #style.colors)]
 				if style.floors then
 					tower(at, style.floors, style.towers)
-				elseif (ix == shopX and iz == shopZ) or (style.each == 2 and ix ~= shopX and iz ~= shopZ) then
+				elseif style.each == 4 or (ix == shopX and iz == shopZ) or (style.each == 2 and ix ~= shopX and iz ~= shopZ) then
 					shop(at, Vector3.new(math.sign(ix - 1.5), 0, math.sign(iz - 1.5)), style)
 				else
 					block("Building", building, at, color, style.material)

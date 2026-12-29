@@ -23,6 +23,7 @@ local BuildMode = require(script.Parent.BuildMode)
 local HUD = require(script.Parent.HUD)
 local Panel = require(script.Parent.Panel)
 local ToolSwing = require(script.Parent.ToolSwing)
+local ToolWork = require(script.Parent.ToolWork)
 
 local player = Players.LocalPlayer
 local gameSettings = UserSettings():GetService("UserGameSettings")
@@ -132,6 +133,9 @@ local function steadyArms(character: Model)
 	local rootJoint = hips and hips:FindFirstChild("Root")
 	if rootJoint then
 		setJoint(character, "LowerTorso", "Root", CFrame.new((rootJoint :: any).Transform.Position * BOB))
+	end
+	if ToolWork.busy(character) then
+		return -- a power tool moves all of the rest itself
 	end
 	setJoint(character, "UpperTorso", "Waist", CFrame.identity)
 	if ToolSwing.steady then

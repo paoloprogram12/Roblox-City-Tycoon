@@ -62,10 +62,24 @@
           0,
           0
         ],
-        "Brightness": 2,
+        "Brightness": 1.5,
+        "ExposureCompensation": -0.4,
+        "OutdoorAmbient": [
+          0.36,
+          0.36,
+          0.36
+        ],
         "GlobalShadows": true,
         "Outlines": false,
         "Technology": "Voxel"
+      },
+      "Bloom": {
+        "$className": "BloomEffect",
+        "$properties": {
+          "Intensity": 0.2,
+          "Size": 24,
+          "Threshold": 2
+        }
       }
     },
     "SoundService": {
