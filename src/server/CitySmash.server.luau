@@ -8,6 +8,7 @@
 --   3. A tower that lands on another building breaks what it hits, which can bring that down too.
 --   4. Once a building is mostly gone the rest crumbles. After a while a new one goes up. One that's
 --      only damaged is repaired when nobody has touched it for some time.
+--   5. What you get for it is in CityLoot.
 --
 -- Map puts the buildings down with a Folder in workspace.City.Places per building. CityBuildings
 -- makes the models.
@@ -30,6 +31,7 @@ local Reach = require(ReplicatedStorage.Shared.Reach)
 local ToolCatalog = require(ReplicatedStorage.Shared.ToolCatalog)
 local Blast = require(script.Parent.Blast)
 local CityBuildings = require(script.Parent.CityBuildings)
+local CityLoot = require(script.Parent.CityLoot)
 local CityParts = require(script.Parent.CityParts)
 local CityRoofs = require(script.Parent.CityRoofs)
 local CollisionGroups = require(script.Parent.CollisionGroups)
@@ -294,7 +296,8 @@ end
 local settle -- below
 
 -- A falling floor breaks what it lands on in other buildings. Returns the buildings it hit.
-local function crush(position: Vector3, own: Model, hit: { [Model]: boolean })
+local function crush(position: Vector3, from, hit: { [Model]: boolean })
+	local own = from.model
 	local params = OverlapParams.new()
 	params.FilterType = Enum.RaycastFilterType.Include
 	params.FilterDescendantsInstances = { city }
@@ -309,6 +312,7 @@ local function crush(position: Vector3, own: Model, hit: { [Model]: boolean })
 		if piece and piece.kind ~= "Slab" and broken < CRUSH then
 			broken += 1
 			hit[model] = true
+			CityLoot.passOn(from, data, 1)
 			if piece.kind == "Column" then
 				piece.left -= CRUSH_COLUMN
 				part:SetAttribute("Health", math.max(piece.left / piece.hits, 0))
@@ -509,7 +513,7 @@ local function breakUp(data, pieces, velocityAt: (Vector3) -> Vector3, spin: Vec
 		kept[1].AssemblyLinearVelocity = velocity
 		kept[1].AssemblyAngularVelocity = spin + Vector3.new(rng:NextNumber(-0.4, 0.4), rng:NextNumber(-0.3, 0.3), rng:NextNumber(-0.4, 0.4))
 		fx:FireAllClients("burst", middle, dust, data.material, data.chips)
-		crush(middle, data.model, hit)
+		crush(middle, data, hit)
 		-- When it reaches the ground, it comes apart.
 		local drop = math.max(middle.Y - ground - 5, 0)
 		local down = math.max(-velocity.Y, 0)
@@ -518,7 +522,7 @@ local function breakUp(data, pieces, velocityAt: (Vector3) -> Vector3, spin: Vec
 			local at = if kept[1].Parent then kept[1].Position else middle
 			fx:FireAllClients("land", Vector3.new(at.X, ground, at.Z), data.material)
 			local struck = {}
-			crush(at, data.model, struck)
+			crush(at, data, struck)
 			for model in struck do
 				task.spawn(settle, records[model])
 			end
@@ -768,6 +772,7 @@ local function crumble(data)
 		end
 	end
 	fx:FireAllClients("cleared", data.model:GetPivot().Position)
+	CityLoot.cleared(data, data.model:GetPivot().Position)
 	local spot = data.spot
 	data.model:Destroy()
 	rebuild(spot, REBUILD_TIME)
@@ -858,24 +863,29 @@ smash.OnServerEvent:Connect(function(player: Player, part: any)
 		end
 	end
 	local share = math.clamp(BITS_AT_ONCE / math.max(breaking, 1), 0.08, 1)
+	local broke = {}
 	for other in struck do
 		if data.finished then
-			return
+			break
 		elseif other.gone or not other.part.Parent then
 			continue
 		end
 		-- Walls are only fastened to the floors, so they come off faster than what holds it all up.
-		other.left -= if other.kind == "Panel" then entry.wall else entry.demolish
+		local damage = if other.kind == "Panel" then entry.wall else entry.demolish
+		CityLoot.helped(data, player, math.min(damage, other.left))
+		other.left -= damage
 		local health = math.max(other.left / other.hits, 0)
 		other.part:SetAttribute("Health", health)
 		if other == piece then
 			fx:FireAllClients("hit", part, player, health, from, if other.kind == "Panel" then data.chips else nil)
 		end
 		if other.left <= 0.001 then
+			table.insert(broke, other.part.Position)
 			local away = (other.part.Position - from) * Vector3.new(1, 0, 1)
 			shatter(data, other, if away.Magnitude > 0.1 then away.Unit * 9 else Vector3.zero, share)
 		end
 	end
+	CityLoot.broke(player, data, broke)
 	settle(data)
 end)
 

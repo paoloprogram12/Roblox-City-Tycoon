@@ -218,6 +218,25 @@ function handlers.rise(position: Vector3)
 	end
 end
 
+-- What you got for it. The money also shows up at the top of the screen.
+function handlers.loot(position: Vector3, gained: { [string]: number }, cash: number)
+	local list = {}
+	for _, name in { "Wood", "Stone", "Metal" } do
+		if gained[name] then
+			table.insert(list, `+{gained[name]} {name}`)
+		end
+	end
+	if cash > 0 then
+		table.insert(list, `+${cash}`)
+	end
+	local text = table.concat(list, "  ")
+	if cash > 0 then
+		EffectKit.floatText(position, text, Style.Colors.Gold, 32, 2.4, 6) -- the whole building
+	else
+		EffectKit.floatText(position, text, Color3.new(1, 1, 1), 26, 1.3, 4)
+	end
+end
+
 -- Under the dot: how much the piece you're looking at can still take.
 local function makeBar()
 	local screen = Style.screen("CityBar", 3)
