@@ -47,7 +47,7 @@ local state: any = {}
 -- The squares
 ------------------------------------------------------------------------------------------
 
--- state.new[index]: true = road to add, false = road to take away.
+-- state.new[index]: true = road to add (or another kind to replace), false = road to take away.
 local function indexOf(x: number, z: number): number
 	return z * state.wide + x
 end
@@ -67,15 +67,16 @@ local function set(x: number, z: number, road: boolean)
 		return
 	end
 	local index = indexOf(x, z)
-	local exists = state.road(x, z) ~= nil
+	local old = state.road(x, z)
 	local change: boolean? = nil
-	if road and not exists then
+	-- Over another kind of road it's replaced.
+	if road and not (old and RoadCatalog.read(old) == state.kind) then
 		if state.taken(x, z) then
 			state.hitBuilding = true
 			return
 		end
 		change = true
-	elseif not road and exists then
+	elseif not road and old then
 		change = false
 	end
 	local before = state.new[index]
@@ -108,7 +109,8 @@ local function drawPatch(patchX: number, patchZ: number)
 	end
 	local folder = Instance.new("Folder")
 	folder.Name = name
-	RoadLook.draw(folder, state.corner, state.wide, state.deep, patchX, patchZ, planned, function(x, z)
+	-- A little higher, or you wouldn't see it over a road that's being replaced.
+	RoadLook.draw(folder, state.corner * CFrame.new(0, 0.15, 0), state.wide, state.deep, patchX, patchZ, planned, function(x, z)
 		return state.new[indexOf(x, z)] == true
 	end)
 	-- Red over road that will be removed.

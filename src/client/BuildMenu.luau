@@ -132,7 +132,7 @@ function BuildMenu.start(pickBuilding, pickRoad)
 	local function refresh()
 		if not current then return end
 		if stage:GetAttribute("Road") then
-			cost.Text, cost.TextColor3 = current.cost .. "  •  Dig, then pack", colors.Cream
+			cost.Text, cost.TextColor3 = current.how, colors.Cream
 			return
 		end
 		local short = Catalog.missing(current,player:FindFirstChild("Materials"))

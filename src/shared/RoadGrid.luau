@@ -10,6 +10,7 @@ RoadGrid.CELL = 1 -- studs per road square
 RoadGrid.PER_BUILDING_CELL = 4 -- road squares along one of PlotGrid's cells
 RoadGrid.PATCH = 16 -- squares along one side of a patch
 local PATCH = RoadGrid.PATCH
+RoadGrid.BLOCK = 4 -- squares along one side of a block: what one moment of holding E does
 RoadGrid.EMPTY = string.rep(".", PATCH * PATCH)
 
 function RoadGrid.name(patchX: number, patchZ: number): string
@@ -156,6 +157,26 @@ function RoadGrid.work(cells: string?, RoadCatalog): (any, { number }?)
 		end
 	end
 	return step, if step then waiting else nil
+end
+
+-- Of these squares of a patch, the block that's closest to a point (in squares from its corner).
+function RoadGrid.block(squares: { number }, atX: number, atZ: number): { number }
+	local BLOCK = RoadGrid.BLOCK
+	local blocks: { [number]: { number } } = {}
+	local best, near = {}, math.huge
+	for _, i in squares do
+		local blockX, blockZ = ((i - 1) % PATCH) // BLOCK, ((i - 1) // PATCH) // BLOCK
+		local key = blockZ * PATCH + blockX
+		if not blocks[key] then
+			blocks[key] = {}
+			local away = ((blockX + 0.5) * BLOCK - atX) ^ 2 + ((blockZ + 0.5) * BLOCK - atZ) ^ 2
+			if away < near then
+				best, near = blocks[key], away
+			end
+		end
+		table.insert(blocks[key], i)
+	end
+	return best
 end
 
 -- Fewer hits for a patch that's only partly road.

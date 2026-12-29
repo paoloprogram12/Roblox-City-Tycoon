@@ -7,6 +7,7 @@ local RoadGrid = require(script.Parent.RoadGrid)
 local CELL, PATCH = RoadGrid.CELL, RoadGrid.PATCH
 local EDGE = 0.6 -- how far the darker edge sticks out
 local EDGE_HEIGHT = 0.04
+local JOINT = 8 -- studs between the lines on a cement road
 local ROUND = 2 -- squares: the biggest a corner gets. Narrow roads get smaller ones.
 local FILL = 0.9 -- how much of that the filled-in inside corners take up
 -- Where a road joins the street, going out from the plot. These follow the sidewalk in the map.
@@ -179,7 +180,21 @@ function RoadLook.draw(parent: Instance, corner: CFrame, wide: number, deep: num
 	end) do
 		local look = lookOf(piece.value)
 		local x0, z0 = (fromX + piece.x) * CELL, (fromZ + piece.z) * CELL
-		slab(x0, z0, x0 + piece.wide * CELL, z0 + piece.deep * CELL, look.height, look, look.color)
+		local x1, z1 = x0 + piece.wide * CELL, z0 + piece.deep * CELL
+		slab(x0, z0, x1, z1, look.height, look, look.color)
+		if look.joints then
+			-- The lines between the slabs, always in the same places. Not along the side of the road.
+			for x = math.ceil(x0 / JOINT) * JOINT, x1 - 1, JOINT do
+				if x > x0 or (road(x - 1, z0) and road(x - 1, z1 - 1)) then
+					slab(x - 0.07, z0, x + 0.07, z1, look.height + 0.01, look, look.joints)
+				end
+			end
+			for z = math.ceil(z0 / JOINT) * JOINT, z1 - 1, JOINT do
+				if z > z0 or (road(x0, z - 1) and road(x1 - 1, z - 1)) then
+					slab(x0, z - 0.07, x1, z + 0.07, look.height + 0.01, look, look.joints)
+				end
+			end
+		end
 	end
 
 	-- Where the road meets the street. `from` and `to` run along the plot's edge, `line` is the edge.
@@ -270,8 +285,15 @@ function RoadLook.draw(parent: Instance, corner: CFrame, wide: number, deep: num
 			if road(x - 1, z) and road(x + 1, z) and road(x, z - 1) and road(x, z + 1) then
 				local rng = Random.new(z * 4099 + x)
 				local size = rng:NextNumber(0.35, 0.8)
-				local clump = part("Part", Vector3.new(size, size, size), CFrame.new((x + rng:NextNumber()) * CELL, look.height, (z + rng:NextNumber()) * CELL), look, look.edge) :: Part
-				clump.Shape = Enum.PartType.Ball
+				local clump = part("Part", Vector3.new(size, size, size), CFrame.new((x + rng:NextNumber()) * CELL, look.height, (z + rng:NextNumber()) * CELL), look, look.clump or look.edge) :: Part
+				if look.blocks then
+					-- A stone that isn't in yet, a bit crooked.
+					clump.Size = Vector3.new(size * 1.5, 0.3, size * 1.2)
+					clump.CFrame *= CFrame.Angles(rng:NextNumber(-0.15, 0.15), rng:NextNumber(0, 3), rng:NextNumber(-0.15, 0.15))
+					clump.Color = look.color
+				else
+					clump.Shape = Enum.PartType.Ball
+				end
 			end
 		end
 	end

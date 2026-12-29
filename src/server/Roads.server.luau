@@ -24,11 +24,12 @@ local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local paint = Instance.new("RemoteFunction")
 paint.Name = "PaintRoad"
 paint.Parent = remotes
--- Client to server: (plot, patchX, patchZ), one swing. Back to the client: a message.
+-- Client to server: (plot, patchX, patchZ), one swing. While you hold E it also has the square you
+-- look at (x, z on the plot). Back to the client: a message.
 local work = Instance.new("RemoteEvent")
 work.Name = "WorkRoad"
 work.Parent = remotes
--- To everyone: (who, middle of the patch, verb, finished that step?)
+-- To everyone: (who, where, the step's fx, finished that step on the whole patch?)
 local fx = Instance.new("RemoteEvent")
 fx.Name = "RoadFX"
 fx.Parent = remotes
@@ -170,7 +171,8 @@ paint.OnServerInvoke = function(player: Player, which: any, kindId: any, add: an
 		return "."
 	end)
 	local added = setSquares(plot, add, wide, deep, changed, function(old, x, z)
-		return if old or taken(x, z) then nil else RoadCatalog.letter(kind, 0)
+		-- Over another kind of road it's replaced.
+		return if taken(x, z) or (old and RoadCatalog.read(old) == kind) then nil else RoadCatalog.letter(kind, 0)
 	end)
 	redrawAround(plot, changed)
 	local character = player.Character
@@ -186,7 +188,15 @@ CityState.loadRoads = function(plot: Model, saved)
 		if x and z then
 			local folder = Instance.new("Folder")
 			folder.Name = patch.name
-			folder:SetAttribute("Cells", patch.cells)
+			-- Whatever was still drying is dry by now.
+			folder:SetAttribute("Cells", (string.gsub(patch.cells, "%a", function(letter)
+				local step = RoadCatalog.nextStep(letter)
+				if step and step.dry then
+					local kind, stage = RoadCatalog.read(letter)
+					return RoadCatalog.letter(kind, stage + 1)
+				end
+				return nil
+			end)))
 			folder:SetAttribute("Hits", patch.hits)
 			folder.Parent = roadsOf(plot)
 			table.insert(changed, { tonumber(x) :: number, tonumber(z) :: number })
@@ -227,8 +237,47 @@ local function overgrown(plot: Model, corner: CFrame, patchX: number, patchZ: nu
 	return false
 end
 
+-- These squares of a patch are one step further.
+local function advance(plot: Model, patch: Instance, patchX: number, patchZ: number, squares: { number })
+	local letters = string.split(patch:GetAttribute("Cells") :: string, "")
+	for _, i in squares do
+		local kind, stage = RoadCatalog.read(letters[i])
+		letters[i] = RoadCatalog.letter(kind, stage + 1)
+	end
+	patch:SetAttribute("Hits", nil)
+	patch:SetAttribute("Cells", table.concat(letters))
+	redraw(plot, patchX, patchZ, RoadGrid.reader(plot))
+end
+
+-- Squares that only have to dry do that by themselves.
+local function dry(plot: Model, patch: Instance, patchX: number, patchZ: number, squares: { number }, step)
+	task.wait(step.dry)
+	local cells = patch:GetAttribute("Cells")
+	if not patch.Parent or patch.Parent.Parent ~= plot or not plot:FindFirstChild("Ground") then
+		return -- it was cleared
+	end
+	local ready = {}
+	for _, i in squares do
+		local letter = string.sub(cells, i, i)
+		if letter ~= "." and RoadCatalog.nextStep(letter) == step then
+			table.insert(ready, i)
+		end
+	end
+	if #ready == 0 then
+		return
+	end
+	advance(plot, patch, patchX, patchZ, ready)
+	if not RoadGrid.work(patch:GetAttribute("Cells"), RoadCatalog) then
+		local size = PATCH * CELL
+		local corner = PlotGrid.corner(plot:FindFirstChild("Ground") :: BasePart)
+		fx:FireAllClients(nil, corner:PointToWorldSpace(Vector3.new((patchX + 0.5) * size, 0, (patchZ + 0.5) * size)), step.fx, true)
+		RoadSite.update(plot, { { patchX, patchZ } })
+	end
+end
+
 local lastSwing: { [Player]: number } = {}
-work.OnServerEvent:Connect(function(player: Player, which: any, patchX: any, patchZ: any)
+local opened: { [Player]: number } = {} -- how much is left of the last Stone someone used
+work.OnServerEvent:Connect(function(player: Player, which: any, patchX: any, patchZ: any, atX: any, atZ: any)
 	local plot = ownPlot(player, which)
 	if not plot or typeof(patchX) ~= "number" or typeof(patchZ) ~= "number" then
 		return
@@ -247,7 +296,7 @@ work.OnServerEvent:Connect(function(player: Player, which: any, patchX: any, pat
 	if now < (lastSwing[player] or 0) then
 		return
 	end
-	lastSwing[player] = now + ToolCatalog.cooldown(entry, SWING_COOLDOWN)
+	lastSwing[player] = now + (if step.hold then step.hold * 0.8 else ToolCatalog.cooldown(entry, SWING_COOLDOWN))
 
 	local corner = PlotGrid.corner(plot:FindFirstChild("Ground") :: BasePart)
 	local size = PATCH * CELL
@@ -262,28 +311,57 @@ work.OnServerEvent:Connect(function(player: Player, which: any, patchX: any, pat
 		return
 	end
 
+	if step.hold then
+		if typeof(atX) ~= "number" or typeof(atZ) ~= "number" or atX ~= atX or atZ ~= atZ then
+			return
+		end
+		local block = RoadGrid.block(squares, atX - patchX * PATCH, atZ - patchZ * PATCH)
+		if step.squares then
+			local use, left = #block / step.squares, opened[player] or 0
+			if left < use then
+				local materials = player:FindFirstChild("Materials")
+				local stone = materials and materials:FindFirstChild("Stone") :: IntValue?
+				if not stone or stone.Value < 1 then
+					work:FireClient(player, "You're out of Stone. Mine some rocks")
+					return
+				end
+				stone.Value -= 1
+				left += 1
+			end
+			opened[player] = left - use
+		end
+		advance(plot, patch, patchX, patchZ, block)
+		local middle = Vector3.zero
+		for _, i in block do
+			middle += Vector3.new(patchX * PATCH + (i - 1) % PATCH + 0.5, 0, patchZ * PATCH + (i - 1) // PATCH + 0.5) * CELL / #block
+		end
+		local all = #block == #squares
+		fx:FireAllClients(player, corner:PointToWorldSpace(middle), step.fx, all)
+		if all then
+			task.spawn(RoadSite.update, plot, { { patchX, patchZ } })
+		end
+		local after = RoadCatalog.nextStep(string.sub(patch:GetAttribute("Cells") :: string, block[1], block[1]))
+		if after and after.dry then
+			task.spawn(dry, plot, patch, patchX, patchZ, block, after)
+		end
+		return
+	end
+
 	local need = RoadGrid.hits(step, #squares)
 	local hits = (patch:GetAttribute("Hits") or 0) + entry.power * entry.count
 	local finished = hits >= need
 	local middle = corner:PointToWorldSpace(Vector3.new((patchX + 0.5) * size, 0, (patchZ + 0.5) * size))
 	if finished then
-		local letters = string.split(cells, "")
-		for _, i in squares do
-			local kind, stage = RoadCatalog.read(letters[i])
-			letters[i] = RoadCatalog.letter(kind, stage + 1)
-		end
-		patch:SetAttribute("Hits", nil)
-		patch:SetAttribute("Cells", table.concat(letters))
-		redraw(plot, patchX, patchZ, RoadGrid.reader(plot))
+		advance(plot, patch, patchX, patchZ, squares)
 		task.spawn(RoadSite.update, plot, { { patchX, patchZ } })
 	else
 		patch:SetAttribute("Hits", hits)
 	end
-	fx:FireAllClients(player, middle, step.verb, finished)
+	fx:FireAllClients(player, middle, step.fx, finished)
 end)
 
 Players.PlayerRemoving:Connect(function(player)
-	lastSwing[player] = nil
+	lastSwing[player], opened[player] = nil, nil
 end)
 
 -- A new building may stand right where there's tape round a road.

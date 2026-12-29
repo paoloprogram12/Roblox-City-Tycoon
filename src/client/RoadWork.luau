@@ -1,5 +1,6 @@
--- Building the roads you painted: walk up to a patch, dig it out with the pickaxe, then pack it
--- down with the hammer. The patch you're looking at gets an outline, a hint and a progress bar.
+-- Building the roads you painted, patch by patch: every kind has its own steps (RoadCatalog). For some
+-- you swing a tool, for others you hold E and it goes where you look (or on a touch screen, hold the
+-- hint). The patch you're looking at gets an outline, a hint and a progress bar.
 -- HarvestUI and ConstructionUI ask RoadWork.swing() first when you click with those tools.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -16,6 +17,7 @@ local Art = require(script.Parent.Artwork)
 local Input = game:GetService("UserInputService")
 local Aim = require(script.Parent.Aim)
 local BuildMode = require(script.Parent.BuildMode)
+local CartUI = require(script.Parent.CartUI)
 local EffectKit = require(script.Parent.EffectKit)
 local HUD = require(script.Parent.HUD)
 local ToolSwing = require(script.Parent.ToolSwing)
@@ -28,16 +30,23 @@ local SIZE = RoadGrid.PATCH * RoadGrid.CELL
 local SOUNDS = {
 	dig = { id = "rbxassetid://9120950231", volume = 0.6, length = 0.35, speed = 0.55 },
 	pack = { id = "rbxassetid://9120957463", volume = 0.35, length = 0.3, speed = 1.5 },
+	lay = { id = "rbxassetid://9120957463", volume = 0.4, length = 0.35, speed = 1.7 },
+	tap = { id = "rbxassetid://9114756156", volume = 0.5, length = 0.25, speed = 1.2 },
+	pour = { id = "rbxassetid://9120950231", volume = 0.6, length = 0.5, speed = 0.45 },
+	smooth = { id = "rbxassetid://9120950231", volume = 0.2, length = 0.25, speed = 0.9 },
 	pop = { id = "rbxassetid://106984966606682", volume = 0.35 },
 	done = { id = "rbxassetid://9120957463", volume = 0.6, length = 0.8, speed = 1.1 },
 }
 local SOIL = { Color3.fromRGB(104, 74, 50), Color3.fromRGB(126, 92, 62), Color3.fromRGB(84, 60, 42) }
 local DUST = Color3.fromRGB(176, 146, 108)
+local STONES = { Color3.fromRGB(150, 146, 138), Color3.fromRGB(178, 176, 170) }
+local WET = { Color3.fromRGB(118, 115, 110), Color3.fromRGB(143, 140, 134) }
 
 local player = Players.LocalPlayer
 local RoadWork = {}
 local target: any = nil -- { plot, patch, x, z, step, reachable }
 local work: RemoteEvent
+local holding: any = nil -- while you hold E: { step, nextAt }
 
 local function held()
 	local tool = player.Character and player.Character:FindFirstChildOfClass("Tool")
@@ -58,7 +67,7 @@ local function look(plot: Instance, x: number, z: number, at: Vector3)
 		return nil
 	end
 	local distance = distanceTo(at, x, z)
-	return { plot = plot, patch = patch, x = x, z = z, step = step, waiting = squares, squares = #squares, distance = distance, reachable = distance <= REACH }
+	return { plot = plot, patch = patch, x = x, z = z, step = step, waiting = squares, squares = #squares, distance = distance, reachable = distance <= REACH, at = at }
 end
 
 local function scan()
@@ -84,6 +93,7 @@ local function scan()
 		local spot = corner:PointToObjectSpace(point)
 		local found = look(plot, spot.X // SIZE, spot.Z // SIZE, at)
 		if found and found.distance <= NOTICE then
+			found.at = spot
 			target = found
 		end
 		return
@@ -109,7 +119,7 @@ end
 function RoadWork.swing(): boolean
 	scan()
 	local current = target
-	if not current or not RoadCatalog.fits(current.step, held()) then
+	if not current or not current.step.tool or not RoadCatalog.fits(current.step, held()) then
 		return false
 	end
 	if ToolSwing.play() then
@@ -122,6 +132,38 @@ function RoadWork.swing(): boolean
 		end
 	end
 	return true
+end
+
+local function press()
+	scan()
+	if target and target.step.hold and not CartUI.wantsE() then
+		holding = { step = target.step, nextAt = 0 }
+	end
+end
+
+local function release()
+	holding = nil
+end
+
+-- The next bit, where you're looking.
+local function keepGoing()
+	local current = target
+	if not holding or os.clock() < holding.nextAt or not current then
+		return
+	elseif current.step ~= holding.step then
+		-- Let go first before the next step, so you see that it changed.
+		if current.step.hold then
+			release()
+		end
+		return
+	end
+	holding.nextAt = os.clock() + current.step.hold
+	if current.reachable then
+		work:FireServer(current.plot, current.x, current.z, current.at.X / RoadGrid.CELL, current.at.Z / RoadGrid.CELL)
+	else
+		HUD.toast("Move closer")
+		release()
+	end
 end
 
 ------------------------------------------------------------------------------------------
@@ -149,6 +191,21 @@ local function makeHint()
 	Art.fill(card, "553020")
 	local pick = Art.icon(card,"Pickaxe",UDim2.fromOffset(28,29),43)
 	local hammer = Art.icon(card,"HammerAndNails",UDim2.fromOffset(28,29),43)
+	local stone = Art.icon(card,"Stone",UDim2.fromOffset(28,29),43)
+	-- On a touch screen you hold the card itself.
+	local button = Style.create("TextButton", {
+		Text = "", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 5, Active = true, Parent = card,
+	})
+	button.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.Touch then
+			press()
+		end
+	end)
+	button.InputEnded:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.Touch then
+			release()
+		end
+	end)
 	local text = Style.text({
 		Text = "", TextScaled = true, TextColor3 = Style.Colors.Cream,
 		Position = UDim2.fromOffset(55,4), Size = UDim2.fromOffset(235,33), Parent = card,
@@ -192,32 +249,67 @@ local function makeHint()
 		gui.Enabled = true
 		local ready = RoadCatalog.fits(current.step, held())
 		pick.Visible = current.step.tool == "Pickaxe"
-		hammer.Visible = not pick.Visible
-		local prompt = if Input.PreferredInput == Enum.PreferredInput.Touch then "Tap to " else "Click to "
+		hammer.Visible = current.step.tool == "Build"
+		stone.Visible = not current.step.tool
+		local touch = Input.PreferredInput == Enum.PreferredInput.Touch
+		button.Visible = touch and current.step.hold ~= nil
+		local prompt = if current.step.hold then (if touch then "Hold here to " else "Hold [E] to ") elseif touch then "Tap to " else "Click to "
 		text.Text = if not ready then current.step.need elseif not current.reachable then "Move closer" else prompt .. current.step.verb
 		local color = if ready and current.reachable then Color3.fromRGB(255, 244, 214) else Color3.fromRGB(255, 170, 110)
 		for _, bit in frame:GetChildren() do
 			(bit :: BasePart).Color = color
 		end
-		local hits = current.patch:GetAttribute("Hits") or 0
-		fill.Visible = hits > 0
-		fill.Size = UDim2.fromScale(hits / RoadGrid.hits(current.step, current.squares), 1)
+		local share
+		if current.step.tool then
+			share = (current.patch:GetAttribute("Hits") or 0) / RoadGrid.hits(current.step, current.squares)
+		else
+			local _, empty = string.gsub(current.patch:GetAttribute("Cells"), "%.", "")
+			share = 1 - current.squares / (RoadGrid.PATCH * RoadGrid.PATCH - empty)
+		end
+		fill.Visible = share > 0
+		fill.Size = UDim2.fromScale(share, 1)
 	end
 end
 
-local function effect(who: Player, middle: Vector3, verb: string, finished: boolean)
+-- Steps you hold E for, one block at a time.
+local gentle = {}
+function gentle.lay(at: Vector3)
+	EffectKit.play(SOUNDS.lay, at, EffectKit.random(0.85, 1.15))
+	EffectKit.bits(at, STONES, 4, Vector3.new(0.35, 0.25, 0.35), 5, 8, 0.6)
+end
+function gentle.pour(at: Vector3)
+	EffectKit.play(SOUNDS.pour, at, EffectKit.random(0.9, 1.1))
+	EffectKit.bits(at + Vector3.yAxis * 1.5, WET, 7, Vector3.new(0.4, 0.4, 0.4), 4, 3, 0.5)
+end
+function gentle.smooth(at: Vector3)
+	EffectKit.play(SOUNDS.smooth, at, EffectKit.random(0.85, 1.15))
+end
+function gentle.dry(at: Vector3)
+	for _ = 1, 4 do
+		EffectKit.emit(at + Vector3.new(EffectKit.random(-6, 6), 0.4, EffectKit.random(-6, 6)), EffectKit.sparkle(Color3.fromRGB(255, 226, 120)), 5)
+	end
+end
+
+local function effect(who: Player?, middle: Vector3, kind: string, finished: boolean)
 	if not EffectKit.closeEnough(middle) then
 		return
 	end
-	local dig = verb == "dig"
+	if gentle[kind] then
+		gentle[kind](middle + Vector3.yAxis * 0.2)
+		if finished then
+			EffectKit.play(SOUNDS.done, middle)
+		end
+		return
+	end
+	local dig = kind == "dig"
 	-- In front of whoever's swinging, not in the middle of the patch.
-	local root = who.Character and who.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
+	local root = who and who.Character and who.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
 	local at = middle
 	if root then
 		local ahead = root.Position + root.CFrame.LookVector * 4
 		at = Vector3.new(ahead.X, middle.Y + 0.2, ahead.Z)
 	end
-	EffectKit.play(if dig then SOUNDS.dig else SOUNDS.pack, at, EffectKit.random(0.9, 1.1))
+	EffectKit.play(SOUNDS[kind], at, EffectKit.random(0.9, 1.1))
 	EffectKit.emit(at, EffectKit.dust(DUST, 0.8), if dig then 5 else 8)
 	if dig then
 		EffectKit.bits(at, SOIL, 7, Vector3.new(0.4, 0.35, 0.4), 8, 14, 1, nil, Enum.Material.Ground)
@@ -255,7 +347,21 @@ end
 function RoadWork.start()
 	local remotes = ReplicatedStorage:WaitForChild("Remotes")
 	work = remotes:WaitForChild("WorkRoad") :: RemoteEvent
-	work.OnClientEvent:Connect(HUD.toast)
+	work.OnClientEvent:Connect(function(message: string)
+		release() -- or it would say it again and again
+		HUD.toast(message)
+	end)
+	Input.InputBegan:Connect(function(input, processed)
+		if not processed and (input.KeyCode == Enum.KeyCode.E or input.KeyCode == Enum.KeyCode.ButtonX) then
+			press()
+		end
+	end)
+	Input.InputEnded:Connect(function(input)
+		if input.KeyCode == Enum.KeyCode.E or input.KeyCode == Enum.KeyCode.ButtonX then
+			release()
+		end
+	end)
+	Input.WindowFocusReleased:Connect(release)
 	local fx = remotes:WaitForChild("RoadFX") :: RemoteEvent
 	fx.OnClientEvent:Connect(effect)
 	local cleared = remotes:WaitForChild("RoadSiteCleared") :: RemoteEvent
@@ -269,6 +375,7 @@ function RoadWork.start()
 			scan()
 			refresh()
 		end
+		keepGoing()
 	end)
 end
 
