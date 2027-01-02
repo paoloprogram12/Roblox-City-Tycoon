@@ -3,6 +3,7 @@
 -- `home` and `level` decide which NPCs would live there (TenantCatalog); their rent is the income.
 -- `shop` is the tool shop's level. Each plot can only have one shop at a time.
 -- `hiring` is the hiring office's level (HiringCatalog). Only one of those at a time too.
+-- `paint` is for the paint store, where you get paint for your buildings (PaintCatalog).
 -- `income` is only a guide for buildings that don't take tenants yet.
 local MATERIALS = { "Wood", "Stone", "Metal" }
 
@@ -21,6 +22,7 @@ local list = {
 	{ id = "HiringOffice", name = "Hiring Office", model = "HiringOffice", cost = { Wood = 35, Stone = 10, Metal = 6 }, hiring = 1, unlocked = true },
 	{ id = "HiringOfficeMedium", name = "Medium Office", model = "HiringOfficeMedium", cost = { Wood = 70, Stone = 60, Metal = 20 }, hiring = 2, unlocked = true },
 	{ id = "HiringOfficeBig", name = "Big Office", model = "HiringOfficeBig", cost = { Wood = 140, Stone = 110, Metal = 40 }, hiring = 3, unlocked = true },
+	{ id = "PaintStore", name = "Paint Store", model = "PaintStore", cost = { Wood = 35, Stone = 10, Metal = 6 }, paint = 1, unlocked = true },
 	shack,
 	{ id = "Cabin", name = "Log Cabin", model = "Cabin", cost = { Wood = 25, Stone = 10, Metal = 0 }, income = 4, home = "Cabin", level = 1, unlocked = true },
 	house,

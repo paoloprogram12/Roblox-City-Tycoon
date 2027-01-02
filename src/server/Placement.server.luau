@@ -121,7 +121,7 @@ placeBuilding.OnServerInvoke = function(player: Player, buildingId: any, cellX: 
 	if not building or not building.unlocked then
 		return false, "That building is locked"
 	end
-	for what, message in { shop = "You already have a shop. Tear it down first", hiring = "You already have a hiring office. Tear it down first" } do
+	for what, message in { shop = "You already have a shop. Tear it down first", hiring = "You already have a hiring office. Tear it down first", paint = "You already have a paint store" } do
 		if not building[what] then
 			continue
 		end

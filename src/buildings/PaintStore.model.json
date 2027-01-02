@@ -1,0 +1,4103 @@
+{
+  "className": "Model",
+  "properties": {
+    "WorldPivot": {
+      "CFrame": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "orientation": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "children": [
+    {
+      "name": "Pieces",
+      "className": "Folder",
+      "children": [
+        {
+          "name": "Floor",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 1,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "PaintStore_Floor_01_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Floor",
+                "Stage": 1,
+                "Material": "Wood",
+                "Kind": "Plank",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://97919847820678",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  1.0000001192092896,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  3.55,
+                  0.35,
+                  14.0
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      5.324999999999999,
+                      0.175,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "PaintStore_Floor_02_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Floor",
+                "Stage": 1,
+                "Material": "Wood",
+                "Kind": "Plank",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://97919847820678",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  1.0000001192092896,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  3.55,
+                  0.35,
+                  14.0
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      1.775,
+                      0.175,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "PaintStore_Floor_03_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Floor",
+                "Stage": 1,
+                "Material": "Wood",
+                "Kind": "Plank",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://97919847820678",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  1.0000001192092896,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  3.55,
+                  0.35,
+                  14.0
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -1.775,
+                      0.175,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "PaintStore_Floor_04_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Floor",
+                "Stage": 1,
+                "Material": "Wood",
+                "Kind": "Plank",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://97919847820678",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  1.0000001192092896,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  3.55,
+                  0.35,
+                  14.0
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -5.324999999999999,
+                      0.175,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Frame",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 2,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "PaintStore_Frame_01_Post",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Frame",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Post",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://74021974048554",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  0.7,
+                  8.85,
+                  0.7
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      6.75,
+                      4.7749999999999995,
+                      -6.65
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "PaintStore_Frame_02_Post",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Frame",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Post",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://74021974048554",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  0.7,
+                  8.85,
+                  0.7
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      6.75,
+                      4.7749999999999995,
+                      6.65
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "PaintStore_Frame_03_Post",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Frame",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Post",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://74021974048554",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  0.7,
+                  8.85,
+                  0.7
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -6.75,
+                      4.7749999999999995,
+                      -6.65
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "PaintStore_Frame_04_Post",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Frame",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Post",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://74021974048554",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  0.7,
+                  8.85,
+                  0.7
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -6.75,
+                      4.7749999999999995,
+                      6.65
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "PaintStore_Frame_05_Post",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Frame",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Post",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://74021974048554",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  0.7,
+                  8.85,
+                  0.7
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      5.699999999999999,
+                      4.7749999999999995,
+                      -6.65
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "PaintStore_Frame_06_Post",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Frame",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Post",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://74021974048554",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  0.7,
+                  8.85,
+                  0.7
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      0.9,
+                      4.7749999999999995,
+                      -6.65
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Beams",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 2,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "PaintStore_Beams_01_Beam",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Beams",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Beam",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://74021974048554",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  14.2,
+                  0.75,
+                  0.35
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -0.0,
+                      9.575,
+                      -6.825
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "PaintStore_Beams_02_Beam",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Beams",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Beam",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://74021974048554",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  13.3,
+                  0.75,
+                  0.7
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      6.75,
+                      9.575,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        -1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "PaintStore_Beams_03_Beam",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Beams",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Beam",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://74021974048554",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  14.2,
+                  0.75,
+                  0.35
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -0.0,
+                      9.575,
+                      6.825
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "PaintStore_Beams_04_Beam",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Beams",
+                "Stage": 2,
+                "Material": "Wood",
+                "Kind": "Beam",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://74021974048554",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  13.3,
+                  0.75,
+                  0.7
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -6.75,
+                      9.575,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        -1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Back",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 3,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "PaintStore_Back_01_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Back",
+                "Stage": 3,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  15,
+                  1.35,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -0.0,
+                      0.675,
+                      7.2
+                    ],
+                    "orientation": [
+                      [
+                        -1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        -1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "PaintStore_Back_02_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Back",
+                "Stage": 3,
+                "Material": "Wood",
+                "Kind": "Siding",
+                "Role": "Skin",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://136722393420842",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  10,
+                  10,
+                  0.40000152587890625
+                ],
+                "Size": [
+                  7.5,
+                  8.6,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      3.75,
+                      5.65,
+                      7.2
+                    ],
+                    "orientation": [
+                      [
+                        -1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        -1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "PaintStore_Back_03_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Back",
+                "Stage": 3,
+                "Material": "Wood",
+                "Kind": "Siding",
+                "Role": "Skin",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://136722393420842",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  10,
+                  10,
+                  0.40000152587890625
+                ],
+                "Size": [
+                  7.5,
+                  8.6,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -3.75,
+                      5.65,
+                      7.2
+                    ],
+                    "orientation": [
+                      [
+                        -1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        -1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Left",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 3,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "PaintStore_Left_01_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Left",
+                "Stage": 3,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  14.0,
+                  1.35,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      7.3,
+                      0.675,
+                      0.0
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        -1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "PaintStore_Left_02_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Left",
+                "Stage": 3,
+                "Material": "Wood",
+                "Kind": "Siding",
+                "Role": "Skin",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://136722393420842",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  10,
+                  10,
+                  0.40000152587890625
+                ],
+                "Size": [
+                  7.0,
+                  8.6,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      7.3,
+                      5.65,
+                      -3.5
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        -1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "PaintStore_Left_03_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Left",
+                "Stage": 3,
+                "Material": "Wood",
+                "Kind": "Siding",
+                "Role": "Skin",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://136722393420842",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  10,
+                  10,
+                  0.40000152587890625
+                ],
+                "Size": [
+                  7.0,
+                  8.6,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      7.3,
+                      5.65,
+                      3.5
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        -1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Right",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 3,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "PaintStore_Right_01_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Right",
+                "Stage": 3,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  14.0,
+                  1.35,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -7.3,
+                      0.675,
+                      0.0
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        -1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "PaintStore_Right_02_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Right",
+                "Stage": 3,
+                "Material": "Wood",
+                "Kind": "Siding",
+                "Role": "Skin",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://136722393420842",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  10,
+                  10,
+                  0.40000152587890625
+                ],
+                "Size": [
+                  7.0,
+                  8.6,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -7.3,
+                      5.65,
+                      -3.5
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        -1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "PaintStore_Right_03_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Right",
+                "Stage": 3,
+                "Material": "Wood",
+                "Kind": "Siding",
+                "Role": "Skin",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://136722393420842",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  10,
+                  10,
+                  0.40000152587890625
+                ],
+                "Size": [
+                  7.0,
+                  8.6,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -7.3,
+                      5.65,
+                      3.5
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        -1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 3,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "PaintStore_Front_01_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Front",
+                "Stage": 3,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  2.1500000000000004,
+                  1.35,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      6.425,
+                      0.675,
+                      -7.2
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "PaintStore_Front_02_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Front",
+                "Stage": 3,
+                "Material": "Wood",
+                "Kind": "Siding",
+                "Role": "Skin",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://136722393420842",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  10,
+                  10,
+                  0.40000152587890625
+                ],
+                "Size": [
+                  2.1500000000000004,
+                  8.6,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      6.425,
+                      5.65,
+                      -7.2
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "PaintStore_Front_03_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Front",
+                "Stage": 3,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  8.75,
+                  1.35,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -3.125,
+                      0.675,
+                      -7.2
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "PaintStore_Front_04_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Front",
+                "Stage": 3,
+                "Material": "Wood",
+                "Kind": "Siding",
+                "Role": "Skin",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://105710128029253",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  10,
+                  10,
+                  0.40000152587890625
+                ],
+                "Size": [
+                  8.75,
+                  8.6,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -3.125,
+                      5.65,
+                      -7.2
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "PaintStore_Front_05_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Front",
+                "Stage": 3,
+                "Material": "Metal",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Metal"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://77417388437713",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  6,
+                  5,
+                  0.31999969482421875
+                ],
+                "Size": [
+                  6.3,
+                  5.159999999999999,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -3.125,
+                      4.79,
+                      -7.2
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "PaintStore_Front_06_Glass",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Front",
+                "Stage": 3,
+                "Material": "Metal",
+                "Kind": "Glass",
+                "Role": "Skin",
+                "Resource": "Metal"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://129239675542057",
+                "TextureID": "",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  5.565,
+                  4.437599999999999,
+                  0.08
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -3.125,
+                      4.79,
+                      -7.19
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Transparency": 0.02,
+                "CastShadow": false
+              },
+              "children": [
+                {
+                  "name": "WindowFinish",
+                  "className": "SurfaceAppearance",
+                  "properties": {
+                    "ColorMap": "rbxassetid://136081679726635",
+                    "AlphaMode": "Transparency"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "PaintStore_Front_07_Siding",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Front",
+                "Stage": 3,
+                "Material": "Wood",
+                "Kind": "Siding",
+                "Role": "Skin",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://74021974048554",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  4.1,
+                  1.549999999999999,
+                  0.4
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      3.3,
+                      9.175,
+                      -7.2
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Roof",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 4,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "PaintStore_Roof_01_RoofBoard",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Roof",
+                "Stage": 4,
+                "Material": "Wood",
+                "Kind": "RoofBoard",
+                "Role": "Frame",
+                "Resource": "Wood",
+                "Span": true
+              },
+              "properties": {
+                "MeshId": "rbxassetid://77678699743860",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  3.75,
+                  0.4,
+                  14.8
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      5.625,
+                      10.149999999999999,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "PaintStore_Roof_02_RoofBoard",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Roof",
+                "Stage": 4,
+                "Material": "Wood",
+                "Kind": "RoofBoard",
+                "Role": "Frame",
+                "Resource": "Wood",
+                "Span": true
+              },
+              "properties": {
+                "MeshId": "rbxassetid://77678699743860",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  3.75,
+                  0.4,
+                  14.8
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      1.875,
+                      10.149999999999999,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "PaintStore_Roof_03_RoofBoard",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Roof",
+                "Stage": 4,
+                "Material": "Wood",
+                "Kind": "RoofBoard",
+                "Role": "Frame",
+                "Resource": "Wood",
+                "Span": true
+              },
+              "properties": {
+                "MeshId": "rbxassetid://77678699743860",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  3.75,
+                  0.4,
+                  14.8
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -1.875,
+                      10.149999999999999,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "PaintStore_Roof_04_RoofBoard",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Roof",
+                "Stage": 4,
+                "Material": "Wood",
+                "Kind": "RoofBoard",
+                "Role": "Frame",
+                "Resource": "Wood",
+                "Span": true
+              },
+              "properties": {
+                "MeshId": "rbxassetid://77678699743860",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  3.75,
+                  0.4,
+                  14.8
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -5.625,
+                      10.149999999999999,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "RoofEdge",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 4,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "PaintStore_RoofEdge_01_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "RoofEdge",
+                "Stage": 4,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  7.5,
+                  0.9,
+                  0.5
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      3.75,
+                      10.799999999999999,
+                      -7.15
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "PaintStore_RoofEdge_02_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "RoofEdge",
+                "Stage": 4,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  7.5,
+                  0.9,
+                  0.5
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -3.75,
+                      10.799999999999999,
+                      -7.15
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "PaintStore_RoofEdge_03_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "RoofEdge",
+                "Stage": 4,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  13.8,
+                  0.9,
+                  0.5
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      7.25,
+                      10.799999999999999,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        -1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "PaintStore_RoofEdge_04_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "RoofEdge",
+                "Stage": 4,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  7.5,
+                  0.9,
+                  0.5
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      3.75,
+                      10.799999999999999,
+                      7.15
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "PaintStore_RoofEdge_05_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "RoofEdge",
+                "Stage": 4,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  7.5,
+                  0.9,
+                  0.5
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -3.75,
+                      10.799999999999999,
+                      7.15
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "PaintStore_RoofEdge_06_Batten",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "RoofEdge",
+                "Stage": 4,
+                "Material": "Stone",
+                "Kind": "Batten",
+                "Role": "Skin",
+                "Resource": "Stone"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://73155962378276",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ],
+                "Size": [
+                  13.8,
+                  0.9,
+                  0.5
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -7.25,
+                      10.799999999999999,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        0,
+                        0,
+                        1
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        -1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Doors",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 5,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "PaintStore_Doors_01_Door",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Doors",
+                "Stage": 5,
+                "Material": "Metal",
+                "Kind": "Door",
+                "Role": "Skin",
+                "Resource": "Metal",
+                "Hinge": 1,
+                "GlassSize": {
+                  "Vector3": [
+                    3.3824999999999994,
+                    6.993437500000001,
+                    0.08
+                  ]
+                },
+                "GlassAt": {
+                  "Vector3": [
+                    0.0,
+                    0.17609374999999972,
+                    0.11000000000000032
+                  ]
+                }
+              },
+              "properties": {
+                "MeshId": "rbxassetid://115024422573156",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  4,
+                  8,
+                  0.5400009155273438
+                ],
+                "Size": [
+                  4.1,
+                  8.05,
+                  0.54
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      3.3,
+                      4.375,
+                      -7.3100000000000005
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Desk",
+          "className": "Folder",
+          "attributes": {
+            "Stage": 5,
+            "Work": 3
+          },
+          "children": [
+            {
+              "name": "PaintStore_Desk_01_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Desk",
+                "Stage": 5,
+                "Material": "Wood",
+                "Kind": "Plank",
+                "Role": "Frame",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://132924168356886",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  6,
+                  1,
+                  1
+                ],
+                "Size": [
+                  5.34,
+                  2.6,
+                  1.55
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      0,
+                      1.65,
+                      1.6500000000000004
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "PaintStore_Desk_02_Plank",
+              "className": "MeshPart",
+              "attributes": {
+                "Section": "Desk",
+                "Stage": 5,
+                "Material": "Wood",
+                "Kind": "Plank",
+                "Role": "Skin",
+                "Resource": "Wood"
+              },
+              "properties": {
+                "MeshId": "rbxassetid://102818808266875",
+                "TextureID": "rbxassetid://136081679726635",
+                "InitialSize": [
+                  6,
+                  0.44999998807907104,
+                  2
+                ],
+                "Size": [
+                  5.7,
+                  0.45,
+                  2
+                ],
+                "Color": [
+                  1,
+                  1,
+                  1
+                ],
+                "Anchored": true,
+                "CanCollide": true,
+                "CanTouch": false,
+                "CanQuery": true,
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      0,
+                      3.1750000000000003,
+                      1.6500000000000004
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Decor",
+      "className": "Folder",
+      "children": [
+        {
+          "name": "PaintStore_Decor_01_Sign",
+          "className": "MeshPart",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Material": "Metal",
+            "Kind": "Sign",
+            "Role": "Decor",
+            "Resource": "Metal",
+            "Hangs": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://88303674274929",
+            "TextureID": "rbxassetid://136081679726635",
+            "InitialSize": [
+              8,
+              2.5,
+              0.4550018310546875
+            ],
+            "Size": [
+              6.45,
+              2.52,
+              0.455
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  3.3,
+                  9.83,
+                  -7.6275
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "children": [
+            {
+              "name": "Face",
+              "className": "SurfaceGui",
+              "properties": {
+                "Face": "Front",
+                "SizingMode": "PixelsPerStud",
+                "PixelsPerStud": 28,
+                "LightInfluence": 1,
+                "MaxDistance": 1000
+              },
+              "children": [
+                {
+                  "name": "Text",
+                  "className": "TextLabel",
+                  "properties": {
+                    "BackgroundTransparency": 1,
+                    "Size": {
+                      "UDim2": [
+                        [
+                          0.9,
+                          0
+                        ],
+                        [
+                          0.72,
+                          0
+                        ]
+                      ]
+                    },
+                    "Position": {
+                      "UDim2": [
+                        [
+                          0.05,
+                          0
+                        ],
+                        [
+                          0.14,
+                          0
+                        ]
+                      ]
+                    },
+                    "Text": "PAINT STORE",
+                    "Font": "FredokaOne",
+                    "TextScaled": true,
+                    "TextColor3": [
+                      0.2902,
+                      0.1725,
+                      0.0941
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "PaintStore_Decor_02_Batten",
+          "className": "MeshPart",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Material": "Metal",
+            "Kind": "Batten",
+            "Role": "Decor",
+            "Resource": "Metal",
+            "Hangs": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://92240130276853",
+            "TextureID": "rbxassetid://136081679726635",
+            "InitialSize": [
+              2,
+              1,
+              2
+            ],
+            "Size": [
+              4.85,
+              3.6,
+              4.85
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -2.35,
+                  12.15,
+                  -4.15
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "PaintStore_Decor_03_Batten",
+          "className": "MeshPart",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Material": "Metal",
+            "Kind": "Batten",
+            "Role": "Decor",
+            "Resource": "Metal",
+            "Hangs": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://105688139401943",
+            "TextureID": "rbxassetid://136081679726635",
+            "InitialSize": [
+              9,
+              1,
+              1.160003662109375
+            ],
+            "Size": [
+              7.36,
+              1.48,
+              1.0299999999999998
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -3.72,
+                  8.65,
+                  -7.915
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "PaintStore_Decor_04_Batten",
+          "className": "MeshPart",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Material": "Metal",
+            "Kind": "Batten",
+            "Role": "Decor",
+            "Resource": "Metal",
+            "Hangs": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://133222464686382",
+            "TextureID": "rbxassetid://136081679726635",
+            "InitialSize": [
+              14,
+              2.880000114440918,
+              0.160003662109375
+            ],
+            "Size": [
+              14,
+              2.88,
+              0.16
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  7.58,
+                  9.23,
+                  0
+                ],
+                "orientation": [
+                  [
+                    0,
+                    0,
+                    -1
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "PaintStore_Decor_05_Batten",
+          "className": "MeshPart",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Material": "Metal",
+            "Kind": "Batten",
+            "Role": "Decor",
+            "Resource": "Metal",
+            "Hangs": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://133222464686382",
+            "TextureID": "rbxassetid://136081679726635",
+            "InitialSize": [
+              14,
+              2.880000114440918,
+              0.160003662109375
+            ],
+            "Size": [
+              14,
+              2.88,
+              0.16
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -7.58,
+                  9.23,
+                  0
+                ],
+                "orientation": [
+                  [
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    -1,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "PaintStore_Decor_06_Batten",
+          "className": "MeshPart",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Material": "Metal",
+            "Kind": "Batten",
+            "Role": "Decor",
+            "Resource": "Metal",
+            "Hangs": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://133222464686382",
+            "TextureID": "rbxassetid://136081679726635",
+            "InitialSize": [
+              14,
+              2.880000114440918,
+              0.160003662109375
+            ],
+            "Size": [
+              15,
+              2.88,
+              0.16
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0,
+                  9.23,
+                  7.48
+                ],
+                "orientation": [
+                  [
+                    -1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    -1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "PaintStore_Decor_07_Plank",
+          "className": "MeshPart",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Material": "Wood",
+            "Kind": "Plank",
+            "Role": "Decor",
+            "Resource": "Wood",
+            "Hangs": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://136130732382987",
+            "TextureID": "rbxassetid://136081679726635",
+            "InitialSize": [
+              1,
+              1,
+              1
+            ],
+            "Size": [
+              11.6,
+              0.3,
+              1.36
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0,
+                  3.45,
+                  6.32
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "PaintStore_Decor_08_Batten",
+          "className": "MeshPart",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Material": "Metal",
+            "Kind": "Batten",
+            "Role": "Decor",
+            "Resource": "Metal",
+            "Hangs": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://97031444809964",
+            "TextureID": "rbxassetid://136081679726635",
+            "InitialSize": [
+              2,
+              1,
+              2
+            ],
+            "Size": [
+              1.24,
+              1.46,
+              1.24
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  4.699999999999999,
+                  4.33,
+                  6.32
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "PaintStore_Decor_09_Batten",
+          "className": "MeshPart",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Material": "Metal",
+            "Kind": "Batten",
+            "Role": "Decor",
+            "Resource": "Metal",
+            "Hangs": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://103634628360571",
+            "TextureID": "rbxassetid://136081679726635",
+            "InitialSize": [
+              2,
+              1,
+              2
+            ],
+            "Size": [
+              1.24,
+              1.46,
+              1.24
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  2.82,
+                  4.33,
+                  6.32
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "PaintStore_Decor_10_Batten",
+          "className": "MeshPart",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Material": "Metal",
+            "Kind": "Batten",
+            "Role": "Decor",
+            "Resource": "Metal",
+            "Hangs": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://85058808128845",
+            "TextureID": "rbxassetid://136081679726635",
+            "InitialSize": [
+              2,
+              1,
+              2
+            ],
+            "Size": [
+              1.24,
+              1.46,
+              1.24
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.94,
+                  4.33,
+                  6.32
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "PaintStore_Decor_11_Batten",
+          "className": "MeshPart",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Material": "Metal",
+            "Kind": "Batten",
+            "Role": "Decor",
+            "Resource": "Metal",
+            "Hangs": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://118272872905094",
+            "TextureID": "rbxassetid://136081679726635",
+            "InitialSize": [
+              2,
+              1,
+              2
+            ],
+            "Size": [
+              1.24,
+              1.46,
+              1.24
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.94,
+                  4.33,
+                  6.32
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "PaintStore_Decor_12_Batten",
+          "className": "MeshPart",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Material": "Metal",
+            "Kind": "Batten",
+            "Role": "Decor",
+            "Resource": "Metal",
+            "Hangs": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://107631371302307",
+            "TextureID": "rbxassetid://136081679726635",
+            "InitialSize": [
+              2,
+              1,
+              2
+            ],
+            "Size": [
+              1.24,
+              1.46,
+              1.24
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -2.82,
+                  4.33,
+                  6.32
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "PaintStore_Decor_13_Batten",
+          "className": "MeshPart",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Material": "Metal",
+            "Kind": "Batten",
+            "Role": "Decor",
+            "Resource": "Metal",
+            "Hangs": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://128679524840832",
+            "TextureID": "rbxassetid://136081679726635",
+            "InitialSize": [
+              2,
+              1,
+              2
+            ],
+            "Size": [
+              1.24,
+              1.46,
+              1.24
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -4.699999999999999,
+                  4.33,
+                  6.32
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "PaintStore_Decor_14_Plank",
+          "className": "MeshPart",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Material": "Wood",
+            "Kind": "Plank",
+            "Role": "Decor",
+            "Resource": "Wood",
+            "Hangs": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://136130732382987",
+            "TextureID": "rbxassetid://136081679726635",
+            "InitialSize": [
+              1,
+              1,
+              1
+            ],
+            "Size": [
+              11.6,
+              0.3,
+              1.36
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0,
+                  6.25,
+                  6.32
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "PaintStore_Decor_15_Batten",
+          "className": "MeshPart",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Material": "Metal",
+            "Kind": "Batten",
+            "Role": "Decor",
+            "Resource": "Metal",
+            "Hangs": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://97031444809964",
+            "TextureID": "rbxassetid://136081679726635",
+            "InitialSize": [
+              2,
+              1,
+              2
+            ],
+            "Size": [
+              1.24,
+              1.46,
+              1.24
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  4.699999999999999,
+                  7.13,
+                  6.32
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "PaintStore_Decor_16_Batten",
+          "className": "MeshPart",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Material": "Metal",
+            "Kind": "Batten",
+            "Role": "Decor",
+            "Resource": "Metal",
+            "Hangs": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://103634628360571",
+            "TextureID": "rbxassetid://136081679726635",
+            "InitialSize": [
+              2,
+              1,
+              2
+            ],
+            "Size": [
+              1.24,
+              1.46,
+              1.24
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  2.82,
+                  7.13,
+                  6.32
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "PaintStore_Decor_17_Batten",
+          "className": "MeshPart",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Material": "Metal",
+            "Kind": "Batten",
+            "Role": "Decor",
+            "Resource": "Metal",
+            "Hangs": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://85058808128845",
+            "TextureID": "rbxassetid://136081679726635",
+            "InitialSize": [
+              2,
+              1,
+              2
+            ],
+            "Size": [
+              1.24,
+              1.46,
+              1.24
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.94,
+                  7.13,
+                  6.32
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "PaintStore_Decor_18_Batten",
+          "className": "MeshPart",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Material": "Metal",
+            "Kind": "Batten",
+            "Role": "Decor",
+            "Resource": "Metal",
+            "Hangs": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://118272872905094",
+            "TextureID": "rbxassetid://136081679726635",
+            "InitialSize": [
+              2,
+              1,
+              2
+            ],
+            "Size": [
+              1.24,
+              1.46,
+              1.24
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.94,
+                  7.13,
+                  6.32
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "PaintStore_Decor_19_Batten",
+          "className": "MeshPart",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Material": "Metal",
+            "Kind": "Batten",
+            "Role": "Decor",
+            "Resource": "Metal",
+            "Hangs": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://107631371302307",
+            "TextureID": "rbxassetid://136081679726635",
+            "InitialSize": [
+              2,
+              1,
+              2
+            ],
+            "Size": [
+              1.24,
+              1.46,
+              1.24
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -2.82,
+                  7.13,
+                  6.32
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "PaintStore_Decor_20_Batten",
+          "className": "MeshPart",
+          "attributes": {
+            "Section": "Decor",
+            "Stage": 0,
+            "Material": "Metal",
+            "Kind": "Batten",
+            "Role": "Decor",
+            "Resource": "Metal",
+            "Hangs": true
+          },
+          "properties": {
+            "MeshId": "rbxassetid://128679524840832",
+            "TextureID": "rbxassetid://136081679726635",
+            "InitialSize": [
+              2,
+              1,
+              2
+            ],
+            "Size": [
+              1.24,
+              1.46,
+              1.24
+            ],
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -4.699999999999999,
+                  7.13,
+                  6.32
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

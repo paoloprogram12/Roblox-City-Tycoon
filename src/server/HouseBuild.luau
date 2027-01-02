@@ -178,7 +178,7 @@ local function progress(site, done: number, goal: number)
 	site.done, site.goal = done, goal
 	site.model:SetAttribute("Done", done)
 	site.model:SetAttribute("Goal", goal)
-	if done >= goal and not site.steps[site.number].optional then
+	if done >= goal then
 		finishStep(site)
 	end
 end
@@ -548,40 +548,6 @@ function starts.PorchRoof(site)
 	progress(site, 0, #pieces)
 end
 
--- Rolling over a panel slowly turns the whole panel into the new color. The patches you roll over
--- are invisible; they only count how much of it you've had.
-function starts.Paint(site)
-	supply(site, "Roller", C.orange)
-	site.model:SetAttribute("Built", true)
-	fx:FireAllClients("finish", site.model)
-	local count = 0
-	for _, piece in site.list do
-		local info = site.info[piece]
-		if (info.kind ~= "Board" and info.kind ~= "Drywall") or info.size.Y < 1 then
-			continue
-		end
-		piece:SetAttribute("Group", info.name)
-		local group = { panel = piece, base = piece.Color, tiles = {}, all = 0, done = 0, shade = 0 }
-		site.groups[info.name] = group
-		local thinX = info.size.X < info.size.Z
-		local wide = if thinX then info.size.Z else info.size.X
-		local across, up = math.round(wide / 2), math.round(info.size.Y / 2)
-		for i = 0, across - 1 do
-			for j = 0, up - 1 do
-				local x, y = ((i + 0.5) / across - 0.5) * wide, ((j + 0.5) / up - 0.5) * info.size.Y
-				local size = Vector3.new(wide / across, info.size.Y / up, 0.4)
-				local tile = part("Tile", if thinX then Vector3.new(size.Z, size.Y, size.X) else size, info.at * (if thinX then CFrame.new(0, y, x) else CFrame.new(x, y, 0)), piece.Color, site.work)
-				tile.Transparency, tile.CanCollide, tile.CanQuery, tile.CastShadow = 1, false, false, false
-				tile:SetAttribute("Group", info.name)
-				group.tiles[tile] = true
-				group.all += 1
-			end
-		end
-		count += 1
-	end
-	progress(site, 0, count)
-end
-
 local function close(site)
 	sites[site.model], byHouse[site.house] = nil, nil
 	Carry.clear(site)
@@ -602,7 +568,7 @@ function startStep(site, number: number, done: number?)
 		site.mold = nil
 	end
 	local step = site.steps[number]
-	if number > site.needed and not site.paint then
+	if number > site.needed then
 		close(site)
 		site.finished()
 		return
@@ -665,33 +631,6 @@ local function mark(site, tile: any)
 	else
 		finishPiece(site, tile)
 	end
-end
-
--- Returns true if this patch still needed that color.
-local function paint(site, tile: any, shade: number): boolean
-	local group = site.groups[tile:GetAttribute("Group")]
-	if group.shade ~= shade then
-		-- Another color goes over whatever is on it now.
-		group.base, group.shade, group.done = group.panel.Color, shade, 0
-		for each in group.tiles do
-			each:SetAttribute("Shade", nil)
-		end
-	end
-	if tile:GetAttribute("Shade") == shade then
-		return false
-	end
-	tile:SetAttribute("Shade", shade)
-	group.done += 1
-	local full = group.done >= group.all * AUTO_FINISH
-	group.panel.Color = group.base:Lerp(HouseCatalog.COLORS[shade], if full then 1 else group.done / group.all)
-	if full and group.done < group.all then
-		group.done = group.all
-		for each in group.tiles do
-			each:SetAttribute("Shade", shade)
-		end
-		fx:FireAllClients("section", site.model, tile.Position)
-	end
-	return true
 end
 
 local function mayPlace(site, player: Player, box: any): any
@@ -757,7 +696,7 @@ function actions.supply(player, site, step)
 		count = math.clamp(site.goal - site.done, 1, count)
 	end
 	local load = step.load and step.load * count
-	take(player, site, item, load, if step.kind == "Pour" or step.id == "Smooth" or step.id == "Paint" then nil else color, if step.kind == "Sweep" then 1 else count)
+	take(player, site, item, load, if step.kind == "Pour" or step.id == "Smooth" then nil else color, if step.kind == "Sweep" then 1 else count)
 	fx:FireAllClients("take", prop, item)
 	return
 end
@@ -868,7 +807,7 @@ function actions.fit(player, site, step, box)
 	return
 end
 
-function actions.sweep(player, site, step, list, color)
+function actions.sweep(player, site, step, list)
 	local root = body(player)
 	local held = holding[player]
 	if step.kind ~= "Sweep" or site.ending or not root or not held or held.item ~= step.item or typeof(list) ~= "table" then
@@ -880,7 +819,6 @@ function actions.sweep(player, site, step, list, color)
 	budget.left = math.min(budget.left + (now - budget.at) * step.rate * 1.2, step.rate + 4)
 	budget.at = now
 	allowance[player] = budget
-	local shade = if typeof(color) == "number" and HouseCatalog.COLORS[color] then color else 1
 	local count, used = 0, 0
 	for i, tile in list do
 		if i > 40 or budget.left < 1 or (held.load and used >= held.load) then
@@ -891,13 +829,6 @@ function actions.sweep(player, site, step, list, color)
 		end
 		local group = site.groups[tile:GetAttribute("Group")]
 		if not group or not group.tiles[tile] then
-			continue
-		end
-		if step.id == "Paint" then
-			if paint(site, tile, shade) then
-				budget.left -= 1
-				used += 1
-			end
 			continue
 		end
 		budget.left -= 1
@@ -947,16 +878,15 @@ end)
 -- Starts building `house`, a copy of the template that's already in its place.
 --   owner      who may build it (nil = everyone)
 --   pile       where the materials stand, on the ground (nil = to the left of it)
---   paint      ends with the painting step instead of being finished
 --   finished   called when it's done
-function HouseBuild.start(house: Model, options: { owner: Player?, pile: CFrame?, paint: boolean?, finished: (() -> ())? })
+function HouseBuild.start(house: Model, options: { owner: Player?, pile: CFrame?, finished: (() -> ())? })
 	local ground = house:GetPivot()
 	local model = Instance.new("Model")
 	model.Name = "HouseSite"
 	local site: any = {
 		house = house, model = model, place = ground * CFrame.new(0, SLAB, 0), number = 0, done = 0, goal = 1,
 		areas = {}, groups = {}, list = {}, info = {}, built = {},
-		owner = options.owner, paint = options.paint, finished = options.finished or function() end,
+		owner = options.owner, finished = options.finished or function() end,
 	}
 	for _, piece in (house:FindFirstChild("Pieces") :: Instance):GetDescendants() do
 		if not piece:IsA("BasePart") then
@@ -1069,7 +999,7 @@ function HouseBuild.open(player: Player): { Model }
 	local list = {}
 	for house, site in byHouse do
 		local step = site.steps[site.number]
-		if site.owner == player and step and not step.optional then
+		if site.owner == player and step then
 			table.insert(list, house)
 		end
 	end
@@ -1125,7 +1055,7 @@ function HouseBuild.resume(house: Model, saved: any): boolean
 				end
 			end
 		end
-		startStep(site, math.clamp(saved.step, 1, site.needed + 1), saved.done)
+		startStep(site, math.clamp(saved.step, 1, site.needed), saved.done)
 	end
 	return true
 end
@@ -1157,7 +1087,7 @@ end
 function HouseBuild.skip(house: Model)
 	local site = byHouse[house]
 	local step = site and site.steps[site.number]
-	if not step or site.ending or step.optional then
+	if not step or site.ending then
 		return
 	end
 	if step.kind == "Pour" then

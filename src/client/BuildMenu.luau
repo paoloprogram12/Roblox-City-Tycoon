@@ -208,7 +208,7 @@ function BuildMenu.start(pickBuilding, pickRoad)
 			local icon = if not entry.unlocked then "Lock" elseif road then "Roads" elseif entry.shop then "Lantern" else "Buildings"
 			Art.icon(row,icon,UDim2.fromOffset(28,28),40)
 			label(row,entry.name,55,3,142,27,20,if entry.unlocked then colors.White else colors.Cream,true)
-			local info = if not entry.unlocked then "Locked" elseif road then entry.cost elseif entry.shop then "Tool shop" elseif entry.hiring then ({ "Hire a worker", "Hire 3 workers", "Hire 5 workers" })[entry.hiring] else "Earns rent"
+			local info = if not entry.unlocked then "Locked" elseif road then entry.cost elseif entry.shop then "Tool shop" elseif entry.hiring then ({ "Hire a worker", "Hire 3 workers", "Hire 5 workers" })[entry.hiring] elseif entry.paint then "Free paint" else "Earns rent"
 			label(row,info,55,28,138,23,15,colors.Cream,true)
 			if entry.unlocked and not selected[category] then selected[category] = entry end
 		end

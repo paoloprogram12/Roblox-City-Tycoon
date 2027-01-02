@@ -10,6 +10,7 @@
 --   buildings         each with its place, and: b  how far it's built, if it isn't finished
 --                                               d  which boards are missing, if you smashed some
 --                                               t  the tenant, the mailbox and the sign
+--                                               p  the paint on its walls, packed like the roads
 --   roads             the painted squares, packed as a letter and how many in a row
 -- Rent goes on while you're away, until the mailbox is full.
 -- To save something new, add it to `pack` and `unpack`. Old saves won't have it, so allow for nil.
@@ -29,6 +30,7 @@ local ToolCatalog = require(ReplicatedStorage.Shared.ToolCatalog)
 local Buildings = require(script.Parent.Buildings)
 local CityState = require(script.Parent.CityState)
 local Construction = require(script.Parent.Construction)
+local Painting = require(script.Parent.Painting)
 local PlayerSaves = require(script.Parent.PlayerSaves)
 local ResourceField = require(script.Parent.ResourceField)
 local StepPad = require(script.Parent.StepPad)
@@ -84,6 +86,14 @@ local function squeeze(cells: string): string
 	return table.concat(parts)
 end
 
+local function unsqueeze(packed: string): string
+	local parts = {}
+	for letter, count in string.gmatch(packed, "([%.%a])(%d+)") do
+		table.insert(parts, string.rep(letter, tonumber(count) :: number))
+	end
+	return table.concat(parts)
+end
+
 -- Never yields: the plot is cleared right after it when someone leaves.
 local function pack(session: Session)
 	local cash, materials = values(session.player)
@@ -123,6 +133,10 @@ local function pack(session: Session)
 			elseif not entry.d then
 				entry.t = (CityState.tenancyOf :: any)(model)
 			end
+			local building = BuildingCatalog.byId[id]
+			local template = building and templates:FindFirstChild(building.model)
+			local paint = template and Painting.pack(model, template)
+			entry.p = paint and squeeze(paint)
 		else
 			entry.b = Construction.progress(model)
 		end
@@ -170,6 +184,9 @@ local function putBack(session: Session, entry): boolean
 		else
 			CityState.tenancy[model] = entry.t
 			model:SetAttribute("Finished", true)
+			if entry.p then
+				Painting.unpack(model, template, unsqueeze(entry.p))
+			end
 			if entry.d then
 				model:SetAttribute("Demolished", 0.01) -- nobody moves into a broken building
 			end

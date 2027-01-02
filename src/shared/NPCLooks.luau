@@ -33,6 +33,11 @@ NPCLooks.HiringManager = {
 	skin = DARK, face = "Friendly", shirt = 5857164175, pants = 10573397716, Hair = 13324683117, Face = 16058881593,
 }
 
+-- At the paint store.
+NPCLooks.PaintSeller = {
+	skin = BROWN, face = "BigGrin", uniform = { top = Color3.fromRGB(250, 246, 236), legs = Color3.fromRGB(74, 156, 150) }, Hair = 11417074302,
+}
+
 -- Hired workers, by job (see HiringCatalog). Rent collectors wear a blue uniform and carry a bag.
 local MAIL = { top = Color3.fromRGB(58, 112, 186), legs = Color3.fromRGB(38, 48, 78) }
 NPCLooks.RentCollector = {

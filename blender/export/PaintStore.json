@@ -1,0 +1,1282 @@
+[
+  {
+    "name": "PaintStore_Floor_01_Plank",
+    "mesh": "Floor",
+    "section": "Floor",
+    "stage": 1,
+    "kind": "Plank",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      -5.324999999999999,
+      0,
+      0.175
+    ],
+    "size": [
+      3.55,
+      14.0,
+      0.35
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Floor_02_Plank",
+    "mesh": "Floor",
+    "section": "Floor",
+    "stage": 1,
+    "kind": "Plank",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      -1.775,
+      0,
+      0.175
+    ],
+    "size": [
+      3.55,
+      14.0,
+      0.35
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Floor_03_Plank",
+    "mesh": "Floor",
+    "section": "Floor",
+    "stage": 1,
+    "kind": "Plank",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      1.775,
+      0,
+      0.175
+    ],
+    "size": [
+      3.55,
+      14.0,
+      0.35
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Floor_04_Plank",
+    "mesh": "Floor",
+    "section": "Floor",
+    "stage": 1,
+    "kind": "Plank",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      5.324999999999999,
+      0,
+      0.175
+    ],
+    "size": [
+      3.55,
+      14.0,
+      0.35
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Frame_01_Post",
+    "mesh": "Timber",
+    "section": "Frame",
+    "stage": 2,
+    "kind": "Post",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      -6.75,
+      -6.65,
+      4.7749999999999995
+    ],
+    "size": [
+      0.7,
+      0.7,
+      8.85
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Frame_02_Post",
+    "mesh": "Timber",
+    "section": "Frame",
+    "stage": 2,
+    "kind": "Post",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      -6.75,
+      6.65,
+      4.7749999999999995
+    ],
+    "size": [
+      0.7,
+      0.7,
+      8.85
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Frame_03_Post",
+    "mesh": "Timber",
+    "section": "Frame",
+    "stage": 2,
+    "kind": "Post",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      6.75,
+      -6.65,
+      4.7749999999999995
+    ],
+    "size": [
+      0.7,
+      0.7,
+      8.85
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Frame_04_Post",
+    "mesh": "Timber",
+    "section": "Frame",
+    "stage": 2,
+    "kind": "Post",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      6.75,
+      6.65,
+      4.7749999999999995
+    ],
+    "size": [
+      0.7,
+      0.7,
+      8.85
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Frame_05_Post",
+    "mesh": "Timber",
+    "section": "Frame",
+    "stage": 2,
+    "kind": "Post",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      -5.699999999999999,
+      -6.65,
+      4.7749999999999995
+    ],
+    "size": [
+      0.7,
+      0.7,
+      8.85
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Frame_06_Post",
+    "mesh": "Timber",
+    "section": "Frame",
+    "stage": 2,
+    "kind": "Post",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      -0.9,
+      -6.65,
+      4.7749999999999995
+    ],
+    "size": [
+      0.7,
+      0.7,
+      8.85
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Beams_01_Beam",
+    "mesh": "Timber",
+    "section": "Beams",
+    "stage": 2,
+    "kind": "Beam",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      0.0,
+      -6.825,
+      9.575
+    ],
+    "size": [
+      14.2,
+      0.35,
+      0.75
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Beams_02_Beam",
+    "mesh": "Timber",
+    "section": "Beams",
+    "stage": 2,
+    "kind": "Beam",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      -6.75,
+      0,
+      9.575
+    ],
+    "size": [
+      13.3,
+      0.7,
+      0.75
+    ],
+    "turn": 1
+  },
+  {
+    "name": "PaintStore_Beams_03_Beam",
+    "mesh": "Timber",
+    "section": "Beams",
+    "stage": 2,
+    "kind": "Beam",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      0.0,
+      6.825,
+      9.575
+    ],
+    "size": [
+      14.2,
+      0.35,
+      0.75
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Beams_04_Beam",
+    "mesh": "Timber",
+    "section": "Beams",
+    "stage": 2,
+    "kind": "Beam",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      6.75,
+      0,
+      9.575
+    ],
+    "size": [
+      13.3,
+      0.7,
+      0.75
+    ],
+    "turn": 1
+  },
+  {
+    "name": "PaintStore_Back_01_Batten",
+    "mesh": "Trim",
+    "section": "Back",
+    "stage": 3,
+    "kind": "Batten",
+    "role": "Skin",
+    "material": "Stone",
+    "center": [
+      0.0,
+      7.2,
+      0.675
+    ],
+    "size": [
+      15,
+      0.4,
+      1.35
+    ],
+    "turn": 2
+  },
+  {
+    "name": "PaintStore_Back_02_Siding",
+    "mesh": "Boards",
+    "section": "Back",
+    "stage": 3,
+    "kind": "Siding",
+    "role": "Skin",
+    "material": "Wood",
+    "center": [
+      -3.75,
+      7.2,
+      5.65
+    ],
+    "size": [
+      7.5,
+      0.4,
+      8.6
+    ],
+    "turn": 2
+  },
+  {
+    "name": "PaintStore_Back_03_Siding",
+    "mesh": "Boards",
+    "section": "Back",
+    "stage": 3,
+    "kind": "Siding",
+    "role": "Skin",
+    "material": "Wood",
+    "center": [
+      3.75,
+      7.2,
+      5.65
+    ],
+    "size": [
+      7.5,
+      0.4,
+      8.6
+    ],
+    "turn": 2
+  },
+  {
+    "name": "PaintStore_Left_01_Batten",
+    "mesh": "Trim",
+    "section": "Left",
+    "stage": 3,
+    "kind": "Batten",
+    "role": "Skin",
+    "material": "Stone",
+    "center": [
+      -7.3,
+      0.0,
+      0.675
+    ],
+    "size": [
+      14.0,
+      0.4,
+      1.35
+    ],
+    "turn": 3
+  },
+  {
+    "name": "PaintStore_Left_02_Siding",
+    "mesh": "Boards",
+    "section": "Left",
+    "stage": 3,
+    "kind": "Siding",
+    "role": "Skin",
+    "material": "Wood",
+    "center": [
+      -7.3,
+      -3.5,
+      5.65
+    ],
+    "size": [
+      7.0,
+      0.4,
+      8.6
+    ],
+    "turn": 3
+  },
+  {
+    "name": "PaintStore_Left_03_Siding",
+    "mesh": "Boards",
+    "section": "Left",
+    "stage": 3,
+    "kind": "Siding",
+    "role": "Skin",
+    "material": "Wood",
+    "center": [
+      -7.3,
+      3.5,
+      5.65
+    ],
+    "size": [
+      7.0,
+      0.4,
+      8.6
+    ],
+    "turn": 3
+  },
+  {
+    "name": "PaintStore_Right_01_Batten",
+    "mesh": "Trim",
+    "section": "Right",
+    "stage": 3,
+    "kind": "Batten",
+    "role": "Skin",
+    "material": "Stone",
+    "center": [
+      7.3,
+      0.0,
+      0.675
+    ],
+    "size": [
+      14.0,
+      0.4,
+      1.35
+    ],
+    "turn": 1
+  },
+  {
+    "name": "PaintStore_Right_02_Siding",
+    "mesh": "Boards",
+    "section": "Right",
+    "stage": 3,
+    "kind": "Siding",
+    "role": "Skin",
+    "material": "Wood",
+    "center": [
+      7.3,
+      -3.5,
+      5.65
+    ],
+    "size": [
+      7.0,
+      0.4,
+      8.6
+    ],
+    "turn": 1
+  },
+  {
+    "name": "PaintStore_Right_03_Siding",
+    "mesh": "Boards",
+    "section": "Right",
+    "stage": 3,
+    "kind": "Siding",
+    "role": "Skin",
+    "material": "Wood",
+    "center": [
+      7.3,
+      3.5,
+      5.65
+    ],
+    "size": [
+      7.0,
+      0.4,
+      8.6
+    ],
+    "turn": 1
+  },
+  {
+    "name": "PaintStore_Front_01_Batten",
+    "mesh": "Trim",
+    "section": "Front",
+    "stage": 3,
+    "kind": "Batten",
+    "role": "Skin",
+    "material": "Stone",
+    "center": [
+      -6.425,
+      -7.2,
+      0.675
+    ],
+    "size": [
+      2.1500000000000004,
+      0.4,
+      1.35
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Front_02_Siding",
+    "mesh": "Boards",
+    "section": "Front",
+    "stage": 3,
+    "kind": "Siding",
+    "role": "Skin",
+    "material": "Wood",
+    "center": [
+      -6.425,
+      -7.2,
+      5.65
+    ],
+    "size": [
+      2.1500000000000004,
+      0.4,
+      8.6
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Front_03_Batten",
+    "mesh": "Trim",
+    "section": "Front",
+    "stage": 3,
+    "kind": "Batten",
+    "role": "Skin",
+    "material": "Stone",
+    "center": [
+      3.125,
+      -7.2,
+      0.675
+    ],
+    "size": [
+      8.75,
+      0.4,
+      1.35
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Front_04_Siding",
+    "mesh": "Surround",
+    "section": "Front",
+    "stage": 3,
+    "kind": "Siding",
+    "role": "Skin",
+    "material": "Wood",
+    "center": [
+      3.125,
+      -7.2,
+      5.65
+    ],
+    "size": [
+      8.75,
+      0.4,
+      8.6
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Front_05_Batten",
+    "mesh": "Window",
+    "section": "Front",
+    "stage": 3,
+    "kind": "Batten",
+    "role": "Skin",
+    "material": "Metal",
+    "center": [
+      3.125,
+      -7.2,
+      4.79
+    ],
+    "size": [
+      6.3,
+      0.4,
+      5.159999999999999
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Front_06_Glass",
+    "mesh": "Glass",
+    "section": "Front",
+    "stage": 3,
+    "kind": "Glass",
+    "role": "Skin",
+    "material": "Metal",
+    "center": [
+      3.125,
+      -7.19,
+      4.79
+    ],
+    "size": [
+      5.565,
+      0.08,
+      4.437599999999999
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Front_07_Siding",
+    "mesh": "Timber",
+    "section": "Front",
+    "stage": 3,
+    "kind": "Siding",
+    "role": "Skin",
+    "material": "Wood",
+    "center": [
+      -3.3,
+      -7.2,
+      9.175
+    ],
+    "size": [
+      4.1,
+      0.4,
+      1.549999999999999
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Roof_01_RoofBoard",
+    "mesh": "Roof",
+    "section": "Roof",
+    "stage": 4,
+    "kind": "RoofBoard",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      -5.625,
+      0,
+      10.149999999999999
+    ],
+    "size": [
+      3.75,
+      14.8,
+      0.4
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Roof_02_RoofBoard",
+    "mesh": "Roof",
+    "section": "Roof",
+    "stage": 4,
+    "kind": "RoofBoard",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      -1.875,
+      0,
+      10.149999999999999
+    ],
+    "size": [
+      3.75,
+      14.8,
+      0.4
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Roof_03_RoofBoard",
+    "mesh": "Roof",
+    "section": "Roof",
+    "stage": 4,
+    "kind": "RoofBoard",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      1.875,
+      0,
+      10.149999999999999
+    ],
+    "size": [
+      3.75,
+      14.8,
+      0.4
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Roof_04_RoofBoard",
+    "mesh": "Roof",
+    "section": "Roof",
+    "stage": 4,
+    "kind": "RoofBoard",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      5.625,
+      0,
+      10.149999999999999
+    ],
+    "size": [
+      3.75,
+      14.8,
+      0.4
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_RoofEdge_01_Batten",
+    "mesh": "Trim",
+    "section": "RoofEdge",
+    "stage": 4,
+    "kind": "Batten",
+    "role": "Skin",
+    "material": "Stone",
+    "center": [
+      -3.75,
+      -7.15,
+      10.799999999999999
+    ],
+    "size": [
+      7.5,
+      0.5,
+      0.9
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_RoofEdge_02_Batten",
+    "mesh": "Trim",
+    "section": "RoofEdge",
+    "stage": 4,
+    "kind": "Batten",
+    "role": "Skin",
+    "material": "Stone",
+    "center": [
+      3.75,
+      -7.15,
+      10.799999999999999
+    ],
+    "size": [
+      7.5,
+      0.5,
+      0.9
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_RoofEdge_03_Batten",
+    "mesh": "Trim",
+    "section": "RoofEdge",
+    "stage": 4,
+    "kind": "Batten",
+    "role": "Skin",
+    "material": "Stone",
+    "center": [
+      -7.25,
+      0,
+      10.799999999999999
+    ],
+    "size": [
+      13.8,
+      0.5,
+      0.9
+    ],
+    "turn": 1
+  },
+  {
+    "name": "PaintStore_RoofEdge_04_Batten",
+    "mesh": "Trim",
+    "section": "RoofEdge",
+    "stage": 4,
+    "kind": "Batten",
+    "role": "Skin",
+    "material": "Stone",
+    "center": [
+      -3.75,
+      7.15,
+      10.799999999999999
+    ],
+    "size": [
+      7.5,
+      0.5,
+      0.9
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_RoofEdge_05_Batten",
+    "mesh": "Trim",
+    "section": "RoofEdge",
+    "stage": 4,
+    "kind": "Batten",
+    "role": "Skin",
+    "material": "Stone",
+    "center": [
+      3.75,
+      7.15,
+      10.799999999999999
+    ],
+    "size": [
+      7.5,
+      0.5,
+      0.9
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_RoofEdge_06_Batten",
+    "mesh": "Trim",
+    "section": "RoofEdge",
+    "stage": 4,
+    "kind": "Batten",
+    "role": "Skin",
+    "material": "Stone",
+    "center": [
+      7.25,
+      0,
+      10.799999999999999
+    ],
+    "size": [
+      13.8,
+      0.5,
+      0.9
+    ],
+    "turn": 1
+  },
+  {
+    "name": "PaintStore_Doors_01_Door",
+    "mesh": "DoorL",
+    "section": "Doors",
+    "stage": 5,
+    "kind": "Door",
+    "role": "Skin",
+    "material": "Metal",
+    "center": [
+      -3.3,
+      -7.3100000000000005,
+      4.375
+    ],
+    "size": [
+      4.1,
+      0.54,
+      8.05
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_DoorGlass_01_Glass",
+    "mesh": "Glass",
+    "section": "DoorGlass",
+    "stage": 5,
+    "kind": "Glass",
+    "role": "Skin",
+    "material": "Metal",
+    "center": [
+      -3.3,
+      -7.2,
+      4.55109375
+    ],
+    "size": [
+      3.3824999999999994,
+      0.08,
+      6.993437500000001
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Desk_01_Plank",
+    "mesh": "Counter",
+    "section": "Desk",
+    "stage": 5,
+    "kind": "Plank",
+    "role": "Frame",
+    "material": "Wood",
+    "center": [
+      0,
+      1.6500000000000004,
+      1.65
+    ],
+    "size": [
+      5.34,
+      1.55,
+      2.6
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Desk_02_Plank",
+    "mesh": "DeskTop",
+    "section": "Desk",
+    "stage": 5,
+    "kind": "Plank",
+    "role": "Skin",
+    "material": "Wood",
+    "center": [
+      0,
+      1.6500000000000004,
+      3.1750000000000003
+    ],
+    "size": [
+      5.7,
+      2,
+      0.45
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Decor_01_Sign",
+    "mesh": "Sign",
+    "section": "Decor",
+    "stage": 0,
+    "kind": "Sign",
+    "role": "Decor",
+    "material": "Metal",
+    "center": [
+      -3.3,
+      -7.6275,
+      9.83
+    ],
+    "size": [
+      6.45,
+      0.455,
+      2.52
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Decor_02_Batten",
+    "mesh": "PaintCan",
+    "section": "Decor",
+    "stage": 0,
+    "kind": "Batten",
+    "role": "Decor",
+    "material": "Metal",
+    "center": [
+      2.35,
+      -4.15,
+      12.15
+    ],
+    "size": [
+      4.85,
+      4.85,
+      3.6
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Decor_03_Batten",
+    "mesh": "Awning",
+    "section": "Decor",
+    "stage": 0,
+    "kind": "Batten",
+    "role": "Decor",
+    "material": "Metal",
+    "center": [
+      3.72,
+      -7.98,
+      8.65
+    ],
+    "size": [
+      7.36,
+      1.16,
+      1.48
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Decor_04_Batten",
+    "mesh": "Drips",
+    "section": "Decor",
+    "stage": 0,
+    "kind": "Batten",
+    "role": "Decor",
+    "material": "Metal",
+    "center": [
+      -7.58,
+      0,
+      9.23
+    ],
+    "size": [
+      14,
+      0.16,
+      2.88
+    ],
+    "turn": 3
+  },
+  {
+    "name": "PaintStore_Decor_05_Batten",
+    "mesh": "Drips",
+    "section": "Decor",
+    "stage": 0,
+    "kind": "Batten",
+    "role": "Decor",
+    "material": "Metal",
+    "center": [
+      7.58,
+      0,
+      9.23
+    ],
+    "size": [
+      14,
+      0.16,
+      2.88
+    ],
+    "turn": 1
+  },
+  {
+    "name": "PaintStore_Decor_06_Batten",
+    "mesh": "Drips",
+    "section": "Decor",
+    "stage": 0,
+    "kind": "Batten",
+    "role": "Decor",
+    "material": "Metal",
+    "center": [
+      0,
+      7.48,
+      9.23
+    ],
+    "size": [
+      15,
+      0.16,
+      2.88
+    ],
+    "turn": 2
+  },
+  {
+    "name": "PaintStore_Decor_07_Plank",
+    "mesh": "Shelf",
+    "section": "Decor",
+    "stage": 0,
+    "kind": "Plank",
+    "role": "Decor",
+    "material": "Wood",
+    "center": [
+      0,
+      6.32,
+      3.45
+    ],
+    "size": [
+      11.6,
+      1.36,
+      0.3
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Decor_08_Batten",
+    "mesh": "Tin4",
+    "section": "Decor",
+    "stage": 0,
+    "kind": "Batten",
+    "role": "Decor",
+    "material": "Metal",
+    "center": [
+      -4.699999999999999,
+      6.32,
+      4.33
+    ],
+    "size": [
+      1.24,
+      1.24,
+      1.46
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Decor_09_Batten",
+    "mesh": "Tin8",
+    "section": "Decor",
+    "stage": 0,
+    "kind": "Batten",
+    "role": "Decor",
+    "material": "Metal",
+    "center": [
+      -2.82,
+      6.32,
+      4.33
+    ],
+    "size": [
+      1.24,
+      1.24,
+      1.46
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Decor_10_Batten",
+    "mesh": "Tin6",
+    "section": "Decor",
+    "stage": 0,
+    "kind": "Batten",
+    "role": "Decor",
+    "material": "Metal",
+    "center": [
+      -0.94,
+      6.32,
+      4.33
+    ],
+    "size": [
+      1.24,
+      1.24,
+      1.46
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Decor_11_Batten",
+    "mesh": "Tin9",
+    "section": "Decor",
+    "stage": 0,
+    "kind": "Batten",
+    "role": "Decor",
+    "material": "Metal",
+    "center": [
+      0.94,
+      6.32,
+      4.33
+    ],
+    "size": [
+      1.24,
+      1.24,
+      1.46
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Decor_12_Batten",
+    "mesh": "Tin10",
+    "section": "Decor",
+    "stage": 0,
+    "kind": "Batten",
+    "role": "Decor",
+    "material": "Metal",
+    "center": [
+      2.82,
+      6.32,
+      4.33
+    ],
+    "size": [
+      1.24,
+      1.24,
+      1.46
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Decor_13_Batten",
+    "mesh": "Tin11",
+    "section": "Decor",
+    "stage": 0,
+    "kind": "Batten",
+    "role": "Decor",
+    "material": "Metal",
+    "center": [
+      4.699999999999999,
+      6.32,
+      4.33
+    ],
+    "size": [
+      1.24,
+      1.24,
+      1.46
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Decor_14_Plank",
+    "mesh": "Shelf",
+    "section": "Decor",
+    "stage": 0,
+    "kind": "Plank",
+    "role": "Decor",
+    "material": "Wood",
+    "center": [
+      0,
+      6.32,
+      6.25
+    ],
+    "size": [
+      11.6,
+      1.36,
+      0.3
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Decor_15_Batten",
+    "mesh": "Tin4",
+    "section": "Decor",
+    "stage": 0,
+    "kind": "Batten",
+    "role": "Decor",
+    "material": "Metal",
+    "center": [
+      -4.699999999999999,
+      6.32,
+      7.13
+    ],
+    "size": [
+      1.24,
+      1.24,
+      1.46
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Decor_16_Batten",
+    "mesh": "Tin8",
+    "section": "Decor",
+    "stage": 0,
+    "kind": "Batten",
+    "role": "Decor",
+    "material": "Metal",
+    "center": [
+      -2.82,
+      6.32,
+      7.13
+    ],
+    "size": [
+      1.24,
+      1.24,
+      1.46
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Decor_17_Batten",
+    "mesh": "Tin6",
+    "section": "Decor",
+    "stage": 0,
+    "kind": "Batten",
+    "role": "Decor",
+    "material": "Metal",
+    "center": [
+      -0.94,
+      6.32,
+      7.13
+    ],
+    "size": [
+      1.24,
+      1.24,
+      1.46
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Decor_18_Batten",
+    "mesh": "Tin9",
+    "section": "Decor",
+    "stage": 0,
+    "kind": "Batten",
+    "role": "Decor",
+    "material": "Metal",
+    "center": [
+      0.94,
+      6.32,
+      7.13
+    ],
+    "size": [
+      1.24,
+      1.24,
+      1.46
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Decor_19_Batten",
+    "mesh": "Tin10",
+    "section": "Decor",
+    "stage": 0,
+    "kind": "Batten",
+    "role": "Decor",
+    "material": "Metal",
+    "center": [
+      2.82,
+      6.32,
+      7.13
+    ],
+    "size": [
+      1.24,
+      1.24,
+      1.46
+    ],
+    "turn": 0
+  },
+  {
+    "name": "PaintStore_Decor_20_Batten",
+    "mesh": "Tin11",
+    "section": "Decor",
+    "stage": 0,
+    "kind": "Batten",
+    "role": "Decor",
+    "material": "Metal",
+    "center": [
+      4.699999999999999,
+      6.32,
+      7.13
+    ],
+    "size": [
+      1.24,
+      1.24,
+      1.46
+    ],
+    "turn": 0
+  }
+]

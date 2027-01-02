@@ -1,8 +1,10 @@
--- The people behind a counter: the vendor in your shop and the manager in your hiring office. They
+-- The people behind a counter: the vendor in your shop, the manager in your hiring office and the
+-- seller in your paint store. They
 -- turn up when it's finished and run off when you start tearing it down. Press E at the counter to
 -- open the menu.
 -- The menu, his greetings and turning to face you are in client/ShopUI; the tabs are in
 -- shared/ShopCatalog. The hiring office's menu is client/HiringUI, and the workers are server/Workers.
+-- The paint store has no menu: server/Paint hands you a can.
 local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Debris = game:GetService("Debris")
@@ -42,7 +44,10 @@ local COUNTERS = {
 			out = { Vector3.new(5, 3.65, 5.3), Vector3.new(4.8, 3.65, -2), Vector3.new(2, 3.65, -10), Vector3.new(2, 3, -42) },
 		},
 	} },
+	-- The same inside as the small hiring office.
+	paint = { npc = "PaintSeller", name = "Paint seller", action = "Get a paint can", prompt = "PaintPrompt", spot = "PaintSpot", folder = "Paint" },
 }
+COUNTERS.paint.places = { PaintStore = COUNTERS.hiring.places.HiringOffice }
 
 local shops: { [Model]: boolean } = {}
 
@@ -104,7 +109,7 @@ end
 
 local function open(model: Model, plot: Instance)
 	local entry = BuildingCatalog.byId[model:GetAttribute("BuildingId")]
-	local kind = entry and (if entry.shop then "shop" elseif entry.hiring then "hiring" else nil)
+	local kind = entry and (if entry.shop then "shop" elseif entry.hiring then "hiring" elseif entry.paint then "paint" else nil)
 	if shops[model] or not kind then
 		return
 	end

@@ -1,5 +1,6 @@
-"""Writes the hiring offices you build by hand (src/buildings) from the exports of hiring_offices.py
-and hiring_office_big.py, and the uploaded ids. Run it with plain python: python3 blender/sync_hiring_offices.py
+"""Writes the hiring offices and the paint store you build by hand (src/buildings) from the exports of
+hiring_offices.py, hiring_office_big.py and paint_store.py, and the uploaded ids.
+Run it with plain python: python3 blender/sync_hiring_offices.py
 
 Some things are different from the exports:
   * a window goes on with the wall it's in, so it falls with that wall (see shared/Structure)
@@ -73,7 +74,7 @@ def section(item, medium):
     return item['section']
 
 
-def generate(export, name, sign, decor, assets='HiringOfficeAssets'):
+def generate(export, name, sign, decor, assets='HiringOfficeAssets', ink=CREAM):
     items = json.loads((ROOT / 'export' / (export + '.json')).read_text())
     kit = json.loads((ROOT / 'export' / (assets + '.json')).read_text())
     medium = export.endswith('Medium')
@@ -84,6 +85,8 @@ def generate(export, name, sign, decor, assets='HiringOfficeAssets'):
             continue
         x, y, z = item['center']
         w, d, h = item['size']
+        if item['mesh'] == 'Awning':
+            y, d = y + .065, d - .13  # or the whole store would take up another row of the grid
         where = section(item, medium)
         # The walls are boards, so you build them out of wood.
         material = 'Wood' if item['kind'] == 'Siding' and medium else item['material']
@@ -119,7 +122,7 @@ def generate(export, name, sign, decor, assets='HiringOfficeAssets'):
         else:
             attributes['Hangs'] = True
             if item['kind'] == 'Sign':
-                part['children'] = [label(sign, CREAM, 28)]
+                part['children'] = [label(sign, ink, 28)]
             decorations['children'].append(part)
     decorations['children'] += decor
     model = dict(className='Model', properties=dict(WorldPivot=frame([0, 0, 0])), children=[
@@ -131,4 +134,5 @@ def generate(export, name, sign, decor, assets='HiringOfficeAssets'):
 if __name__ == '__main__':
     generate('HiringOfficeSmall', 'HiringOffice', 'HIRING', props(-3.4, 7, 1.3))
     generate('HiringOfficeMedium', 'HiringOfficeMedium', 'HIRING OFFICE', props(-6.4, 7.6, 1.9))
+    generate('PaintStore', 'PaintStore', 'PAINT STORE', [], 'PaintStoreAssets', INK)
     generate('HiringOfficeBig', 'HiringOfficeBig', 'HIRING OFFICE', props(10, 12.5, 2.2, 3.85, .65), 'HiringOfficeBigAssets')

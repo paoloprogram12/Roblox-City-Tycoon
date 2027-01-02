@@ -1,5 +1,5 @@
 -- The card at the bottom of the screen that says what to do next while you build something by hand:
--- the step, what to press, and how far you are. Used by StoneWork and SteelWork.
+-- the step, what to press, and how far you are. Used by StoneWork, SteelWork and PaintWork.
 local UserInputService = game:GetService("UserInputService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -58,7 +58,7 @@ function WorkHint.new(name: string, pressed: () -> (), released: () -> ())
 	local green = Style.create("Frame", { BackgroundColor3 = Color3.fromRGB(110, 200, 70), BorderSizePixel = 0, Parent = gauge })
 	local needle = Style.create("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.new(0, 8, 1, 12), BackgroundColor3 = Style.Colors.Cream, Parent = gauge }, { Style.corner(4), Style.outline(2) })
 
-	local hint = {}
+	local hint = { card = card }
 	function hint.show(stepText: string, text: string, alpha: number)
 		card.Visible = true
 		card.Position = UDim2.new(0.5, 0, 1, -18 - 108 * scale.Scale)

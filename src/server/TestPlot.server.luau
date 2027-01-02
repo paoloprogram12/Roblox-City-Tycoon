@@ -1,4 +1,4 @@
--- Testing only: an extra plot with a finished vendor stand, a hiring office, all three shacks and a
+-- Testing only: an extra plot with a finished vendor stand, the hiring offices, a paint store, all three shacks and a
 -- cabin on it, to build on and tear down. It is only made in Studio, so it never appears in the published game.
 --   * The blue pad next to spawn takes you there, and another one brings you back.
 --   * There are a few trees in the far corner for a lumberjack, and rocks in a front corner for a miner.
@@ -30,6 +30,7 @@ local BUILDINGS = {
 	{ "HiringOffice", 4, 29 },
 	{ "HiringOfficeMedium", 11, 30 },
 	{ "HiringOfficeBig", 20, 30 },
+	{ "PaintStore", 18, 13 },
 	{ "FramedShackLevel1", 9, 20 },
 	{ "FramedShackLevel2", 15, 20 },
 	{ "FramedShackLevel3", 25, 20 },

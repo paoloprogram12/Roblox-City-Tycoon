@@ -134,6 +134,7 @@ end
 function TenantNPC.prepare()
 	task.spawn(TenantNPC.template, "Vendor")
 	task.spawn(TenantNPC.template, "HiringManager")
+	task.spawn(TenantNPC.template, "PaintSeller")
 	for id, job in HiringCatalog.JOBS do
 		task.spawn(function()
 			for _, name in job.names do

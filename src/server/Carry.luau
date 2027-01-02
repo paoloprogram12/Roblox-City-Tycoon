@@ -1,5 +1,5 @@
 -- Carrying one big thing in both hands: a bucket, a board, a stone block. Used by everything you
--- build by hand (HouseBuild, StoneWall). The arms are posed by client/CarryPose, which goes by the
+-- build by hand (HouseBuild, StoneWall), and for paint (Paint). The arms are posed by client/CarryPose, which goes by the
 -- player's "Carrying" attribute.
 local Players = game:GetService("Players")
 
@@ -55,6 +55,7 @@ local ITEMS = {
 	Mortar = { { Vector3.new(1.4, 0.2, 1.1), CFrame.new(0, -0.5, -0.5), C.metal }, { Vector3.new(1.1, 0.4, 0.8), CFrame.new(0, -0.2, -0.5), C.wet }, { Vector3.new(0.25, 0.25, 1.4), CFrame.new(0, -0.4, 0.5), C.orange } },
 	Block = { { Vector3.new(2.6, 1.4, 1.5), CFrame.new(0, 0, -0.1), C.stone } },
 	HalfBlock = { { Vector3.new(1.4, 1.4, 1.5), CFrame.new(0, 0, -0.1), C.stone } },
+	PaintCan = { { Vector3.new(1.8, 1.8, 1.8), CFrame.Angles(0, 0, math.pi / 2), Color3.fromRGB(205, 208, 214), "Cylinder" }, { Vector3.new(0.8, 1.86, 1.86), CFrame.Angles(0, 0, math.pi / 2), C.orange, "Cylinder" } },
 	Roller = { { Vector3.new(1.8, 0.7, 0.7), CFrame.new(0, 0.6, -0.8), C.white, "Cylinder" }, { Vector3.new(0.2, 0.2, 1.8), CFrame.new(0, 0.2, 0) * CFrame.Angles(math.rad(25), 0, 0), C.orange } },
 }
 

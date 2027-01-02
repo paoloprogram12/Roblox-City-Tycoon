@@ -8,6 +8,7 @@ local RunService = game:GetService("RunService")
 
 local Style = require(ReplicatedStorage.Shared.UIStyle)
 local HiringCatalog = require(ReplicatedStorage.Shared.HiringCatalog)
+local PaintCatalog = require(ReplicatedStorage.Shared.PaintCatalog)
 local ShopCatalog = require(ReplicatedStorage.Shared.ShopCatalog)
 local Art = require(script.Parent.Artwork)
 local Panel = require(script.Parent.Panel)
@@ -299,6 +300,8 @@ end
 -- The vendor
 ------------------------------------------------------------------------------------------
 
+local GREETINGS = { hiring = HiringCatalog.GREETINGS, paint = PaintCatalog.GREETINGS }
+
 local function say(head: BasePart, text: string)
 	local bubble = create("BillboardGui", {
 		Name = "VendorBubble", Adornee = head, Size = UDim2.fromOffset(196, 32),
@@ -351,7 +354,7 @@ local function watchVendor(body: Model)
 			near = true
 			if os.clock() >= nextGreeting then
 				nextGreeting = os.clock() + GREET_WAIT
-				local lines = if body:GetAttribute("Greets") == "hiring" then HiringCatalog.GREETINGS else ShopCatalog.GREETINGS
+				local lines = GREETINGS[body:GetAttribute("Greets")] or ShopCatalog.GREETINGS
 				bubble = say(head, lines[math.random(#lines)])
 			end
 		end

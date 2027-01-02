@@ -3,7 +3,7 @@
 --
 -- `kind` is what you do:
 --   Pour   carry `goal` buckets from the mixer and empty them into the mold
---   Sweep  hold the button and move over everything (smoothing, shingles, paint)
+--   Sweep  hold the button and move over everything (smoothing, shingles)
 --   Walls  nail walls together lying down and push them up (WallRaise)
 --   Place  carry pieces to their spots and hit each one `hits` times
 --   Fit    set it in its opening and hold it level until it locks
@@ -29,8 +29,6 @@ local PORCH = {
 	{ id = "PorchFrame", name = "Porch posts", kind = "Place", item = "Post", hits = 2, take = "Take a porch piece", act = "put it up", look = "Look at a blue spot on the porch" },
 	{ id = "PorchRoof", name = "Porch roof", kind = "Sweep", item = "Shingles", load = 10, rate = 5, radius = 2.4, take = "Take a bundle of shingles", act = "lay shingles", look = "Climb the ladder in front, start at the bottom edge", empty = "Out of shingles! Get another bundle" },
 }
--- The house is finished by then. Painting it is up to the player.
-local PAINT = { id = "Paint", name = "Paint", kind = "Sweep", optional = true, item = "Roller", load = 20, rate = 18, radius = 2.3, take = "Take the paint roller", act = "paint", look = "Look at a wall, outside or inside", empty = "Out of paint! Fill the roller again" }
 local BIG_POUR = 20 -- buckets for the floor of the bigger house
 
 -- What it takes to build a house: all its steps, and how many of them it needs to be finished.
@@ -41,8 +39,7 @@ local function plan(porch: boolean)
 		steps[1].goal = BIG_POUR
 		table.move(PORCH, 1, #PORCH, #steps + 1, steps)
 	end
-	table.insert(steps, PAINT)
-	return { steps = steps, needed = #steps - 1 }
+	return { steps = steps, needed = #steps }
 end
 local PLANS = { [false] = plan(false), [true] = plan(true) }
 
@@ -50,17 +47,6 @@ local PLANS = { [false] = plan(false), [true] = plan(true) }
 function HouseCatalog.plan(site: Instance)
 	return PLANS[site:GetAttribute("Porch") == true]
 end
-
-HouseCatalog.COLORS = {
-	Color3.fromRGB(236, 226, 204), -- cream
-	Color3.fromRGB(122, 170, 206), -- sky
-	Color3.fromRGB(134, 176, 128), -- sage
-	Color3.fromRGB(232, 190, 92), -- butter
-	Color3.fromRGB(206, 100, 84), -- brick
-	Color3.fromRGB(222, 156, 176), -- pink
-	Color3.fromRGB(92, 104, 128), -- slate
-	Color3.fromRGB(250, 250, 250), -- white
-}
 
 HouseCatalog.TAG = "HouseSite"
 HouseCatalog.LEVEL = 2 -- degrees off that still count as level

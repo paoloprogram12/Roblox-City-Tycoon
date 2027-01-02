@@ -1,7 +1,7 @@
 -- Your side of building a house by hand (server/HouseBuild). Every step starts at the supply pile:
 -- press E to take something, then look at where it goes. The hint at the bottom says what to do.
 --   * pouring, placing: E or click
---   * smoothing, shingles, paint: hold E or the mouse button and look around
+--   * smoothing, shingles: hold E or the mouse button and look around
 --   * windows and the door: hold E to tip it one way and let go to tip it back, until it's level
 --   * nailing: click with the hammer (ConstructionUI asks HouseWork.swing() first)
 -- The walls have their own script (WallWork).
@@ -33,17 +33,14 @@ local SOUNDS = {
 	grab = { id = "rbxassetid://9120860099", volume = 0.3, length = 0.25, speed = 1.5 },
 	pour = { id = "rbxassetid://9120950231", volume = 0.7, length = 0.9, speed = 0.45 },
 	scrape = { id = "rbxassetid://9120950231", volume = 0.18, length = 0.2, speed = 0.9 },
-	roll = { id = "rbxassetid://9120950231", volume = 0.12, length = 0.15, speed = 1.7 },
 	tick = { id = "rbxassetid://9114756156", volume = 0.25, length = 0.2, speed = 1.4 },
 	thud = { id = "rbxassetid://9120957463", volume = 0.6, length = 0.7 },
 	section = { id = "rbxassetid://130378474223829", volume = 0.6 },
 	pop = { id = "rbxassetid://106984966606682", volume = 0.5 },
-	finish = { id = "rbxassetid://1839881844", volume = 0.5, length = 3.5 },
 }
 local WET = { Color3.fromRGB(104, 104, 108), Color3.fromRGB(130, 130, 134) }
 local CHIPS = { Color3.fromRGB(220, 200, 165), Color3.fromRGB(196, 170, 130) }
 local DUST = Color3.fromRGB(205, 198, 184)
-local CONFETTI = { Color3.fromRGB(242, 119, 48), Color3.fromRGB(247, 197, 49), Color3.fromRGB(93, 187, 47), Color3.fromRGB(70, 160, 230), Color3.fromRGB(230, 80, 140) }
 
 local player = Players.LocalPlayer
 local HouseWork = {}
@@ -53,7 +50,6 @@ local target: any = nil -- { site, step, what = "supply"|"mold"|"area"|"tiles"|n
 HouseWork.bringing = false -- is it time to bring boards for a wall? (Then WallWork hides its hint.)
 local held = false -- is the button down?
 local pointer: Vector3? = nil -- where the finger or mouse is, when there's no dot
-local color = 1
 local level: any = nil -- the window you're leveling: { box, unit, angle, speed, time }
 
 local function rootOf(who: Player): BasePart?
@@ -91,8 +87,9 @@ end
 local function scan()
 	target = nil
 	local root = rootOf(player)
-	if not root or BuildMode.isActive() or player:GetAttribute("Pushing") then
-		return
+	local item = player:GetAttribute("Carrying")
+	if not root or BuildMode.isActive() or player:GetAttribute("Pushing") or item == "Roller" or item == "PaintCan" then
+		return -- painting has its own script (PaintWork)
 	end
 	local site, near = nil, NOTICE
 	for _, each in CollectionService:GetTagged(HouseCatalog.TAG) do
@@ -207,8 +204,6 @@ end
 
 local budget = 0
 local used = 0 -- how much of your bundle is gone that the server hasn't counted yet
-local shades: { [Instance]: number } = {} -- fresh paint that only your screen knows about yet
-local side: string? = nil -- the wall you're painting, so it doesn't go through to the other side
 local waiting: { BasePart } = {}
 local sinceSent, sinceSound = 0, 0
 
@@ -226,19 +221,12 @@ local function sweep(deltaTime: number)
 	if held and step and step.kind == "Sweep" and current.what == "tiles" and player:GetAttribute("Carrying") then
 		budget = math.min(budget + step.rate * deltaTime, 4)
 		local left = (player:GetAttribute("Load") or math.huge) - used
-		local paint = step.id == "Paint"
-		if paint then
-			side = current.part:GetAttribute("Group") or side
-		end
 		local site, point = current.site, current.point
 		local list, open = {}, {}
 		for _, tile in site.Work:GetChildren() do
 			local wanted = not tile:GetAttribute("Swept")
 			if wanted and tile:GetAttribute("Id") then
 				open[tile:GetAttribute("Id")] = true
-			end
-			if paint then
-				wanted = tile:GetAttribute("Group") == side and (shades[tile] or tile:GetAttribute("Shade")) ~= color
 			end
 			if tile.Name == "Tile" and wanted then
 				local at, half = tile.CFrame:PointToObjectSpace(point), tile.Size / 2
@@ -261,18 +249,12 @@ local function sweep(deltaTime: number)
 				left -= 1
 				used += 1
 				-- Show it right away; the server agrees a moment later.
-				if paint then
-					shades[tile] = color
-				else
-					tile:SetAttribute("Swept", true)
-					if tile:GetAttribute("Id") then
-						open[tile:GetAttribute("Id")] = nil
-					end
+				tile:SetAttribute("Swept", true)
+				if tile:GetAttribute("Id") then
+					open[tile:GetAttribute("Id")] = nil
 				end
 				table.insert(waiting, tile)
-				if paint then
-					EffectKit.bits(point, { HouseCatalog.COLORS[color] }, 1, Vector3.new(0.12, 0.12, 0.12), 3, 4, 0.4)
-				elseif step.id ~= "Smooth" then
+				if step.id ~= "Smooth" then
 					local place = tile.CFrame
 					tile.Transparency = 0
 					tile.CFrame = place * CFrame.new(0, 0.7, 0)
@@ -282,7 +264,7 @@ local function sweep(deltaTime: number)
 				end
 				if sinceSound > 0.09 then
 					sinceSound = 0
-					EffectKit.play(if step.id == "Paint" then SOUNDS.roll elseif step.id ~= "Smooth" then SOUNDS.tick else SOUNDS.scrape, tile.Position, EffectKit.random(0.9, 1.15))
+					EffectKit.play(if step.id ~= "Smooth" then SOUNDS.tick else SOUNDS.scrape, tile.Position, EffectKit.random(0.9, 1.15))
 				end
 			end
 		end
@@ -290,18 +272,14 @@ local function sweep(deltaTime: number)
 	if #waiting > 0 and sinceSent > 0.1 then
 		sinceSent = 0
 		if current then
-			work:FireServer("sweep", current.site, waiting, color)
+			work:FireServer("sweep", current.site, waiting)
 		end
 		-- If the server didn't take one, it can be done again.
-		local sent, shade = waiting, color
+		local sent = waiting
 		waiting = {}
 		task.delay(1.5, function()
 			for _, tile in sent do
-				if shades[tile] then
-					if shades[tile] == shade then
-						shades[tile] = nil
-					end
-				elseif tile.Parent and tile.Parent.Name == "Work" then
+				if tile.Parent and tile.Parent.Name == "Work" then
 					tile:SetAttribute("Swept", nil)
 					tile.Transparency = if tile:GetAttribute("Id") then 1 else 0
 				end
@@ -480,17 +458,8 @@ function effects.step(site: Model, number: number)
 		EffectKit.floatText(center + Vector3.yAxis * 8, step.name .. " done!", Style.Colors.Gold, 32, 2, 4)
 	end
 end
-function effects.finish(site: Model)
-	local center = site:GetAttribute("Center")
-	EffectKit.play(SOUNDS.finish, center)
-	EffectKit.floatText(center + Vector3.yAxis * 18, "House built!", Style.Colors.Gold, 46, 4, 6)
-	for _ = 1, 8 do
-		EffectKit.bits(center + Vector3.new(EffectKit.random(-12, 12), 17, EffectKit.random(-9, 9)), CONFETTI, 9, Vector3.new(0.4, 0.05, 0.3), 14, 30, 2.4)
-	end
-end
-
 ----------------------------------------------------------------------------------------------------
--- The hint, the bubble level and the paint colors
+-- The hint and the bubble level
 ----------------------------------------------------------------------------------------------------
 
 local function makeHint()
@@ -519,22 +488,6 @@ local function makeHint()
 		Style.create("Frame", { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, side * zone / 2, 0, 0), Size = UDim2.new(0, 4, 1, 0), BackgroundColor3 = Style.Colors.Outline, BorderSizePixel = 0, Parent = tube })
 	end
 	local bubble = Style.create("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(34, 26), BackgroundColor3 = Color3.fromRGB(245, 255, 214), Parent = tube }, { Style.corner(13), Style.outline(2, Color3.fromRGB(130, 160, 40)) })
-
-	local swatches = Style.create("Frame", {
-		Name = "Colors", Visible = false, BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 1),
-		Position = UDim2.new(0.5, 0, 0, -10), Size = UDim2.fromOffset(#HouseCatalog.COLORS * 44, 40), Parent = card,
-	})
-	local buttons = {}
-	for i, each in HouseCatalog.COLORS do
-		local button = Style.create("TextButton", {
-			Text = "", AutoButtonColor = false, BackgroundColor3 = each, AnchorPoint = Vector2.new(0.5, 0.5),
-			Position = UDim2.new(0, i * 44 - 22, 0.5, 0), Size = UDim2.fromOffset(32, 32), Parent = swatches,
-		}, { Style.corner(9), Style.outline(3) })
-		button.Activated:Connect(function()
-			color = i
-		end)
-		buttons[i] = button
-	end
 
 	card.InputBegan:Connect(function(input)
 		if input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1 then
@@ -567,10 +520,8 @@ local function makeHint()
 			laying = player:GetAttribute("Carrying") ~= nil or (missing > 0 and (loose == 0 or current.what == "supply" or not hammerInHand()))
 		end
 		HouseWork.bringing = laying
-		-- Painting is extra, so it only says something at the paint or when you hold the roller.
-		local quiet = step and step.optional and current.what ~= "supply" and not player:GetAttribute("Carrying")
-		card.Visible = current ~= nil and step ~= nil and not quiet and (step.kind ~= "Walls" or laying)
-		focus.Enabled, tube.Visible, swatches.Visible = false, false, false
+		card.Visible = current ~= nil and step ~= nil and (step.kind ~= "Walls" or laying)
+		focus.Enabled, tube.Visible = false, false
 		if not card.Visible then
 			return
 		end
@@ -593,12 +544,6 @@ local function makeHint()
 			text = key .. (if carrying then "Put it back" elseif step.kind == "Fit" and empty > 0 and empty <= 1 then "Take the door" else step.take)
 		elseif step.kind == "Sweep" then
 			text = if not carrying then step.take .. " from the pile" elseif what == "tiles" then (if touch then "Drag to " else "Hold [E] to ") .. step.act else step.look
-			if step.id == "Paint" and carrying then
-				swatches.Visible = true
-				for i, button in buttons do
-					button.Size = UDim2.fromOffset(if i == color then 40 else 30, if i == color then 40 else 30)
-				end
-			end
 			if step.item == "Shingles" and carrying and what == "tiles" then
 				text ..= ", bottom row first"
 			elseif step.id == "Floor" and carrying and what == "tiles" then
@@ -639,7 +584,7 @@ local function makeHint()
 		if carrying and pieces then
 			text ..= `   ({pieces} left)`
 		end
-		stepName.Text = (if step.optional then "Paint (optional)" else `Step {site:GetAttribute("Step")}/{HouseCatalog.plan(site).needed}:  {step.name}` .. (if step.kind == "Walls" then `, {missing} boards to go` else "")) .. (if step.id == "Paint" and carrying and not touch then "   (Q changes the color)" else "")
+		stepName.Text = `Step {site:GetAttribute("Step")}/{HouseCatalog.plan(site).needed}:  {step.name}` .. (if step.kind == "Walls" then `, {missing} boards to go` else "")
 		title.Text = text
 		fill.Visible = alpha > 0.005
 		fill.Size = UDim2.fromScale(math.clamp(alpha, 0, 1), 1)
@@ -673,10 +618,6 @@ function HouseWork.start()
 			return -- E is for the wheelbarrow
 		elseif input.KeyCode == Enum.KeyCode.E or input.KeyCode == Enum.KeyCode.ButtonX then
 			press()
-		elseif input.KeyCode == Enum.KeyCode.Q or input.KeyCode == Enum.KeyCode.ButtonY then
-			if player:GetAttribute("Carrying") == "Roller" then
-				color = color % #HouseCatalog.COLORS + 1
-			end
 		elseif input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
 			pointer = if input.UserInputType == Enum.UserInputType.Touch then input.Position + Vector3.new(0, 58, 0) else nil
 			if player:GetAttribute("Carrying") then

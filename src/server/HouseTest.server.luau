@@ -1,5 +1,5 @@
--- Testing only: a spot on the test plot where you can build a whole house by hand (see HouseBuild),
--- with a painting step at the end that real ones don't have yet. Like the test plot, it's only made in Studio.
+-- Testing only: a spot on the test plot where you can build a whole house by hand (see HouseBuild).
+-- Like the test plot, it's only made in Studio.
 --   * The green pad starts it over.
 --   * The blue pad switches between the small house and the one with a porch.
 --   * The orange pad finishes the step you're on, so you can jump to the one you want to try.
@@ -34,7 +34,7 @@ local function reset()
 	HouseDoor.attach(house)
 	house.Parent = workspace
 	site = house
-	HouseBuild.start(house, { paint = true })
+	HouseBuild.start(house, {})
 end
 reset()
 -- Far enough away that you do not step on them while building.
