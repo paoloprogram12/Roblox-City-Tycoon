@@ -50,6 +50,7 @@ local HEALTH = {
 	-- Floor and skin.
 	-- A house: whole wall sections, so they take a bit more.
 	Slab = 12, Stud = 3, Truss = 6, RoofDeck = 6, Shingle = 1, RoofTrim = 1, FloorPlank = 1, Window = 2, Glass = 1, Door = 3, DoorFrame = 2, Drywall = 2, Corner = 2,
+	PorchSlab = 8, PorchStep = 3, PorchPost = 4, PorchBeam = 3, PorchRafter = 2, PorchDeck = 3, PorchShingle = 1, PorchTrim = 1, PorchRail = 2,
 	-- A cabin.
 	Log = 5, WindowFrame = 2,
 	Plank = 5, Board = 3, Siding = 3, Brace = 2, RoofBoard = 4, Batten = 2, Rafter = 4, Step = 2,
@@ -94,7 +95,8 @@ local function setUp(model: Model, player: Player)
 	local pivot = model:GetPivot()
 	local pieces, byPart = {}, {}
 	local parts = model.Pieces:GetDescendants()
-	if model:GetAttribute("BuildingId") == "House" then
+	local entry = BuildingCatalog.byId[model:GetAttribute("BuildingId")]
+	if entry and entry.home == "House" then
 		-- Building one by hand changes the order. A save needs the same order every time.
 		table.sort(parts, function(a, b)
 			return a.Name < b.Name
@@ -155,7 +157,6 @@ local function setUp(model: Model, player: Player)
 	restDecor(model, pieces, pivot)
 
 	-- Every unit of material that comes back, spread evenly over the demolition.
-	local entry = BuildingCatalog.byId[model:GetAttribute("BuildingId")]
 	local refund = {}
 	for _, name in BuildingCatalog.MATERIALS do
 		for i = 1, math.floor((entry and entry.cost[name] or 0) * REFUND) do

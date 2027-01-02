@@ -13,6 +13,9 @@ local USE_FRAMED_SHACKS = true
 local shack = {
 	id = "Shack", name = "Shack", model = "ShackLevel1", cost = { Wood = 10, Stone = 4, Metal = 2 }, income = 1, home = "Shack", level = 1, unlocked = true,
 }
+local house = {
+	id = "House", name = "House", model = "House", cost = { Wood = 40, Stone = 25, Metal = 10 }, income = 8, home = "House", level = 1, unlocked = true,
+}
 local list = {
 	{ id = "VendorStand", name = "Vendor Stand", model = "VendorStand", cost = { Wood = 6, Stone = 0, Metal = 0 }, shop = 1, unlocked = true },
 	{ id = "HiringOffice", name = "Hiring Office", model = "HiringOffice", cost = { Wood = 35, Stone = 10, Metal = 6 }, hiring = 1, unlocked = true },
@@ -20,7 +23,7 @@ local list = {
 	{ id = "HiringOfficeBig", name = "Big Office", model = "HiringOfficeBig", cost = { Wood = 140, Stone = 110, Metal = 40 }, hiring = 3, unlocked = true },
 	shack,
 	{ id = "Cabin", name = "Log Cabin", model = "Cabin", cost = { Wood = 25, Stone = 10, Metal = 0 }, income = 4, home = "Cabin", level = 1, unlocked = true },
-	{ id = "House", name = "House", model = "House", cost = { Wood = 40, Stone = 25, Metal = 10 }, income = 8, home = "House", level = 1, unlocked = true },
+	house,
 	{ id = "Apartment", name = "Apartment", model = "Apartment", cost = { Wood = 120, Stone = 150, Metal = 80 }, income = 60, unlocked = false },
 }
 
@@ -51,6 +54,12 @@ for level = 1, 3 do
 	byId[entry.id] = entry
 	table.insert(framedShacks, entry)
 end
+
+-- A bigger house with a porch.
+local porchHouse = table.clone(house)
+porchHouse.id, porchHouse.model, porchHouse.level = "House2", "House2", 2
+porchHouse.cost, porchHouse.income = { Wood = 80, Stone = 50, Metal = 20 }, 14
+byId.House2 = porchHouse
 
 -- What's still missing to afford `building`, given the player's Materials folder.
 -- Returns a table like { Stone = 3 } (empty when they can afford it).
@@ -87,7 +96,8 @@ return {
 	MATERIALS = MATERIALS,
 	shacks = shacks,
 	framedShacks = framedShacks,
-	menuShacks = if USE_FRAMED_SHACKS then framedShacks else shacks,
+	-- The levels you can pick in the build menu, by the building's `home`.
+	menuLevels = { Shack = if USE_FRAMED_SHACKS then framedShacks else shacks, House = { house, porchHouse } },
 	list = list,
 	byId = byId,
 	missing = missing,

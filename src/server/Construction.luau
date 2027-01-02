@@ -373,7 +373,7 @@ local function startHouse(player,plot,model,building,x,z,w,d)
 end
 
 function Construction.start(player,plot,model,building,x,z,w,d)
-	if building.id == "House" then
+	if building.home == "House" then
 		startHouse(player,plot,model,building,x,z,w,d)
 		return
 	end

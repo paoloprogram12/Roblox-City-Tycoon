@@ -4,12 +4,13 @@
 --   rent      { least, most } dollars per minute; each NPC rolls their own
 --   rents     what they pay somewhere else than usual, by the building's `home`
 --   people    for kinds who move in together: who lives under each name, and pays one rent
--- Better buildings pay more: LEVEL_BONUS is added for every level above 1.
+-- Better buildings pay more: LEVEL_BONUS is added for every level above 1. The house with a porch is
+-- almost twice the work of the small one, so it adds more.
 local TenantCatalog = {}
 
 TenantCatalog.OFFERS = 3 -- NPCs to choose from at the Vacant sign
 TenantCatalog.REFILL_TIME = 60 -- seconds before a turned-away NPC's spot has someone new
-TenantCatalog.LEVEL_BONUS = 5
+TenantCatalog.LEVEL_BONUS = { Shack = 5, Cabin = 5, House = 80 }
 
 -- Rent goes into the mailbox once every RENT_TIME seconds. A mailbox holds MAILBOX_HOLDS payments,
 -- then tenants wait to pay until it's emptied.
@@ -94,7 +95,7 @@ function TenantCatalog.roll(home: string, level: number, taken: { [string]: bool
 		title = kind.title,
 		name = name,
 		line = kind.lines[rng:NextInteger(1, #kind.lines)],
-		rent = rng:NextInteger(rent[1], rent[2]) + (level - 1) * TenantCatalog.LEVEL_BONUS,
+		rent = rng:NextInteger(rent[1], rent[2]) + (level - 1) * (TenantCatalog.LEVEL_BONUS[home] or 0),
 	}
 end
 

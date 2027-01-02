@@ -10,9 +10,11 @@
 --   Window, Glass, Door, DoorFrame   Fit
 --   Drywall                    Drywall
 --   FloorPlank                 Floor
+--   Porch...                   PorchPour, PorchFrame, PorchRoof, if the house has a porch
 --
 -- While it's being built there's a Model tagged "HouseSite" inside the building:
---   Step        attribute: which step of HouseCatalog.STEPS it's on
+--   Step        attribute: which step of its plan (HouseCatalog.plan) it's on
+--   Porch       attribute: true if it has one
 --   Done, Goal  attributes: how far this step is
 --   OwnerUserId attribute: who may build here (nil = everyone)
 --   Supply      the prop you take things from
@@ -29,11 +31,9 @@ local Carry = require(script.Parent.Carry)
 local WallRaise = require(script.Parent.WallRaise)
 local WallShape = require(ReplicatedStorage.Shared.WallShape)
 
-local STEPS = HouseCatalog.STEPS
-local WIDE, DEEP, TALL = 24, 18, WallShape.HEIGHT
+local TALL = WallShape.HEIGHT
 local SLAB = 0.6 -- how thick the concrete floor is
-local FRAME_X, FRAME_Z = 10.9, 7.9 -- the inside of the wall frames
-local ROOM = Vector3.new(FRAME_X * 2, TALL, FRAME_Z * 2)
+local WALL = 1.1 -- from the edge of the floor to the inside of the wall frames
 local DRY_TIME = 6
 local AUTO_FINISH = 0.85 -- a side finishes itself from here, so nobody hunts for the last bit
 local SWING_COOLDOWN = 0.4
@@ -126,8 +126,8 @@ local function left(site, kinds: { string }, where: ((info: any) -> boolean)?): 
 end
 
 -- Which way is out, for a piece on one of the walls.
-local function outward(info): Vector3
-	local p = info.spot
+local function outward(site, info): Vector3
+	local p, WIDE, DEEP = info.spot, site.wide, site.deep
 	if math.abs(p.X) > WIDE / 2 - 1.5 and math.abs(p.X) / WIDE >= math.abs(p.Z) / DEEP - 0.02 then
 		return Vector3.xAxis * math.sign(p.X)
 	end
@@ -151,16 +151,22 @@ local function finishStep(site)
 	site.ending = true
 	Carry.clear(site)
 	fx:FireAllClients("step", site.model, site.number)
-	local id = STEPS[site.number].id
+	local id = site.steps[site.number].id
+	local dries = id == "Smooth" or id == "PorchPour"
 	if id == "Shingles" then
 		for _, piece in left(site, { "RoofDeck", "Shingle", "RoofTrim" }) do
 			finishPiece(site, piece)
 		end
-	elseif id == "Smooth" then
+	elseif id == "PorchRoof" then
+		for _, piece in left(site, { "PorchDeck", "PorchShingle", "PorchTrim" }) do
+			finishPiece(site, piece)
+		end
+	elseif dries then
+		local slab = if id == "Smooth" then site.slab else site.porch
 		site.model:SetAttribute("Drying", true)
-		TweenService:Create(site.slab, TweenInfo.new(DRY_TIME), { Color = site.info[site.slab].color }):Play()
+		TweenService:Create(slab, TweenInfo.new(DRY_TIME), { Color = site.info[slab].color }):Play()
 	end
-	task.delay(if id == "Smooth" then DRY_TIME else 0.6, function()
+	task.delay(if dries then DRY_TIME else 0.6, function()
 		if site.model.Parent then
 			site.model:SetAttribute("Drying", nil)
 			startStep(site, site.number + 1)
@@ -172,7 +178,7 @@ local function progress(site, done: number, goal: number)
 	site.done, site.goal = done, goal
 	site.model:SetAttribute("Done", done)
 	site.model:SetAttribute("Goal", goal)
-	if done >= goal and not STEPS[site.number].optional then
+	if done >= goal and not site.steps[site.number].optional then
 		finishStep(site)
 	end
 end
@@ -263,35 +269,54 @@ local function tiles(site, group: string, pieces: { any }, order: (info: any) ->
 end
 
 -- The concrete in the mold, as high as `level`.
-local function concrete(site, level: number)
-	local slab, info = site.slab, site.info[site.slab]
+local function concrete(site, slab: any, level: number)
+	local info = site.info[slab]
 	slab.Transparency, slab.CanCollide, slab.CanQuery, slab.CastShadow = 0, true, true, true
 	return {
-		Size = Vector3.new(info.size.X, level, info.size.Z), CFrame = site.place * CFrame.new(0, level / 2 - SLAB, 0),
+		Size = Vector3.new(info.size.X, level, info.size.Z), CFrame = site.place * CFrame.new(info.spot.X, level / 2 - SLAB, info.spot.Z),
 	}
+end
+
+-- The wooden mold with gravel in it. It comes off when the concrete is dry.
+local function mold(site, slab: any, parent: Instance)
+	local info = site.info[slab]
+	local middle, w, d = site.place * CFrame.new(info.spot.X, -SLAB, info.spot.Z), info.size.X, info.size.Z
+	for _, way in { -1, 1 } do
+		if slab == site.slab or way == -1 then -- the porch is up against the house
+			part("Mold", Vector3.new(w + 0.8, SLAB + 0.15, 0.4), middle * CFrame.new(0, (SLAB + 0.15) / 2, way * (d / 2 + 0.2)), C.pine, parent)
+		end
+		part("Mold", Vector3.new(0.4, SLAB + 0.15, d), middle * CFrame.new(way * (w / 2 + 0.2), (SLAB + 0.15) / 2, 0), C.pine, parent)
+	end
+	part("Gravel", Vector3.new(w - 0.02, 0.05, d - 0.02), middle * CFrame.new(0, 0.025, 0), C.gravel, parent).Material = Enum.Material.Pebble
+end
+
+local function pour(site, slab: any, step, done: number)
+	supply(site, "Bucket")
+	hide(slab)
+	slab.Color = C.wet
+	if done > 0 then
+		local poured = concrete(site, slab, SLAB * done / step.goal)
+		slab.Size, slab.CFrame = poured.Size, poured.CFrame
+	end
+	local info = site.info[slab]
+	local box = area(site, "Mold", "Bucket", Vector3.new(info.size.X - 0.6, 1.6, info.size.Z - 0.6), site.place * CFrame.new(info.spot.X, -SLAB / 2, info.spot.Z), {})
+	box:SetAttribute("Pour", true)
+	progress(site, done, step.goal)
 end
 
 local starts = {}
 
 function starts.Pour(site, step, done: number)
-	supply(site, "Bucket")
-	hide(site.slab)
-	site.slab.Color = C.wet
-	if done > 0 then
-		local poured = concrete(site, SLAB * done / step.goal)
-		site.slab.Size, site.slab.CFrame = poured.Size, poured.CFrame
-	end
-	local box = area(site, "Mold", "Bucket", Vector3.new(WIDE - 0.6, 1.6, DEEP - 0.6), site.place * CFrame.new(0, -SLAB / 2, 0), {})
-	box:SetAttribute("Pour", true)
-	progress(site, done, step.goal)
+	pour(site, site.slab, step, done)
 end
 
 function starts.Smooth(site)
 	supply(site, "Trowel", C.metal)
-	local full = concrete(site, SLAB)
+	local full = concrete(site, site.slab, SLAB)
 	site.slab.Size, site.slab.CFrame, site.slab.Color = full.Size, full.CFrame, C.wet
 	local random = Random.new(5)
-	local across, down = 10, 8
+	local WIDE, DEEP = site.wide, site.deep
+	local across, down = math.round(WIDE / 2.4), math.round(DEEP / 2.25)
 	local w, d = WIDE / across, DEEP / down
 	site.groups.Floor = { all = across * down, done = 0, tiles = {} }
 	for i = 0, across - 1 do
@@ -308,32 +333,32 @@ function starts.Smooth(site)
 end
 
 -- The front and the back go up first: the other two fit in between them.
-local WALLS = {
-	{ name = "Back", hinge = CFrame.new(0, 0, FRAME_Z) * CFrame.Angles(0, math.pi, 0) },
-	{ name = "Front", hinge = CFrame.new(0, 0, -FRAME_Z) },
-	{ name = "Left", x = 1 },
-	{ name = "Right", x = -1 },
-}
+local WALLS = { "Back", "Front", "Left", "Right" }
 function starts.Walls(site)
 	if not site.built[site.slab] then
 		finishPiece(site, site.slab)
 	end
+	local frameX, frameZ = site.wide / 2 - WALL, site.deep / 2 - WALL
 	local plans, done = {}, 0
 	for _, wall in WALLS do
 		local studs = {}
 		for _, piece in site.list do
 			local info = site.info[piece]
-			if info.kind == "Stud" and info.section == wall.name then
+			if info.kind == "Stud" and info.section == wall then
 				table.insert(studs, piece)
 			end
 		end
-		local hinge = wall.hinge
-		if wall.x then
+		local hinge
+		if wall == "Back" then
+			hinge = CFrame.new(0, 0, frameZ) * CFrame.Angles(0, math.pi, 0)
+		elseif wall == "Front" then
+			hinge = CFrame.new(0, 0, -frameZ)
+		else
 			-- Whichever side the model has it on.
 			local x = math.sign(site.info[studs[1]].spot.X)
-			hinge = CFrame.new(x * FRAME_X, 0, 0) * CFrame.Angles(0, -x * math.pi / 2, 0)
+			hinge = CFrame.new(x * frameX, 0, 0) * CFrame.Angles(0, -x * math.pi / 2, 0)
 		end
-		local plan = { name = wall.name, hinge = hinge, length = 0, built = true, boards = {} }
+		local plan = { name = wall, hinge = hinge, length = 0, built = true, boards = {} }
 		for _, piece in studs do
 			local info = site.info[piece]
 			local at = hinge:PointToObjectSpace(info.spot)
@@ -397,10 +422,10 @@ function starts.Boards(site)
 	local corners = left(site, { "Corner" })
 	placeStep(site, "Board", boards[1] and site.info[boards[1]].color, function()
 		for _, piece in boards do
-			spot(site, "Board", "Board", piece, outward(site.info[piece]) * 0.45)
+			spot(site, "Board", "Board", piece, outward(site, site.info[piece]) * 0.45)
 		end
 		for _, piece in corners do
-			spot(site, "Corner", "Corner", piece, outward(site.info[piece]) * 0.45)
+			spot(site, "Corner", "Corner", piece, outward(site, site.info[piece]) * 0.45)
 		end
 		return #boards + #corners
 	end)
@@ -413,7 +438,7 @@ function starts.Trusses(site)
 			spot(site, "Roof frame", "Truss", piece, Vector3.yAxis * 0.5)
 		end
 		for _, piece in ends do
-			spot(site, "Board", "Board", piece, outward(site.info[piece]) * 0.45)
+			spot(site, "Board", "Board", piece, outward(site, site.info[piece]) * 0.45)
 		end
 		return #frames + #ends
 	end)
@@ -434,7 +459,7 @@ function starts.Shingles(site)
 		end)
 		count += #pieces
 		color = color or (pieces[1] and site.info[pieces[1]].color)
-		local ladder = part("Ladder", Vector3.new(2, 12, 2), site.place * CFrame.new(-6 * way, 6 - SLAB, way * 11.4), C.metal, site.extras, "TrussPart")
+		local ladder = part("Ladder", Vector3.new(2, 12, 2), site.place * CFrame.new(-6 * way, 6 - SLAB, way * (site.deep / 2 + 2.4)), C.metal, site.extras, "TrussPart")
 		ladder.CanCollide = true
 	end
 	supply(site, "Shingles", color)
@@ -461,13 +486,14 @@ end
 function starts.Drywall(site)
 	HouseBuild.light(site.house) -- it gets dark in there once the walls are closed
 	local pieces = left(site, { "Drywall" })
+	local room = Vector3.new(site.wide - WALL * 2, TALL, site.deep - WALL * 2)
 	placeStep(site, "Panel", pieces[1] and site.info[pieces[1]].color, function()
 		for _, piece in pieces do
 			local info = site.info[piece]
 			local ceiling = info.size.Y < 1
-			local box = spot(site, if ceiling then "Ceiling" else "Drywall", "Panel", piece, if ceiling then Vector3.yAxis * -0.5 else outward(info) * -0.45)
+			local box = spot(site, if ceiling then "Ceiling" else "Drywall", "Panel", piece, if ceiling then Vector3.yAxis * -0.5 else outward(site, info) * -0.45)
 			box:SetAttribute("Room", site.place)
-			box:SetAttribute("RoomSize", ROOM)
+			box:SetAttribute("RoomSize", room)
 		end
 		return #pieces
 	end)
@@ -479,6 +505,46 @@ function starts.Floor(site)
 	tiles(site, "Floor", pieces, function(info)
 		return -math.round(info.spot.Z * 2) -- from the back wall to the door
 	end)
+	progress(site, 0, #pieces)
+end
+
+function starts.PorchPour(site, step, done: number)
+	mold(site, site.porch, site.extras)
+	pour(site, site.porch, step, done)
+end
+
+-- Posts, then what goes on top of them. `loose` is how each of them hangs off until it's nailed.
+local PORCH = {
+	PorchPost = { "Post", Vector3.zAxis * -0.4 },
+	PorchBeam = { "Beam", Vector3.yAxis * 0.4 },
+	PorchRafter = { "Rafter", Vector3.yAxis * 0.4 },
+	PorchRail = { "Rail", Vector3.zAxis * -0.45 },
+}
+function starts.PorchFrame(site)
+	for _, piece in left(site, { "PorchSlab", "PorchStep" }) do
+		finishPiece(site, piece)
+	end
+	local pieces = left(site, { "PorchPost", "PorchBeam", "PorchRafter", "PorchRail" })
+	placeStep(site, "Post", nil, function()
+		for _, piece in pieces do
+			local item = PORCH[site.info[piece].kind]
+			spot(site, item[1], item[1], piece, item[2])
+		end
+		return #pieces
+	end)
+end
+
+function starts.PorchRoof(site)
+	for _, piece in left(site, { "PorchDeck" }) do
+		finishPiece(site, piece)
+	end
+	local pieces = left(site, { "PorchShingle" })
+	supply(site, "Shingles", pieces[1] and site.info[pieces[1]].color)
+	tiles(site, "Porch", pieces, function(info)
+		return -math.round(math.abs(info.spot.Z) * 2) -- from the bottom edge up
+	end)
+	local slab = site.info[site.porch]
+	part("Ladder", Vector3.new(2, 12, 2), site.place * CFrame.new(slab.size.X / 4, 6 - SLAB, slab.spot.Z - slab.size.Z / 2 - 1.8), C.metal, site.extras, "TrussPart")
 	progress(site, 0, #pieces)
 end
 
@@ -535,8 +601,8 @@ function startStep(site, number: number, done: number?)
 		site.mold:Destroy()
 		site.mold = nil
 	end
-	local step = STEPS[number]
-	if number > HouseCatalog.NEEDED and not site.paint then
+	local step = site.steps[number]
+	if number > site.needed and not site.paint then
 		close(site)
 		site.finished()
 		return
@@ -594,7 +660,7 @@ local function mark(site, tile: any)
 	local group = site.groups[tile:GetAttribute("Group")]
 	group.tiles[tile] = nil
 	group.done += 1
-	if STEPS[site.number].id == "Smooth" then
+	if site.steps[site.number].id == "Smooth" then
 		tile:Destroy() -- the smooth floor is right under it
 	else
 		finishPiece(site, tile)
@@ -669,7 +735,7 @@ function actions.supply(player, site, step)
 			end
 		end
 		item = nil
-		for _, each in { "Truss", "Board", "Corner", "Window", "Panel", "Door" } do
+		for _, each in { "Truss", "Board", "Corner", "Window", "Panel", "Door", "Post", "Beam", "Rafter", "Rail" } do
 			if not item and (need[each] or 0) > 0 then
 				item, color, count = each, need[each .. "Color"], math.min(count, need[each])
 			end
@@ -703,16 +769,18 @@ function actions.pour(player, site, step, point)
 		return
 	end
 	local at = site.place:PointToObjectSpace(point)
-	if math.abs(at.X) > WIDE / 2 + 1 or math.abs(at.Z) > DEEP / 2 + 1 or (root.Position - point).Magnitude > 18 then
+	local slab = if step.id == "PorchPour" then site.porch else site.slab
+	local info = site.info[slab]
+	if math.abs(at.X - info.spot.X) > info.size.X / 2 + 1 or math.abs(at.Z - info.spot.Z) > info.size.Z / 2 + 1 or (root.Position - point).Magnitude > 18 then
 		return
 	end
 	use(player)
 	local level = SLAB * (site.done + 1) / site.goal
 	if site.done == 0 then
-		local start = concrete(site, 0.06)
-		site.slab.Size, site.slab.CFrame = start.Size, start.CFrame
+		local start = concrete(site, slab, 0.06)
+		slab.Size, slab.CFrame = start.Size, start.CFrame
 	end
-	TweenService:Create(site.slab, TweenInfo.new(0.5, Enum.EasingStyle.Quad), concrete(site, level)):Play()
+	TweenService:Create(slab, TweenInfo.new(0.5, Enum.EasingStyle.Quad), concrete(site, slab, level)):Play()
 	fx:FireAllClients("pour", site.model, Vector3.new(point.X, site.place.Y - SLAB + level, point.Z), root.Position)
 	progress(site, site.done + 1, site.goal)
 	return
@@ -860,7 +928,7 @@ end
 
 work.OnServerEvent:Connect(function(player: Player, action: any, model: any, ...)
 	local site = if typeof(model) == "Instance" then sites[model] else nil
-	local step = site and STEPS[site.number]
+	local step = site and site.steps[site.number]
 	if not step or not actions[action] or (site.owner and site.owner ~= player) or player:GetAttribute("Pushing") then
 		return
 	end
@@ -889,7 +957,6 @@ function HouseBuild.start(house: Model, options: { owner: Player?, pile: CFrame?
 		house = house, model = model, place = ground * CFrame.new(0, SLAB, 0), number = 0, done = 0, goal = 1,
 		areas = {}, groups = {}, list = {}, info = {}, built = {},
 		owner = options.owner, paint = options.paint, finished = options.finished or function() end,
-		pile = options.pile or ground * CFrame.new(-WIDE / 2 - 7, 0, 4),
 	}
 	for _, piece in (house:FindFirstChild("Pieces") :: Instance):GetDescendants() do
 		if not piece:IsA("BasePart") then
@@ -900,14 +967,20 @@ function HouseBuild.start(house: Model, options: { owner: Player?, pile: CFrame?
 		site.info[piece] = {
 			name = piece.Name, kind = kind, section = piece:GetAttribute("Section"), home = piece.Parent,
 			at = piece.CFrame, spot = at, size = piece.Size, color = piece.Color, clear = piece.Transparency,
-			group = if kind == "FloorPlank" then "Floor" elseif kind == "Shingle" and math.abs(at.Z) > 0.3 then (if at.Z > 0 then "Back" else "Front") else nil,
+			group = if kind == "FloorPlank" then "Floor" elseif kind == "PorchShingle" then "Porch" elseif kind == "Shingle" and math.abs(at.Z) > 0.3 then (if at.Z > 0 then "Back" else "Front") else nil,
 		}
 		table.insert(site.list, piece)
 		if kind == "Slab" then
-			site.slab = piece
+			site.slab, site.wide, site.deep = piece, piece.Size.X, piece.Size.Z
+		elseif kind == "PorchSlab" then
+			site.porch = piece
 		end
 		hide(piece)
 	end
+	site.pile = options.pile or ground * CFrame.new(-site.wide / 2 - 7, 0, 4)
+	model:SetAttribute("Porch", site.porch ~= nil)
+	local plan = HouseCatalog.plan(model)
+	site.steps, site.needed = plan.steps, plan.needed
 	table.sort(site.list, function(a, b)
 		return a.Name < b.Name
 	end)
@@ -919,12 +992,7 @@ function HouseBuild.start(house: Model, options: { owner: Player?, pile: CFrame?
 	end
 	model:SetAttribute("Center", site.place.Position)
 	model:SetAttribute("OwnerUserId", options.owner and options.owner.UserId)
-	-- The wooden mold with gravel in it. It comes off when the concrete is dry.
-	for _, way in { -1, 1 } do
-		part("Mold", Vector3.new(WIDE + 0.8, SLAB + 0.15, 0.4), ground * CFrame.new(0, (SLAB + 0.15) / 2, way * (DEEP / 2 + 0.2)), C.pine, site.mold)
-		part("Mold", Vector3.new(0.4, SLAB + 0.15, DEEP), ground * CFrame.new(way * (WIDE / 2 + 0.2), (SLAB + 0.15) / 2, 0), C.pine, site.mold)
-	end
-	part("Gravel", Vector3.new(WIDE - 0.02, 0.05, DEEP - 0.02), ground * CFrame.new(0, 0.025, 0), C.gravel, site.mold).Material = Enum.Material.Pebble
+	mold(site, site.slab, site.mold)
 	sites[model], byHouse[house] = site, site
 	CollectionService:AddTag(model, HouseCatalog.TAG)
 	model.Destroying:Once(function()
@@ -951,7 +1019,7 @@ end
 
 function HouseBuild.takeFrom(player: Player, house: Model, most: number): (number, string?)
 	local site = byHouse[house]
-	local step = site and STEPS[site.number]
+	local step = site and site.steps[site.number]
 	if not step or site.owner ~= player then
 		return 0
 	end
@@ -969,7 +1037,7 @@ end
 function HouseBuild.loose(player: Player): { any }
 	local list = {}
 	for house, site in byHouse do
-		local step = STEPS[site.number]
+		local step = site.steps[site.number]
 		if site.owner ~= player or site.ending or not step then
 			continue
 		end
@@ -979,7 +1047,7 @@ function HouseBuild.loose(player: Player): { any }
 					table.insert(list, {
 						model = house, parts = { box },
 						needed = function()
-							return site.areas[box] == where and not site.ending and STEPS[site.number] == step
+							return site.areas[box] == where and not site.ending and site.steps[site.number] == step
 						end,
 						hit = function(entry, who)
 							land(site, step, box, where, entry, who)
@@ -1000,7 +1068,8 @@ end
 function HouseBuild.open(player: Player): { Model }
 	local list = {}
 	for house, site in byHouse do
-		if site.owner == player and STEPS[site.number] and not STEPS[site.number].optional then
+		local step = site.steps[site.number]
+		if site.owner == player and step and not step.optional then
 			table.insert(list, house)
 		end
 	end
@@ -1019,7 +1088,8 @@ function HouseBuild.progress(house: Model): any
 	end
 	-- Once the last bucket is in, the next step is what counts.
 	local number = site.number + (if site.ending then 1 else 0)
-	return { step = number, done = if number == 1 then site.done else 0, built = table.concat(built) }
+	local pouring = not site.ending and site.steps[number].kind == "Pour"
+	return { step = number, done = if pouring then site.done else 0, built = table.concat(built) }
 end
 
 -- Puts back what a save says, on a house that was just started.
@@ -1055,7 +1125,7 @@ function HouseBuild.resume(house: Model, saved: any): boolean
 				end
 			end
 		end
-		startStep(site, math.clamp(saved.step, 1, HouseCatalog.NEEDED + 1), saved.done)
+		startStep(site, math.clamp(saved.step, 1, site.needed + 1), saved.done)
 	end
 	return true
 end
@@ -1071,12 +1141,13 @@ function HouseBuild.light(house: Model)
 	if not slab or slab:FindFirstChild("Lamp") then
 		return
 	end
-	for _, x in { -5.5, 5.5 } do
+	local wide = slab.Size.X
+	for _, side in { -1, 1 } do
 		local lamp = Instance.new("Attachment")
 		lamp.Name = "Lamp"
-		lamp.Position = Vector3.new(x, TALL - 2.2, 0)
+		lamp.Position = Vector3.new(side * wide * 0.23, TALL - 2.2, 0)
 		local light = Instance.new("PointLight")
-		light.Color, light.Range, light.Brightness = Color3.fromRGB(255, 232, 200), 20, 0.45
+		light.Color, light.Range, light.Brightness = Color3.fromRGB(255, 232, 200), math.max(20, wide * 0.8), 0.45
 		light.Parent = lamp
 		lamp.Parent = slab
 	end
@@ -1085,7 +1156,7 @@ end
 -- Finishes the step it's on. For testing.
 function HouseBuild.skip(house: Model)
 	local site = byHouse[house]
-	local step = site and STEPS[site.number]
+	local step = site and site.steps[site.number]
 	if not step or site.ending or step.optional then
 		return
 	end

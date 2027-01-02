@@ -20,6 +20,8 @@ local KNOBS = {
 	},
 }
 
+KNOBS.House2_Front_Door_01 = KNOBS.House_Front_Door_01
+
 type State = { wanted: boolean, holds: number, angle: number }
 local doors: { [Model]: State } = setmetatable({}, { __mode = "k" }) :: any
 

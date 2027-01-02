@@ -1433,7 +1433,8 @@
                 "Resource": "Wood",
                 "Role": "Skin",
                 "Section": "Front",
-                "Material": "Wood"
+                "Material": "Wood",
+                "Doorway": true
               },
               "properties": {
                 "Anchored": true,
@@ -1618,7 +1619,8 @@
                 "Resource": "Wood",
                 "Role": "Skin",
                 "Section": "Front",
-                "Material": "Drywall"
+                "Material": "Drywall",
+                "Doorway": true
               },
               "properties": {
                 "Anchored": true,
@@ -1861,7 +1863,8 @@
                 "Resource": "Wood",
                 "Role": "Skin",
                 "Section": "Front",
-                "Material": "Wood"
+                "Material": "Wood",
+                "Doorway": true
               },
               "properties": {
                 "Anchored": true,

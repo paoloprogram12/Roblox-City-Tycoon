@@ -128,7 +128,7 @@ function BuildMenu.start(pickBuilding, pickRoad)
 		Size = UDim2.fromOffset(62,150), ZIndex = 3, Parent = stage,
 	})
 	local current, view
-	local level = 1
+	local level = {} -- the last one you picked, by `home`
 	local function refresh()
 		if not current then return end
 		if stage:GetAttribute("Road") then
@@ -148,8 +148,10 @@ function BuildMenu.start(pickBuilding, pickRoad)
 		stage.BackgroundColor3 = Color3.fromHex(if road then "85B566" else "83C9DC")
 		name.Text = if road then entry.name .. " road" else entry.name
 		sky.Visible = not road
-		levels.Visible = entry.home == "Shack"
+		local choices = not road and Catalog.menuLevels[entry.home]
+		levels.Visible = choices ~= nil and choices ~= false
 		for i, button in levels:GetChildren() do
+			button.Visible = choices and choices[i] ~= nil or false
 			selectFace(button,i == entry.level)
 		end
 		verb.Text = if road then "Paint" else "Place"
@@ -160,10 +162,10 @@ function BuildMenu.start(pickBuilding, pickRoad)
 		end
 		refresh()
 	end
-	for i, entry in Catalog.menuShacks do
+	for i in Catalog.menuLevels.Shack do -- shacks have the most
 		local button = tile(levels,"Level"..i,0,(i-1)*50,61,40,"704029",function()
-			level = i
-			show(entry,false)
+			level[current.home] = i
+			show(Catalog.menuLevels[current.home][i],false)
 		end)
 		label(button,"Lv "..i,0,0,61,40,18)
 	end
@@ -178,7 +180,8 @@ function BuildMenu.start(pickBuilding, pickRoad)
 		for _, row in lists[category]:GetChildren() do
 			if row:IsA("TextButton") then selectFace(row,row.Name == entry.id) end
 		end
-		show(if entry.home == "Shack" then Catalog.menuShacks[level] else entry,category == "Roads")
+		local choices = category ~= "Roads" and Catalog.menuLevels[entry.home]
+		show(if choices then choices[level[entry.home] or 1] else entry,category == "Roads")
 	end
 	for _, category in {"Buildings","Roads"} do
 		local road = category == "Roads"

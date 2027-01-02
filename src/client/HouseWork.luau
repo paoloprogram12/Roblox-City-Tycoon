@@ -104,7 +104,7 @@ local function scan()
 	if not site or not site:FindFirstChild("Work") then
 		return
 	end
-	local step = HouseCatalog.STEPS[site:GetAttribute("Step")]
+	local step = HouseCatalog.plan(site).steps[site:GetAttribute("Step")]
 	local found: any = { site = site, step = step }
 	target = found
 
@@ -472,10 +472,11 @@ function effects.section(_site: Model, at: Vector3)
 	EffectKit.play(SOUNDS.section, at)
 end
 function effects.step(site: Model, number: number)
-	local step = HouseCatalog.STEPS[number]
+	local plan = HouseCatalog.plan(site)
+	local step = plan.steps[number]
 	local center = site:GetAttribute("Center")
 	EffectKit.play(SOUNDS.pop, center, 1, 1.4)
-	if step.id ~= "Walls" and number ~= HouseCatalog.NEEDED then
+	if step.id ~= "Walls" and number ~= plan.needed then
 		EffectKit.floatText(center + Vector3.yAxis * 8, step.name .. " done!", Style.Colors.Gold, 32, 2, 4)
 	end
 end
@@ -598,7 +599,7 @@ local function makeHint()
 					button.Size = UDim2.fromOffset(if i == color then 40 else 30, if i == color then 40 else 30)
 				end
 			end
-			if step.id == "Shingles" and carrying and what == "tiles" then
+			if step.item == "Shingles" and carrying and what == "tiles" then
 				text ..= ", bottom row first"
 			elseif step.id == "Floor" and carrying and what == "tiles" then
 				text ..= ", from the back wall"
@@ -638,7 +639,7 @@ local function makeHint()
 		if carrying and pieces then
 			text ..= `   ({pieces} left)`
 		end
-		stepName.Text = (if step.optional then "Paint (optional)" else `Step {site:GetAttribute("Step")}/{HouseCatalog.NEEDED}:  {step.name}` .. (if step.kind == "Walls" then `, {missing} boards to go` else "")) .. (if step.id == "Paint" and carrying and not touch then "   (Q changes the color)" else "")
+		stepName.Text = (if step.optional then "Paint (optional)" else `Step {site:GetAttribute("Step")}/{HouseCatalog.plan(site).needed}:  {step.name}` .. (if step.kind == "Walls" then `, {missing} boards to go` else "")) .. (if step.id == "Paint" and carrying and not touch then "   (Q changes the color)" else "")
 		title.Text = text
 		fill.Visible = alpha > 0.005
 		fill.Size = UDim2.fromScale(math.clamp(alpha, 0, 1), 1)

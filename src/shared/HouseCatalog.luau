@@ -12,7 +12,7 @@
 -- Those, `load`, `hits` and `goal` are what better tools would improve later.
 local HouseCatalog = {}
 
-HouseCatalog.STEPS = {
+local STEPS = {
 	{ id = "Pour", name = "Concrete", kind = "Pour", item = "Bucket", goal = 12, take = "Fill a bucket", act = "pour", look = "Look inside the mold" },
 	{ id = "Smooth", name = "Smooth it", kind = "Sweep", item = "Trowel", rate = 14, radius = 2.6, take = "Take the trowel", act = "smooth", look = "Look at a bumpy spot" },
 	{ id = "Walls", name = "Walls", kind = "Walls", item = "Stud", take = "Take a wall board", act = "lay it down", look = "Look at a blue board on the floor" },
@@ -22,10 +22,34 @@ HouseCatalog.STEPS = {
 	{ id = "Fit", name = "Windows and door", kind = "Fit", item = "Window", take = "Take a window", act = "set it in", look = "Look at a blue opening" },
 	{ id = "Drywall", name = "Drywall", kind = "Place", item = "Panel", hits = 4, take = "Take a drywall panel", act = "put it up", look = "Go inside and look at a blue spot" },
 	{ id = "Floor", name = "Wood floor", kind = "Sweep", item = "Planks", load = 7, rate = 4, radius = 2.6, take = "Take a bundle of planks", act = "lay planks", look = "Go inside, start at the back wall", empty = "Out of planks! Get another bundle" },
-	-- The house is finished by now. Painting it is up to the player.
-	{ id = "Paint", name = "Paint", kind = "Sweep", optional = true, item = "Roller", load = 20, rate = 18, radius = 2.3, take = "Take the paint roller", act = "paint", look = "Look at a wall, outside or inside", empty = "Out of paint! Fill the roller again" },
 }
-HouseCatalog.NEEDED = 9 -- the steps a house needs to be finished
+-- Only for a house with a porch. It comes after the house itself.
+local PORCH = {
+	{ id = "PorchPour", name = "Porch floor", kind = "Pour", item = "Bucket", goal = 6, take = "Fill a bucket", act = "pour", look = "Look inside the mold in front of the door" },
+	{ id = "PorchFrame", name = "Porch posts", kind = "Place", item = "Post", hits = 2, take = "Take a porch piece", act = "put it up", look = "Look at a blue spot on the porch" },
+	{ id = "PorchRoof", name = "Porch roof", kind = "Sweep", item = "Shingles", load = 10, rate = 5, radius = 2.4, take = "Take a bundle of shingles", act = "lay shingles", look = "Climb the ladder in front, start at the bottom edge", empty = "Out of shingles! Get another bundle" },
+}
+-- The house is finished by then. Painting it is up to the player.
+local PAINT = { id = "Paint", name = "Paint", kind = "Sweep", optional = true, item = "Roller", load = 20, rate = 18, radius = 2.3, take = "Take the paint roller", act = "paint", look = "Look at a wall, outside or inside", empty = "Out of paint! Fill the roller again" }
+local BIG_POUR = 20 -- buckets for the floor of the bigger house
+
+-- What it takes to build a house: all its steps, and how many of them it needs to be finished.
+local function plan(porch: boolean)
+	local steps = table.clone(STEPS)
+	if porch then
+		steps[1] = table.clone(steps[1])
+		steps[1].goal = BIG_POUR
+		table.move(PORCH, 1, #PORCH, #steps + 1, steps)
+	end
+	table.insert(steps, PAINT)
+	return { steps = steps, needed = #steps - 1 }
+end
+local PLANS = { [false] = plan(false), [true] = plan(true) }
+
+-- For a HouseSite (or the house itself), by its attribute Porch.
+function HouseCatalog.plan(site: Instance)
+	return PLANS[site:GetAttribute("Porch") == true]
+end
 
 HouseCatalog.COLORS = {
 	Color3.fromRGB(236, 226, 204), -- cream
